@@ -3,7 +3,7 @@ from concurrent.futures import Future
 from datetime import datetime, timezone
 import json
 from pathlib import Path
-from threading import Event
+from threading import Event, Lock
 from time import monotonic, sleep
 from types import SimpleNamespace
 from unittest.mock import Mock
@@ -46,8 +46,6 @@ def client(monkeypatch, tmp_path):
         _recording_audio_intent=lambda _: None,
         _recording_audio_choice=lambda *_: None,
         _recording_format_for_channel=lambda _: ("audio_wav", "audio", "saved"),
-        _take_media_probes=lambda: (),
-        _stop_media_probes=lambda *_: None,
         _player_is_showing=lambda _: False,
         _sync_internal_player_record_state=Mock(),
         _show_or_queue_message_box=lambda *args: main.message_box(*args),
@@ -81,7 +79,10 @@ def test_pending_recording_keeps_wx_responsive(client, monkeypatch, entry, stage
     elif stage == "folder":
         monkeypatch.setattr(main, "get_recordings_dir", lambda _config: stalled("unused"))
     elif stage == "probe cleanup":
-        client._stop_media_probes = lambda *_: stalled(None)
+        client._media_probe_lock = Lock()
+        client._media_probe_inflight = {}
+        client._media_probe_procs = {"old": SimpleNamespace(
+            poll=lambda: None, kill=lambda: None, wait=lambda **_: stalled(None))}
     else:
         client.recorder.start.side_effect = lambda *a, **k: stalled(client.recorder.start.return_value)
 
@@ -319,7 +320,8 @@ def test_channel_selection_releases_advisory_probe_off_wx(client, switch_channel
         return 0
 
     old = SimpleNamespace(poll=lambda: None, kill=killed.set, wait=wait, probe_url=CHANNEL["url"])
-    client._media_probe_inflight = {"old"}
+    client._media_probe_lock = Lock()
+    client._media_probe_inflight = {"old": Future()}
     client._media_probe_procs = {"old": old}
     client._terminate_media_probe = main.IPTVClient._terminate_media_probe.__get__(client)
     alternate = dict(CHANNEL, name="Second", url="https://example.invalid/second")
@@ -486,3 +488,84 @@ def test_recording_ignores_failure_from_an_already_finished_playback_probe(clien
     wait_for_gui(lambda: not client._pending_recording_starts)
     client.recorder.start.assert_called_once()
     client._note_recording_started.assert_called_once()
+
+
+@pytest.mark.parametrize("close_while_waiting", [False, True])
+def test_open_recordings_folder_leaves_wx_responsive(client, monkeypatch, close_while_waiting):
+    entered, release, pulse = Event(), Event(), Event()
+
+    def resolve_dir(_config):
+        assert not wx.IsMainThread()
+        entered.set()
+        assert release.wait(8)
+        return "/recordings"
+
+    monkeypatch.setattr(main, "get_recordings_dir", resolve_dir)
+    monkeypatch.setattr(main.platform, "system", lambda: "Linux")
+    launch = Mock()
+    monkeypatch.setattr(main.subprocess, "Popen", launch)
+    try:
+        main.IPTVClient._open_recordings_folder(client)
+        wait_for_gui(entered.is_set)
+        wx.CallAfter(pulse.set)
+        wait_for_gui(pulse.is_set)
+        if close_while_waiting:
+            client._closing_application = True
+    finally:
+        release.set()
+    wait_for_gui(lambda: not client._background_operations)
+    if close_while_waiting:
+        launch.assert_not_called()
+    else:
+        launch.assert_called_once_with(["xdg-open", "/recordings"])
+
+
+def test_choose_recordings_folder_does_not_resolve_the_old_destination(client, monkeypatch):
+    resolve_dir = Mock(side_effect=AssertionError("must not touch the old folder"))
+    monkeypatch.setattr(main, "get_recordings_dir", resolve_dir)
+    dialog = Mock()
+    dialog.ShowModal.return_value = wx.ID_OK
+    dialog.GetPath.return_value = "/replacement"
+    factory = Mock(return_value=dialog)
+    monkeypatch.setattr(main.wx, "DirDialog", factory)
+    save = Mock()
+    monkeypatch.setattr(main, "save_config", save)
+
+    main.IPTVClient._choose_recordings_folder(client)
+
+    resolve_dir.assert_not_called()
+    assert "defaultPath" not in factory.call_args.kwargs
+    dialog.Destroy.assert_called_once()
+    save.assert_called_once_with(client.config)
+    assert client.config["recordings_dir"] == "/replacement"
+
+
+def test_automatic_guide_check_keeps_the_wx_event_loop_responsive(client, monkeypatch):
+    entered, release, pulse = Event(), Event(), Event()
+    client.epg_sources = ["http://example.invalid/guide.xml"]
+    client.epg_importing = False
+    client._hash_epg_sources = main.IPTVClient._hash_epg_sources.__get__(client)
+    for method in ("start_epg_import_background", "_should_auto_import_epg", "_get_epg_auto_interval_seconds",
+                   "_epg_import_interval_elapsed"):
+        setattr(client, method, getattr(main.IPTVClient, method).__get__(client))
+    client.config.update(epg_last_import_epoch=main.time.time(),
+                         epg_last_sources_hash=client._hash_epg_sources(client.epg_sources))
+
+    def guide_check():
+        assert not wx.IsMainThread()
+        entered.set()
+        assert release.wait(8)
+        return True
+
+    client._epg_guide_is_usable = guide_check
+    importer = Mock()
+    monkeypatch.setattr(main, "EPGDatabase", importer)
+    try:
+        assert client.start_epg_import_background()
+        wait_for_gui(entered.is_set)
+        wx.CallAfter(pulse.set)
+        wait_for_gui(pulse.is_set)
+    finally:
+        release.set()
+    wait_for_gui(lambda: not client.epg_importing)
+    importer.assert_not_called()

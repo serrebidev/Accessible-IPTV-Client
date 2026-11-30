@@ -26,10 +26,12 @@ def wx_app():
 
 
 @pytest.fixture
-def window(wx_app):
+def window(wx_app, monkeypatch):
     frame = wx.Frame(None, title="announce host")
     frame.Show()
     wx_app.Yield()
+    # Xvfb need not have a window manager to assign a foreground window.
+    monkeypatch.setattr(wx, "GetActiveWindow", lambda: frame)
     yield frame
     frame.Destroy()
     wx_app.Yield()

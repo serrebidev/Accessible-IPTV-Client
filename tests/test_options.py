@@ -3,6 +3,7 @@
 import json
 import os
 import sys
+import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -236,3 +237,32 @@ def test_a_failed_config_write_leaves_no_temp_file(tmp_path, monkeypatch):
     assert not list(tmp_path.glob("*.tmp")), "the failed write left a temp file"
     assert json.loads(target.read_text(encoding="utf-8")).get("good") == 1, \
         "the failed write must not damage the config that was there"
+
+
+@pytest.mark.parametrize("bad", [None, True, 42, ["recordings"], {"path": "recordings"}, "bad\0path"])
+def test_invalid_recording_folder_uses_default_and_keeps_other_settings(tmp_path, monkeypatch, bad):
+    config_path = tmp_path / "iptvclient.conf"
+    config_path.write_text(json.dumps({"recordings_dir": bad, "playlists": ["favorite.m3u"]}), encoding="utf-8")
+    monkeypatch.setattr(options, "get_config_read_candidates", lambda: [str(config_path)])
+    monkeypatch.setattr(options, "get_config_write_target", lambda: str(config_path))
+    monkeypatch.setattr(options, "_IS_WINDOWS", False)
+    monkeypatch.setattr(options.os.path, "expanduser", lambda path: str(tmp_path) if path == "~" else path)
+
+    cfg = options.load_config()
+    assert cfg["recordings_dir"] == ""
+    assert cfg["playlists"] == ["favorite.m3u"]
+    expected = tmp_path / "Videos" / "Accessible IPTV Recordings"
+    assert options.get_recordings_dir({"recordings_dir": bad}) == str(expected)
+    assert expected.is_dir()
+    cfg["recordings_dir"] = bad
+    assert options.save_config(cfg)
+    assert json.loads(config_path.read_text(encoding="utf-8"))["recordings_dir"] == ""
+
+
+def test_failed_default_recording_folder_with_null_setting_keeps_original_fallback(monkeypatch):
+    def unavailable(*args, **kwargs):
+        raise OSError("disk unavailable")
+
+    monkeypatch.setattr(options.os, "makedirs", unavailable)
+    fallback = options.recordings_directory_path({})
+    assert options.get_recordings_dir({"recordings_dir": None}) == fallback

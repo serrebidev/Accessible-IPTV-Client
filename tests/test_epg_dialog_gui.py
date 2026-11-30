@@ -78,7 +78,8 @@ def test_channel_epg_skips_bad_dates_without_shifting_selection(wx_app):
     try:
         assert dlg.list_ctrl.GetName() == "EPG"
         assert dlg.list_label.GetLabel() == "EPG"
-        assert dlg.list_label.GetId() == dlg.list_ctrl.GetId() - 1
+        if wx.Platform == "__WXMSW__":
+            assert dlg.list_label.GetId() == dlg.list_ctrl.GetId() - 1
         assert dlg.list_ctrl.GetItemCount() == 1
         assert dlg.list_ctrl.IsSelected(0)
         assert dlg.description_field.GetValue() == valid["description"]

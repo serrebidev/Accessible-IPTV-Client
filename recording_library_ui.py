@@ -167,7 +167,7 @@ class RecordingLibraryDialog(wx.Dialog):
                     return
                 config = options.load_config()
                 config['recording_library_view'] = view
-                if options.save_config(config) is False:
+                if options._save_config_locked(config) is False:
                     raise OSError(_("Could not save recording library preferences."))
         def saved(_result, error):
             if error and bool(owner):

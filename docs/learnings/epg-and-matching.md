@@ -87,3 +87,10 @@ An all-channel airing is identified by the EPG channel ID and programme window. 
 - A portal station can be selected before it has a playable URL. Scope its identity to the configured provider and the stable station ID, retain compatibility with existing reminder keys, and confirm a guide change before moving a reminder.
 
 - The XMLTV importer reports the count of sources it actually imported. Only a complete run updates the freshness timestamp and source hash. Partial results still feed the guide and its dependent scans. Report partial completion through the app's existing notification path and keep unattended imports quiet.
+
+- Run guide freshness checks on the import worker, including SQLite lock retries. A positive cache entry is valid only until the end of the programme that proved it fresh. Fingerprint the WAL as well as the database, and do not cache a negative answer caused by a transient lock. A skipped import releases its reservation and rechecks sources if they changed while it was deciding.
+- Reuse the minute timer to check automatic guide deadlines, even while the main window is in the tray. Use the last successful import timestamp or the failed attempt's monotonic retry deadline. Only enqueue import work when due and keep the database freshness check on the worker.
+
+- Reject non-XMLTV roots before importing channel data. A well-formed error document can contain a channel element and would otherwise count as a successful refresh and trigger missing-channel cleanup. For explicit gzip URLs, use the resumable downloader directly and close the response before any retry, even when a read or local write fails.
+
+- On a resumed gzip download, validate the response offset before appending and verify the resulting file to EOF before passing it to the XMLTV importer. Equal byte counts can still splice incompatible copies of the guide. Discard an invalid assembled file so the next request starts clean.

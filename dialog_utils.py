@@ -27,6 +27,23 @@ def _window_alive(window) -> bool:
     return True
 
 
+def _bind_report_list_context_menu(list_ctrl, handler) -> None:
+    if wx.Platform != "__WXGTK__":
+        list_ctrl.Bind(wx.EVT_CONTEXT_MENU, handler)
+        return
+
+    # wxGTK report lists produce both events for a mouse click. ListEvent has
+    # the native row index; HitTest uses coordinates relative to the list body,
+    # whereas the context event's screen position also includes the header.
+    list_ctrl.Bind(wx.EVT_LIST_ITEM_RIGHT_CLICK, handler)
+
+    def on_context(event):
+        if event.GetPosition() == wx.DefaultPosition:
+            handler(event)
+
+    list_ctrl.Bind(wx.EVT_CONTEXT_MENU, on_context)
+
+
 def _context_row_index(list_ctrl, event, keep_multi_selection: bool = False) -> int:
     """The row the user right-clicked, selected so the action uses it.
 
@@ -46,19 +63,26 @@ def _context_row_index(list_ctrl, event, keep_multi_selection: bool = False) -> 
     if event is None:
         return selected
     try:
-        pos = event.GetPosition()
-        if pos == wx.DefaultPosition or (pos.x == -1 and pos.y == -1):
-            return selected
-        local = list_ctrl.ScreenToClient(pos)
-        hit = list_ctrl.HitTest(local)
-        hit_idx = hit[0] if isinstance(hit, tuple) else hit
+        if isinstance(event, wx.ListEvent):
+            hit_idx = event.GetIndex()
+        else:
+            pos = event.GetPosition()
+            if pos == wx.DefaultPosition:
+                return selected
+            local = list_ctrl.ScreenToClient(pos)
+            hit = list_ctrl.HitTest(local)
+            hit_idx = hit[0] if isinstance(hit, tuple) else hit
     except Exception:
         LOG.debug("_context_row_index: ignored exception", exc_info=True)
         return selected
-    if hit_idx in (None, -1) or hit_idx >= list_ctrl.GetItemCount():
+    if hit_idx is None or not 0 <= hit_idx < list_ctrl.GetItemCount():
         return selected
-    if keep_multi_selection and list_ctrl.IsItemSelected(hit_idx):
-        return selected
+    if keep_multi_selection:
+        if list_ctrl.GetItemState(hit_idx, wx.LIST_STATE_SELECTED):
+            return selected
+        while selected != wx.NOT_FOUND:
+            list_ctrl.Select(selected, False)
+            selected = list_ctrl.GetNextSelected(selected)
     list_ctrl.Select(hit_idx)
     list_ctrl.Focus(hit_idx)
     ensure_visible = getattr(list_ctrl, "EnsureVisible", None)

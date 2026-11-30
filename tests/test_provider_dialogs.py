@@ -321,15 +321,31 @@ def test_stalker_get_data_still_requires_url(stalker):
 # Accessible decoration is Windows-only
 # --------------------------------------------------------------------------- #
 def test_custom_accessible_only_on_msw(manager, monkeypatch):
+    is_msw = wx.Platform == "__WXMSW__"
     ctrl = wx.TextCtrl(manager)
     try:
         monkeypatch.setattr(playlist.wx, "Platform", "__WXGTK__")
         playlist._attach_field_accessible(ctrl, "Username", "Portal account username")
         assert not hasattr(ctrl, "_field_accessible")
 
+        if not is_msw:
+            # Cover the Windows branch in wxGTK without pretending its controls
+            # implement the native MSAA API.
+            class TestAccessible:
+                def __init__(self, label, description):
+                    self.label = label
+                    self.description = description
+            monkeypatch.setattr(playlist, "_FieldAccessible", TestAccessible)
+            attached = []
+            target = types.SimpleNamespace(SetAccessible=attached.append)
+        else:
+            target = ctrl
+            attached = None
         monkeypatch.setattr(playlist.wx, "Platform", "__WXMSW__")
-        playlist._attach_field_accessible(ctrl, "Username", "Portal account username")
-        assert isinstance(ctrl._field_accessible, playlist._FieldAccessible)
+        playlist._attach_field_accessible(target, "Username", "Portal account username")
+        assert isinstance(target._field_accessible, playlist._FieldAccessible)
+        if attached is not None:
+            assert attached == [target._field_accessible]
     finally:
         ctrl.Destroy()
 
@@ -405,13 +421,16 @@ def test_show_modal_raised_skips_a_dismissed_dialog(wx_app):
 # --------------------------------------------------------------------------- #
 def test_stalker_dialog_centred_on_parent_is_fully_concealed(manager, stalker):
     """The condition the nudge exists for: centring hides the dialog completely."""
+    manager.SetSize((650, 460))
     stalker.CenterOnParent()
     assert manager.GetScreenRect().Contains(stalker.GetScreenRect())
 
 
 def test_nudge_moves_a_concealed_dialog_clear_of_its_parent(manager, stalker, monkeypatch):
     monkeypatch.setattr(playlist.wx, "Platform", "__WXGTK__")
+    manager.SetSize((650, 460))
     stalker.CenterOnParent()
+    assert manager.GetScreenRect().Contains(stalker.GetScreenRect())
     playlist._nudge_off_parent(stalker)
     assert not manager.GetScreenRect().Contains(stalker.GetScreenRect())
     # Still on the display, not shoved off-screen.

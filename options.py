@@ -861,6 +861,7 @@ def normalize_channel_and_audio_settings(cfg: Dict) -> None:
     import recording_limits
     cfg["recording_connection_limits"] = recording_limits.normalize(cfg.get("recording_connection_limits"))
     cfg["named_playback_bookmarks"] = named_bookmarks.normalize(cfg.get("named_playback_bookmarks"))
+    cfg["recordings_dir"] = _configured_recordings_dir(cfg)
     cfg["recording_library_folders"] = coerce_string_list(cfg.get("recording_library_folders"))[:19]
     cfg["prevent_sleep_while_recording"] = coerce_bool(cfg.get("prevent_sleep_while_recording"), True)
     cfg["wake_for_recordings"] = coerce_bool(cfg.get("wake_for_recordings"), False)
@@ -898,13 +899,18 @@ def _windows_videos_dir():
         LOG.debug("_windows_videos_dir: ignored exception", exc_info=True)
     return os.path.join(os.path.expanduser("~"), "Videos")
 
+def _configured_recordings_dir(cfg: Dict) -> str:
+    value = (cfg or {}).get("recordings_dir")
+    return value.strip() if isinstance(value, str) and "\0" not in value else ""
+
+
 def recordings_directory_path(cfg: Dict) -> str:
     """Return the configured or default path without opening or creating it."""
-    configured = (cfg or {}).get("recordings_dir") or ""
-    if configured.strip():
+    configured = _configured_recordings_dir(cfg)
+    if configured:
         # A stored path can carry %VARIABLES% or be relative; used literally, a
         # relative path lands in the install directory.
-        target = os.path.abspath(os.path.expandvars(os.path.expanduser(configured.strip())))
+        target = os.path.abspath(os.path.expandvars(os.path.expanduser(configured)))
     else:
         if _IS_WINDOWS:
             videos = _windows_videos_dir()
@@ -921,7 +927,7 @@ def get_recordings_dir(cfg: Dict) -> str:
         os.makedirs(target, exist_ok=True)
     except Exception:
         LOG.debug("get_recordings_dir: ignored exception", exc_info=True)
-        if (cfg or {}).get("recordings_dir", "").strip():
+        if _configured_recordings_dir(cfg):
             # The configured folder cannot be created: record somewhere that
             # works rather than let ffmpeg fail with an opaque error.
             return get_recordings_dir({"recordings_dir": ""})

@@ -546,35 +546,56 @@ def test_an_out_of_range_date_costs_one_programme_not_the_source():
     assert _parse_xmltv_to_utc_str("202609270600 +0100") == "20260927050000"
 
 
-def test_the_guide_check_is_cached_against_the_database_file(tmp_path):
-    """The usability check scans the programme index.
-
-    There is no index that can seek `end`, so on a guide with millions of rows
-    it costs a few hundred milliseconds - on the GUI thread, where it holds the
-    window and the screen reader silent. The answer only changes when the
-    database does, so it is cached against the file's size and mtime.
-    """
+@pytest.mark.parametrize("remove_programme_in_wal", [False, True])
+def test_guide_cache_expires_or_sees_wal_changes(tmp_path, monkeypatch, remove_programme_in_wal):
     import main as appmod
 
     db_file = tmp_path / "epg.db"
-    db_file.write_bytes(b"sqlite")
+    real_datetime = datetime.datetime
+    now = real_datetime(2026, 11, 28, 10, tzinfo=datetime.timezone.utc)
+    ends = now + datetime.timedelta(minutes=20)
+
+    class GuideClock(real_datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return now.astimezone(tz)
+
+    monkeypatch.setattr(appmod.datetime, "datetime", GuideClock)
+    monkeypatch.setattr(appmod, "get_db_path", lambda: str(db_file))
+    check = appmod.epg_database_usable_until
     calls = []
 
-    def fake_check(path):
-        calls.append(path)
-        return True
+    def counted_check(path, at):
+        calls.append(at)
+        return check(path, at)
 
+    monkeypatch.setattr(appmod, "epg_database_usable_until", counted_check)
     client = appmod.IPTVClient.__new__(appmod.IPTVClient)
-    client.config = {"epg_enabled": True}
-    monkey = pytest.MonkeyPatch()
+    conn = _create_epg_schema(db_file)
     try:
-        monkey.setattr(appmod, "epg_database_has_usable_data", fake_check)
-        monkey.setattr(appmod, "get_db_path", lambda: str(db_file))
-        assert client._epg_guide_is_usable() is True
-        assert client._epg_guide_is_usable() is True
-        assert len(calls) == 1, "the check ran again although nothing changed"
+        conn.execute("PRAGMA journal_mode=WAL")
+        conn.execute("PRAGMA wal_autocheckpoint=0")
+        conn.execute("INSERT INTO channels (id, display_name) VALUES ('ch', 'Channel')")
+        conn.execute("INSERT INTO programmes (channel_id, title, start, end) VALUES (?, ?, ?, ?)",
+                     ("ch", "Show", _xmltv_time(now), _xmltv_time(ends)))
+        conn.commit()
+        assert client._epg_guide_is_usable()
+        assert client._epg_guide_is_usable()
+        assert len(calls) == 1
+
+        if remove_programme_in_wal:
+            before = db_file.stat().st_mtime_ns
+            conn.execute("DELETE FROM programmes")
+            conn.commit()
+            assert db_file.stat().st_mtime_ns == before
+        else:
+            now = ends
+        assert not client._epg_guide_is_usable()
+        assert len(calls) == 2
     finally:
-        monkey.undo()
+        conn.close()
+
+
     # Malformed digit counts and invalid fields stay rejected.
     assert _parse_xmltv_to_utc_str("20260927123") is None      # 11 digits
     assert _parse_xmltv_to_utc_str("20261327000000") is None   # month 13
@@ -1396,3 +1417,94 @@ def test_a_guide_that_does_not_exist_yet_is_an_empty_guide(tmp_path):
         db.close()
     # A read-only open must not create the file.
     assert not path.exists()
+
+
+def test_non_xmltv_document_cannot_replace_channels(tmp_path):
+    db = EPGDatabase(str(tmp_path / "epg.db"))
+    try:
+        guide = tmp_path / "guide.xml"
+        assert db.import_epg_xml([_guide_xml(guide, [("1", "CNN"), ("2", "BBC One")])]) == 1
+        guide.write_text('<response><channel id="1"><display-name>Error</display-name>'
+                         '</channel></response>', encoding="utf-8")
+
+        assert db.import_epg_xml([str(guide)]) == 0
+        assert db.get_channel_ids_lower() == {"1", "2"}
+        assert db.conn.execute("SELECT display_name FROM channels WHERE id = '1'").fetchone() == ("CNN",)
+    finally:
+        db.close()
+
+
+def test_explicit_gzip_guide_download_opens_one_request(monkeypatch, tmp_path):
+    data = gzip.compress(b'<tv><channel id="one"><display-name>One</display-name></channel></tv>')
+    requests = []
+    monkeypatch.setenv("EPG_GZ_DOWNLOAD", "1")
+    monkeypatch.setattr(playlist.tempfile, "gettempdir", lambda: str(tmp_path))
+
+    def open_guide(request, **_kwargs):
+        requests.append(request)
+        return _FakeGzHttpResponse(data, {"Content-Length": str(len(data))})
+
+    monkeypatch.setattr(playlist.urllib.request, "urlopen", open_guide)
+    db = EPGDatabase(str(tmp_path / "epg.db"))
+    try:
+        assert db.import_epg_xml(["https://example.invalid/guide.xml.gz"]) == 1
+        assert db.get_channel_ids_lower() == {"one"}
+        assert len(requests) == 1
+    finally:
+        db.close()
+
+
+def test_resumable_gzip_closes_failed_response_before_retry(monkeypatch, tmp_path):
+    data = gzip.compress(b"<tv/>")
+    monkeypatch.setattr(playlist.tempfile, "gettempdir", lambda: str(tmp_path))
+    monkeypatch.setattr(playlist.time, "sleep", lambda _seconds: None)
+    first = _FakeGzHttpResponse(data, {"Content-Length": str(len(data))})
+    closed = []
+
+    def fail(_size):
+        raise ConnectionResetError("simulated read failure")
+
+    first.read = fail
+    first.close = lambda: closed.append(True)
+    responses = iter((first, _FakeGzHttpResponse(data, {"Content-Length": str(len(data))})))
+    monkeypatch.setattr(playlist.urllib.request, "urlopen", lambda *_args, **_kwargs: next(responses))
+    stream = _http_download_gz_with_resume("https://example.invalid/retry.xml.gz", max_attempts=2)
+    try:
+        assert stream.read() == b"<tv/>"
+        assert closed == [True]
+    finally:
+        stream.close()
+
+
+@pytest.mark.parametrize("failure", [None, "wrong_offset", "bad_checksum"])
+def test_resumable_gzip_validates_the_returned_range_and_assembled_file(monkeypatch, tmp_path, failure):
+    data = random.Random(100).randbytes(60_000)
+    compressed = gzip.compress(data)
+    split = len(compressed) // 2
+    prefix, suffix = compressed[:split], compressed[split:]
+    url = "https://example.invalid/current-guide.xml.gz"
+    monkeypatch.setattr(playlist.tempfile, "gettempdir", lambda: str(tmp_path))
+    monkeypatch.setattr(playlist.time, "sleep", lambda _seconds: None)
+    with open(_epg_gz_temp_path(url), "wb") as handle:
+        handle.write(prefix)
+    start = split - 1 if failure == "wrong_offset" else split
+    if failure == "bad_checksum":
+        suffix = suffix[:-8] + bytes([suffix[-8] ^ 1]) + suffix[-7:]
+    requests = []
+    responses = iter((
+        _FakeGzHttpResponse(suffix, {"Content-Range": f"bytes {start}-{len(compressed)-1}/{len(compressed)}"},
+                            status=206),
+        _FakeGzHttpResponse(compressed, {"Content-Length": str(len(compressed))}),
+    ))
+
+    def open_guide(request, **_kwargs):
+        requests.append(request.get_header("Range"))
+        return next(responses)
+
+    monkeypatch.setattr(playlist.urllib.request, "urlopen", open_guide)
+    stream = _http_download_gz_with_resume(url, max_attempts=2)
+    try:
+        assert stream.read() == data
+        assert requests == ([f"bytes={split}-", None] if failure else [f"bytes={split}-"])
+    finally:
+        stream.close()

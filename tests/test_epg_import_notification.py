@@ -29,6 +29,9 @@ BOUND = (
     "_offer_epg_schema_repair",
     "_hash_epg_sources",
     "_should_auto_import_epg",
+    "_get_epg_auto_interval_seconds",
+    "_epg_import_interval_elapsed",
+    "_refresh_epg_when_due",
 )
 
 
@@ -308,3 +311,84 @@ def test_a_real_partial_import_keeps_last_full_refresh_and_reports_the_count(tmp
     assert client.config["epg_last_import_epoch"] > 100
     assert client._epg_incomplete_attempt is None
     assert client.queued[-1][1] == "Import Complete"
+
+
+def test_automatic_import_checks_freshness_on_worker_and_skips_cleanly(monkeypatch):
+    client = _client(monkeypatch)
+    calls = []
+    client._should_auto_import_epg = lambda sources: calls.append(sources) or False
+    monkeypatch.setattr(main.wx, "CallAfter", lambda callback, *args: callback(*args))
+
+    assert client.start_epg_import_background()
+    assert not calls
+    assert client.epg_importing
+    assert not client.start_epg_import_background()
+    client.threads.pop()()
+
+    assert calls == [client.epg_sources]
+    assert not client.epg_importing
+    assert client._epg_import_sources is None
+    assert not client.queued
+    assert not client.highlighted
+
+
+def test_automatic_import_rechecks_new_sources_after_pending_freshness_check(monkeypatch):
+    client = _client(monkeypatch)
+    original = client.epg_sources.copy()
+    replacement = ["http://example.invalid/replacement.xml"]
+
+    def check(sources):
+        assert sources == original
+        client.epg_sources = replacement
+        return True
+
+    def import_db(*args, **kwargs):
+        pytest.fail("obsolete sources were passed to the importer")
+
+    client._should_auto_import_epg = check
+    monkeypatch.setattr(main, "EPGDatabase", import_db)
+    monkeypatch.setattr(main.wx, "CallAfter", lambda callback, *args: callback(*args))
+
+    assert client.start_epg_import_background()
+    client.threads.pop(0)()
+
+    assert client.epg_importing
+    assert client._epg_import_sources == replacement
+    assert len(client.threads) == 1
+
+
+@pytest.mark.parametrize("mode", ["interval", "retry", "startup-only", "disabled", "playlist-loading"])
+def test_minute_timer_refreshes_due_guide_even_in_tray(monkeypatch, mode):
+    client = _client(monkeypatch)
+    client.IsShown = lambda: False
+    client._epg_autostart_timer = None
+    now = 100000
+    monotonic = 1000
+    monkeypatch.setattr(main.time, "time", lambda: now)
+    monkeypatch.setattr(main.time, "monotonic", lambda: monotonic)
+    client.config.update(epg_last_import_epoch=now, epg_auto_import_interval_hours=6,
+                         epg_last_sources_hash=client._hash_epg_sources(client.epg_sources))
+    if mode == "retry":
+        client._epg_incomplete_attempt = (client.config["epg_last_sources_hash"], monotonic + 300)
+    if mode == "startup-only":
+        client.config["epg_auto_import_interval_hours"] = 0
+    if mode == "disabled":
+        client.config["epg_enabled"] = False
+    if mode == "playlist-loading":
+        client._playlist_loading = True
+
+    main.IPTVClient._on_now_playing_timer(client, None)
+    assert not client.threads
+    now += 300 if mode == "retry" else 6 * 3600
+    monotonic += 300
+    main.IPTVClient._on_now_playing_timer(client, None)
+    assert len(client.threads) == (1 if mode in {"interval", "retry"} else 0)
+    main.IPTVClient._on_now_playing_timer(client, None)
+    assert len(client.threads) == (1 if mode in {"interval", "retry"} else 0)
+
+
+@pytest.mark.parametrize("value", ["NaN", "inf", "-inf", 1e308])
+def test_invalid_automatic_guide_interval_uses_the_default(monkeypatch, value):
+    client = _client(monkeypatch)
+    client.config["epg_auto_import_interval_hours"] = value
+    assert client._get_epg_auto_interval_seconds() == 6 * 3600

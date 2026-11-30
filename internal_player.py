@@ -288,6 +288,7 @@ class InternalPlayerFrame(MediaNavigationMixin, wx.Frame):
         self._volume_last_dir = 0
         self._manual_stop = False
         self._gave_up = False
+        self._vlc_stop = None
         self._pending_restart = False
         self._pending_xtream_refresh = False
         self._reconnect_attempts = 0
@@ -946,7 +947,7 @@ class InternalPlayerFrame(MediaNavigationMixin, wx.Frame):
         if manual_stop and queue is not None and queue.playing:
             queue.stop()
         if manual_stop and self._gave_up:
-            return None
+            return self._vlc_stop
         if manual_stop:
             self._manual_stop = True
             self._reconnect_attempts = 0
@@ -957,7 +958,7 @@ class InternalPlayerFrame(MediaNavigationMixin, wx.Frame):
         self._set_subtitle_cues([])
         # A switch still opening must not connect after Stop.
         self._vlc_generation = getattr(self, "_vlc_generation", 0) + 1
-        stopped = self._vlc_call(self.player.stop)
+        stopped = self._vlc_stop = self._vlc_call(self.player.stop)
         self._is_paused = True
         self._has_seen_playing = False
         self.play_pause_btn.SetLabel(_("Play"))
@@ -1243,6 +1244,9 @@ class InternalPlayerFrame(MediaNavigationMixin, wx.Frame):
             self._gave_up = True
             self._manual_stop = True
             self._current_url = None
+            # Invalidate control-thread work that could still start this stream.
+            self._vlc_generation = getattr(self, "_vlc_generation", 0) + 1
+            self._vlc_stop = self._vlc_call(self.player.stop)
             wx.CallAfter(
                 self._notify_box,
                 _("Stream disconnected. The stream may be offline or experiencing issues.")
@@ -1581,7 +1585,7 @@ class InternalPlayerFrame(MediaNavigationMixin, wx.Frame):
                 # late must not start playing behind "Stream Lost" and hold
                 # the provider connection (Codex review on #44).
                 self._vlc_generation = getattr(self, "_vlc_generation", 0) + 1
-                self._vlc_call(self.player.stop)
+                self._vlc_stop = self._vlc_call(self.player.stop)
                 # Build informative error message
                 reason_hint = ""
                 if self._last_restart_reason:
@@ -2078,10 +2082,12 @@ class InternalPlayerFrame(MediaNavigationMixin, wx.Frame):
         if not can_stop:
             self.play_pause_btn.SetLabel(_("Play"))
         self.play_pause_btn.SetName(self.play_pause_btn.GetLabel())
-        # Disabling a focused button otherwise leaves NVDA on an unusable control.
-        if (focused in (self.play_pause_btn, self.stop_btn) and not focused.IsEnabled()
-                and wx.Window.FindFocus() is focused):
-            self._focus_control_step(True)
+        # MSW can keep focus on a disabled button; wxGTK can drop it entirely.
+        # Keep a focus target that the toolkit has already moved elsewhere.
+        if focused in (self.play_pause_btn, self.stop_btn) and not focused.IsEnabled():
+            current = wx.Window.FindFocus()
+            if current is None or current is focused:
+                self._focus_control_step(True)
 
     def _update_status_label(self, prefix: str = "", volume_override: Optional[int] = None,
                              *, priority: int = 3) -> None:

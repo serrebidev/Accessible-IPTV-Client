@@ -55,3 +55,5 @@ grep it for the module, symbol or error you are about to touch.
 - A local file's libVLC Ended state can arrive after the media clock resets. Queue hand-offs use the file's end event and a session token. Stop, Close and unrelated playback invalidate it. A Matroska subtitle selected for speech uses FFmpeg's stream index for both enumeration and extraction; libVLC's visual track IDs are a different namespace.
 
 - Resolve a portal playback link on demand and discard results from superseded selections. Local subtitle search uses the selected text timeline and the current subtitle delay when seeking. Reset a manually changed playback rate at the next media change.
+
+- Stop the existing libVLC session and retire queued start work when either reconnect budget expires. After disabling transport controls, give keyboard focus to an enabled control if the toolkit leaves it on the disabled button or clears it.

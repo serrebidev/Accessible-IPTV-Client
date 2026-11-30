@@ -107,7 +107,25 @@ def test_reminder_edit_does_not_block_native_window(owner, monkeypatch):
         dialog.Destroy()
 
 
-def test_library_reopens_saved_view_but_never_reopens_trash(owner, tmp_path):
+def test_library_reopens_saved_view_but_never_reopens_trash(owner, tmp_path, monkeypatch):
+    import json
+
+    config_path = tmp_path / "iptvclient.conf"
+    monkeypatch.setattr(options, "get_config_write_target", lambda: str(config_path))
+    monkeypatch.setattr(options, "_CONFIG_PATH", None)
+    lock = threading.Lock()
+
+    def acquire_again(config):
+        assert lock.acquire(blocking=False), "recursive configuration lock"
+        try:
+            return options._save_config_locked(config)
+        finally:
+            lock.release()
+
+    monkeypatch.setattr(options, "_SAVE_LOCK", lock)
+    monkeypatch.setattr(options, "save_config", acquire_again)
+    failures = []
+    monkeypatch.setattr(recording_library_ui, "error_box", lambda _owner, err: failures.append(err))
     (tmp_path / 'film.mkv').write_bytes(b'media')
     owner.config['recording_library_view'] = {'folder': '*', 'query': 'film', 'sort': 'size',
                                               'status': 'unknown', 'descending': False, 'deleted': True}
@@ -119,7 +137,11 @@ def test_library_reopens_saved_view_but_never_reopens_trash(owner, tmp_path):
         assert not dialog.deleted.GetValue() and not dialog.descending.GetValue()
         assert dialog.export.IsEnabled()
         dialog.close()
-        pump(lambda: not getattr(owner._library_view_writer, 'pending', None))
+        pump(lambda: config_path.exists() or bool(failures))
+        assert not failures
+        assert json.loads(config_path.read_text(encoding='utf-8'))['recording_library_view'] == {
+            'folder': '*', 'query': 'film', 'sort': 'size', 'status': 'unknown', 'descending': False,
+        }
     finally:
         if not dialog.closed:
             dialog.Destroy()

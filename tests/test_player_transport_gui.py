@@ -95,7 +95,13 @@ def test_failed_connection_disables_buttons_menus_and_pause_shortcut(player_fram
     frame._xtream_refresh_count = frame._max_xtream_refreshes
     frame._reconnect_attempts = frame._max_reconnect_attempts
     frame._update_status_label("Playing")
+
     frame.play_pause_btn.SetFocus()
+    wx.GetApp().Yield()
+    assert wx.Window.FindFocus() is frame.play_pause_btn
+    generation = frame._vlc_generation = 7
+    transport = []
+    frame._vlc_call = transport.append
     if fast_refresh:
         frame._restart_expected_xtream_live()
     else:
@@ -105,6 +111,9 @@ def test_failed_connection_disables_buttons_menus_and_pause_shortcut(player_fram
     items = frame.GetMenuBar().GetMenu(0).GetMenuItems()
     assert not items[0].IsEnabled()
     assert not items[1].IsEnabled()
+    wx.GetApp().Yield()
+    assert frame._vlc_generation == generation + 1
+    assert transport == [frame.player.stop]
     assert wx.Window.FindFocus() is frame.record_btn
     calls = []
     frame._vlc_call = calls.append
@@ -208,3 +217,33 @@ def test_cast_callback_failure_uses_player_modal_and_restores_focus(monkeypatch,
         frame.Destroy()
         host.Destroy()
         app.Yield()
+
+
+
+def test_stopped_channel_releases_provider_only_after_vlc_finishes(player_frame):
+    frame = player_frame
+    url = "https://my.teleelevidenie.com/play/mpegts-token"
+    frame._current_url = frame._last_resolved_url = url
+    frame._update_status_label("Playing")
+    stopping = Future()
+    frame._vlc_call = lambda _transport: stopping
+    channel = {"name": "TV", "url": url}
+    client = types.SimpleNamespace(
+        _internal_player_frame=frame,
+        _internal_player_channel=channel,
+        _internal_player_has_media=lambda: True,
+        _channel_record_key=lambda ch: ch["url"],
+    )
+    check = appmod.IPTVClient._single_stream_provider_busy
+    assert check(client, url)
+    assert appmod.IPTVClient._player_is_showing(client, channel)
+
+    assert frame.stop(manual=True) is stopping
+    assert check(client, url)
+    assert not appmod.IPTVClient._player_is_showing(client, channel)
+    stopping.set_result(None)
+    assert not check(client, url)
+
+    # A new play request must count as active even with a finished stop future.
+    frame._manual_stop = False
+    assert check(client, url)

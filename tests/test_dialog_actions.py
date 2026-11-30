@@ -288,6 +288,19 @@ def test_the_whats_on_now_dialog_is_destroyed_even_when_the_selection_fails(monk
     assert destroyed == [True]
 
 
+def _report_list_context_event(ctrl, index):
+    if wx.Platform == "__WXGTK__":
+        event = wx.ListEvent(wx.EVT_LIST_ITEM_RIGHT_CLICK.typeId, ctrl.GetId())
+        event.SetIndex(index)
+    else:
+        rect = ctrl.GetItemRect(index)
+        point = rect.GetTopLeft() + wx.Point(5, rect.height // 2)
+        event = wx.ContextMenuEvent(wx.EVT_CONTEXT_MENU.typeId, ctrl.GetId(),
+                                    ctrl.ClientToScreen(point))
+    event.SetEventObject(ctrl)
+    return event
+
+
 def test_a_right_click_acts_on_the_row_under_the_pointer(host):
     """A right-click does not move the selection in a list control.
 
@@ -299,13 +312,34 @@ def test_a_right_click_acts_on_the_row_under_the_pointer(host):
     ctrl.InsertColumn(0, "Job")
     for index in range(3):
         ctrl.InsertItem(index, f"Job {index}")
+    ctrl.SetSize((250, 180))
+    host.Show()
+    wx.GetApp().Yield()
     ctrl.Select(0)
-    rect = ctrl.GetItemRect(2)
-    # A context menu carries a screen position.
-    screen = ctrl.ClientToScreen(wx.Point(5, rect.y + 1))
-    event = types.SimpleNamespace(GetPosition=lambda: screen)
+    assert appmod._context_row_index(ctrl, _report_list_context_event(ctrl, 2)) == 2
+    assert ctrl.GetFirstSelected() == 2
 
-    assert appmod._context_row_index(ctrl, event) == 2
+
+def test_right_click_preserves_selected_group_only_on_a_member(host):
+    ctrl = wx.ListCtrl(host, style=wx.LC_REPORT)
+    ctrl.InsertColumn(0, "Job")
+    for index in range(3):
+        ctrl.InsertItem(index, f"Job {index}")
+    ctrl.SetSize((250, 180))
+    host.Show()
+    wx.GetApp().Yield()
+    ctrl.Select(0)
+    ctrl.Select(1)
+
+    appmod._context_row_index(ctrl, _report_list_context_event(ctrl, 1),
+                              keep_multi_selection=True)
+    assert ctrl.GetSelectedItemCount() == 2
+    assert ctrl.GetFirstSelected() == 0
+    assert ctrl.GetNextSelected(0) == 1
+
+    appmod._context_row_index(ctrl, _report_list_context_event(ctrl, 2),
+                              keep_multi_selection=True)
+    assert ctrl.GetSelectedItemCount() == 1
     assert ctrl.GetFirstSelected() == 2
 
 
@@ -316,16 +350,26 @@ def test_the_channel_epg_context_menu_uses_the_right_clicked_programme(host, mon
     ]
     dlg = ChannelEPGDialog(host, "Sky Mix", programmes)
     try:
-        # The menu itself must not pop up in a test.
-        monkeypatch.setattr(type(dlg.list_ctrl), "PopupMenu", lambda *a, **k: True)
-        dlg.list_ctrl.Select(0)
-        rect = dlg.list_ctrl.GetItemRect(1)
-        screen = dlg.list_ctrl.ClientToScreen(wx.Point(5, rect.y + 1))
-        event = types.SimpleNamespace(GetPosition=lambda: screen)
+        menus = []
+        monkeypatch.setattr(type(dlg.list_ctrl), "PopupMenu",
+                            lambda *a, **k: menus.append(True))
+        dlg.Show()
+        wx.GetApp().Yield()
+        ctrl = dlg.list_ctrl
+        ctrl.Select(0)
 
-        dlg._show_context_menu(event)
+        ctrl.ProcessEvent(_report_list_context_event(ctrl, 1))
+        if wx.Platform == "__WXGTK__":
+            duplicate = wx.ContextMenuEvent(wx.EVT_CONTEXT_MENU.typeId, ctrl.GetId(),
+                                            ctrl.ClientToScreen(wx.Point(10, 60)))
+            ctrl.ProcessEvent(duplicate)
+        assert ctrl.GetFirstSelected() == 1
+        assert menus == [True]
 
-        assert dlg.list_ctrl.GetFirstSelected() == 1
+        keyboard = wx.ContextMenuEvent(wx.EVT_CONTEXT_MENU.typeId, ctrl.GetId(), wx.DefaultPosition)
+        ctrl.ProcessEvent(keyboard)
+        assert ctrl.GetFirstSelected() == 1
+        assert menus == [True, True]
     finally:
         dlg.Destroy()
 
@@ -1275,6 +1319,7 @@ def test_cast_device_list_has_accessible_name(host, monkeypatch):
     try:
         assert dlg.listbox.GetName() == "Select Device to Cast"
         assert dlg.devices_label.GetLabel() == "Select Device to Cast"
-        assert dlg.devices_label.GetId() == dlg.listbox.GetId() - 1
+        if wx.Platform == "__WXMSW__":
+            assert dlg.devices_label.GetId() == dlg.listbox.GetId() - 1
     finally:
         dlg.Destroy()

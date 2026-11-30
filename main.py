@@ -9,6 +9,7 @@ import urllib.parse
 import sqlite3
 import threading
 import logging
+import math
 from typing import Callable, Dict, List, NamedTuple, Optional, Tuple
 import wx
 import datetime
@@ -64,7 +65,7 @@ import single_instance
 import updater
 from playlist import (
     EPGDatabase, EPGManagerDialog, PlaylistManagerDialog,
-    epg_database_has_programmes, epg_database_has_usable_data, epg_tables_present
+    epg_database_has_programmes, epg_database_usable_until, epg_tables_present
 )
 from playlist import (source_name_key, normalize_source_names)
 from channel_identity import guide_indexes, match_guide_channel
@@ -118,7 +119,7 @@ from catchup_urls import (
     _implicit_catchup_source, _schedule_retry,
     _xtream_timeshift_url, single_stream_provider_key,
 )
-from dialog_utils import _context_row_index, _show_on_taskbar, _window_alive
+from dialog_utils import _bind_report_list_context_menu, _context_row_index, _show_on_taskbar, _window_alive
 from playlist_headers import (
     _extinf_name_comma,  # noqa: F401 - tests read main._extinf_name_comma
     _merge_playlist_header_guides,
@@ -1117,10 +1118,10 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
         self.recorder.on_storage_warning = self._recording_space_warning
         self._suppress_recording_notifications = False
         # Media-type detection (issue #33): per-session probe cache plus the
-        # set of channel identities with a classification probe in flight
-        # (and their ffmpeg handles, so a real session can preempt a probe).
+        # ownership of classification probes and their FFmpeg processes.
         self._media_type_cache = media_type.MediaTypeCache()
-        self._media_probe_inflight = set()
+        self._media_probe_lock = threading.Lock()
+        self._media_probe_inflight = {}
         self._media_probe_procs = {}
         self._media_probe_token = 0
         self._dvr_dialog = None
@@ -1796,6 +1797,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             self._now_playing_timer = None
 
     def _on_now_playing_timer(self, _event):
+        self._refresh_epg_when_due()
         # Nobody reads the row labels while the window sits in the tray, and
         # each refresh is a guide query plus a match of every channel.
         # restore_from_tray refreshes them as the window comes back.
@@ -3628,7 +3630,10 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             if frame is not None and not getattr(frame, "_destroyed", False):
                 current = getattr(frame, "_current_url", "") or getattr(frame, "_last_resolved_url", "")
                 if single_stream_provider_key(current) == key:
-                    return True
+                    stopping = getattr(frame, "_vlc_stop", None)
+                    if (not getattr(frame, "_manual_stop", False)
+                            or (stopping is not None and not stopping.done())):
+                        return True
         caster = getattr(self, "caster", None)
         cast_url = getattr(self, "_active_cast_source_url", "")
         if caster is not None and caster.is_connected() and single_stream_provider_key(cast_url) == key:
@@ -3912,10 +3917,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
                     state = handoffs[key] = _RecordingPlayerHandoff(
                         frame, getattr(frame, "_vlc_generation", 0), shown, stopped, url,
                         portal_version, getattr(self, "_continuation_request", 0))
-                probes = self._take_media_probes()
-                retiring = getattr(self, "_retiring_media_probes", None)
-                if retiring is not None and retiring.done():
-                    retiring = None
+                retiring = IPTVClient._retire_media_probes(self, channel)
             except Exception as err:
                 finish(error=_("Could not start recording:\n{error}").format(error=err))
                 return
@@ -3927,7 +3929,6 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
                 try:
                     if retiring is not None:
                         retiring.result()
-                    self._stop_media_probes(channel, probes)
                     if state is not None:
                         _wait_for_player_stop(state.stopped)
                         catchup_direct.settle_media_session()
@@ -4022,7 +4023,8 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
     def _player_is_showing(self, channel: Dict[str, str]) -> bool:
         """True while the built-in player is playing this live channel."""
         current = getattr(self, "_internal_player_channel", None)
-        if (not current or not channel
+        frame = getattr(self, "_internal_player_frame", None)
+        if (not current or not channel or getattr(frame, "_manual_stop", False)
                 or getattr(self, "_internal_player_stream_kind", "live") != "live"
                 or not self._internal_player_has_media()):
             return False
@@ -4457,17 +4459,27 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
         return fmt, media, source
 
     def _open_recordings_folder(self, *_args):
-        path = get_recordings_dir(self.config)
-        try:
+        from background_tasks import start_operation
+
+        config = {"recordings_dir": self.config.get("recordings_dir", "")}
+
+        def open_folder():
+            path = get_recordings_dir(config)
+            if getattr(self, "_closing_application", False):
+                return
             if platform.system() == "Windows":
                 os.startfile(path)  # type: ignore[attr-defined]
             elif platform.system() == "Darwin":
                 subprocess.Popen(["open", path])
             else:
                 subprocess.Popen(["xdg-open", path])
-        except Exception as err:
-            message_box(_("Could not open folder:\n{error}").format(error=err),
-                          _("Recordings"), wx.OK | wx.ICON_ERROR)
+
+        def completed(_result, error):
+            if error is not None and not getattr(self, "_closing_application", False):
+                message_box(_("Could not open folder:\n{error}").format(error=error),
+                            _("Recordings"), wx.OK | wx.ICON_ERROR)
+
+        start_operation(self, "open-recordings-folder", open_folder, completed, wx.CallAfter)
 
     def _open_logs_folder(self, *_args):
         path = get_logs_dir()
@@ -4529,8 +4541,9 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
                       _("Diagnostic Information"), wx.OK | wx.ICON_INFORMATION)
 
     def _choose_recordings_folder(self, *_args):
-        current = get_recordings_dir(self.config)
-        dlg = wx.DirDialog(self, _("Set download folder"), defaultPath=current)
+        # A native dialog may synchronously open its explicit initial path.
+        # Let the OS choose the starting folder so an offline share can be replaced.
+        dlg = wx.DirDialog(self, _("Set download folder"))
         try:
             if dlg.ShowModal() == wx.ID_OK:
                 self.config["recordings_dir"] = dlg.GetPath()
@@ -4607,7 +4620,8 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
 
     def _probe_channel_media_now(self, channel) -> None:
         """Start a worker-thread probe unless the type is known or in flight."""
-        if (not channel or getattr(self, "_pending_recording_starts", None)
+        if (not channel or getattr(self, "_closing_application", False)
+                or getattr(self, "_pending_recording_starts", None)
                 or getattr(self, "_playback_request", None) is not None):
             return
         retiring = getattr(self, "_retiring_media_probes", None)
@@ -4641,54 +4655,70 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             # The provider's one media connection is in use; probing would
             # steal it. The channel stays unclassified (existing behaviour).
             return
-        self._media_probe_inflight.add(identity)
+        attempt = concurrent.futures.Future()
+        with self._media_probe_lock:
+            self._media_probe_inflight[identity] = attempt
         LOG.info("Probing media type for %s", self._channel_display_name(channel))
-        threading.Thread(
-            target=self._probe_channel_media_worker,
-            args=(dict(channel), identity, fetch_url, url_headers),
-            daemon=True,
-        ).start()
+        try:
+            threading.Thread(
+                target=self._probe_channel_media_worker,
+                args=(dict(channel), identity, fetch_url, url_headers, attempt),
+                daemon=True,
+            ).start()
+        except RuntimeError:
+            with self._media_probe_lock:
+                if self._media_probe_inflight.get(identity) is attempt:
+                    del self._media_probe_inflight[identity]
+            LOG.exception("Could not start media-type probe")
 
-    def _probe_channel_media_worker(self, channel, identity, url, url_headers) -> None:
+    def _probe_channel_media_worker(self, channel, identity, url, url_headers, attempt) -> None:
         """Worker thread: classify one stream, then cache the result."""
         from recorder import probe_media_type
         headers = channel_http_headers(channel)
         media = media_type.MEDIA_UNKNOWN
 
         def _register(proc):
-            # If a session preempted this probe between the check above and
-            # the Popen, kill it immediately: never hold the slot unowned.
-            proc.probe_url = url  # for note_media_released when preempted
-            if identity in self._media_probe_inflight:
-                self._media_probe_procs[identity] = proc
-            else:
-                try:
-                    proc.kill()
-                except Exception:
-                    LOG.debug("_register: preempted probe kill failed", exc_info=True)
+            # A retired attempt passes the handle to the retirement worker
+            # without republishing it as an active probe.
+            proc.probe_url = url
+            with self._media_probe_lock:
+                if self._media_probe_inflight.get(identity) is attempt:
+                    self._media_probe_procs[identity] = proc
+            attempt.set_result(proc)
 
         try:
             # Re-check the slot immediately before opening the stream, and
             # bail if a user-initiated session preempted this probe while it
             # queued: the probe must never steal a one-stream provider's slot.
-            if (identity in self._media_probe_inflight
+            if (not getattr(self, "_closing_application", False)
                     and not getattr(self, '_live_buffer_pending', False)
                     and not (getattr(self, '_live_buffers', None) is not None and self._live_buffers.owns_url(url))
                     and not self._internal_player_has_media()
                     and not IPTVClient._single_stream_provider_busy(self, url)):
-                media = probe_media_type(url, merge_headers(headers, url_headers),
-                                         on_popen=_register)
+                with self._media_probe_lock:
+                    launch = attempt.set_running_or_notify_cancel()
+                if launch:
+                    media = probe_media_type(url, merge_headers(headers, url_headers),
+                                             on_popen=_register)
         except Exception:
             LOG.debug("IPTVClient._probe_channel_media_worker: ignored exception",
                       exc_info=True)
         finally:
-            self._media_probe_inflight.discard(identity)
-            if self._media_probe_procs.pop(identity, None) is not None:
-                catchup_direct.note_media_released(url)
+            with self._media_probe_lock:
+                owned = self._media_probe_inflight.get(identity) is attempt
+                if not attempt.done():
+                    attempt.set_result(None)
+                if owned:
+                    del self._media_probe_inflight[identity]
+                    if self._media_probe_procs.pop(identity, None) is not None:
+                        catchup_direct.note_media_released(url)
+                    if media != media_type.MEDIA_UNKNOWN:
+                        self._media_type_cache.store(identity, channel.get("url", ""),
+                                                     media, media_type.SOURCE_PROBE)
+        if not owned:
+            return
         name = self._channel_display_name(channel)
         if media != media_type.MEDIA_UNKNOWN:
-            self._media_type_cache.store(identity, channel.get("url", ""),
-                                         media, media_type.SOURCE_PROBE)
             LOG.info("Media-type probe: %s is an %s stream", name,
                      "audio-only" if media == media_type.MEDIA_AUDIO else "video")
         else:
@@ -4707,55 +4737,67 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
         """
         # Every probe goes, not only this channel's: another channel's probe
         # may hold a connection on the same provider the session needs.
-        IPTVClient._stop_media_probes(self, channel, IPTVClient._take_media_probes(self))
-
-    def _take_media_probes(self):
-        inflight = getattr(self, "_media_probe_inflight", None)
-        if inflight is not None:
-            inflight.clear()
-        procs, self._media_probe_procs = getattr(self, "_media_probe_procs", {}), {}
-        return tuple(procs.values())
+        barrier = IPTVClient._retire_media_probes(self, channel)
+        if barrier is not None:
+            barrier.result()
 
     def _retire_media_probes(self, channel):
-        """Retain one release barrier for successive playback requests."""
-        probes = IPTVClient._take_media_probes(self)
-        previous = getattr(self, "_retiring_media_probes", None)
-        if previous is not None and previous.done():
-            previous = None
-        if not probes:
-            return previous
-        retiring = self._retiring_media_probes = concurrent.futures.Future()
+        """Share probe retirement across playback and recording requests."""
+        lock = getattr(self, "_media_probe_lock", None)
+        if lock is None:
+            # Callers with no probe state have nothing to retire.
+            previous = getattr(self, "_retiring_media_probes", None)
+            return previous if previous is not None and not previous.done() else None
 
-        def release():
+        with lock:
+            # Between starting and registering FFmpeg, keep its future so the
+            # retirement worker waits for the handle before releasing the slot.
+            procs, self._media_probe_procs = self._media_probe_procs, {}
+            pending = tuple(attempt for identity, attempt in self._media_probe_inflight.items()
+                            if not attempt.cancel() and identity not in procs)
+            self._media_probe_inflight.clear()
+            probes = (*procs.values(), *pending)
+            previous = getattr(self, "_retiring_media_probes", None)
+            if previous is not None and previous.done():
+                previous = None
+            if not probes:
+                return previous
+            retiring = self._retiring_media_probes = concurrent.futures.Future()
+
+            def release():
+                try:
+                    try:
+                        if previous is not None:
+                            previous.result()
+                    finally:
+                        IPTVClient._stop_media_probes(self, channel, probes)
+                except Exception as error:
+                    retiring.set_exception(error)
+                else:
+                    retiring.set_result(None)
+
             try:
-                if previous is not None:
-                    previous.result()
-                IPTVClient._stop_media_probes(self, channel, probes)
-            except Exception as error:
-                retiring.set_exception(error)
-            else:
-                retiring.set_result(None)
-
-        try:
-            threading.Thread(target=release, name="Media probe release", daemon=True).start()
-        except RuntimeError:
-            # Keep track of the probes for the next attempt.
-            self._retiring_media_probes = previous
-            self._media_probe_procs.update(enumerate(probes))
-            raise
+                threading.Thread(target=release, name="Media probe release", daemon=True).start()
+            except RuntimeError:
+                # Keep the detached handles for the next attempt.
+                self._retiring_media_probes = previous
+                self._media_probe_procs.update((object(), probe) for probe in probes)
+                raise
         return retiring
 
     def _stop_media_probes(self, channel, procs):
         for proc in procs:
-            if proc is None or proc.poll() is not None:
+            if isinstance(proc, concurrent.futures.Future):
+                proc = proc.result()
+            if proc is None:
                 continue
-            LOG.info("Preempting media-type probe for %s",
-                     self._channel_display_name(channel))
-            try:
-                proc.kill()
-                proc.wait(timeout=5)
-            except Exception:
-                LOG.debug("_terminate_media_probe: ignored exception", exc_info=True)
+            if proc.poll() is None:
+                LOG.info("Preempting media-type probe for %s", self._channel_display_name(channel))
+                try:
+                    proc.kill()
+                    proc.wait(timeout=5)
+                except Exception:
+                    LOG.debug("_terminate_media_probe: ignored exception", exc_info=True)
             # Recorded here, not only in the worker: the session that preempted
             # the probe opens its stream before the worker thread gets to run.
             catchup_direct.note_media_released(getattr(proc, "probe_url", ""))
@@ -6666,7 +6708,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             with options._SAVE_LOCK:
                 config = options.load_config()
                 config[store_key] = entries
-                if save_config(config) is False:
+                if options._save_config_locked(config) is False:
                     raise OSError(_("Could not save playback history changes."))
 
         def save_entries(entries, store_key="playback_bookmarks"):
@@ -6993,32 +7035,60 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             hours = float(raw)
         except Exception:
             hours = 6.0
-        if hours <= 0:
-            return 0.0
-        return hours * 3600.0
+        seconds = hours * 3600.0
+        return max(0.0, seconds) if math.isfinite(seconds) else 6 * 3600.0
+
+    def _epg_import_interval_elapsed(self, interval: float) -> bool:
+        try:
+            last_import = float(self.config.get("epg_last_import_epoch", 0) or 0)
+        except (TypeError, ValueError, OverflowError):
+            return True
+        now = time.time()
+        return (not math.isfinite(last_import) or last_import <= 0
+                or last_import > now + 300 or now - last_import >= interval)
+
+    def _refresh_epg_when_due(self):
+        """Check the clock from the existing minute timer, even in the tray."""
+        if (getattr(self, "_closing_application", False) or not self.config.get("epg_enabled", True)
+                or not self.epg_sources or self.epg_importing
+                or getattr(self, "_playlist_loading", False)
+                or getattr(self, "_pending_epg_autostart", False) or self._epg_autostart_timer is not None):
+            return
+        incomplete = getattr(self, "_epg_incomplete_attempt", None)
+        if incomplete and incomplete[0] == self._hash_epg_sources(self.epg_sources):
+            due = time.monotonic() >= incomplete[1]
+        else:
+            # A zero interval already forces an import at playlist startup.
+            # It must not turn the minute timer into a continuous reimport.
+            interval = self._get_epg_auto_interval_seconds()
+            due = interval > 0 and self._epg_import_interval_elapsed(interval)
+        if due:
+            self.start_epg_import_background()
 
     def _epg_guide_is_usable(self) -> bool:
-        """Whether the EPG database has current data.
-
-        The check scans the programme index, and there is no index that can
-        seek ``end``, so it costs a few hundred milliseconds on a guide with
-        millions of rows - on the GUI thread, where it holds the window and
-        the screen reader silent. The answer only changes when the database
-        does, so it is cached against the file's size and mtime: the first
-        check after an import pays, every later one is free.
-        """
+        """Check the guide on a worker, reusing a positive result until it expires."""
         path = get_db_path()
+
+        def stamp(file_path):
+            stat = os.stat(file_path)
+            return (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns)
+
         try:
-            stat = os.stat(path)
+            database = stamp(path)
+            try:
+                wal = stamp(path + "-wal")
+            except FileNotFoundError:
+                wal = None
         except OSError:
             return False
-        stamp = (path, stat.st_size, stat.st_mtime)
+        fingerprint = (path, database, wal)
+        now = datetime.datetime.now(datetime.timezone.utc)
         cached = getattr(self, "_epg_guide_usable_cache", None)
-        if cached and cached[0] == stamp:
-            return cached[1]
-        usable = epg_database_has_usable_data(path)
-        self._epg_guide_usable_cache = (stamp, usable)
-        return usable
+        if cached and cached[0] == fingerprint and now < cached[1]:
+            return True
+        usable_until = epg_database_usable_until(path, now)
+        self._epg_guide_usable_cache = (fingerprint, usable_until) if usable_until is not None else None
+        return usable_until is not None and datetime.datetime.now(datetime.timezone.utc) < usable_until
 
     def _should_auto_import_epg(self, sources: List[str]) -> bool:
         current_hash = self._hash_epg_sources(sources)
@@ -7034,16 +7104,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             last_hash = ""
         if current_hash and current_hash != last_hash:
             return True
-        if not self._epg_guide_is_usable():
-            return True
-        try:
-            last_import = float(self.config.get("epg_last_import_epoch", 0) or 0)
-        except Exception:
-            last_import = 0.0
-        now = time.time()
-        if last_import <= 0 or last_import > now + 300:
-            return True
-        return (now - last_import) >= interval
+        return self._epg_import_interval_elapsed(interval) or not self._epg_guide_is_usable()
 
     def _cancel_epg_autostart_timer(self):
         if self._epg_autostart_timer:
@@ -7073,7 +7134,8 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
     def start_epg_import_background(self, *, force: bool = False, notify: bool = False):
         """Kick off an EPG import on a worker thread.
 
-        Returns True when an import was actually started. ``notify`` asks for a
+        Returns True when a worker accepted the request. Automatic requests
+        check guide freshness on that worker before importing. ``notify`` asks for a
         message box when it finishes - only the hand-started import from the
         File menu sets it, so the periodic automatic refresh stays quiet.
         """
@@ -7084,16 +7146,32 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             return False
         if self.epg_importing:
             return False
-        if not force and not self._should_auto_import_epg(sources):
-            return False
         self.epg_importing = True
         self._epg_import_notify = bool(notify)
         # The list this import really reads; the live list can change while it
         # runs (a playlist refresh discovering a guide).
         self._epg_import_sources = list(sources)
 
+        def finish_without_import():
+            self.epg_importing = False
+            self._epg_import_notify = False
+            self._epg_import_sources = None
+            if (not getattr(self, "_closing_application", False)
+                    and self._hash_epg_sources(self.epg_sources) != self._hash_epg_sources(sources)):
+                self.start_epg_import_background()
+
         def do_import():
             _lower_current_thread_priority()
+            try:
+                do_update = force or self._should_auto_import_epg(sources)
+            except Exception:
+                LOG.exception("Could not check EPG freshness")
+                do_update = False
+            if (not do_update or getattr(self, "_closing_application", False)
+                    or not self.config.get("epg_enabled", True)
+                    or (not force and self._hash_epg_sources(self.epg_sources) != self._hash_epg_sources(sources))):
+                wx.CallAfter(finish_without_import)
+                return
             loaded = 0
             try:
                 db = EPGDatabase(get_db_path(), for_threading=True)
@@ -9682,7 +9760,7 @@ class ScheduledRecordingsDialog(wx.Dialog):
         btn_sizer.Insert(2, repeat_btn, 0, wx.RIGHT, 5)
         repeat_btn.Bind(wx.EVT_BUTTON, self._edit_weekdays)
         refresh_btn.Bind(wx.EVT_BUTTON, lambda _event: self.refresh())
-        self.list_ctrl.Bind(wx.EVT_CONTEXT_MENU, lambda _event: self._show_context_menu(keyboard=False, event=_event))
+        _bind_report_list_context_menu(self.list_ctrl, lambda event: self._show_context_menu(keyboard=False, event=event))
         self.Bind(wx.EVT_CHAR_HOOK, self._on_char_hook)
         self.Bind(wx.EVT_CLOSE, self._on_close)
 
@@ -10066,7 +10144,7 @@ class ChannelEPGDialog(wx.Dialog):
         self.list_ctrl.Bind(wx.EVT_LIST_ITEM_SELECTED, lambda _evt: self._update_description())
         self.list_ctrl.Bind(wx.EVT_CHAR_HOOK, self._on_list_key)
         # Right-click / Shift+F10 / Applications key on a programme row.
-        self.list_ctrl.Bind(wx.EVT_CONTEXT_MENU, lambda _evt: self._show_context_menu(_evt))
+        _bind_report_list_context_menu(self.list_ctrl, self._show_context_menu)
         self.description_field.Bind(wx.EVT_CHAR_HOOK, self._on_description_key)
         self._update_description()
         

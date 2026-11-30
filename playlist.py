@@ -1016,8 +1016,13 @@ def epg_database_has_programmes(db_path: str) -> bool:
 
 def epg_database_has_usable_data(db_path: str, now_utc: Optional[datetime.datetime] = None) -> bool:
     """Return True when the EPG DB has current/future joined channel data."""
+    return epg_database_usable_until(db_path, now_utc) is not None
+
+
+def epg_database_usable_until(db_path: str, now_utc: Optional[datetime.datetime] = None) -> Optional[datetime.datetime]:
+    """Return the end time of one current/future programme, as a cache bound."""
     if not db_path or not os.path.exists(db_path):
-        return False
+        return None
 
     last_err: Optional[Exception] = None
     for attempt in range(3):
@@ -1027,7 +1032,7 @@ def epg_database_has_usable_data(db_path: str, now_utc: Optional[datetime.dateti
             conn = sqlite3.connect(uri, uri=True, timeout=2.0)
             cur = conn.cursor()
             if not epg_tables_present(cur):
-                return False
+                return None
 
             if now_utc is None:
                 try:
@@ -1042,7 +1047,7 @@ def epg_database_has_usable_data(db_path: str, now_utc: Optional[datetime.dateti
             now_str = now_utc.strftime("%Y%m%d%H%M%S")
             row = cur.execute(
                 """
-                SELECT 1
+                SELECT p.end
                 FROM programmes p
                 JOIN channels c ON c.id = p.channel_id
                 WHERE p.end > ?
@@ -1050,18 +1055,20 @@ def epg_database_has_usable_data(db_path: str, now_utc: Optional[datetime.dateti
                 """,
                 (now_str,),
             ).fetchone()
-            return bool(row)
+            if row is None:
+                return None
+            return datetime.datetime.strptime(row[0], "%Y%m%d%H%M%S").replace(tzinfo=datetime.timezone.utc)
         except sqlite3.OperationalError as err:
             # A busy/locked DB during an active import is not "no usable data";
             # retry briefly before giving up so auto-import decisions are not
             # spuriously triggered by a transient lock.
             msg = str(err).lower()
             if "locked" not in msg and "busy" not in msg:
-                return False
+                return None
             last_err = err
             time.sleep(0.5 * (attempt + 1))
         except Exception:
-            return False
+            return None
         finally:
             if conn is not None:
                 try:
@@ -1070,7 +1077,7 @@ def epg_database_has_usable_data(db_path: str, now_utc: Optional[datetime.dateti
                     _logger.debug("epg_database_has_usable_data: ignored exception", exc_info=True)
     if last_err is not None:
         _logger.debug("epg_database_has_usable_data: giving up after lock retries: %s", last_err)
-    return False
+    return None
 
 # =========================
 # EPG gzip download (resumable)
@@ -1142,9 +1149,8 @@ def _http_download_gz_with_resume(url: str, max_attempts: int = 4, chunk_size: i
     def _full_gzip_probe(path: str) -> bool:
         """Stream the whole gzip to EOF to verify the end-of-stream marker.
 
-        Used when the server omitted Content-Length/Content-Range, so the byte
-        count cannot prove completeness and a truncation that leaves a valid
-        header/first block would otherwise pass the quick probe.
+        Used for resumed responses and downloads without a known total size.
+        A valid header or matching byte count cannot verify the complete file.
         """
         try:
             with gzip.open(path, 'rb') as gzf:
@@ -1235,64 +1241,64 @@ def _http_download_gz_with_resume(url: str, max_attempts: int = 4, chunk_size: i
                     break
                 if resp is None:
                     continue
-                # Server-declared size for this response, so completeness is
-                # verified by byte count rather than trusting the gzip probe
-                # alone (a truncated multi-hundred-MB download can still leave
-                # a structurally valid gzip header/first block).
-                expected_total = None
+                # Verify that a partial response belongs at the requested
+                # position before opening the local file for append.
+                expected_total = expected_end = None
                 try:
                     if use_range:
-                        crange = resp.info().get('Content-Range')
-                        total_part = crange.rsplit('/', 1)[-1].strip() if crange else ''
-                        if total_part.isdigit():
-                            expected_total = int(total_part)
-                        else:
-                            clen = resp.info().get('Content-Length')
-                            if clen is not None:
-                                expected_total = existing + int(clen)
+                        content_range = resp.info().get("Content-Range", "")
+                        match = re.fullmatch(r"bytes ([0-9]+)-([0-9]+)/([0-9]+|\*)",
+                                             content_range.strip(), re.IGNORECASE)
+                        if status != 206 or not match:
+                            os.unlink(temp_path)
+                            raise ValueError("Invalid Content-Range in gzip download")
+                        start, end = map(int, match.groups()[:2])
+                        total = match[3]
+                        expected_total = None if total == "*" else int(total)
+                        if (start != existing or end < start
+                                or (expected_total is not None and end >= expected_total)):
+                            os.unlink(temp_path)
+                            raise ValueError("Content-Range does not match the gzip download offset")
+                        expected_end = end + 1
                     else:
-                        clen = resp.info().get('Content-Length')
-                        if clen is not None:
-                            expected_total = int(clen)
-                except Exception:
-                    expected_total = None
-                with open(temp_path, mode) as out:
-                    while True:
-                        try:
-                            chunk = resp.read(chunk_size)
-                            if not chunk:
+                        length = resp.info().get("Content-Length")
+                        if length is not None and length.isascii() and length.isdecimal():
+                            expected_total = expected_end = int(length)
+                    with open(temp_path, mode) as out:
+                        while True:
+                            try:
+                                chunk = resp.read(chunk_size)
+                                if not chunk:
+                                    break
+                                out.write(chunk)
+                            except IncompleteRead as ire:
+                                # Partial read; keep what we have, retry and resume
+                                last_err = ire
                                 break
-                            out.write(chunk)
-                        except IncompleteRead as ire:
-                            # Partial read; keep what we have, retry and resume
-                            last_err = ire
-                            break
-                try:
-                    resp.close()
-                except Exception:
-                    _logger.debug("_http_download_gz_with_resume: ignored exception", exc_info=True)
+                finally:
+                    try:
+                        resp.close()
+                    except Exception:
+                        _logger.debug("_http_download_gz_with_resume: ignored exception", exc_info=True)
                 final_size = os.path.getsize(temp_path)
-                if expected_total is not None and final_size < expected_total:
-                    # Byte count proves truncation even though the gzip probe
-                    # below only reads the first 16KB; keep the partial file so
-                    # the next attempt resumes via Range instead of restarting.
-                    last_err = RuntimeError(f"incomplete gzip download: {final_size}/{expected_total} bytes")
+                if expected_end is not None and final_size > expected_end:
+                    os.unlink(temp_path)
+                    raise ValueError("Gzip response exceeds its declared byte range")
+                minimum_size = expected_total if expected_total is not None else expected_end
+                if minimum_size is not None and final_size < minimum_size:
+                    # Keep the partial bytes so a retry can resume the download.
+                    last_err = RuntimeError(f"incomplete gzip download: {final_size}/{minimum_size} bytes")
                     time.sleep(0.5 * attempts)
                     continue
-                # Verify gzip integrity. When the server declared a size we can
-                # trust the byte count and only need a quick header probe; when
-                # it did not (chunked encoding), stream the whole file to EOF so
-                # a truncated download cannot masquerade as a valid stream.
-                if expected_total is None:
-                    ok = _full_gzip_probe(temp_path)
-                else:
-                    ok = _quick_gzip_probe(temp_path)
-                if ok:
+                # A resumed file combines two responses. Matching lengths
+                # do not prove the server supplied one consistent gzip member.
+                verify = _full_gzip_probe if use_range or expected_total is None else _quick_gzip_probe
+                if verify(temp_path):
                     stream = _TempGzipStream(temp_path, lock)
                     success = True
                     return stream
-                # Not complete (or corrupt); brief backoff and retry with Range
-                last_err = last_err or RuntimeError('gzip verify failed; resuming download')
+                os.unlink(temp_path)
+                last_err = RuntimeError("Gzip verification failed; retrying from the beginning")
                 time.sleep(0.5 * attempts)
                 continue
             except Exception as e:
@@ -2645,6 +2651,11 @@ class EPGDatabase:
         def _open_stream(src):
             _logger.debug("Opening stream: %s", src)
             if src.startswith(("http://", "https://")):
+                explicit_gzip = src.lower().endswith(".gz")
+                if explicit_gzip and os.getenv("EPG_GZ_DOWNLOAD", "1").strip().lower() not in {"0", "false"}:
+                    # The resumable downloader is the only request needed for
+                    # an explicit gzip file.
+                    return _http_download_gz_with_resume(src)
                 last_err = None
                 for attempt in range(3):
                     try:
@@ -2678,16 +2689,8 @@ class EPGDatabase:
                                 _logger.debug("EPGDatabase.import_epg_xml._open_stream: ignored exception", exc_info=True)
                             time.sleep(2 + attempt)
                             continue
-                        is_gz = resp.info().get('Content-Encoding') == 'gzip' or src.lower().endswith('.gz') or 'application/gzip' in ctype
-
-                        # For .gz sources, prefer robust path: download to temp with resume then parse.
-                        use_robust_gz = src.lower().endswith('.gz') and os.getenv('EPG_GZ_DOWNLOAD', '1').strip() not in {'0', 'false', 'False'}
-                        if is_gz and use_robust_gz:
-                            try:
-                                resp.close()
-                            except Exception:
-                                _logger.debug("EPGDatabase.import_epg_xml._open_stream: ignored exception", exc_info=True)
-                            return _http_download_gz_with_resume(src)
+                        is_gz = (resp.info().get('Content-Encoding') == 'gzip'
+                                 or explicit_gzip or 'application/gzip' in ctype)
                         if is_gz:
                             gz = gzip.GzipFile(fileobj=resp)
                             # gzip.GzipFile(fileobj=...) does NOT close the underlying HTTP
@@ -2795,6 +2798,8 @@ class EPGDatabase:
                         parser.feed(chunk)
                         for event, elem in parser.read_events():
                             if event == 'start':
+                                if not elem_stack and elem.tag.rsplit('}', 1)[-1] != 'tv':
+                                    raise ValueError("The EPG source is not an XMLTV document.")
                                 elem_stack.append(elem)
                                 continue
                             # event == 'end'

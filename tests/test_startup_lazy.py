@@ -130,9 +130,14 @@ def test_config_read_candidates_do_not_create_user_config_dir():
 
         tmp = tempfile.mkdtemp(prefix="iptv_startup_cfg_")
         os.environ["APPDATA"] = tmp
+        os.environ["XDG_CONFIG_HOME"] = tmp
         try:
             import options
-            target = os.path.join(tmp, "AccessibleIPTVClient")
+            if options.sys.platform == "darwin":
+                expanduser = options.os.path.expanduser
+                options.os.path.expanduser = lambda path: (
+                    os.path.join(tmp, path[2:]) if path.startswith("~/") else expanduser(path))
+            target = options.get_user_config_dir(create=False)
             options.get_config_read_candidates()
             created_after_read = os.path.exists(target)
             options.get_user_config_dir()

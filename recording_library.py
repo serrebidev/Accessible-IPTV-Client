@@ -46,7 +46,7 @@ def _read(directory, *, preserve=False, warnings=None):
         return value
     except FileNotFoundError:
         return {}
-    except (OSError, ValueError, UnicodeError):
+    except (OSError, ValueError, RecursionError):
         LOG.warning('Could not read recording metadata: %s', path, exc_info=True)
         if warnings is not None:
             warnings.append(_("Recording metadata could not be read. The media files are still available."))
@@ -65,11 +65,18 @@ def _read(directory, *, preserve=False, warnings=None):
         return {}
 
 
+def _valid_duration(value):
+    if type(value) not in (int, float) or value < 0:
+        return None
+    try:
+        return value if math.isfinite(value) else None
+    except OverflowError:
+        return None
+
+
 def _clean_info(info):
     info = info if isinstance(info, dict) else {}
-    duration = info.get('duration')
-    if type(duration) not in (int, float) or not math.isfinite(duration) or duration < 0:
-        duration = None
+    duration = _valid_duration(info.get('duration'))
     status = info.get('status')
     if not isinstance(status, str) or status not in {'completed', 'partial', 'stopped', 'failed', 'unknown'}:
         status = 'unknown'
@@ -97,9 +104,7 @@ def remember(rec, returncode):
     if not path.is_file() or path.is_symlink():
         return
     stamp = path.stat()
-    seconds = getattr(rec, "media_written_seconds", None)
-    if type(seconds) not in (int, float) or not math.isfinite(seconds) or seconds < 0:
-        seconds = None
+    seconds = _valid_duration(getattr(rec, "media_written_seconds", None))
     entry = {"title": safe_title(rec.title) or path.stem,
              "channel": safe_title(getattr(rec, "metadata", {}).get("channel_name")),
              "duration": seconds, "size": stamp.st_size, "modified_ns": stamp.st_mtime_ns,

@@ -377,3 +377,28 @@ def test_new_native_dialogs_have_named_controls_and_late_workers_are_ignored(app
         mapping.Destroy()
         library.Destroy()
         host.Destroy()
+
+
+@pytest.mark.parametrize("damage", ["oversized_duration", "deep_json"])
+def test_damaged_metadata_does_not_hide_playable_recordings(tmp_path, monkeypatch, damage):
+    first = tmp_path / "first.mkv"
+    first.write_bytes(b"media one")
+    (tmp_path / "second.mkv").write_bytes(b"media two")
+    stamp = first.stat()
+    index = tmp_path / ".iptv-recordings.json"
+    if damage == "oversized_duration":
+        index.write_text(json.dumps({"first.mkv": {"duration": 10**500, "size": stamp.st_size,
+                                                   "modified_ns": stamp.st_mtime_ns}}), encoding="utf-8")
+    else:
+        index.write_text('{"first.mkv": []}', encoding="utf-8")
+
+        def excessive_nesting(_raw):
+            raise RecursionError("metadata nesting exceeds the decoder limit")
+
+        monkeypatch.setattr(recording_library.json, "loads", excessive_nesting)
+
+    warnings = []
+    rows = {row["title"]: row for row in recording_library.scan(tmp_path, warnings=warnings)}
+    assert rows.keys() == {"first", "second"}
+    assert rows["first"]["duration"] is None
+    assert bool(warnings) == (damage == "deep_json")

@@ -69,7 +69,7 @@ def test_failed_history_save_keeps_the_original_in_memory(monkeypatch):
         def Destroy(self):
             pass
     monkeypatch.setattr(main, 'ContinueWatchingDialog', Dialog)
-    monkeypatch.setattr(main, 'save_config', lambda config: False)
+    monkeypatch.setattr(options, '_save_config_locked', lambda config: False)
     monkeypatch.setattr(main, 'show_modal', lambda dialog: wx.ID_CANCEL)
     main.IPTVClient._show_continue_watching(owner)
     assert owner.config['playback_bookmarks'] == previous
