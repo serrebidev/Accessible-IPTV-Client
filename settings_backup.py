@@ -4,6 +4,8 @@ import base64
 import hashlib
 import json
 import os
+from pathlib import Path
+import tempfile
 
 from cryptography.fernet import Fernet, InvalidToken
 
@@ -30,16 +32,20 @@ def export_settings(path: str, config: dict, password: str) -> None:
         "salt": base64.b64encode(salt).decode("ascii"),
         "data": _cipher(password, salt).encrypt(contents).decode("ascii"),
     }
-    temp_path = path + ".tmp"
+    encoded = json.dumps(data).encode("utf-8")
+    if len(encoded) > _MAX_BACKUP_BYTES:
+        raise ValueError(_("Settings are too large to back up."))
+    destination = os.path.abspath(path)
+    fd, temp_path = tempfile.mkstemp(dir=os.path.dirname(destination),
+                                    prefix=".iptv-backup-", suffix=".tmp")
     try:
-        with open(temp_path, "w", encoding="utf-8") as output:
-            json.dump(data, output)
+        with os.fdopen(fd, "wb") as output:
+            output.write(encoded)
             output.flush()
             os.fsync(output.fileno())
-        os.replace(temp_path, path)
+        os.replace(temp_path, destination)
     finally:
-        if os.path.exists(temp_path):
-            os.remove(temp_path)
+        Path(temp_path).unlink(missing_ok=True)
 
 
 def import_settings(path: str, password: str) -> dict:
@@ -55,16 +61,19 @@ def import_settings(path: str, password: str) -> dict:
         raise ValueError(_("Not an Accessible IPTV settings backup.")) from err
     if not isinstance(data, dict) or data.get("format") != "accessible-iptv-settings-v1":
         raise ValueError(_("Not an Accessible IPTV settings backup."))
+    salt_text, token = data.get("salt"), data.get("data")
+    if not isinstance(salt_text, str) or not isinstance(token, str):
+        raise ValueError(_("Wrong password or damaged backup."))
     try:
-        salt = base64.b64decode(data["salt"], validate=True)
-    except (KeyError, ValueError) as err:
+        salt = base64.b64decode(salt_text, validate=True)
+    except ValueError as err:
         raise ValueError(_("Wrong password or damaged backup.")) from err
     if len(salt) != 16:
         raise ValueError(_("Invalid backup salt."))
     try:
-        contents = _cipher(password, salt).decrypt(data["data"].encode("ascii"))
+        contents = _cipher(password, salt).decrypt(token.encode("ascii"))
         config = json.loads(contents)
-    except (InvalidToken, KeyError, UnicodeError, ValueError) as err:
+    except (InvalidToken, ValueError) as err:
         raise ValueError(_("Wrong password or damaged backup.")) from err
     if not isinstance(config, dict) or not isinstance(config.get("playlists"), list) or not isinstance(config.get("epgs"), list):
         raise ValueError(_("Backup settings are invalid."))

@@ -16,6 +16,7 @@ from contextlib import contextmanager, nullcontext
 import datetime
 import logging
 import os
+from pathlib import Path
 import re
 import subprocess
 import threading
@@ -1552,15 +1553,21 @@ class RecordingManager:
         keep = rc == 0 and not rec.stopped_by_user and not rec.finalize_timed_out
         if keep:
             try:
-                os.replace(rec.partial_path, rec.out_path)
-                return
+                recording_storage.publish_new_file(rec.partial_path, rec.out_path)
             except OSError:
                 LOG.exception("Could not finalize download output %s", rec.out_path)
                 # The capture itself finished: a scanner or a network share
                 # holding the target must not cost the user the programme.
                 # Keep the .part and report that path instead.
                 rec.out_path = rec.partial_path
-                return
+            else:
+                # The hard-link publication path leaves the original name.
+                try:
+                    Path(rec.partial_path).unlink(missing_ok=True)
+                except OSError:
+                    LOG.warning("Could not remove published download's temporary name %s",
+                                rec.partial_path, exc_info=True)
+            return
         try:
             os.remove(rec.partial_path)
         except OSError:

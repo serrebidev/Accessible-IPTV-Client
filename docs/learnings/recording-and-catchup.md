@@ -92,3 +92,9 @@ DVR state transitions can overtake a durable edit. Keep jobs in an in-flight JSO
 - The player's last URL is a resume target. After Stop, count it toward a provider's limit only while the libVLC stop is still pending, and avoid sharing a recording with a player the user has already stopped.
 
 - An unreadable metadata index or an out-of-range duration should never hide media from the recording library. Handle decoding recursion errors as unreadable metadata and validate each duration before converting large integers to floating point.
+
+- Archive downloads reserve a destination within the app, but other programs can still create that name during capture. Publish with exclusive destination creation and preserve the finished temporary file if publication fails. A successful hard-link publication only needs temporary-name cleanup.
+
+- Normalize an invalid announcement level independently of the rest of the settings file. JSON numbers beyond the floating-point range can raise OverflowError during integer conversion. Legacy encrypted exports need a unique temporary file in the destination folder for each writer, including when two exports target the same backup.
+
+- Check that both encoded fields of a legacy encrypted backup are strings before decoding them. A malformed envelope should produce the app's damaged-backup message and leave current settings untouched.

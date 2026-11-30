@@ -494,6 +494,15 @@ def resolve_internal_player_settings(cfg: Dict) -> InternalPlayerSettings:
     cfg.update(settings.as_dict())
     return settings
 
+def _normalize_source_lists(cfg: Dict) -> None:
+    """Keep the saved source formats accepted by the playlist and guide loaders."""
+    for key, allowed in (("playlists", (str, dict)), ("epgs", (str,))):
+        entries = cfg.get(key)
+        if not isinstance(entries, (list, tuple)):
+            entries = ()
+        cfg[key] = [entry for entry in entries if isinstance(entry, allowed) and entry]
+
+
 def load_config() -> Dict:
     global _CONFIG_PATH
     try:
@@ -569,9 +578,10 @@ def load_config() -> Dict:
                 migrate_recording_format_prefs(data)
                 normalize_recording_padding(data)
                 normalize_channel_and_audio_settings(data)
+                _normalize_source_lists(data)
                 try:
                     data["announcement_level"] = max(0, min(3, int(data["announcement_level"])))
-                except (TypeError, ValueError):
+                except (TypeError, ValueError, OverflowError):
                     data["announcement_level"] = 2
                 normalize_announce_events(data)
                 resolve_internal_player_settings(data)
@@ -609,9 +619,10 @@ def _save_config_locked(cfg: Dict):
     migrate_recording_format_prefs(cfg)
     normalize_recording_padding(cfg)
     normalize_channel_and_audio_settings(cfg)
+    _normalize_source_lists(cfg)
     try:
         cfg["announcement_level"] = max(0, min(3, int(cfg.get("announcement_level", 2))))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         cfg["announcement_level"] = 2
     normalize_announce_events(cfg)
     resolve_internal_player_settings(cfg)

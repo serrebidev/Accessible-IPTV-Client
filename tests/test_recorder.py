@@ -1165,10 +1165,26 @@ def test_a_locked_target_keeps_the_finished_download(tmp_path, monkeypatch):
     partial.write_bytes(b"123")
     rec = recorder.Recording(1, "key", "url", "Title", "provider_mkv",
                              str(final), None, partial_path=str(partial))
-    monkeypatch.setattr(recorder.os, "replace",
+    monkeypatch.setattr(recorder.recording_storage, "publish_new_file",
                         lambda *_a, **_k: (_ for _ in ()).throw(PermissionError("busy")))
 
     manager._settle_partial_output(rec, 0)
 
     assert partial.exists(), "the finished download was deleted"
+    assert rec.out_path == str(partial)
+
+
+
+def test_completed_download_does_not_overwrite_a_file_created_during_capture(tmp_path):
+    final = tmp_path / "out.mkv"
+    partial = tmp_path / "out.mkv.part"
+    partial.write_bytes(b"finished new download")
+    rec = recorder.Recording(1, "key", "url", "Title", "provider_mkv",
+                             str(final), None, partial_path=str(partial))
+    final.write_bytes(b"independent recording")
+
+    recorder.RecordingManager()._settle_partial_output(rec, 0)
+
+    assert final.read_bytes() == b"independent recording"
+    assert partial.read_bytes() == b"finished new download"
     assert rec.out_path == str(partial)

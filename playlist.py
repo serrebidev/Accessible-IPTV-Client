@@ -946,12 +946,6 @@ PRAGMA_IMPORT = [
     "PRAGMA busy_timeout=20000;",
 ]
 
-# Programmes per import transaction: each batch commits and runs a PASSIVE WAL
-# checkpoint (wal_autocheckpoint is off for the import). Module level so tests can
-# cross a batch boundary without importing a whole guide (test_epg_database.py).
-EPG_IMPORT_BATCH = 15000
-
-
 # Bump this whenever `_detect_region_from_id`'s logic changes in a way that could
 # flip previously-computed group_tag values. `_repair_channel_regions_prefer_id`
 # persists the version it last fully scanned under into PRAGMA user_version, so a
@@ -2739,7 +2733,7 @@ class EPGDatabase:
             source_ok = False
             source_key = hashlib.sha1(src.encode("utf-8", "surrogatepass")).hexdigest()
             while attempts_left > 0:
-                chan_count, prog_count, inserted_since_commit, sample_ok = 0, 0, 0, 0
+                chan_count, prog_count, sample_ok = 0, 0, 0
                 seen_channel_ids.clear()
                 source_channels.clear()
                 stream = None
@@ -2857,35 +2851,23 @@ class EPGDatabase:
                                 if not en_utc and st_utc:
                                     en_utc = _calc_end_from_length_or_duration(st_utc, elem)
 
-                                internal_id = source_channels.get(ch_id, ch_id)
-                                if ch_id not in source_channels and self.conn.execute(
+                                # Check the normalized times before an upsert
+                                # can delete an existing overlapping slot.
+                                internal_id = (source_channels.get(ch_id, ch_id)
+                                               if st_utc and en_utc and st_utc < en_utc else None)
+                                if internal_id and ch_id not in source_channels and self.conn.execute(
                                     "SELECT 1 FROM channel_sources WHERE channel_id = ? AND source_key != ? LIMIT 1",
                                     (ch_id, source_key),
                                 ).fetchone():
                                     # A broken feed without a channel declaration
                                     # must not overwrite another source's guide.
                                     internal_id = None
-                                if st_utc and en_utc and internal_id:
+                                if internal_id:
                                     if DEBUG and sample_ok < 8:
                                         _logger.debug("EPG SAMPLE OK src=%s ...", src); sample_ok += 1
                                     self.insert_programme(internal_id, title_txt, st_utc, en_utc, desc_txt,
                                                           episode=ep_txt, subtitle=sub_txt)
                                     prog_count += 1
-                                    inserted_since_commit += 1
-                                    if inserted_since_commit >= EPG_IMPORT_BATCH:
-                                        self.commit()
-                                        # wal_autocheckpoint is off for the import, so without
-                                        # this the whole guide piled up in the WAL until the
-                                        # final TRUNCATE: a 618 MB feed peaked above 1.8 GB of
-                                        # WAL next to a 600 MB database. PASSIVE never waits on
-                                        # readers; checkpointed frames are reused by later
-                                        # batches, so the WAL stays near one batch in size.
-                                        try:
-                                            self.conn.execute("PRAGMA wal_checkpoint(PASSIVE);").fetchall()
-                                        except Exception:
-                                            _logger.debug("EPGDatabase.import_epg_xml: ignored exception", exc_info=True)
-                                        _logger.debug("EPG COMMIT src=%s progs+%d total=%d mem=%sMB", src, EPG_IMPORT_BATCH, prog_count, _mem_mb())
-                                        inserted_since_commit = 0
                             # Clear processed nodes and detach them from their parent so
                             # completed <programme>/<channel> elements don't accumulate.
                             if tag in {'channel', 'programme'}:
@@ -2896,7 +2878,14 @@ class EPGDatabase:
                                 except Exception:
                                     _logger.debug("EPGDatabase.import_epg_xml: ignored exception", exc_info=True)
 
-                    parser.close() # Finalize
+                    # EOF also validates the gzip footer. Keep all writes in
+                    # this transaction until both the stream and XML are valid.
+                    parser.close()
+                    if not chan_count:
+                        # This source cannot count as loaded. Its programme
+                        # rows may already refer to existing channels.
+                        self.conn.rollback()
+                        break
                     self.commit()
                     try:
                         self.conn.execute("PRAGMA wal_checkpoint(TRUNCATE);").fetchall()
@@ -2983,10 +2972,10 @@ class EPGDatabase:
 
             # An empty guide from a briefly broken feed is no reason to forget
             # every channel it normally carries.
-            if source_ok and chan_count:
+            if source_ok:
                 imported_sources.append((source_key, set(seen_channel_ids)))
-            grand_chan += chan_count
-            grand_prog += prog_count
+                grand_chan += chan_count
+                grand_prog += prog_count
             if progress_callback:
                 try: progress_callback(idx + 1, total)
                 except Exception:
@@ -3015,11 +3004,12 @@ class EPGDatabase:
             except Exception as e:
                 _logger.debug("EPG unseen-channel cleanup skipped: %s", e)
 
-        try:
-            self.prune_old_programmes(days=14)
-            self.commit()
-        except Exception as e:
-            _logger.debug("EPG maintenance skipped due to lock or error: %s", e)
+        if imported_sources:
+            try:
+                self.prune_old_programmes(days=14)
+                self.commit()
+            except Exception as e:
+                _logger.debug("EPG maintenance skipped due to lock or error: %s", e)
         if trace_mem:
             _current, peak = tracemalloc.get_traced_memory()
             tracemalloc.stop()
