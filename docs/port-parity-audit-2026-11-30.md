@@ -45,13 +45,24 @@ Shipped as Android 0.2.28 and iOS 0.8.5.
 - iOS `tools/build_help.py` now maps the Android help by section; global paragraph
   numbers broke because the translations place Android-only lines differently.
 
-Found, larger, not started this round:
+Found, larger, not started this round. All nine have since shipped, in five batches:
 
-- Record Daily / Weekly / Series rules on Android and iOS.
-- Assign Programme Guide (manual guide channel per playlist channel).
-- Saved programme searches with alerts, and named favourite lists with export/import.
+- Automatic playlist refresh every three hours. Shipped as Android 0.2.29 and iOS 0.8.6.
+- Assign Programme Guide (manual guide channel per playlist channel). Shipped as
+  Android 0.2.29 and iOS 0.8.6.
+- Recording connection limits per account and the related conflict checks. Shipped as
+  Android 0.2.30 and iOS 0.8.7.
+- Programme Guide by Time (what is on at a chosen date and time). Shipped as
+  Android 0.2.30 and iOS 0.8.7.
+- Record Daily / Weekly / Series rules on Android and iOS. Shipped as Android 0.2.30
+  and iOS 0.8.7.
+- Saved programme searches with alerts. Shipped as Android 0.2.31 and iOS 0.8.8.
 - Recording library tools: rename title, trash/restore, search, sort, playback queue.
-- Recording connection limits per account and the related conflict checks.
-- Programme Guide by Time (what is on at a chosen date and time).
-- Casting to DLNA/UPnP, Sonos, Roku and Kodi from the phone apps.
-- Automatic playlist refresh every three hours.
+  Shipped as Android 0.2.31 and iOS 0.8.8. Named saved playback queues (save the queue
+  under a name, load it back, delete it; up to 30) followed as Android 0.2.33 and
+  iOS 0.8.10.
+- Named favourite lists with export/import. Shipped as Android 0.2.31 and iOS 0.8.8.
+- Casting to DLNA/UPnP, Sonos, Roku and Kodi from the phone apps. Shipped as
+  Android 0.2.32 and iOS 0.8.9. iOS limitation: DLNA and Roku are added by address —
+  SSDP discovery needs Apple's multicast entitlement, which AltStore distribution
+  cannot get; Kodi and Sonos auto-discover via Bonjour.
