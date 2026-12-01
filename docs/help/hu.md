@@ -188,6 +188,8 @@ A kijelölt forrás helyi menüjét az Alkalmazásgombbal vagy a Shift+F10 bille
 
 A Fájl > Műsorújság importálása az adatbázisba (Ctrl+I) letölti valamennyi beállított forrás adatait, majd betölti őket a helyi műsorújság-adatbázisba. A művelet a háttérben fut, így közben tovább nézhet műsort vagy böngészhet a programban. A folyamat befejezéséről a program értesíti. Nagy méretű műsorújságok feldolgozása több percig is tarthat.
 
+Ha csak a források egy részét sikerül feldolgozni, a kézzel indított importálás végén a program közli, hány forrásból töltötte be sikeresen a műsoradatokat. Sikertelen feldolgozás esetén nem írja felül az adott forrás korábban tárolt adatait a hiányosan beolvasottakkal. A régebbi adatok azonban már elavultak lehetnek.
+
 A program időnként automatikusan, külön értesítés nélkül is frissíti a műsorújságot. A csatornákat a műsorújság-azonosító és a csatornanév alapján társítja az adatokhoz; a névegyeztetés az ország- és minőségjelölések szokásos eltéréseit is figyelembe veszi.
 
 Ha egy importált műsorújság adatai nem jelennek meg valamely csatornánál, ellenőrizze, hogy a beállított forrás valóban tartalmazza-e az adott csatornát, majd futtassa újra az importálást. A folyamat részletes naplót készít; ezzel kapcsolatban lásd a Hibaelhárítás című részt.
