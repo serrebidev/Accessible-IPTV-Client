@@ -1559,3 +1559,46 @@ def test_bad_programme_interval_never_replaces_valid_entry(tmp_path, minute_delt
             ("Original show",), ("Next show",)]
     finally:
         db.close()
+
+
+def test_channel_nested_in_metadata_cannot_replace_existing_guide(tmp_path):
+    guide = tmp_path / "guide.xml"
+    _guide_xml(guide, [("station", "Original Station")])
+    db = EPGDatabase(str(tmp_path / "epg.db"))
+    try:
+        assert db.import_epg_xml([str(guide)]) == 1
+        channels = db.conn.execute("SELECT id, display_name FROM channels").fetchall()
+        programmes = db.conn.execute("SELECT * FROM programmes").fetchall()
+        guide.write_text(
+            '<tv><metadata><channel id="station"><display-name>Wrong Station</display-name>'
+            '</channel></metadata></tv>', encoding="utf-8")
+
+        assert db.import_epg_xml([str(guide)]) == 0
+        assert db.conn.execute("SELECT id, display_name FROM channels").fetchall() == channels
+        assert db.conn.execute("SELECT * FROM programmes").fetchall() == programmes
+        assert not db.conn.in_transaction
+    finally:
+        db.close()
+
+
+@pytest.mark.parametrize("namespace", ["", ' xmlns="urn:example:xmltv"'])
+def test_nested_metadata_leaves_direct_channels_and_programmes_intact(tmp_path, namespace):
+    guide = tmp_path / "guide.xml"
+    _guide_xml(guide, [("station", "Original Station")])
+    source = guide.read_text(encoding="utf-8")
+    programme = source[source.index("<programme "):source.index("</tv>")]
+    nested = programme.replace("Original Station show", "Wrong show")
+    channel = '<channel id="station"><display-name>Wrong Station</display-name></channel>'
+    source = source.replace("<tv>", f"<tv{namespace}><metadata>{channel}</metadata>")
+    source = source.replace("</tv>", f"<metadata>{nested}</metadata></tv>")
+    guide.write_text(source, encoding="utf-8")
+
+    db = EPGDatabase(str(tmp_path / "epg.db"))
+    try:
+        assert db.import_epg_xml([str(guide)]) == 1
+        assert db.conn.execute("SELECT id, display_name FROM channels").fetchall() == [
+            ("station", "Original Station")]
+        assert db.conn.execute("SELECT title FROM programmes").fetchall() == [
+            ("Original Station show",)]
+    finally:
+        db.close()

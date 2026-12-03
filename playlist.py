@@ -2796,12 +2796,11 @@ class EPGDatabase:
                                     raise ValueError("The EPG source is not an XMLTV document.")
                                 elem_stack.append(elem)
                                 continue
-                            # event == 'end'
-                            try:
-                                elem_stack.pop()
-                            except IndexError:
-                                elem_stack = []
-                            parent = elem_stack[-1] if elem_stack else None
+                            elem_stack.pop()
+                            # Only direct children of <tv> are XMLTV records.
+                            # Keep their descendants until the record is read.
+                            if len(elem_stack) != 1:
+                                continue
                             tag = elem.tag.rsplit('}', 1)[-1]
                             if tag == 'channel':
                                 ch_id = elem.get("id", "")
@@ -2868,15 +2867,9 @@ class EPGDatabase:
                                     self.insert_programme(internal_id, title_txt, st_utc, en_utc, desc_txt,
                                                           episode=ep_txt, subtitle=sub_txt)
                                     prog_count += 1
-                            # Clear processed nodes and detach them from their parent so
-                            # completed <programme>/<channel> elements don't accumulate.
-                            if tag in {'channel', 'programme'}:
-                                try:
-                                    elem.clear()
-                                    if parent is not None:
-                                        parent.remove(elem)
-                                except Exception:
-                                    _logger.debug("EPGDatabase.import_epg_xml: ignored exception", exc_info=True)
+                            # Discard completed records and any top-level
+                            # extension elements to keep the stream bounded.
+                            elem_stack[0].remove(elem)
 
                     # EOF also validates the gzip footer. Keep all writes in
                     # this transaction until both the stream and XML are valid.

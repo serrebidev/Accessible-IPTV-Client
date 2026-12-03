@@ -98,3 +98,5 @@ An all-channel airing is identified by the EPG channel ID and programme window. 
 - A well-formed guide without a usable channel definition is still an unsuccessful source. Roll back its transaction even if programme rows matched existing channels. Preserve its previous listings and leave the successful-source count unchanged.
 
 - Normalize the persisted playlist and guide source lists before passing them to the selection UI or the import workers. Keep valid source records in order. Check that the UTC end follows the start before calling the programme upsert, because its overlap cleanup can otherwise remove an existing valid slot.
+
+- Import channel and programme records only as immediate children of the XMLTV root. Nested extension metadata can reuse those element names, so processing it as records can rename existing channels, delete their schedule, or mark a source with no actual channel definitions as successful.
