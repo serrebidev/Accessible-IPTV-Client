@@ -115,7 +115,7 @@ msgstr "Cuenta"
 msgid "Account Info"
 msgstr "Información de la cuenta"
 
-#: account_info.py:618
+#: account_info.py:616
 msgid "Account balance"
 msgstr "Saldo de la cuenta"
 
@@ -257,7 +257,7 @@ msgstr "Todas las grabaciones han terminado.\n\nEl equipo se apagará por sí so
 msgid "Allow for playback and other devices when setting this budget. Existing recordings are never stopped to free a connection."
 msgstr "Al establecer este límite, tenga en cuenta la reproducción y los demás dispositivos. Nunca se detendrán grabaciones en curso para liberar una conexión."
 
-#: account_info.py:578
+#: account_info.py:576
 msgid "Allowed formats"
 msgstr "Formatos permitidos"
 
@@ -453,13 +453,13 @@ msgstr "Retroceder 10 segundos"
 msgid "Back 60 Seconds"
 msgstr "Retroceder 60 segundos"
 
-#: full_backup.py:54
-#: full_backup.py:155
+#: full_backup.py:45
+#: full_backup.py:56
 #: settings_backup.py:53
 msgid "Backup file is too large."
 msgstr "El archivo de copia de seguridad es demasiado grande."
 
-#: full_backup.py:61
+#: full_backup.py:63
 #: settings_backup.py:79
 msgid "Backup settings are invalid."
 msgstr "La configuración de la copia de seguridad no es válida."
@@ -959,7 +959,7 @@ msgstr "Conectando con {channel}…"
 msgid "Connections available for recordings (0 = no additional limit):"
 msgstr "Conexiones disponibles para grabaciones (0 = sin límite adicional):"
 
-#: account_info.py:568
+#: account_info.py:566
 msgid "Connections in use"
 msgstr "Conexiones en uso"
 
@@ -1168,7 +1168,7 @@ msgstr "No se pudo iniciar la reproducción: {error}"
 msgid "Could not start recording:\n{error}"
 msgstr "No se pudo iniciar la grabación:\n{error}"
 
-#: account_info.py:575
+#: account_info.py:573
 msgid "Created"
 msgstr "Creada"
 
@@ -1638,9 +1638,9 @@ msgstr "Vencida"
 #: account_info.py:480
 #: account_info.py:483
 #: account_info.py:484
-#: account_info.py:564
+#: account_info.py:562
+#: account_info.py:610
 #: account_info.py:612
-#: account_info.py:614
 msgid "Expires"
 msgstr "Vence"
 
@@ -1933,7 +1933,7 @@ msgstr "La información de la guía no está disponible"
 msgid "Guide text"
 msgstr "Texto de la guía"
 
-#: account_info.py:594
+#: account_info.py:592
 msgid "HTTPS port"
 msgstr "Puerto HTTPS"
 
@@ -2287,7 +2287,7 @@ msgstr "Los atajos de la ventana principal necesitan Ctrl o Alt."
 msgid "Matching programme details."
 msgstr "Los datos del programa coinciden."
 
-#: account_info.py:570
+#: account_info.py:568
 msgid "Maximum connections"
 msgstr "Conexiones máximas"
 
@@ -2304,7 +2304,7 @@ msgstr "Reproductor multimedia a usar"
 msgid "Menu"
 msgstr "Menú"
 
-#: account_info.py:581
+#: account_info.py:579
 msgid "Message from provider"
 msgstr "Mensaje del proveedor"
 
@@ -2717,7 +2717,7 @@ msgstr "Velocidad normal"
 msgid "Not Found"
 msgstr "No encontrado"
 
-#: full_backup.py:129
+#: full_backup.py:131
 #: settings_backup.py:61
 #: settings_backup.py:63
 msgid "Not an Accessible IPTV settings backup."
@@ -2732,8 +2732,8 @@ msgid "Not enough free space to start recording: {free} MiB available; at least 
 msgstr "No hay espacio suficiente para iniciar la grabación: {free} MiB disponibles; se requieren al menos {reserve} MiB."
 
 #: account_info.py:554
-#: account_info.py:564
-#: account_info.py:614
+#: account_info.py:562
+#: account_info.py:612
 msgid "Not reported by the server"
 msgstr "El servidor no lo informó"
 
@@ -2905,8 +2905,8 @@ msgstr "Opciones"
 msgid "Other changes"
 msgstr "Otros cambios"
 
-#: account_info.py:598
-#: account_info.py:624
+#: account_info.py:596
+#: account_info.py:622
 msgid "Other details reported by the server"
 msgstr "Otros datos informados por el servidor"
 
@@ -2931,7 +2931,7 @@ msgstr "Grabaciones superpuestas, incluidos los márgenes de grabación."
 msgid "Overlapping recordings: {count}."
 msgstr "Grabaciones superpuestas: {count}."
 
-#: account_info.py:616
+#: account_info.py:614
 msgid "Package"
 msgstr "Paquete"
 
@@ -2996,7 +2996,7 @@ msgstr "Recordatorios pendientes: {count}.\n\nLa aplicación debe permanecer abi
 msgid "Permanently delete {count} selected recording files? This cannot be undone."
 msgstr "¿Eliminar permanentemente los {count} archivos de grabación seleccionados? Esta acción no se puede deshacer."
 
-#: account_info.py:620
+#: account_info.py:618
 msgid "Phone"
 msgstr "Teléfono"
 
@@ -4162,19 +4162,19 @@ msgid "Series"
 msgstr "Series"
 
 #: account_info.py:462
-#: account_info.py:584
+#: account_info.py:582
 msgid "Server"
 msgstr "Servidor"
 
-#: account_info.py:592
+#: account_info.py:590
 msgid "Server address"
 msgstr "Dirección del servidor"
 
-#: account_info.py:586
+#: account_info.py:584
 msgid "Server time"
 msgstr "Hora del servidor"
 
-#: account_info.py:588
+#: account_info.py:586
 msgid "Server time zone"
 msgstr "Zona horaria del servidor"
 
@@ -4204,7 +4204,7 @@ msgstr "Establecer carpeta de descarga"
 msgid "Settings Backup"
 msgstr "Ajustes Copia de seguridad"
 
-#: full_backup.py:120
+#: full_backup.py:122
 #: settings_backup.py:29
 #: settings_backup.py:37
 msgid "Settings are too large to back up."
@@ -4398,7 +4398,7 @@ msgstr "Comienza a las {start}: {title}"
 #: account_info.py:550
 #: account_info.py:552
 #: account_info.py:554
-#: account_info.py:606
+#: account_info.py:604
 #: main.py:9712
 #: planning_tools.py:93
 #: planning_ui.py:94
@@ -4516,7 +4516,7 @@ msgid "Stream output"
 msgstr "Salida de transmisión"
 
 #: account_info.py:547
-#: account_info.py:604
+#: account_info.py:602
 msgid "Subscription"
 msgstr "Suscripción"
 
@@ -5028,7 +5028,7 @@ msgstr "La lista seleccionada ya no existe."
 msgid "The selected subtitle track is ready for speech."
 msgstr "La pista de subtítulos seleccionada está lista para su lectura en voz alta."
 
-#: account_info.py:639
+#: account_info.py:637
 msgid "The server did not report any account details."
 msgstr "El servidor no informó ningún dato de la cuenta."
 
@@ -5219,7 +5219,7 @@ msgstr "Temas"
 msgid "Track {id}"
 msgstr "Pista {id}"
 
-#: account_info.py:566
+#: account_info.py:564
 msgid "Trial account"
 msgstr "Cuenta de prueba"
 
@@ -5562,7 +5562,7 @@ msgstr "Windows no pudo activar el temporizador de reactivación para la grabaci
 msgid "Windows did not get permission to install the update."
 msgstr "Windows no obtuvo permiso para instalar la actualización."
 
-#: full_backup.py:136
+#: full_backup.py:138
 #: settings_backup.py:66
 #: settings_backup.py:70
 #: settings_backup.py:77

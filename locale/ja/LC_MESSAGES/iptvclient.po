@@ -115,7 +115,7 @@ msgstr "アカウント"
 msgid "Account Info"
 msgstr "アカウント情報"
 
-#: account_info.py:618
+#: account_info.py:616
 msgid "Account balance"
 msgstr "アカウント残高"
 
@@ -257,7 +257,7 @@ msgstr "すべての録画が終了しました。\n\nコンピューターは�
 msgid "Allow for playback and other devices when setting this budget. Existing recordings are never stopped to free a connection."
 msgstr "この上限を設定する際は、再生や他のデバイスで使用する接続数も考慮してください。接続を空けるために進行中の録画を停止することはありません。"
 
-#: account_info.py:578
+#: account_info.py:576
 msgid "Allowed formats"
 msgstr "許可されている形式"
 
@@ -453,13 +453,13 @@ msgstr "10秒戻る"
 msgid "Back 60 Seconds"
 msgstr "60秒戻る"
 
-#: full_backup.py:54
-#: full_backup.py:155
+#: full_backup.py:45
+#: full_backup.py:56
 #: settings_backup.py:53
 msgid "Backup file is too large."
 msgstr "バックアップ ファイルが大きすぎます。"
 
-#: full_backup.py:61
+#: full_backup.py:63
 #: settings_backup.py:79
 msgid "Backup settings are invalid."
 msgstr "バックアップの設定が無効です。"
@@ -959,7 +959,7 @@ msgstr "{channel} に接続しています…"
 msgid "Connections available for recordings (0 = no additional limit):"
 msgstr "録画に使用できる接続数（0 = 追加の制限なし）："
 
-#: account_info.py:568
+#: account_info.py:566
 msgid "Connections in use"
 msgstr "使用中の接続数"
 
@@ -1168,7 +1168,7 @@ msgstr "再生を開始できませんでした: {error}"
 msgid "Could not start recording:\n{error}"
 msgstr "録画を開始できませんでした：\n{error}"
 
-#: account_info.py:575
+#: account_info.py:573
 msgid "Created"
 msgstr "作成日"
 
@@ -1638,9 +1638,9 @@ msgstr "期限切れ"
 #: account_info.py:480
 #: account_info.py:483
 #: account_info.py:484
-#: account_info.py:564
+#: account_info.py:562
+#: account_info.py:610
 #: account_info.py:612
-#: account_info.py:614
 msgid "Expires"
 msgstr "有効期限"
 
@@ -1933,7 +1933,7 @@ msgstr "ガイド情報がありません"
 msgid "Guide text"
 msgstr "ガイド本文"
 
-#: account_info.py:594
+#: account_info.py:592
 msgid "HTTPS port"
 msgstr "HTTPS ポート"
 
@@ -2287,7 +2287,7 @@ msgstr "メイン ウィンドウのショートカットには Ctrl または A
 msgid "Matching programme details."
 msgstr "番組の詳細が一致しています。"
 
-#: account_info.py:570
+#: account_info.py:568
 msgid "Maximum connections"
 msgstr "最大接続数"
 
@@ -2304,7 +2304,7 @@ msgstr "使用するメディアプレーヤー"
 msgid "Menu"
 msgstr "メニュー"
 
-#: account_info.py:581
+#: account_info.py:579
 msgid "Message from provider"
 msgstr "プロバイダーからのメッセージ"
 
@@ -2717,7 +2717,7 @@ msgstr "標準速度"
 msgid "Not Found"
 msgstr "見つかりません"
 
-#: full_backup.py:129
+#: full_backup.py:131
 #: settings_backup.py:61
 #: settings_backup.py:63
 msgid "Not an Accessible IPTV settings backup."
@@ -2732,8 +2732,8 @@ msgid "Not enough free space to start recording: {free} MiB available; at least 
 msgstr "録画を開始するための空き容量が不足しています。空き容量は {free} MiB、必要な容量は最低 {reserve} MiB です。"
 
 #: account_info.py:554
-#: account_info.py:564
-#: account_info.py:614
+#: account_info.py:562
+#: account_info.py:612
 msgid "Not reported by the server"
 msgstr "サーバーから報告されていません"
 
@@ -2905,8 +2905,8 @@ msgstr "オプション"
 msgid "Other changes"
 msgstr "その他の変更"
 
-#: account_info.py:598
-#: account_info.py:624
+#: account_info.py:596
+#: account_info.py:622
 msgid "Other details reported by the server"
 msgstr "サーバーから報告されたその他の詳細"
 
@@ -2931,7 +2931,7 @@ msgstr "録画前後の余裕時間を含む、時間が重なる録画。"
 msgid "Overlapping recordings: {count}."
 msgstr "時間が重なる録画の件数：{count}。"
 
-#: account_info.py:616
+#: account_info.py:614
 msgid "Package"
 msgstr "プラン"
 
@@ -2996,7 +2996,7 @@ msgstr "未通知の番組リマインダー: {count}。\n\n通知を表示す�
 msgid "Permanently delete {count} selected recording files? This cannot be undone."
 msgstr "選択した {count} 件の録画ファイルを完全に削除しますか？この操作は元に戻せません。"
 
-#: account_info.py:620
+#: account_info.py:618
 msgid "Phone"
 msgstr "電話番号"
 
@@ -4162,19 +4162,19 @@ msgid "Series"
 msgstr "シリーズ"
 
 #: account_info.py:462
-#: account_info.py:584
+#: account_info.py:582
 msgid "Server"
 msgstr "サーバー"
 
-#: account_info.py:592
+#: account_info.py:590
 msgid "Server address"
 msgstr "サーバーアドレス"
 
-#: account_info.py:586
+#: account_info.py:584
 msgid "Server time"
 msgstr "サーバー時刻"
 
-#: account_info.py:588
+#: account_info.py:586
 msgid "Server time zone"
 msgstr "サーバーのタイムゾーン"
 
@@ -4204,7 +4204,7 @@ msgstr "ダウンロードフォルダを設定"
 msgid "Settings Backup"
 msgstr "設定のバックアップ"
 
-#: full_backup.py:120
+#: full_backup.py:122
 #: settings_backup.py:29
 #: settings_backup.py:37
 msgid "Settings are too large to back up."
@@ -4398,7 +4398,7 @@ msgstr "{start} に開始: {title}"
 #: account_info.py:550
 #: account_info.py:552
 #: account_info.py:554
-#: account_info.py:606
+#: account_info.py:604
 #: main.py:9712
 #: planning_tools.py:93
 #: planning_ui.py:94
@@ -4516,7 +4516,7 @@ msgid "Stream output"
 msgstr "ストリーム出力"
 
 #: account_info.py:547
-#: account_info.py:604
+#: account_info.py:602
 msgid "Subscription"
 msgstr "サブスクリプション"
 
@@ -5028,7 +5028,7 @@ msgstr "選択したリストは存在しません。"
 msgid "The selected subtitle track is ready for speech."
 msgstr "選択した字幕トラックを読み上げる準備ができました。"
 
-#: account_info.py:639
+#: account_info.py:637
 msgid "The server did not report any account details."
 msgstr "サーバーはアカウントの詳細を報告しませんでした。"
 
@@ -5219,7 +5219,7 @@ msgstr "トピック"
 msgid "Track {id}"
 msgstr "トラック {id}"
 
-#: account_info.py:566
+#: account_info.py:564
 msgid "Trial account"
 msgstr "試用アカウント"
 
@@ -5562,7 +5562,7 @@ msgstr "Windowsで録画用のスリープ解除タイマーを有効にでき�
 msgid "Windows did not get permission to install the update."
 msgstr "Windows が更新をインストールする許可を得られませんでした。"
 
-#: full_backup.py:136
+#: full_backup.py:138
 #: settings_backup.py:66
 #: settings_backup.py:70
 #: settings_backup.py:77

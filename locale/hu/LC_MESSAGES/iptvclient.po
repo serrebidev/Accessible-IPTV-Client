@@ -115,7 +115,7 @@ msgstr "Fiók"
 msgid "Account Info"
 msgstr "Fiókadatok"
 
-#: account_info.py:618
+#: account_info.py:616
 msgid "Account balance"
 msgstr "Egyenleg"
 
@@ -257,7 +257,7 @@ msgstr "Minden felvétel befejeződött.\n\nA számítógép automatikusan leál
 msgid "Allow for playback and other devices when setting this budget. Existing recordings are never stopped to free a connection."
 msgstr "A keret megadásakor vegye figyelembe a lejátszáshoz és a többi eszköz használatához szükséges kapcsolatokat is. A program akkor sem állít le folyamatban lévő felvételt, ha ezzel felszabadíthatna egy kapcsolatot."
 
-#: account_info.py:578
+#: account_info.py:576
 msgid "Allowed formats"
 msgstr "Engedélyezett formátumok"
 
@@ -453,13 +453,13 @@ msgstr "Vissza 10 másodperccel"
 msgid "Back 60 Seconds"
 msgstr "Vissza 60 másodperccel"
 
-#: full_backup.py:54
-#: full_backup.py:155
+#: full_backup.py:45
+#: full_backup.py:56
 #: settings_backup.py:53
 msgid "Backup file is too large."
 msgstr "A biztonsági mentés fájlmérete meghaladja a megengedett felső határt."
 
-#: full_backup.py:61
+#: full_backup.py:63
 #: settings_backup.py:79
 msgid "Backup settings are invalid."
 msgstr "A biztonsági mentés érvénytelen beállításokat tartalmaz."
@@ -959,7 +959,7 @@ msgstr "Kapcsolódás a csatornához: {channel}…"
 msgid "Connections available for recordings (0 = no additional limit):"
 msgstr "A felvételekhez használható kapcsolatok száma (0 = nincs külön korlát):"
 
-#: account_info.py:568
+#: account_info.py:566
 msgid "Connections in use"
 msgstr "Használatban lévő kapcsolatok"
 
@@ -1168,7 +1168,7 @@ msgstr "Nem sikerült elindítani a lejátszást: {error}"
 msgid "Could not start recording:\n{error}"
 msgstr "Nem sikerült elindítani a rögzítést:\n{error}"
 
-#: account_info.py:575
+#: account_info.py:573
 msgid "Created"
 msgstr "Létrehozva"
 
@@ -1638,9 +1638,9 @@ msgstr "Lejárt"
 #: account_info.py:480
 #: account_info.py:483
 #: account_info.py:484
-#: account_info.py:564
+#: account_info.py:562
+#: account_info.py:610
 #: account_info.py:612
-#: account_info.py:614
 msgid "Expires"
 msgstr "Lejárat"
 
@@ -1933,7 +1933,7 @@ msgstr "Nem érhetők el műsoradatok"
 msgid "Guide text"
 msgstr "Az útmutató szövege"
 
-#: account_info.py:594
+#: account_info.py:592
 msgid "HTTPS port"
 msgstr "HTTPS-port"
 
@@ -2287,7 +2287,7 @@ msgstr "A főablak billentyűparancsainak tartalmazniuk kell a Ctrl vagy az Alt 
 msgid "Matching programme details."
 msgstr "A műsor azonosító adatai egyeznek."
 
-#: account_info.py:570
+#: account_info.py:568
 msgid "Maximum connections"
 msgstr "Kapcsolatok maximális száma"
 
@@ -2304,7 +2304,7 @@ msgstr "Használandó médialejátszó"
 msgid "Menu"
 msgstr "Menü"
 
-#: account_info.py:581
+#: account_info.py:579
 msgid "Message from provider"
 msgstr "Üzenet a szolgáltatótól"
 
@@ -2717,7 +2717,7 @@ msgstr "Normál sebesség"
 msgid "Not Found"
 msgstr "Nem található"
 
-#: full_backup.py:129
+#: full_backup.py:131
 #: settings_backup.py:61
 #: settings_backup.py:63
 msgid "Not an Accessible IPTV settings backup."
@@ -2732,8 +2732,8 @@ msgid "Not enough free space to start recording: {free} MiB available; at least 
 msgstr "A felvételt nem lehet elindítani: {free} MiB szabad hely áll rendelkezésre, de legalább {reserve} MiB szükséges."
 
 #: account_info.py:554
-#: account_info.py:564
-#: account_info.py:614
+#: account_info.py:562
+#: account_info.py:612
 msgid "Not reported by the server"
 msgstr "A kiszolgáló nem közölt adatot"
 
@@ -2905,8 +2905,8 @@ msgstr "Beállítások"
 msgid "Other changes"
 msgstr "Egyéb változások"
 
-#: account_info.py:598
-#: account_info.py:624
+#: account_info.py:596
+#: account_info.py:622
 msgid "Other details reported by the server"
 msgstr "A kiszolgáló által közölt további adatok"
 
@@ -2931,7 +2931,7 @@ msgstr "Időben átfedő felvételek, az ütemezési ráhagyást is figyelembe v
 msgid "Overlapping recordings: {count}."
 msgstr "Időben átfedő felvételek száma: {count}."
 
-#: account_info.py:616
+#: account_info.py:614
 msgid "Package"
 msgstr "Csomag"
 
@@ -2996,7 +2996,7 @@ msgstr "Értesítésre váró műsorok: {count}.\n\nAz értesítések megjelení
 msgid "Permanently delete {count} selected recording files? This cannot be undone."
 msgstr "Végleg törli a kijelölt {count} felvételfájlt? A művelet nem vonható vissza."
 
-#: account_info.py:620
+#: account_info.py:618
 msgid "Phone"
 msgstr "Telefon"
 
@@ -4162,19 +4162,19 @@ msgid "Series"
 msgstr "Sorozatok"
 
 #: account_info.py:462
-#: account_info.py:584
+#: account_info.py:582
 msgid "Server"
 msgstr "Kiszolgáló"
 
-#: account_info.py:592
+#: account_info.py:590
 msgid "Server address"
 msgstr "Kiszolgáló címe"
 
-#: account_info.py:586
+#: account_info.py:584
 msgid "Server time"
 msgstr "Kiszolgáló ideje"
 
-#: account_info.py:588
+#: account_info.py:586
 msgid "Server time zone"
 msgstr "Kiszolgáló időzónája"
 
@@ -4204,7 +4204,7 @@ msgstr "Letöltési mappa beállítása"
 msgid "Settings Backup"
 msgstr "Beállítások biztonsági mentése"
 
-#: full_backup.py:120
+#: full_backup.py:122
 #: settings_backup.py:29
 #: settings_backup.py:37
 msgid "Settings are too large to back up."
@@ -4398,7 +4398,7 @@ msgstr "Kezdés: {start} – {title}"
 #: account_info.py:550
 #: account_info.py:552
 #: account_info.py:554
-#: account_info.py:606
+#: account_info.py:604
 #: main.py:9712
 #: planning_tools.py:93
 #: planning_ui.py:94
@@ -4516,7 +4516,7 @@ msgid "Stream output"
 msgstr "Kimeneti formátum"
 
 #: account_info.py:547
-#: account_info.py:604
+#: account_info.py:602
 msgid "Subscription"
 msgstr "Előfizetés"
 
@@ -5028,7 +5028,7 @@ msgstr "A kijelölt lista már nem létezik."
 msgid "The selected subtitle track is ready for speech."
 msgstr "A kiválasztott feliratsáv szövege felolvasható."
 
-#: account_info.py:639
+#: account_info.py:637
 msgid "The server did not report any account details."
 msgstr "A kiszolgáló nem közölt fiókadatokat."
 
@@ -5219,7 +5219,7 @@ msgstr "Témakörök"
 msgid "Track {id}"
 msgstr "{id}. sáv"
 
-#: account_info.py:566
+#: account_info.py:564
 msgid "Trial account"
 msgstr "Próbafiók"
 
@@ -5562,7 +5562,7 @@ msgstr "A Windows nem tudta beállítani a felvételhez szükséges ébresztési
 msgid "Windows did not get permission to install the update."
 msgstr "A Windows nem kapott engedélyt a frissítés telepítéséhez."
 
-#: full_backup.py:136
+#: full_backup.py:138
 #: settings_backup.py:66
 #: settings_backup.py:70
 #: settings_backup.py:77

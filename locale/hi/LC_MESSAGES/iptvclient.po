@@ -115,7 +115,7 @@ msgstr "खाता"
 msgid "Account Info"
 msgstr "खाता जानकारी"
 
-#: account_info.py:618
+#: account_info.py:616
 msgid "Account balance"
 msgstr "खाता शेष"
 
@@ -257,7 +257,7 @@ msgstr "सभी रिकॉर्डिंग पूरी हो गई ह�
 msgid "Allow for playback and other devices when setting this budget. Existing recordings are never stopped to free a connection."
 msgstr "यह सीमा तय करते समय प्लेबैक और अन्य उपकरणों के लिए आवश्यक कनेक्शनों का भी ध्यान रखें। कनेक्शन खाली करने के लिए चल रही रिकॉर्डिंग कभी नहीं रोकी जाएगी।"
 
-#: account_info.py:578
+#: account_info.py:576
 msgid "Allowed formats"
 msgstr "अनुमत प्रारूप"
 
@@ -453,13 +453,13 @@ msgstr "10 सेकंड पीछे"
 msgid "Back 60 Seconds"
 msgstr "60 सेकंड पीछे"
 
-#: full_backup.py:54
-#: full_backup.py:155
+#: full_backup.py:45
+#: full_backup.py:56
 #: settings_backup.py:53
 msgid "Backup file is too large."
 msgstr "बैकअप फ़ाइल बहुत बड़ी है।"
 
-#: full_backup.py:61
+#: full_backup.py:63
 #: settings_backup.py:79
 msgid "Backup settings are invalid."
 msgstr "बैकअप की सेटिंग्स अमान्य हैं।"
@@ -959,7 +959,7 @@ msgstr "{channel} से कनेक्ट किया जा रहा है
 msgid "Connections available for recordings (0 = no additional limit):"
 msgstr "रिकॉर्डिंग के लिए उपलब्ध कनेक्शन (0 = कोई अतिरिक्त सीमा नहीं):"
 
-#: account_info.py:568
+#: account_info.py:566
 msgid "Connections in use"
 msgstr "उपयोग में कनेक्शन"
 
@@ -1168,7 +1168,7 @@ msgstr "प्लेबैक शुरू नहीं हो सका: {error
 msgid "Could not start recording:\n{error}"
 msgstr "रिकॉर्डिंग प्रारंभ नहीं की जा सकी:\n{error}"
 
-#: account_info.py:575
+#: account_info.py:573
 msgid "Created"
 msgstr "बनाया गया"
 
@@ -1638,9 +1638,9 @@ msgstr "समाप्त"
 #: account_info.py:480
 #: account_info.py:483
 #: account_info.py:484
-#: account_info.py:564
+#: account_info.py:562
+#: account_info.py:610
 #: account_info.py:612
-#: account_info.py:614
 msgid "Expires"
 msgstr "समाप्ति"
 
@@ -1933,7 +1933,7 @@ msgstr "गाइड जानकारी उपलब्ध नहीं ह�
 msgid "Guide text"
 msgstr "गाइड का पाठ"
 
-#: account_info.py:594
+#: account_info.py:592
 msgid "HTTPS port"
 msgstr "HTTPS पोर्ट"
 
@@ -2287,7 +2287,7 @@ msgstr "मुख्य विंडो के शॉर्टकट में C
 msgid "Matching programme details."
 msgstr "कार्यक्रम का विवरण मेल खाता है।"
 
-#: account_info.py:570
+#: account_info.py:568
 msgid "Maximum connections"
 msgstr "अधिकतम कनेक्शन"
 
@@ -2304,7 +2304,7 @@ msgstr "उपयोग करने के लिए मीडिया प्�
 msgid "Menu"
 msgstr "मेनू"
 
-#: account_info.py:581
+#: account_info.py:579
 msgid "Message from provider"
 msgstr "प्रदाता का संदेश"
 
@@ -2717,7 +2717,7 @@ msgstr "सामान्य गति"
 msgid "Not Found"
 msgstr "नहीं मिला"
 
-#: full_backup.py:129
+#: full_backup.py:131
 #: settings_backup.py:61
 #: settings_backup.py:63
 msgid "Not an Accessible IPTV settings backup."
@@ -2732,8 +2732,8 @@ msgid "Not enough free space to start recording: {free} MiB available; at least 
 msgstr "रिकॉर्डिंग शुरू करने के लिए जगह कम है: {free} MiB उपलब्ध है; कम से कम {reserve} MiB चाहिए।"
 
 #: account_info.py:554
-#: account_info.py:564
-#: account_info.py:614
+#: account_info.py:562
+#: account_info.py:612
 msgid "Not reported by the server"
 msgstr "सर्वर ने नहीं बताया"
 
@@ -2905,8 +2905,8 @@ msgstr "विकल्प"
 msgid "Other changes"
 msgstr "अन्य बदलाव"
 
-#: account_info.py:598
-#: account_info.py:624
+#: account_info.py:596
+#: account_info.py:622
 msgid "Other details reported by the server"
 msgstr "सर्वर द्वारा बताए गए अन्य विवरण"
 
@@ -2931,7 +2931,7 @@ msgstr "अतिरिक्त निर्धारित समय सहि
 msgid "Overlapping recordings: {count}."
 msgstr "एक ही समय की रिकॉर्डिंग की संख्या: {count}।"
 
-#: account_info.py:616
+#: account_info.py:614
 msgid "Package"
 msgstr "पैकेज"
 
@@ -2996,7 +2996,7 @@ msgstr "लंबित कार्यक्रम अनुस्मारक:
 msgid "Permanently delete {count} selected recording files? This cannot be undone."
 msgstr "क्या चुनी गई {count} रिकॉर्डिंग फ़ाइलों को स्थायी रूप से मिटाना है? इसे वापस नहीं किया जा सकता।"
 
-#: account_info.py:620
+#: account_info.py:618
 msgid "Phone"
 msgstr "फ़ोन"
 
@@ -4162,19 +4162,19 @@ msgid "Series"
 msgstr "सीरीज़"
 
 #: account_info.py:462
-#: account_info.py:584
+#: account_info.py:582
 msgid "Server"
 msgstr "सर्वर"
 
-#: account_info.py:592
+#: account_info.py:590
 msgid "Server address"
 msgstr "सर्वर पता"
 
-#: account_info.py:586
+#: account_info.py:584
 msgid "Server time"
 msgstr "सर्वर समय"
 
-#: account_info.py:588
+#: account_info.py:586
 msgid "Server time zone"
 msgstr "सर्वर समय क्षेत्र"
 
@@ -4204,7 +4204,7 @@ msgstr "डाउनलोड फ़ोल्डर सेट करें"
 msgid "Settings Backup"
 msgstr "सेटिंग बैकअप"
 
-#: full_backup.py:120
+#: full_backup.py:122
 #: settings_backup.py:29
 #: settings_backup.py:37
 msgid "Settings are too large to back up."
@@ -4398,7 +4398,7 @@ msgstr "{start} पर शुरू: {title}"
 #: account_info.py:550
 #: account_info.py:552
 #: account_info.py:554
-#: account_info.py:606
+#: account_info.py:604
 #: main.py:9712
 #: planning_tools.py:93
 #: planning_ui.py:94
@@ -4516,7 +4516,7 @@ msgid "Stream output"
 msgstr "स्ट्रीम आउटपुट"
 
 #: account_info.py:547
-#: account_info.py:604
+#: account_info.py:602
 msgid "Subscription"
 msgstr "सदस्यता"
 
@@ -5028,7 +5028,7 @@ msgstr "चयनित सूची अब मौजूद नहीं है�
 msgid "The selected subtitle track is ready for speech."
 msgstr "चुना गया उपशीर्षक ट्रैक पढ़कर सुनाने के लिए तैयार है।"
 
-#: account_info.py:639
+#: account_info.py:637
 msgid "The server did not report any account details."
 msgstr "सर्वर ने खाते का कोई विवरण नहीं बताया।"
 
@@ -5219,7 +5219,7 @@ msgstr "विषय"
 msgid "Track {id}"
 msgstr "ट्रैक {id}"
 
-#: account_info.py:566
+#: account_info.py:564
 msgid "Trial account"
 msgstr "परीक्षण खाता"
 
@@ -5562,7 +5562,7 @@ msgstr "Windows रिकॉर्डिंग के लिए जगाने 
 msgid "Windows did not get permission to install the update."
 msgstr "Windows को अपडेट इंस्टॉल करने की अनुमति नहीं मिली।"
 
-#: full_backup.py:136
+#: full_backup.py:138
 #: settings_backup.py:66
 #: settings_backup.py:70
 #: settings_backup.py:77
