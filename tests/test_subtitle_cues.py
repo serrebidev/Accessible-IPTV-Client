@@ -57,6 +57,38 @@ def test_load_falls_back_from_utf8(tmp_path):
     assert [c.text for c in subtitle_cues.load(str(path))] == lines
 
 
+def test_hungarian_legacy_file_with_weak_detection(tmp_path, monkeypatch):
+    import i18n
+
+    path = tmp_path / "magyar.srt"
+    line = "Ő is eljött."
+    path.write_bytes(f"1\n00:00:01,000 --> 00:00:03,000\n{line}\n".encode("cp1250"))
+    monkeypatch.setattr(i18n, "resolved_language", lambda: "hu")
+    assert subtitle_cues.load(path) == [subtitle_cues.Cue(1000, 3000, line)]
+
+
+def test_hungarian_ui_preserves_weak_western_encoding_match(tmp_path, monkeypatch):
+    import i18n
+
+    path = tmp_path / "french.srt"
+    line = "Bien sûr."
+    path.write_bytes(f"1\n00:00:01,000 --> 00:00:03,000\n{line}\n".encode("cp1252"))
+    monkeypatch.setattr(i18n, "resolved_language", lambda: "hu")
+    assert subtitle_cues.load(path) == [subtitle_cues.Cue(1000, 3000, line)]
+
+
+def test_hungarian_ui_preserves_a_stronger_foreign_encoding_match(tmp_path, monkeypatch):
+    import chardet
+    import i18n
+
+    path = tmp_path / "russian.srt"
+    line = "Привет! Ты здесь?"
+    path.write_bytes(f"1\n00:00:01,000 --> 00:00:03,000\n{line}\n".encode("cp1251"))
+    monkeypatch.setattr(i18n, "resolved_language", lambda: "hu")
+    monkeypatch.setattr(chardet, "detect", lambda raw: {"encoding": "Windows-1251", "confidence": 0.14})
+    assert subtitle_cues.load(path) == [subtitle_cues.Cue(1000, 3000, line)]
+
+
 def test_load_survives_an_encoding_python_does_not_have(tmp_path, monkeypatch):
     """chardet can name an encoding Python has no codec for (EUC-TW, ISO-2022-CN).
 

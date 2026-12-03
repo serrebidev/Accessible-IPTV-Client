@@ -98,3 +98,6 @@ DVR state transitions can overtake a durable edit. Keep jobs in an in-flight JSO
 - Normalize an invalid announcement level independently of the rest of the settings file. JSON numbers beyond the floating-point range can raise OverflowError during integer conversion. Legacy encrypted exports need a unique temporary file in the destination folder for each writer, including when two exports target the same backup.
 
 - Check that both encoded fields of a legacy encrypted backup are strings before decoding them. A malformed envelope should produce the app's damaged-backup message and leave current settings untouched.
+
+- A pending full restore is bounded by the actual UTF-8 byte count of its temporary JSON file. Check the flushed file before replacing the redo journal. ASCII escaping can make a valid multilingual backup look larger than the restore limit.
+- Recording-space measurements age from probe completion, while the retry interval is measured from launch. A slow network drive can supply a fresh measurement after the next probe is already due.

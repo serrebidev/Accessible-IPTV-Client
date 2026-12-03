@@ -336,9 +336,15 @@ class TestXtreamReport:
         assert "Days remaining" not in fields
 
     @pytest.mark.parametrize("value", [None, "", "0", 0])
-    def test_missing_expiry_reads_as_never(self, value):
+    def test_explicit_no_expiry_reads_as_never(self, value):
         report = format_account_report(_xtream_account(), _payload(exp_date=value), now=NOW)
         assert _fields(report)["Expires"] == "Never (no expiry date set)"
+
+    def test_omitted_expiry_is_not_reported_for_an_active_account(self):
+        payload = _payload(auth=1, status="Active")
+        del payload["user_info"]["exp_date"]
+        report = format_account_report(_xtream_account(), payload, now=NOW)
+        assert _fields(report)["Expires"] == "Not reported by the server"
 
     def test_failed_auth_is_stated_plainly(self):
         report = format_account_report(

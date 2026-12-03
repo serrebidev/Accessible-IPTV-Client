@@ -153,6 +153,19 @@ def test_seek_waits_for_actual_clock_and_combines_repeated_shortcuts():
     assert "00:00:50" in frame.messages[-1] and "00:01:10" in frame.messages[-1]
 
 
+def test_small_seek_waits_for_the_clock_to_move_toward_the_target():
+    frame = NavigationHarness()
+    frame.position = 30600
+    frame._seek_media(target=30000)
+    for position in (30600, 30500, 30700, -1):
+        frame.position = position
+        assert frame._poll_media_seek()
+        assert not frame.messages and not frame.saves
+    frame.position = 30050
+    assert not frame._poll_media_seek()
+    assert frame.saves == [30050]
+
+
 def test_seek_never_affects_live_or_stale_session():
     frame = NavigationHarness()
     frame._current_stream_kind = "live"

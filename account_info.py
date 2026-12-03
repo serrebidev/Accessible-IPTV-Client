@@ -554,12 +554,10 @@ def _format_xtream_report(payload: Dict, now: datetime.datetime) -> List[str]:
         lines.append(_line(_("Status"), _("Not reported by the server")))
 
     if not auth_failed:
-        # A rejected password answers with the auth flag alone: there is no
-        # expiry to report, and "Never" would tell the user that their dead
-        # account never expires. The same goes for a panel that answers with
-        # no user block at all.
-        if user:
-            lines.extend(_expiry_lines(user.get("exp_date"), now))
+        # A missing field says nothing about expiry. Panels can explicitly
+        # signal no expiry with a null, empty string, or zero.
+        if "exp_date" in user:
+            lines.extend(_expiry_lines(user["exp_date"], now))
         else:
             lines.append(_line(_("Expires"), _("Not reported by the server")))
     if "is_trial" in user:

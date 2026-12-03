@@ -33,7 +33,7 @@ def sync_directory(path):
         os.close(fd)
 
 
-def atomic_json(path, value):
+def atomic_json(path, value, *, max_bytes=None):
     directory = os.path.dirname(os.path.abspath(path))
     os.makedirs(directory, exist_ok=True)
     fd, temporary = tempfile.mkstemp(dir=directory, prefix="restore-", suffix=".tmp")
@@ -41,6 +41,8 @@ def atomic_json(path, value):
         with os.fdopen(fd, "w", encoding="utf-8") as handle:
             json.dump(value, handle, ensure_ascii=False, allow_nan=False)
             handle.flush()
+            if max_bytes is not None and os.fstat(handle.fileno()).st_size > max_bytes:
+                raise ValueError(_("Backup file is too large."))
             os.fsync(handle.fileno())
         os.replace(temporary, path)
         sync_directory(directory)
@@ -151,9 +153,7 @@ def pending_path(targets):
 
 def stage_restore(bundle, targets):
     checked = validate(bundle)
-    if len(json.dumps(checked).encode()) > LIMIT:
-        raise ValueError(_("Backup file is too large."))
-    atomic_json(pending_path(targets), checked)
+    atomic_json(pending_path(targets), checked, max_bytes=LIMIT)
 
 
 def apply_pending(targets=None):

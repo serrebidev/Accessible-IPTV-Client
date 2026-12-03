@@ -57,3 +57,6 @@ grep it for the module, symbol or error you are about to touch.
 - Resolve a portal playback link on demand and discard results from superseded selections. Local subtitle search uses the selected text timeline and the current subtitle delay when seeking. Reset a manually changed playback rate at the next media change.
 
 - Stop the existing libVLC session and retire queued start work when either reconnect budget expires. After disabling transport controls, give keyboard focus to an enabled control if the toolkit leaves it on the disabled button or clears it.
+
+- Subtitle file BOMs and valid UTF-8 take precedence. In the Hungarian UI, a weak legacy-encoding guess and possible double-acute letters warrant a comparison of Windows-1250 and Windows-1252. Keep the original result unless that comparison favors Windows-1250 and identifies Hungarian. The same bytes can represent Western European accents.
+- A negative player clock cannot confirm a seek. Cap the confirmation tolerance at half the requested distance so the old position cannot confirm a short jump. Keep the existing keyframe tolerance for longer seeks.

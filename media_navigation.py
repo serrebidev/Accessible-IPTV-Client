@@ -50,8 +50,10 @@ class PendingSeek:
         if generation != self.generation:
             return "stale"
         now = time.monotonic() if now is None else now
-        # Do not mistake the old clock for success on small seeks. +/- 1 s
-        # accommodates keyframe timing without silently accepting an ignored jump.
-        if type(position) is int and abs(position - self.target) <= 1000:
+        # Keep the keyframe tolerance for long seeks. For short seeks, the
+        # position must cover at least half the requested distance toward the
+        # target, otherwise the old clock could look like a successful landing.
+        tolerance = min(1000, abs(self.target - self.origin) // 2)
+        if type(position) is int and position >= 0 and abs(position - self.target) <= tolerance:
             return "done"
         return "failed" if now - self.started >= 8 else "pending"

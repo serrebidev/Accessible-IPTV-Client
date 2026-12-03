@@ -47,9 +47,10 @@ class SpaceMonitor:
                 result = _measure(directory)
             except Exception:
                 result = (None, directory), None
+            completed = time.monotonic()
             with self._lock:
                 if self._pending.get(directory) is marker:
-                    self._pending[directory] = result
+                    self._pending[directory] = completed, result
                     self.ready.set()
 
         marker = object()
@@ -57,7 +58,7 @@ class SpaceMonitor:
         try:
             threading.Thread(target=probe, name="Recording disk space", daemon=True).start()
         except RuntimeError:
-            self._pending[directory] = ((None, directory), None)
+            self._pending[directory] = time.monotonic(), ((None, directory), None)
 
     def check(self, recordings, preferences, notify, stop, *, background=False):
         enabled, warning, critical, auto_stop = preferences
@@ -82,8 +83,12 @@ class SpaceMonitor:
                 for directory in destinations:
                     probe = self._pending.get(directory)
                     deadline = self._next_probe.get(directory, 0)
-                    if isinstance(probe, tuple) and now <= deadline + POLL_SECONDS:
-                        measurements[directory] = probe
+                    if isinstance(probe, tuple):
+                        completed, result = probe
+                        # The retry schedule is based on launch time. Freshness
+                        # starts once the drive actually answers.
+                        if now - completed <= 2 * POLL_SECONDS:
+                            measurements[directory] = result
                     if (probe is None and len(self._pending) < MAX_PROBES
                             or isinstance(probe, tuple) and now >= deadline):
                         self._next_probe[directory] = now + POLL_SECONDS

@@ -126,6 +126,37 @@ def test_storage_monitor_notifies_healthy_probe_when_another_is_blocked(tmp_path
         release.set()
 
 
+def test_slow_storage_probe_is_fresh_when_it_finishes(tmp_path, monkeypatch):
+    entered, release = Event(), Event()
+    now = [0]
+    monitor = storage_monitor.SpaceMonitor()
+    directory = str(tmp_path)
+    row = SimpleNamespace(id=1, written_path=str(tmp_path / 'recording.mkv'), stopping=False)
+    notify, stop = Mock(), Mock()
+    monkeypatch.setattr(storage_monitor, 'time', SimpleNamespace(monotonic=lambda: now[0]))
+
+    def measure(path):
+        entered.set()
+        assert release.wait(5)
+        return (path, ''), 0
+
+    monkeypatch.setattr(storage_monitor, '_measure', measure)
+    preferences = (True, 1024, 256, True)
+    try:
+        monitor.check([row], preferences, notify, stop, background=True)
+        assert entered.wait(2)
+        now[0] = 2 * storage_monitor.POLL_SECONDS + 1
+        monitor.check([row], preferences, notify, stop, background=True)
+        stop.assert_not_called()
+        release.set()
+        assert monitor.ready.wait(2)
+        monitor.check([row], preferences, notify, stop, background=True)
+        stop.assert_called_once_with(1)
+        notify.assert_called_once_with('stopping', directory, 0, 1)
+    finally:
+        release.set()
+
+
 def test_latest_playback_can_use_second_worker_and_ignores_obsolete_result():
     entered, release = Event(), Event()
     dispatched = Queue()

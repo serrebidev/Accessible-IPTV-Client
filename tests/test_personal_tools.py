@@ -147,6 +147,14 @@ def test_seek_clamps_and_confirms_actual_clock():
     assert pending.outcome(1, 10000, now=108) == "failed"
     assert pending.outcome(1, 30500, now=101) == "done"
     assert pending.outcome(2, 30000, now=101) == "stale"
+    restart = navigation.PendingSeek(1, 0, 100, 10000)
+    assert restart.outcome(1, -1, now=101) == "pending"
+    assert restart.outcome(1, -1, now=108) == "failed"
+    assert restart.outcome(1, 0, now=101) == "done"
+    forward = navigation.PendingSeek(1, 30000, 100, 29400)
+    assert forward.outcome(1, 29500, now=101) == "pending"
+    assert forward.outcome(1, 30100, now=101) == "done"
+    assert navigation.PendingSeek(1, 0, 100, 0).outcome(1, 0, now=101) == "done"
 
 
 def test_favourites_order_names_source_identity_and_missing_channels():
@@ -253,6 +261,26 @@ def test_legacy_backup_does_not_replace_sidecars(tmp_path):
     path = str(tmp_path / "old.aiptv")
     settings_backup.export_settings(path, bundle()["config"], "secret")
     assert full_backup.import_bundle(path, "secret") == {"config": bundle()["config"]}
+
+
+def test_restore_measures_unicode_backup_in_utf8_bytes(tmp_path, monkeypatch):
+    source = tmp_path / "test.aiptv"
+    targets = {"config": tmp_path / "config.json", "jobs": tmp_path / "jobs.json"}
+    data = {"config": {"playlists": [{"name": "ő" * 1000}], "epgs": []}}
+    monkeypatch.setattr(full_backup, "LIMIT", 4096)
+    full_backup.export_bundle(source, data, "secret")
+    imported = full_backup.import_bundle(source, "secret")
+
+    full_backup.stage_restore(imported, targets)
+    pending = full_backup.pending_path(targets)
+    size = os.path.getsize(pending)
+    monkeypatch.setattr(full_backup, "LIMIT", size - 1)
+    different = {"config": {"playlists": [{"name": "ű" * 1000}], "epgs": []}}
+    with pytest.raises(ValueError, match="too large"):
+        full_backup.stage_restore(different, targets)
+    monkeypatch.setattr(full_backup, "LIMIT", size)
+    assert full_backup.apply_pending(targets)
+    assert json.loads(targets["config"].read_text(encoding="utf-8")) == data["config"]
 
 
 def test_restored_jobs_do_not_resurrect_or_start_partway_through():
