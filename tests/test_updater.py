@@ -38,6 +38,19 @@ def test_fetch_latest_release_uses_supplied_timeout(monkeypatch):
     ]
 
 
+@pytest.mark.parametrize("notes", ["", " \r\n\t "])
+def test_missing_release_notes_summary_uses_the_hungarian_catalogue(notes):
+    import i18n
+
+    original = i18n.get_language()
+    i18n.set_language("hu")
+    try:
+        assert updater.summarize_release_notes(notes) == "Ehhez a frissítéshez nem tartoznak kiadási megjegyzések."
+        assert updater.summarize_release_notes("  Első sor\n\nMásodik sor  ", max_lines=1) == "Első sor"
+    finally:
+        i18n.set_language(original)
+
+
 def test_fetch_update_manifest_uses_supplied_timeout(monkeypatch):
     calls = []
     release = {

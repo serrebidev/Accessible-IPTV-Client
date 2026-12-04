@@ -1041,6 +1041,11 @@ class RecordingManager:
     def has_active(self) -> bool:
         return bool(self.list_active())
 
+    def has_unsettled_recordings(self) -> bool:
+        """Include recordings whose watcher is still finalizing their output."""
+        with self._lock:
+            return bool(self._recordings or self._starting_accounts)
+
     def is_recording(self, key: str) -> bool:
         if not key:
             return False

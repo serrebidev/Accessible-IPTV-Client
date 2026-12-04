@@ -862,8 +862,9 @@ class PersonalToolsMixin:
     def _scan_saved_searches(self, event=None):
         if getattr(self, "_saved_search_stopped", False):
             return
-        worker = getattr(self, "_saved_search_worker", None)
-        if worker and worker.is_alive():
+        # A finished worker still owns the request until its GUI callback
+        # has delivered the result and notification.
+        if getattr(self, "_saved_search_worker", None) is not None:
             self._saved_search_rescan = True
             return
         rules = saved_searches.normalize(self.config.get("saved_programme_searches"))
@@ -887,31 +888,39 @@ class PersonalToolsMixin:
                 _new_seen, count = saved_searches.commit_seen(history, seen, results, canceled=canceled)
                 wx.CallAfter(done, results, count, None)
             except saved_searches.ScanCanceled:
-                wx.CallAfter(done, [], {}, None)
+                wx.CallAfter(done, [], 0, None)
             except Exception as error:
                 LOG.exception("Saved programme search failed")
-                wx.CallAfter(done, [], {}, str(error))
+                wx.CallAfter(done, [], 0, str(error))
         def done(results, count, error):
+            self._saved_search_worker = None
             if getattr(self, "_saved_search_stopped", False):
                 return
-            self._saved_search_worker = None
             stale = (cancel.is_set() or channels is not self.all_channels
                      or signature != saved_searches.signature(self.config.get("saved_programme_searches")))
-            if stale or getattr(self, "_saved_search_rescan", False):
+            if stale:
                 wx.CallAfter(self._scan_saved_searches)
                 return
-            if error:
+            rescan = self._saved_search_rescan
+            if error is not None:
                 self._search_status(_("The operation failed:\n{error}").format(error=error))
-                return
-            self._saved_search_results = results
-            text = _("New programme matches: {count}.").format(count=count)
-            self._search_status(text)
-            if count:
-                self._tool_status(text)
-                if self.config.get("announcement_level", 2) >= 1:
-                    self._speak(text, "guide")
+            else:
+                # The worker has already marked these results as seen. Deliver
+                # their notification before a refresh can read that history.
+                self._saved_search_results = results
+                text = _("New programme matches: {count}.").format(count=count)
+                self._search_status(text)
+                if count:
+                    self._tool_status(text)
+                    if self.config.get("announcement_level", 2) >= 1:
+                        self._speak(text, "guide")
+            if rescan:
+                wx.CallAfter(self._scan_saved_searches)
         self._saved_search_worker = threading.Thread(target=work, name="saved-programme-search", daemon=True)
-        self._saved_search_worker.start()
+        try:
+            self._saved_search_worker.start()
+        except RuntimeError as error:
+            done([], 0, str(error))
 
     def _export_full_settings(self, event=None):
         if 'backup' in getattr(self, '_background_operations', ()):

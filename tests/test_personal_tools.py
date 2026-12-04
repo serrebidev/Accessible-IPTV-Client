@@ -257,6 +257,54 @@ def test_full_backup_encrypted_roundtrip_and_wrong_password(tmp_path, monkeypatc
         full_backup.import_bundle(path, "wrong")
 
 
+def test_full_backup_round_trips_a_legacy_numeric_recording_id(tmp_path, monkeypatch):
+    monkeypatch.setattr(time, "time", lambda: NOW)
+    data = bundle()
+    data["jobs"][0]["id"] = 42
+    targets = {key: tmp_path / (key + ".json") for key in data}
+    schedule = targets["jobs"]
+    schedule.write_text(json.dumps({"version": 1, "jobs": data["jobs"]}), encoding="utf-8")
+
+    def load_scheduler():
+        return dvr.DVRScheduler(str(schedule), on_start=lambda _: None, on_stop=lambda _: None, clock=lambda: NOW)
+
+    data["jobs"] = load_scheduler().list_jobs()
+    path = tmp_path / "test.aiptv"
+    full_backup.export_bundle(path, data, "secret")
+    imported = full_backup.import_bundle(path, "secret")
+    full_backup.stage_restore(imported, targets)
+    assert full_backup.apply_pending(targets)
+    assert load_scheduler().get_job("42") == data["jobs"][0]
+
+
+def test_full_backup_rejects_mixed_ids_that_refer_to_the_same_recording():
+    data = bundle()
+    data["jobs"] = [dict(data["jobs"][0], id=42), dict(data["jobs"][0], id="42")]
+    with pytest.raises(ValueError, match="Backup settings are invalid"):
+        full_backup.validate(data)
+
+
+def test_active_reminder_limit_is_localized_and_preserves_existing_row(tmp_path, monkeypatch):
+    import i18n
+
+    data = bundle()
+    original, = data["reminders"]
+    channel = dict(CHANNEL, **{"playlist-id": "different", "url": "https://example.invalid/other"})
+    additional = reminders.build(channel, data["jobs"][0]["program"], now=NOW)
+    assert original["id"] != additional["id"]
+    store = reminders.ReminderStore(str(tmp_path / "reminders.json"))
+    monkeypatch.setattr(reminders, "MAX_REMINDERS", 1)
+    language = i18n.get_language()
+    i18n.set_language("hu")
+    try:
+        store.add(original)
+        with pytest.raises(ValueError, match="Egyszerre legfeljebb 1 emlékeztető lehet aktív"):
+            store.add(additional)
+        assert store.list() == [original]
+    finally:
+        i18n.set_language(language)
+
+
 def test_legacy_backup_does_not_replace_sidecars(tmp_path):
     path = str(tmp_path / "old.aiptv")
     settings_backup.export_settings(path, bundle()["config"], "secret")

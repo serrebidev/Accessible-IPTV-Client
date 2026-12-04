@@ -1076,7 +1076,13 @@ class DVRScheduler:
     def _schedule_next_occurrence(self, job: Dict[str, object]) -> None:
         if job.get("repeat") not in TIME_REPEATS:
             return
-        successor = self._next_occurrence(job)
+        try:
+            successor = self._next_occurrence(job)
+        except (ValueError, OverflowError, OSError):
+            # Keep the completed occurrence durable even if there is no
+            # representable successor in the local calendar.
+            LOG.warning("Could not schedule the next occurrence of %s", job["id"], exc_info=True)
+            return
         self._jobs.setdefault(successor["id"], successor)
 
     def _next_occurrence(self, job):

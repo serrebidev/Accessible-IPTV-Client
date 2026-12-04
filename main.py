@@ -17,6 +17,7 @@ import re
 import platform
 import functools
 import time
+import stat
 import subprocess
 import hashlib
 import concurrent.futures
@@ -159,6 +160,15 @@ def _archive_padding(config, show):
         return tuple(max(0, int(value or 0)) for value in saved)
     return (max(0, int(config.get("recording_pre_padding_minutes", 0) or 0)),
             max(0, int(config.get("recording_post_padding_minutes", 2) or 0)))
+
+
+def _catchup_retry_programme(metadata):
+    return {
+        "start": metadata.get("programme_start", ""),
+        "end": metadata.get("programme_end", ""),
+        "from_schedule": bool(metadata.get("from_schedule")),
+        "schedule_padding": metadata.get("schedule_padding"),
+    }
 
 
 def _source_scope_id(src) -> str:
@@ -4252,23 +4262,33 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             manager.refresh()
         if self._shutdown_after_recordings:
             self._recorded_since_shutdown_armed = True
+            if getattr(self, "_shutdown_dialog", None) is not None:
+                wx.CallAfter(self._maybe_shutdown_after_recordings)
+
+    def _shutdown_recording_work(self):
+        scheduler = getattr(self, "dvr_scheduler", None)
+        jobs = scheduler.list_jobs(include_done=False) if scheduler is not None else []
+        preparing = any(getattr(self, name, None) for name in (
+            "_pending_recording_starts", "_pending_catchup_probes", "_pending_catchup_starts",
+            "_catchup_retry_timers",
+        )) or any(name.startswith("catchup-address:") for name in getattr(self, "_background_operations", ()))
+        return self.recorder.has_unsettled_recordings(), power.pending_job_count(jobs) + int(preparing)
+
+    def _shutdown_ready_after_recordings(self):
+        if not self._shutdown_after_recordings or getattr(self, "_suppress_recording_notifications", False):
+            return False
+        active, pending = IPTVClient._shutdown_recording_work(self)
+        return power.should_shutdown(armed=True, recorded_something=self._recorded_since_shutdown_armed,
+                                     active_recordings=active, pending_jobs=pending)
 
     def _maybe_shutdown_after_recordings(self):
         """Start the shutdown countdown if nothing is recording or queued."""
-        if not self._shutdown_after_recordings or self._shutdown_dialog is not None:
-            return
-        if getattr(self, "_suppress_recording_notifications", False):
-            return  # the app is exiting; that is not what this option is for
-        scheduler = getattr(self, "dvr_scheduler", None)
-        jobs = scheduler.list_jobs(include_done=False) if scheduler is not None else []
-        if not power.should_shutdown(
-            armed=self._shutdown_after_recordings,
-            recorded_something=self._recorded_since_shutdown_armed,
-            active_recordings=len(self.recorder.list_active()),
-            pending_jobs=power.pending_job_count(jobs),
-        ):
-            return
-        self._begin_shutdown_countdown()
+        ready = IPTVClient._shutdown_ready_after_recordings(self)
+        if self._shutdown_dialog is not None:
+            if not ready:
+                self._destroy_shutdown_dialog()
+        elif ready:
+            self._begin_shutdown_countdown()
 
     def _begin_shutdown_countdown(self):
         LOG.info("Recordings finished; starting the shutdown countdown")
@@ -4301,8 +4321,18 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             _("Shut Down After Recordings"), wx.OK | wx.ICON_INFORMATION)
 
     def _shutdown_computer_now(self):
+        if self._shutdown_dialog is None:
+            return
         self._destroy_shutdown_dialog()
+        if not IPTVClient._shutdown_ready_after_recordings(self):
+            return
         self._set_shutdown_after_recordings(False)
+        # Saving the one-shot setting can take time while the recorder and
+        # scheduler continue to run. Check again before asking the OS to stop.
+        if any(IPTVClient._shutdown_recording_work(self)):
+            self._set_shutdown_after_recordings(True)
+            self._recorded_since_shutdown_armed = True
+            return
         try:
             power.shutdown_computer()
         except Exception as err:
@@ -9123,6 +9153,25 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
     def _catchup_download_finished(self, rec, rc):
         """Recorder watcher thread: close the progress window, then report."""
         dlg = self._catchup_downloads.pop(rec.id, None)
+        unusable_output = False
+        if rc == 0 and not rec.stopped_by_user:
+            # Inspect the settled path on the watcher, away from the GUI.
+            try:
+                output = os.stat(rec.out_path)
+                unusable_output = (getattr(rec, "finalize_timed_out", False)
+                                   or not stat.S_ISREG(output.st_mode) or output.st_size <= 0)
+            except OSError:
+                LOG.debug("Archive download output is unavailable: %s", rec.out_path, exc_info=True)
+                unusable_output = True
+
+        def report_failure(message):
+            # Only return to this programme if the modal can be shown now.
+            shown_now = not self._modal_box_is_open()
+            self._show_or_queue_message_box(message, _("Catch-up Download"), wx.OK | wx.ICON_ERROR)
+            if shown_now:
+                metadata = getattr(rec, "metadata", None) or {}
+                self._return_to_catchup_after_download(
+                    None if metadata.get("from_schedule") else metadata.get("channel"), metadata.get("programme_start", ""))
 
         def finish():
             if getattr(self, "_suppress_recording_notifications", False):
@@ -9131,7 +9180,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             # 0 as if the file were complete. Check how much media was
             # really written and route a short transfer into the retry
             # flow instead of reporting a success that is missing minutes.
-            truncated = rc == 0 and self._catchup_download_is_truncated(rec)
+            truncated = rc == 0 and not unusable_output and self._catchup_download_is_truncated(rec)
             if truncated and self._handle_truncated_catchup_download(rec):
                 if dlg is not None:
                     # Keep the window open: it now shows the retry
@@ -9160,6 +9209,8 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
                         self._return_to_catchup_after_download(
                             None if metadata.get("from_schedule") else metadata.get("channel"),
                             metadata.get("programme_start", ""))
+                elif unusable_output:
+                    report_failure(_("No usable download file was created.\n{path}").format(path=rec.out_path))
                 elif truncated:
                     # No retry was scheduled (budget spent): the partial file
                     # was kept, so say what it holds instead of calling it
@@ -9192,9 +9243,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             # growing delay instead of making the user start over.
             if self._maybe_retry_catchup_download(
                     rec, rc, channel=rec.metadata.get("channel") or {},
-                    show={"from_schedule": bool(rec.metadata.get("from_schedule")),
-                          "schedule_padding": rec.metadata.get("schedule_padding"), "start": rec.metadata.get("programme_start", ""),
-                          "end": rec.metadata.get("programme_end", "")},
+                    show=_catchup_retry_programme(rec.metadata),
                     duration=rec.metadata.get("duration") or 0.0,
                     fmt=rec.fmt):
                 if dlg is not None:
@@ -9215,16 +9264,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             else:
                 message = _("Download failed (code {code}):\n{path}\n\n{detail}").format(
                     code=rc, path=rec.out_path, detail=detail)
-            # Shown now, not queued behind another box: once it is dismissed,
-            # go back to the catch-up list on this programme so it can be tried
-            # again, instead of dropping the user at the channel list.
-            shown_now = not self._modal_box_is_open()
-            self._show_or_queue_message_box(
-                message, _("Catch-up Download"), wx.OK | wx.ICON_ERROR)
-            if shown_now:
-                metadata = getattr(rec, "metadata", None) or {}
-                self._return_to_catchup_after_download(
-                    None if metadata.get("from_schedule") else metadata.get("channel"), metadata.get("programme_start", ""))
+            report_failure(message)
 
         # Everything below touches the UI: marshal onto the main thread.
         wx.CallAfter(self._maybe_shutdown_after_recordings)
@@ -9303,8 +9343,9 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
         Returns True when a retry was scheduled; the caller keeps the progress
         window open so its Cancel button can abort the waiting attempt.
         """
+        metadata = rec.metadata or {}
         written = rec.media_written_seconds or 0.0
-        expected = (rec.metadata or {}).get("expected_media_seconds") or 0.0
+        expected = metadata.get("expected_media_seconds") or 0.0
         LOG.warning(
             "Catch-up download for %s ended early: ffmpeg wrote %s of the "
             "expected %s (provider closed the connection mid-file). %s",
@@ -9317,10 +9358,9 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             "long: connection closed mid-file".format(
                 written=format_duration(written), expected=format_duration(expected))]
         scheduled = self._maybe_retry_catchup_download(
-            rec, 0.0, channel=(rec.metadata or {}).get("channel") or {},
-            show={"start": (rec.metadata or {}).get("programme_start", ""),
-                  "end": (rec.metadata or {}).get("programme_end", "")},
-            duration=(rec.metadata or {}).get("duration") or 0.0,
+            rec, 0.0, channel=metadata.get("channel") or {},
+            show=_catchup_retry_programme(metadata),
+            duration=metadata.get("duration") or 0.0,
             fmt=rec.fmt)
         if scheduled:
             # The watcher already renamed the .part file into place before

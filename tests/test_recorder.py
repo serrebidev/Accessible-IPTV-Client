@@ -570,6 +570,19 @@ def test_recording_log_keeps_the_stream_url(tmp_path):
     assert "<headers>" not in body
 
 
+def test_shutdown_guard_counts_exited_process_until_its_watcher_settles_output():
+    from types import SimpleNamespace
+
+    manager = recorder.RecordingManager()
+    manager._recordings[1] = SimpleNamespace(process=SimpleNamespace(poll=lambda: 0))
+
+    assert manager.list_active() == []
+    assert manager.has_unsettled_recordings()
+
+    manager._recordings.pop(1)
+    assert not manager.has_unsettled_recordings()
+
+
 def test_settle_partial_output_renames_only_a_clean_download(tmp_path):
     """A finished download takes its real name; anything else is discarded."""
     manager = recorder.RecordingManager()

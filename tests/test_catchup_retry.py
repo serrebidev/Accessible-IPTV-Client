@@ -149,6 +149,30 @@ class TestTruncatedDownloads:
         assert not os.path.exists(rec.out_path)  # the short file is dropped
         assert client._catchup_retry_state
 
+    def test_short_scheduled_download_retries_with_the_original_padding(self, tmp_path, monkeypatch):
+        client = self._client()
+        client.config = {"recording_pre_padding_minutes": 0, "recording_post_padding_minutes": 2}
+        client._catchup_retry_state = {}
+        client._catchup_retry_timers = {}
+        rec = self._rec(tmp_path, written=800.0, expected=2520.0)
+        rec.metadata.update(from_schedule=True, schedule_padding=(5, 7), duration=2520.0)
+        callbacks, windows = [], []
+        monkeypatch.setattr(appmod, "_schedule_retry", lambda callback, delay: callbacks.append(callback))
+        monkeypatch.setattr(appmod.catchup_direct, "direct_download_url",
+                            lambda url, choices, headers: windows.extend(choices))
+        delivered = []
+        monkeypatch.setattr(appmod.wx, "CallAfter", lambda callback, *args: delivered.append(args))
+
+        assert client._handle_truncated_catchup_download(rec)
+        callbacks[0]()
+
+        start = client._parse_epg_time(rec.metadata["programme_start"])
+        assert windows == [(int(start.timestamp()) - 300, 2520), (int(start.timestamp()), 1800)]
+        args, = delivered
+        assert args[3]["from_schedule"] is True
+        assert args[3]["schedule_padding"] == (5, 7)
+        assert args[4] == 2520.0
+
     def test_short_download_without_budget_keeps_the_file(self, tmp_path, monkeypatch):
         client = self._client()
         client._catchup_retry_state = {41: appmod._CATCHUP_RETRY_MAX_ATTEMPTS}

@@ -19,7 +19,7 @@ def checked_weekdays(value):
 
 
 def next_weekday_job(job, now, *, weekdays=None, future_only=False, earliest_date=None):
-    """Keep programme wall times. Skip nonexistent DST windows, never guess gaps."""
+    """Keep programme wall times, or elapsed duration for a window crossing a fold."""
     import dvr
     from manual_schedule import local_candidates
     days = checked_weekdays(job.get('weekdays', []) if weekdays is None else weekdays)
@@ -28,8 +28,14 @@ def next_weekday_job(job, now, *, weekdays=None, future_only=False, earliest_dat
     pre = int(dvr._number(job.get('pre_padding_minutes'))) * 60
     post = int(dvr._number(job.get('post_padding_minutes'))) * 60
     previous_start = float(job['start_ts'])
-    original = dt.datetime.fromtimestamp(previous_start + pre)
-    end = dt.datetime.fromtimestamp(float(job['stop_ts']) - post)
+    original_start = previous_start + pre
+    original_end = float(job['stop_ts']) - post
+    original = dt.datetime.fromtimestamp(original_start)
+    end = dt.datetime.fromtimestamp(original_end)
+    duration = original_end - original_start
+    # A recording can end in the second copy of a repeated hour, with an
+    # earlier (or identical) wall time. Ordinary dates cannot repeat that pair.
+    crosses_fold = end <= original and duration > 0
     pre_minutes, post_minutes = job.get('future_padding', (pre // 60, post // 60))
     pre, post = int(pre_minutes) * 60, int(post_minutes) * 60
     offset = (end.date() - original.date()).days
@@ -42,14 +48,18 @@ def next_weekday_job(job, now, *, weekdays=None, future_only=False, earliest_dat
         if date.weekday() not in days:
             continue
         starts = dt.datetime.combine(date, original.time())
-        ends = dt.datetime.combine(date + dt.timedelta(days=offset), end.time())
         try:
-            a = local_candidates(starts.strftime('%Y-%m-%d %H:%M'))
-            b = local_candidates(ends.strftime('%Y-%m-%d %H:%M'))
+            candidates = local_candidates(starts.strftime('%Y-%m-%d %H:%M'))
+            programme_start = candidates[min(original.fold, len(candidates) - 1)] + original.second
+            if crosses_fold:
+                programme_end = programme_start + duration
+            else:
+                ends = dt.datetime.combine(date + dt.timedelta(days=offset), end.time())
+                candidates = local_candidates(ends.strftime('%Y-%m-%d %H:%M'))
+                programme_end = candidates[min(end.fold, len(candidates) - 1)] + end.second
         except ValueError:
             continue
-        start = a[min(original.fold, len(a) - 1)] + original.second - pre
-        stop = b[min(end.fold, len(b) - 1)] + end.second + post
+        start, stop = programme_start - pre, programme_end + post
         if start <= previous_start or stop <= now or stop <= start or (future_only and start <= now):
             continue
         result = copy.deepcopy(job)

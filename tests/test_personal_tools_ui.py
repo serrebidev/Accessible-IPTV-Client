@@ -127,6 +127,58 @@ def test_saved_search_completion_from_replaced_playlist_is_discarded(owner, monk
     assert queued  # a new scan is queued for the replacement playlist
 
 
+@pytest.mark.parametrize("request_after_worker", [False, True])
+def test_saved_search_refresh_preserves_the_pending_notification(owner, tmp_path, monkeypatch, request_after_worker):
+    class Worker:
+        def __init__(self, target, **kwargs):
+            self.run = target
+            self.alive = False
+
+        def start(self):
+            self.alive = True
+            workers.append(self)
+
+        def is_alive(self):
+            return self.alive
+
+        def finish(self):
+            self.run()
+            self.alive = False
+
+    owner.config["saved_programme_searches"] = [saved_searches.new_rule("news")]
+    queued, workers, statuses, speech = [], [], [], []
+    result = [{"matches": [{"id": "a" * 64, "end_ts": time.time() + 7200}]}]
+    monkeypatch.setattr(ui.threading, "Thread", Worker)
+    monkeypatch.setattr(ui.wx, "CallAfter", lambda callback, *args: queued.append((callback, args)))
+    monkeypatch.setattr(saved_searches, "scan", lambda *args, **kwargs: result)
+    owner._tool_status = statuses.append
+    owner._speak = lambda text, category: speech.append((text, category))
+
+    owner._scan_saved_searches()
+    if request_after_worker:
+        workers[0].finish()
+    owner._scan_saved_searches()
+    owner._scan_saved_searches()
+    assert len(workers) == 1
+    if not request_after_worker:
+        workers[0].finish()
+    assert "a" * 64 in saved_searches.read_seen(tmp_path / "seen.json")
+
+    callback, args = queued.pop(0)
+    callback(*args)
+    assert owner._saved_search_results == result
+    assert statuses == [ui._("New programme matches: {count}.").format(count=1)]
+    assert speech == [(statuses[0], "guide")]
+
+    callback, args = queued.pop(0)
+    callback(*args)
+    assert len(workers) == 2
+    workers[1].finish()
+    callback, args = queued.pop(0)
+    callback(*args)
+    assert not queued and len(speech) == 1
+
+
 class NavigationHarness(MediaNavigationMixin):
     def __init__(self):
         self.position, self.length = 30000, 120000

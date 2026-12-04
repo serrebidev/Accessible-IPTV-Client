@@ -50,3 +50,4 @@ grep it for the module, symbol or error you are about to touch.
 - wxGTK report lists deliver both a native row right-click event and a context-menu event. Use the native row index once for a mouse click and the context-menu event for keyboard invocation. Use the wx item-state flag to check membership in a multi-row selection, then clear that selection before changing to an unselected row.
 
 - In Xtream account reports, an omitted expiry field means the server did not report expiry. Preserve the existing no-expiry treatment when the server explicitly sends null, an empty string, or zero.
+- A saved-search worker owns the request until the GUI callback consumes it, even after the thread exits. Deliver valid committed matches before a queued refresh; the refresh can otherwise see them as already reported.

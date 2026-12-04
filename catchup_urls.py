@@ -224,6 +224,13 @@ def _expand_catchup_template(source: str, start_dt, end_dt, offset_hours: float 
     return expanded
 
 
+def _archive_window_days(value) -> Optional[int]:
+    try:
+        return int(float(str(value).strip()))
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
 def _positive_timeshift_days(channel: Dict[str, str]) -> Optional[int]:
     """Return a positive M3U ``timeshift`` window, expressed in days.
 
@@ -232,12 +239,8 @@ def _positive_timeshift_days(channel: Dict[str, str]) -> Optional[int]:
     available, but not how its URL is built, so URL inference stays
     provider-specific below.
     """
-    value = channel.get("timeshift")
-    try:
-        days = int(float(str(value).strip()))
-    except (TypeError, ValueError):
-        return None
-    return days if days > 0 else None
+    days = _archive_window_days(channel.get("timeshift"))
+    return days if days is not None and days > 0 else None
 
 
 def _implicit_catchup_source(channel: Dict[str, str]) -> str:

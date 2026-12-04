@@ -7,6 +7,7 @@ never from the imported document. Legacy backups replace settings only.
 import base64
 import copy
 import json
+import logging
 import os
 import re
 import tempfile
@@ -21,6 +22,7 @@ from i18n import gettext as _
 
 LIMIT = 16 * 1024 * 1024
 FORMAT = "accessible-iptv-settings-v2"
+LOG = logging.getLogger(__name__)
 
 
 def sync_directory(path):
@@ -77,22 +79,23 @@ def validate(bundle, *, now=None):
         raise ValueError(bad)
     ids = set()
     for job in jobs:
-        if (not isinstance(job, dict) or not isinstance(job.get("id"), str)
-                or not re.fullmatch(r"[a-zA-Z0-9_-]{1,128}", job["id"]) or job["id"] in ids
-                or not isinstance(job.get("status"), str)
-                or job["status"] not in dvr.ACTIVE_STATUSES | dvr.DONE_STATUSES
+        if not isinstance(job, dict) or not dvr.valid_stored_job(job):
+            raise ValueError(bad)
+        identity = job["id"]
+        # Match the scheduler's lookup keys without rewriting the legacy IDs
+        # in the snapshot or any existing series links.
+        identity_key = str(identity)
+        if (identity_key in ids
+                or isinstance(identity, str) and not re.fullmatch(r"[a-zA-Z0-9_-]{1,128}", identity)
                 or not reminders.valid_time(job.get("start_ts"))
                 or not reminders.valid_time(job.get("stop_ts"))
                 or job["stop_ts"] <= job["start_ts"]
                 or not isinstance(job.get("channel"), dict)
                 or not isinstance(job.get("program"), dict)
                 or (job.get("title") is not None and not isinstance(job["title"], str))
-                or (job.get("repeat") is not None and not isinstance(job["repeat"], str))
                 or not isinstance(job.get("format"), str)):
             raise ValueError(bad)
-        if not dvr.valid_stored_job(job):
-            raise ValueError(bad)
-        ids.add(job["id"])
+        ids.add(identity_key)
         if (job["status"] in {dvr.STATUS_RECORDING, dvr.STATUS_STOPPING}
                 or job["status"] == dvr.STATUS_SCHEDULED and job["start_ts"] <= now):
             if job.get('repeat') in dvr.TIME_REPEATS:
@@ -164,7 +167,7 @@ def apply_pending(targets=None):
     bundle = validate(read_json(pending))
     for key, value in bundle.items():
         if key == "jobs":
-            jobs = {job['id']: job for job in value}
+            jobs = {str(job['id']): job for job in value}
             def slot(job):
                 start = job['start_ts'] + dvr._number(job.get('pre_padding_minutes')) * 60
                 end = job['stop_ts'] - dvr._number(job.get('post_padding_minutes')) * 60
@@ -175,9 +178,15 @@ def apply_pending(targets=None):
             for job in value:
                 if (job.pop('restore_next_occurrence', False) and job['status'] == dvr.STATUS_MISSED
                         and job.get('repeat') in dvr.TIME_REPEATS):
-                    successor = dvr.next_time_occurrence(job, now, future_only=True)
+                    try:
+                        successor = dvr.next_time_occurrence(job, now, future_only=True)
+                    except (ValueError, OverflowError, OSError):
+                        # Preserve the missed job and finish restoring the
+                        # other data if the local calendar has no successor.
+                        LOG.warning("Could not restore the next occurrence of %s", job["id"], exc_info=True)
+                        continue
                     if slot(successor) not in existing:
-                        jobs.setdefault(successor['id'], successor)
+                        jobs.setdefault(str(successor['id']), successor)
                         existing.add(slot(successor))
             value = {"version": 1, "jobs": list(jobs.values())}
         elif key == "reminders":

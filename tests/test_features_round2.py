@@ -1,5 +1,6 @@
 import copy
 import json
+from pathlib import Path
 import threading
 from types import SimpleNamespace
 
@@ -128,21 +129,30 @@ def recording(tmp_path):
     return path, library.scan(tmp_path)[0]
 
 
-def test_recording_rename_trash_restore_keeps_contents_and_resume_identity(tmp_path):
+@pytest.mark.parametrize('title', ['Átnevezett felvétel', 'Film – www.pelda.hu'])
+@pytest.mark.parametrize('use_copy', [False, True])
+def test_recording_rename_trash_restore_keeps_contents_and_resume_identity(tmp_path, monkeypatch, title, use_copy):
     path, row = recording(tmp_path)
     before = playback_resume.item_key(library.playback_channel(tmp_path, row))
-    library.rename_title(tmp_path, row, 'Átnevezett felvétel')
+    library.rename_title(tmp_path, row, title)
     row = library.scan(tmp_path)[0]
-    assert row['title'] == 'Átnevezett felvétel'
+    assert row['title'] == title
     assert playback_resume.item_key(library.playback_channel(tmp_path, row)) == before
     library.trash(tmp_path, row)
     assert not path.exists() and library.scan(tmp_path) == []
     deleted = library.scan_trash(tmp_path)
     assert len(deleted) == 1 and deleted[0]['title'] == row['title']
+    if use_copy:
+        def link_unsupported(*args):
+            raise OSError('fixture: hard links unavailable')
+
+        monkeypatch.setattr(library.os, 'link', link_unsupported)
     library.restore(tmp_path, deleted[0])
     assert path.read_bytes() == b'media fixture'
     assert library.scan_trash(tmp_path) == []
-    assert playback_resume.item_key(library.playback_channel(tmp_path, library.scan(tmp_path)[0])) == before
+    restored, = library.scan(tmp_path)
+    assert restored['title'] == title
+    assert playback_resume.item_key(library.playback_channel(tmp_path, restored)) == before
 
 
 def test_restore_never_overwrites_another_recording(tmp_path):
@@ -153,6 +163,114 @@ def test_restore_never_overwrites_another_recording(tmp_path):
         library.restore(tmp_path, library.scan_trash(tmp_path)[0])
     assert path.read_bytes() == b'new recording'
     assert len(library.scan_trash(tmp_path)) == 1
+
+
+@pytest.mark.parametrize('use_copy', [False, True])
+def test_late_restore_collision_preserves_the_other_recordings_index(tmp_path, monkeypatch, use_copy):
+    root = tmp_path / 'recordings'
+    root.mkdir()
+    path, row = recording(root)
+    library.trash(root, row)
+    deleted, = library.scan_trash(root)
+    path.write_bytes(b'different recording with the same filename')
+    library.rename_title(root, library.scan(root)[0], 'Másik felvétel')
+    parked = path.rename(tmp_path / 'parked.mkv')
+    index = root / '.iptv-recordings.json'
+    original = index.read_bytes()
+    real_link = library.os.link
+
+    def collide(source, destination):
+        parked.rename(path)
+        if use_copy:
+            raise OSError('fixture: hard links unavailable')
+        return real_link(source, destination)
+
+    monkeypatch.setattr(library.os, 'link', collide)
+    with pytest.raises(FileExistsError):
+        library.restore(root, deleted)
+    assert index.read_bytes() == original
+    assert path.read_bytes() == b'different recording with the same filename'
+    assert library.scan(root)[0]['title'] == 'Másik felvétel'
+    assert library.scan_trash(root) == [deleted]
+
+
+@pytest.mark.parametrize('failure', ['write', 'unlink'])
+def test_restore_failure_leaves_the_trash_copy_and_previous_metadata(tmp_path, monkeypatch, failure):
+    path, row = recording(tmp_path)
+    library.trash(tmp_path, row)
+    deleted, = library.scan_trash(tmp_path)
+    library._write(tmp_path, {'unrelated.mkv': {'title': 'Unrelated'}})
+    index = tmp_path / '.iptv-recordings.json'
+    previous = index.read_bytes()
+    if failure == 'write':
+        def reject_index(*args):
+            raise OSError('fixture: index write failed')
+
+        monkeypatch.setattr(library, '_write', reject_index)
+    else:
+        real_unlink = Path.unlink
+
+        def reject_trash_removal(self, *args, **kwargs):
+            if str(self) == deleted['path']:
+                raise OSError('fixture: trash copy is in use')
+            return real_unlink(self, *args, **kwargs)
+
+        monkeypatch.setattr(Path, 'unlink', reject_trash_removal)
+
+    with pytest.raises(OSError):
+        library.restore(tmp_path, deleted)
+    assert not path.exists()
+    assert index.read_bytes() == previous
+    assert library.scan_trash(tmp_path) == [deleted]
+    assert Path(deleted['path']).read_bytes() == b'media fixture'
+
+
+def test_restore_does_not_remove_a_replacement_or_the_trash_copy(tmp_path, monkeypatch):
+    path, row = recording(tmp_path)
+    library.trash(tmp_path, row)
+    deleted, = library.scan_trash(tmp_path)
+    previous = {'unrelated.mkv': {'title': 'Unrelated'}}
+    library._write(tmp_path, previous)
+    competitor = tmp_path / 'replacement.tmp'
+    competitor.write_bytes(b'other recording')
+    real_write = library._write
+
+    def replace_destination(directory, index):
+        real_write(directory, index)
+        if path.name in index:
+            competitor.replace(path)
+
+    monkeypatch.setattr(library, '_write', replace_destination)
+    with pytest.raises(ValueError, match='recording file changed'):
+        library.restore(tmp_path, deleted)
+    assert library._read(tmp_path) == previous
+    assert path.read_bytes() == b'other recording'
+    assert Path(deleted['path']).read_bytes() == b'media fixture'
+    assert library.scan_trash(tmp_path) == [deleted]
+
+
+def test_failed_restore_copy_does_not_leave_partial_media(tmp_path, monkeypatch):
+    path, row = recording(tmp_path)
+    library.trash(tmp_path, row)
+    deleted, = library.scan_trash(tmp_path)
+    previous = {'unrelated.mkv': {'title': 'Unrelated'}}
+    library._write(tmp_path, previous)
+
+    def link_unsupported(*args):
+        raise OSError('fixture: hard links unavailable')
+
+    def short_copy(source, destination):
+        destination.write(source.read(2))
+        raise OSError('fixture: copy failed')
+
+    monkeypatch.setattr(library.os, 'link', link_unsupported)
+    monkeypatch.setattr(library.shutil, 'copyfileobj', short_copy)
+    with pytest.raises(OSError, match='copy failed'):
+        library.restore(tmp_path, deleted)
+    assert not path.exists()
+    assert library._read(tmp_path) == previous
+    assert Path(deleted['path']).read_bytes() == b'media fixture'
+    assert library.scan_trash(tmp_path) == [deleted]
 
 
 @pytest.mark.parametrize('operation', ['delete', 'trash', 'rename_title'])

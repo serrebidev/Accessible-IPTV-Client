@@ -7,12 +7,88 @@ or a scheduled job is still waiting its turn.
 
 import os
 import sys
+from types import SimpleNamespace
 
 import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import power  # noqa: E402
+
+
+@pytest.mark.parametrize("work", ["active", "scheduled", "preparing", "during-save", "idle"])
+def test_countdown_rechecks_recordings_before_requesting_shutdown(monkeypatch, work):
+    import main
+
+    active, jobs, requests = [], [], []
+    frame = SimpleNamespace(
+        _shutdown_after_recordings=True, _recorded_since_shutdown_armed=True, _shutdown_dialog=object(),
+        recorder=SimpleNamespace(has_unsettled_recordings=lambda: bool(active)),
+        dvr_scheduler=SimpleNamespace(list_jobs=lambda **kwargs: jobs),
+        Close=lambda _: None,
+    )
+    frame._destroy_shutdown_dialog = lambda: setattr(frame, "_shutdown_dialog", None)
+
+    def set_shutdown(armed):
+        frame._shutdown_after_recordings = armed
+        frame._recorded_since_shutdown_armed = bool(active or jobs) if armed else False
+        if work == "during-save" and not armed:
+            active.append(object())
+
+    frame._set_shutdown_after_recordings = set_shutdown
+    monkeypatch.setattr(power, "shutdown_computer", lambda: requests.append("shutdown"))
+    monkeypatch.setattr(main.wx, "CallAfter", lambda fn, *args: fn(*args))
+    if work == "active":
+        active.append(object())
+    elif work == "scheduled":
+        jobs.append({"status": "scheduled"})
+    elif work == "preparing":
+        frame._pending_catchup_probes = {"episode"}
+
+    main.IPTVClient._shutdown_computer_now(frame)
+
+    assert frame._shutdown_dialog is None
+    if work == "idle":
+        assert requests == ["shutdown"]
+        assert frame._shutdown_after_recordings is False
+    else:
+        assert requests == []
+        assert frame._shutdown_after_recordings is True
+        assert frame._recorded_since_shutdown_armed is True
+
+
+def test_countdown_restarts_only_after_new_recording_work_finishes(monkeypatch):
+    import main
+
+    active, shutdowns, countdowns = [], [], []
+    frame = SimpleNamespace(
+        _shutdown_after_recordings=True, _recorded_since_shutdown_armed=True, _shutdown_dialog=object(),
+        recorder=SimpleNamespace(has_unsettled_recordings=lambda: bool(active)),
+    )
+
+    def begin_countdown():
+        frame._shutdown_dialog = object()
+        countdowns.append(frame._shutdown_dialog)
+
+    frame._begin_shutdown_countdown = begin_countdown
+    frame._destroy_shutdown_dialog = lambda: setattr(frame, "_shutdown_dialog", None)
+    frame._maybe_shutdown_after_recordings = lambda: main.IPTVClient._maybe_shutdown_after_recordings(frame)
+    monkeypatch.setattr(power, "shutdown_computer", lambda: shutdowns.append(True))
+    monkeypatch.setattr(main.wx, "CallAfter", lambda fn, *args: fn(*args))
+
+    active.append(object())
+    main.IPTVClient._note_recording_started(frame)
+
+    assert frame._shutdown_dialog is None
+    main.IPTVClient._shutdown_computer_now(frame)
+    frame._maybe_shutdown_after_recordings()
+    assert shutdowns == countdowns == []
+
+    active.clear()
+    frame._maybe_shutdown_after_recordings()
+    frame._maybe_shutdown_after_recordings()
+    assert countdowns == [frame._shutdown_dialog]
+    assert frame._shutdown_dialog is not None
 
 
 class TestShouldShutdown:

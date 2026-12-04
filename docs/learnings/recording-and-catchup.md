@@ -101,3 +101,13 @@ DVR state transitions can overtake a durable edit. Keep jobs in an in-flight JSO
 
 - A pending full restore is bounded by the actual UTF-8 byte count of its temporary JSON file. Check the flushed file before replacing the redo journal. ASCII escaping can make a valid multilingual backup look larger than the restore limit.
 - Recording-space measurements age from probe completion, while the retry interval is measured from launch. A slow network drive can supply a fresh measurement after the next probe is already due.
+
+- An autumn clock change can produce a positive elapsed recording window with an end wall time no later than its start. For that case, repeat the local start and the unpadded elapsed duration. If a successor cannot be represented, persist the completed or missed recording and continue restoring the other data.
+- Archive window metadata can be invalid or larger than the local calendar. Parse both M3U fields consistently and treat unusable values as absent. Compare the programme's age with the window to avoid arithmetic beyond the calendar.
+- Both archive retry paths reconstruct the same programme window from the saved schedule origin and padding. A short transfer with a clean exit must keep those values when it probes again.
+- Full backups accept the scheduler's legacy integer job IDs. Preserve their serialized type and reject duplicate lookup keys across integer and string IDs, as the scheduler keys both by their string form.
+- Apply the same title rules to local recording renames, the library and the trash manifest. A user-entered title may contain a web address; provider-derived metadata still goes through its existing filter before it is stored.
+- Restore reserves the destination through an exclusive link or copy before updating the index. Keep the trash media until the index is saved. Roll back the prior index if deleting the trash copy fails, and only remove a destination whose file identity matches the restore.
+
+- An automatic shutdown countdown only reflects the recording state at the time it opens. Recheck queued recordings, pending starts and any output the recording watcher is still finalizing at expiry and after saving the one-shot setting, before handing control to the OS. Keep automatic shutdown armed if new recording work blocks it.
+- Report a clean archive download as successful only if finalization left a nonempty regular file at the path reported by the recorder. That may be the retained `.part` path when publishing under the final name failed. Check the file off the wx thread.

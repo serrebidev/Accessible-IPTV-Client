@@ -143,6 +143,66 @@ def test_failed_export_preserves_existing_file(tmp_path, monkeypatch):
 
 
 @pytest.mark.skipif(not hasattr(time, 'tzset'), reason='OS TZ fixture requires tzset')
+@pytest.mark.parametrize('operation', ['finish', 'restore'])
+@pytest.mark.parametrize('calendar_usable', [True, False])
+def test_autumn_fold_recording_persists(tmp_path, monkeypatch, caplog, operation, calendar_usable):
+    import full_backup
+    import manual_schedule
+
+    with monkeypatch.context() as timezone:
+        timezone.setenv('TZ', 'Europe/Budapest')
+        time.tzset()
+        try:
+            start = manual_schedule.local_timestamp('2026-10-25 02:50', 0)
+            end = manual_schedule.local_timestamp('2026-10-25 02:10', 1)
+            now = end + 1
+            job = manual_schedule.build_manual_job(
+                {'name': 'TV', 'url': 'https://example.invalid'}, 'Film', start, end, 'mkv', now=start - 60)
+            job.update(repeat='weekdays', weekdays=[6], future_padding=[5, 7])
+            expected_start = dt.datetime(2026, 11, 1, 2, 50).timestamp()
+            path = tmp_path / 'jobs.json'
+
+            def scheduler():
+                return dvr.DVRScheduler(str(path), on_start=lambda _: None, on_stop=lambda _: None,
+                                        clock=lambda: now)
+
+            if not calendar_usable:
+                def no_next_occurrence(*args, **kwargs):
+                    raise ValueError('no successor in the calendar')
+
+                timezone.setattr(dvr, 'next_time_occurrence', no_next_occurrence)
+
+            if operation == 'finish':
+                active = scheduler()
+                active.add_job(job)
+                active.mark_finished(job['id'], success=True)
+                expected_status = dvr.STATUS_COMPLETED
+            else:
+                timezone.setattr(full_backup, 'time', SimpleNamespace(time=lambda: now))
+                targets = {key: tmp_path / f'{key}.json' for key in ('config', 'jobs', 'reminders', 'search_seen')}
+                full_backup.stage_restore(
+                    {'config': {'playlists': [], 'epgs': []}, 'jobs': [job], 'reminders': [], 'search_seen': {}}, targets)
+                assert full_backup.apply_pending(targets)
+                assert not full_backup.apply_pending(targets)
+                expected_status = dvr.STATUS_MISSED
+
+            restored = scheduler()
+            assert restored.get_job(job['id'])['status'] == expected_status
+            active_jobs = restored.list_jobs(include_done=False)
+            if calendar_usable:
+                successor, = active_jobs
+                assert successor['start_ts'] == expected_start - 5 * 60
+                assert successor['stop_ts'] == expected_start + (20 + 7) * 60
+                assert successor['program']['end'] == '20261101021000'  # 03:10 local
+            else:
+                assert active_jobs == []
+                assert 'next occurrence' in caplog.text
+        finally:
+            timezone.undo()
+            time.tzset()
+
+
+@pytest.mark.skipif(not hasattr(time, 'tzset'), reason='OS TZ fixture requires tzset')
 def test_weekdays_skip_dst_gap_keep_overnight_and_jump_over_years(monkeypatch):
     old = os.environ.get('TZ')
     monkeypatch.setenv('TZ', 'Europe/Budapest')

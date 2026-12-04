@@ -5,6 +5,7 @@ import logging
 import math
 import os
 from pathlib import Path
+import shutil
 import tempfile
 import threading
 import uuid
@@ -52,7 +53,6 @@ def _read(directory, *, preserve=False, warnings=None):
             warnings.append(_("Recording metadata could not be read. The media files are still available."))
         if preserve:
             # Never replace unreadable bytes unless preserving them succeeded.
-            import shutil
             backup = path.with_name(path.name + '.corrupt-' + uuid.uuid4().hex)
             try:
                 with open(path, 'rb') as source, open(backup, 'xb') as target:
@@ -74,13 +74,22 @@ def _valid_duration(value):
         return None
 
 
+def _local_title(value):
+    if not isinstance(value, str):
+        return ''
+    title = value.strip()
+    if len(title) > 240 or any(ord(char) < 32 for char in title):
+        return ''
+    return title
+
+
 def _clean_info(info):
     info = info if isinstance(info, dict) else {}
     duration = _valid_duration(info.get('duration'))
     status = info.get('status')
     if not isinstance(status, str) or status not in {'completed', 'partial', 'stopped', 'failed', 'unknown'}:
         status = 'unknown'
-    return dict(info, title=safe_title(info.get('title')), channel=safe_title(info.get('channel')),
+    return dict(info, title=_local_title(info.get('title')), channel=safe_title(info.get('channel')),
                 duration=duration, status=status)
 
 
@@ -142,8 +151,8 @@ def scan(directory, active_paths=(), *, canceled=lambda: False, warnings=None):
             info = {}
         info = _clean_info(info)
         duration = info['duration']
-        result.append({"path": str(path), "title": safe_title(info.get("title")) or path.stem,
-                       "channel": safe_title(info.get("channel")), "duration": duration,
+        result.append({"path": str(path), "title": info["title"] or path.stem,
+                       "channel": info["channel"], "duration": duration,
                        "status": info.get("status", "unknown"), "size": stamp.st_size,
                        "modified_ns": stamp.st_mtime_ns, "directory": str(root),
                        "date": datetime.datetime.fromtimestamp(stamp.st_mtime).strftime("%Y-%m-%d %H:%M")})
@@ -233,8 +242,8 @@ def delete(directory, row, active_paths=()):
 
 def rename_title(directory, row, title, active_paths=()):
     """Rename the displayed title without invalidating playback identities."""
-    title = str(title).strip()
-    if not title or len(title) > 240 or any(ord(char) < 32 for char in title):
+    title = _local_title(title)
+    if not title:
         raise ValueError(_("Enter a recording title of 1 to 240 characters."))
     with _lock_for(directory):
         path = checked_path(directory, row, active_paths)
@@ -323,39 +332,79 @@ def _checked_trash(directory, row):
     return folder, Path(current["path"])
 
 
+def _discard_restore_copy(destination, stamp):
+    try:
+        if os.path.samestat(destination.lstat(), stamp):
+            destination.unlink()
+    except FileNotFoundError:
+        LOG.debug("Unfinished restore copy is already absent: %s", destination, exc_info=True)
+    except OSError:
+        LOG.warning("Could not remove unfinished restore at %s", destination, exc_info=True)
+
+
+def _copy_restore_media(source, destination, source_stamp):
+    stamp = None
+    try:
+        with destination.open("xb") as target:
+            stamp = os.fstat(target.fileno())
+            with source.open("rb") as handle:
+                shutil.copyfileobj(handle, target)
+            target.flush()
+            if not os.path.samestat(destination.lstat(), stamp):
+                raise ValueError(_("The recording file changed. Refresh the library."))
+            time_target = target.fileno() if os.utime in os.supports_fd else destination
+            os.utime(time_target, ns=(source_stamp.st_atime_ns, source_stamp.st_mtime_ns))
+            os.fsync(target.fileno())
+    except Exception:
+        if stamp is not None:
+            _discard_restore_copy(destination, stamp)
+        raise
+    return stamp
+
+
 def restore(directory, row):
     """Restore without replacing another file, even if it appears concurrently."""
     with _lock_for(directory):
         folder, path = _checked_trash(directory, row)
         destination = Path(directory).resolve() / path.name
+        occupied = _("A file with this name already exists in the recording folder.")
         if destination.exists() or destination.is_symlink():
-            raise FileExistsError(_("A file with this name already exists in the recording folder."))
-        index = _read(destination.parent, preserve=True)
-        index[destination.name] = {key: row[key] for key in ("title", "channel", "duration", "status", "size", "modified_ns")}
-        _write(destination.parent, index)
-        # Hard-link creation is exclusive; fall back to an exclusive copy on
-        # filesystems without links. All large work runs in the dialog worker.
+            raise FileExistsError(occupied)
+        source_stamp = path.stat()
+        stamp = source_stamp
+        # Acquire the destination exclusively before changing its index entry.
+        # Both routes leave the only trash copy available until the index is saved.
         try:
-            os.link(path, destination)
-        except FileExistsError:
-            raise
-        except OSError:
-            import shutil
-            with open(destination, "xb") as target:
+            try:
+                os.link(path, destination)
+            except FileExistsError:
+                raise
+            except OSError:
+                stamp = _copy_restore_media(path, destination, source_stamp)
+        except FileExistsError as error:
+            raise FileExistsError(occupied) from error
+        try:
+            restored = destination.lstat()
+            if not os.path.samestat(restored, stamp):
+                raise ValueError(_("The recording file changed. Refresh the library."))
+            original = _read(destination.parent, preserve=True)
+            index = original.copy()
+            entry = {key: row[key] for key in ("title", "channel", "duration", "status")}
+            index[destination.name] = dict(entry, size=restored.st_size, modified_ns=restored.st_mtime_ns)
+            _write(destination.parent, index)
+            try:
+                if (not os.path.samestat(destination.lstat(), stamp)
+                        or not os.path.samestat(path.lstat(), source_stamp)):
+                    raise ValueError(_("The recording file changed. Refresh the library."))
+                path.unlink()
+            except (OSError, ValueError):
                 try:
-                    with open(path, "rb") as source:
-                        shutil.copyfileobj(source, target)
-                    target.flush()
-                    os.fsync(target.fileno())
-                    os.utime(destination, ns=(path.stat().st_atime_ns, row["modified_ns"]))
-                except Exception:
-                    target.close()
-                    destination.unlink(missing_ok=True)
-                    raise
-        try:
-            path.unlink()
-        except OSError:
-            destination.unlink()
+                    _write(destination.parent, original)
+                except (OSError, ValueError):
+                    LOG.exception("Could not roll back the recording index after restore failed")
+                raise
+        except Exception:
+            _discard_restore_copy(destination, stamp)
             raise
         _cleanup_trash_folder(folder)
 

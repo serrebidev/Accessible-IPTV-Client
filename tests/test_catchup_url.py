@@ -77,6 +77,24 @@ START = _utc(2026, 9, 6, 12, 0, 0)
 END = _utc(2026, 9, 6, 13, 0, 0)
 
 
+@pytest.mark.parametrize('metadata, supported, in_window', [
+    ('catchup="default" catchup-days="inf"', True, True),
+    ('catchup="default" catchup-days="inf" timeshift="2"', True, False),
+    ('catchup="default" catchup-days="1000000000"', True, True),
+    ('catchup="default" catchup-days="4"', True, True),
+    ('catchup="default" catchup-days="0"', True, False),
+    ('timeshift="inf"', False, True),
+])
+def test_m3u_archive_window_handles_unusable_numbers(metadata, supported, in_window):
+    client = _client()
+    result = main.IPTVClient._parse_m3u_return(
+        client, f'#EXTM3U\n#EXTINF:-1 {metadata},Station\nhttps://test.teleelevidenie.com/live.ts\n')
+    channel, = result
+    assert main.IPTVClient._channel_has_catchup(client, channel) is supported
+    now = datetime.datetime.now(datetime.timezone.utc)
+    assert main.IPTVClient._within_catchup_window(client, channel, now - datetime.timedelta(days=3)) is in_window
+
+
 class TestExpandCatchupTemplate:
     def test_template_style_is_detected(self):
         assert main._expand_catchup_template("?utc=${start}&lutc=${timestamp}", START, END) is not None

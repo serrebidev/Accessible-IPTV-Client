@@ -246,7 +246,8 @@ class ReminderStore:
             rows = [r for r in self.list() if r['id'] != row['id']]
             active = [r for r in rows if r['status'] in {'scheduled', 'ready'}]
             if len(active) >= MAX_REMINDERS:
-                raise ValueError('Too many active reminders (500)')
+                raise ValueError(_("At most {limit} reminders can be active at the same time.").format(
+                    limit=MAX_REMINDERS))
             self._commit([checked[0], *rows])
 
     def retime(self, expected, programme, *, keep_snooze=False, now=None):

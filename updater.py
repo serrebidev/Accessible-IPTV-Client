@@ -976,9 +976,9 @@ def verify_authenticode(exe_path: str, allowed_thumbprints: Iterable[str]) -> No
 
 
 def summarize_release_notes(notes: str, max_lines: int = 6, max_chars: int = 600) -> str:
-    if not notes:
-        return "No release notes provided."
-    lines = [line.strip() for line in notes.splitlines() if line.strip()]
+    lines = [line.strip() for line in (notes or "").splitlines() if line.strip()]
+    if not lines:
+        return _("No release notes provided.")
     summary = "\n".join(lines[:max_lines])
     if len(summary) > max_chars:
         summary = summary[:max_chars].rstrip() + "..."

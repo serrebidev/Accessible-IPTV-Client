@@ -8,7 +8,7 @@ call site and main.IPTVClient.<name> still resolves.
 import datetime
 from typing import Dict, Optional
 
-from catchup_urls import _implicit_catchup_source, _positive_timeshift_days
+from catchup_urls import _archive_window_days, _implicit_catchup_source, _positive_timeshift_days
 from channel_names import canonicalize_name
 import channel_preferences
 from i18n import gettext as _
@@ -159,15 +159,14 @@ class EpgRoutingMixin:
         return self._resolve_live_url(channel), False
 
     def _within_catchup_window(self, channel: Dict[str, str], start_dt: datetime.datetime) -> bool:
-        days = channel.get("catchup-days") or _positive_timeshift_days(channel)
-        if not days:
+        days = _archive_window_days(channel.get("catchup-days"))
+        if days is None:
+            days = _positive_timeshift_days(channel)
+        if days is None:
             return True
-        try:
-            span = int(float(days))
-        except (TypeError, ValueError):
-            return True
-        now = datetime.datetime.now(datetime.timezone.utc)
-        return start_dt >= now - datetime.timedelta(days=span)
+        age = datetime.datetime.now(datetime.timezone.utc) - start_dt
+        span = min(max(0, days), datetime.timedelta.max.days)
+        return age <= datetime.timedelta(days=span)
 
     def _resolve_live_url(self, channel: Dict[str, str]) -> str:
         url = channel.get("url", "")

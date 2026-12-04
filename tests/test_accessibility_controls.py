@@ -292,6 +292,7 @@ def test_catchup_download_finish_reports_and_closes(monkeypatch, tmp_path):
             destroyed.append(True)
 
     dlg = Dialog()
+    (tmp_path / "done.mkv").write_bytes(b"finished recording")
     rec = types.SimpleNamespace(
         id=3, out_path=str(tmp_path / "done.mkv"), stopped_by_user=False,
         stderr_tail=[], title="The Programme")

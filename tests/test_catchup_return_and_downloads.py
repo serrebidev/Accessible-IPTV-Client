@@ -398,6 +398,50 @@ def test_a_cancelled_download_goes_back_to_its_programme(monkeypatch):
     assert returned == [{"channel": TVP, "start": AIRED}]
 
 
+@pytest.mark.parametrize("output", ["missing", "missing-with-conflict", "empty", "directory", "timed-out", "complete", "kept-part"])
+def test_clean_archive_exit_requires_usable_output(tmp_path, monkeypatch, output):
+    import recorder
+
+    messages, returned, closed = [], [], []
+    client = _download_client(returned, _show_or_queue_message_box=lambda *args: messages.append(args))
+    rec = _failed_download([])
+    final = tmp_path / "archive.mkv"
+    partial = tmp_path / "archive.mkv.part"
+    rec.partial_path = str(partial)
+    rec.out_path = str(final)
+    rec.finalize_timed_out = output == "timed-out"
+    if output in {"complete", "kept-part"}:
+        partial.write_bytes(b"downloaded media")
+    elif output == "empty":
+        partial.touch()
+    elif output == "directory":
+        partial.mkdir()
+    if output in {"kept-part", "missing-with-conflict", "timed-out"}:
+        final.write_bytes(b"independent recording")
+    recorder.RecordingManager()._settle_partial_output(rec, 0)
+    client._catchup_retry_state = {rec.id: 1}
+    client._catchup_downloads[rec.id] = types.SimpleNamespace(notify_recording_finished=lambda: closed.append(True))
+    monkeypatch.setattr(main.wx, "CallAfter", lambda fn, *args, **kwargs: fn(*args, **kwargs))
+
+    main.IPTVClient._catchup_download_finished(client, rec, 0)
+
+    assert closed == [True] and not client._catchup_retry_state
+    (message, _, style), = messages
+    if output in {"complete", "kept-part"}:
+        assert message.startswith("Download complete:")
+        assert rec.out_path in message
+        assert returned == []
+        if output == "kept-part":
+            assert final.read_bytes() == b"independent recording"
+            assert partial.read_bytes() == b"downloaded media"
+    else:
+        assert "No usable download file was created." in message
+        assert style & main.wx.ICON_ERROR
+        assert returned == [{"channel": TVP, "start": AIRED}]
+        if output in {"missing-with-conflict", "timed-out"}:
+            assert final.read_bytes() == b"independent recording"
+
+
 def test_a_download_that_cannot_be_prepared_goes_back_too(monkeypatch):
     monkeypatch.setattr(main.wx, "MessageBox", lambda *a, **k: main.wx.OK)
     monkeypatch.setattr(main.wx, "CallAfter", lambda fn, *a, **k: fn(*a, **k))
