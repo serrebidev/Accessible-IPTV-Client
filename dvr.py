@@ -51,6 +51,7 @@ DEFAULT_POST_PADDING_MINUTES = 2
 # The extra time covers process termination and delivery of the outcome.
 STOP_GRACE_SECONDS = TERMINATE_GRACE_SECONDS + 30.0
 STOP_TIMEOUT_SECONDS = FINALIZE_TIMEOUT_CAP_SECONDS + STOP_GRACE_SECONDS
+_STOP_TIMEOUT_MESSAGE = "Stop timed out."
 
 
 def utc_now_ts() -> float:
@@ -553,18 +554,25 @@ class DVRScheduler:
             self._request_save()
 
     def start(self) -> None:
-        if self._thread and self._thread.is_alive():
-            return
-        self._stop_event.clear()
-        self._wake_event.clear()
-        self._thread = threading.Thread(target=self._run_loop, name="DVRScheduler", daemon=True)
-        self._thread.start()
+        with self._lock:
+            if self._thread and self._thread.is_alive():
+                if self._stop_event.is_set():
+                    # A bounded stop may return while this poll is still running.
+                    self._stop_event.clear()
+                    self._wake_event.set()
+                return
+            self._stop_event.clear()
+            self._wake_event.clear()
+            self._thread = threading.Thread(target=self._run_loop, name="DVRScheduler", daemon=True)
+            self._thread.start()
 
-    def stop(self, *, wait: bool = False, timeout=5) -> None:
-        self._stop_event.set()
-        self._wake_event.set()
-        if wait and self._thread and self._thread.is_alive():
-            self._thread.join(timeout=timeout)
+    def stop(self, *, wait: bool = False, timeout=5) -> bool:
+        with self._lock:
+            self._stop_event.set()
+            self._wake_event.set()
+            poller = self._thread
+        if wait and poller is not None and poller is not threading.current_thread() and poller.is_alive():
+            poller.join(timeout=timeout)
         if wait:
             if timeout is None:
                 # The poller has stopped launching work. Finish writes by starts or a guide scan.
@@ -579,6 +587,9 @@ class DVRScheduler:
                 writer = self._save_worker
             if writer is not None:
                 writer.join(timeout=timeout)
+        with self._lock:
+            return (self._stop_event.is_set() and not (self._thread and self._thread.is_alive()) and not self._start_workers
+                    and self._series_scan_thread is None and self._save_worker is None)
 
     def wake(self) -> None:
         self._wake_event.set()
@@ -854,26 +865,36 @@ class DVRScheduler:
         message: str = "",
         outcome: Optional[str] = None,
         _timeout_at: Optional[float] = None,
+        _scheduler_error: bool = False,
     ) -> None:
         with self._lock:
-            if _timeout_at is not None and _timeout_at <= self._stopping_deadlines.get(str(job_id), math.inf):
-                return  # The finalizer announced its actual deadline after tick took the snapshot.
-            self._stopping_deadlines.pop(str(job_id), None)
-            job = self._writable_job(job_id)
-            if not job:
+            key = str(job_id)
+            job = self._jobs.get(key)
+            if job is None:
                 return
+            status = job.get("status")
+            if _timeout_at is not None and (
+                    status != STATUS_STOPPING or _timeout_at <= self._stopping_deadlines.get(key, math.inf)):
+                return  # The stop state or deadline changed after tick took its snapshot.
+            was_done = status in DONE_STATUSES
+            # Only the recorder's final result can replace the provisional timeout.
+            late_result = (_timeout_at is None and not _scheduler_error
+                           and status == STATUS_FAILED and job.get("message") == _STOP_TIMEOUT_MESSAGE)
+            if was_done and status != STATUS_CANCELED and not late_result:
+                return
+            self._stopping_deadlines.pop(key, None)
+            job = self._writable_job(key)
             job["recording_id"] = None
             if output_path:
                 job["output_path"] = output_path
-            if job.get("status") in DONE_STATUSES and job.get("status") != STATUS_CANCELED:
-                return
             # A canceled job's recording ending afterwards keeps it canceled,
             # with the user's reason, instead of turning it "completed".
-            if job.get("status") != STATUS_CANCELED:
+            if status != STATUS_CANCELED:
                 job["status"] = (outcome if outcome in {STATUS_PARTIAL, STATUS_STOPPED}
                                  else STATUS_COMPLETED if success else STATUS_FAILED)
                 job["message"] = message
-                self._schedule_next_occurrence(job)
+                if not was_done:
+                    self._schedule_next_occurrence(job)
         if _timeout_at is None:
             self._save_schedule()
         else:
@@ -903,10 +924,14 @@ class DVRScheduler:
                 self._stop_job(job_id, due=True)
             elif status == STATUS_STOPPING:
                 if now > self._stopping_deadlines.get(job_id, math.inf):
-                    self.mark_finished(job_id, success=False, message="Stop timed out.", _timeout_at=now)
+                    self.mark_finished(job_id, success=False, message=_STOP_TIMEOUT_MESSAGE, _timeout_at=now)
 
     def _run_loop(self) -> None:
-        while not self._stop_event.is_set():
+        while True:
+            with self._lock:
+                if self._stop_event.is_set():
+                    self._thread = None
+                    return
             try:
                 self.tick()
                 now = float(self.clock())
@@ -981,7 +1006,7 @@ class DVRScheduler:
         except RuntimeError as error:
             with self._lock:
                 self._start_workers.pop(job_id, None)
-            self.mark_finished(job_id, success=False, message=str(error))
+            self.mark_finished(job_id, success=False, message=str(error), _scheduler_error=True)
 
     def _start_job_worker(self, job_id: str, job: Dict[str, object]) -> None:
         try:
@@ -1004,18 +1029,7 @@ class DVRScheduler:
                 snapshot = dict(current or job, recording_id=rec_id)
         except Exception as err:
             LOG.exception("Scheduled recording failed to start")
-            with self._lock:
-                current = self._writable_job(job_id)
-                if current and current.get("status") != STATUS_CANCELED:
-                    # A job the user canceled while it was starting stays
-                    # canceled: it must not come back as "failed", and no new
-                    # occurrence may be queued for it.
-                    current["status"] = STATUS_FAILED
-                    current["recording_id"] = None
-                    current["message"] = str(err)
-                    self._schedule_next_occurrence(current)
-            self._save_schedule()
-            self._notify_update()
+            self.mark_finished(job_id, success=False, message=str(err), _scheduler_error=True)
             return
         # The recording is running. A schedule that cannot be written must not
         # turn it into a failed job: the scheduler would never stop it, and it
@@ -1054,7 +1068,7 @@ class DVRScheduler:
             self.on_stop(dict(job))
         except Exception as err:
             LOG.exception("Scheduled recording failed to stop")
-            self.mark_finished(job_id, success=False, message=str(err))
+            self.mark_finished(job_id, success=False, message=str(err), _scheduler_error=True)
 
     def _set_status(self, job_id: str, status: str, message: str = "", *, expected_window=None) -> None:
         with self._lock:

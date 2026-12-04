@@ -60,3 +60,7 @@ grep it for the module, symbol or error you are about to touch.
 
 - Subtitle file BOMs and valid UTF-8 take precedence. In the Hungarian UI, a weak legacy-encoding guess and possible double-acute letters warrant a comparison of Windows-1250 and Windows-1252. Keep the original result unless that comparison favors Windows-1250 and identifies Hungarian. The same bytes can represent Western European accents.
 - A negative player clock cannot confirm a seek. Cap the confirmation tolerance at half the requested distance so the old position cannot confirm a short jump. Keep the existing keyframe tolerance for longer seeks.
+
+- A plain external-player launch failure releases its debounce immediately. Only the current request may clear the guard because a newer launch may have started while the old launch was failing.
+
+- VOD catalogues are scoped to the current source even while the live view is selected. An episode request has its own identity within a catalogue. Back, category/filter changes and view replacement invalidate pending episode results and errors. Keep M3U series grouping and flat URL deduplication scoped to a playlist so same-name series and playback checkpoints stay independent.

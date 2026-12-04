@@ -972,19 +972,31 @@ class PersonalToolsMixin:
         if not confirm(self, text):
             return
         scheduler = self._ensure_dvr_scheduler()
-        downloads = (any(getattr(self, name, None) for name in (
-            '_catchup_downloads', '_pending_recording_starts', '_pending_catchup_probes', '_pending_catchup_starts'))
-            or any(name.startswith('catchup-address:') for name in getattr(self, '_background_operations', ())))
+
+        def recording_work_pending():
+            return (self.recorder.has_unsettled_recordings(include_completion=True)
+                    or any(j["status"] in {dvr.STATUS_RECORDING, dvr.STATUS_STOPPING}
+                           for j in scheduler.list_jobs(include_done=False))
+                    or any(getattr(self, name, None) for name in (
+                        '_pending_recording_starts', '_recording_start_lanes', '_pending_catchup_probes',
+                        '_pending_catchup_starts', '_catchup_retry_state', '_catchup_downloads'))
+                    or any(name.startswith('catchup-address:')
+                           for name in tuple(getattr(self, '_background_operations', ()))))
+
+        wait_message = _("Finish recordings and downloads before restoring a backup.")
+        if recording_work_pending():
+            error_box(self, wait_message)
+            return
         self._stop_reminders()
         self._stop_saved_searches()
         self.Enable(False)
         def work():
-            scheduler.stop(wait=True)
-            active = any(j["status"] in {dvr.STATUS_RECORDING, dvr.STATUS_STOPPING} for j in scheduler.list_jobs())
-            if active or self.recorder.has_active() or downloads:
-                raise ValueError(_("Finish recordings and downloads before restoring a backup."))
+            if not scheduler.stop(wait=True) or recording_work_pending():
+                raise ValueError(wait_message)
             full_backup.stage_restore(bundle, full_backup.paths())
         def done(_result, failure):
+            if getattr(self, '_closing_application', False):
+                return
             self.Enable(True)
             if failure:
                 scheduler.start()

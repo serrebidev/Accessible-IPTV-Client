@@ -199,7 +199,7 @@ def gui_owner(tmp_path):
     wx.Log.SetActiveTarget(wx.LogStderr())
     frame=wx.Frame(None)
     frame.config={'recordings_dir':str(tmp_path)}
-    frame.recorder=SimpleNamespace(list_active=lambda:[])
+    frame.recorder=SimpleNamespace(list_active=lambda:[], pending_output_paths=lambda: [])
     frame._launch_stream=lambda *args,**kwargs:None
     yield app,frame
     frame.Destroy()

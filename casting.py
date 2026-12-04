@@ -147,6 +147,10 @@ class CastingManager:
         self.active_device: Optional[CastDevice] = None
         self._loop_thread = None
         self._lock = threading.RLock()
+        self._playback_request = None
+        # Serialize receiver stop and startup admission on workers. A slow
+        # receiver must never block the UI from superseding a request.
+        self._transition_lock = threading.Lock()
         # Every play and stop bumps this. Work belonging to an older
         # generation - a probe still running when the user switched channel -
         # sees the change and backs out instead of loading a stale stream.
@@ -415,42 +419,72 @@ class CastingManager:
     # ------------------------------------------------------------------ #
     # Session
     # ------------------------------------------------------------------ #
+    def begin_playback_request(self):
+        with self._lock:
+            self._playback_request = object()
+            return self._playback_request
+
+    def is_current_request(self, request) -> bool:
+        with self._lock:
+            return request is self._playback_request
+
     def connect(self, device: CastDevice, credentials: Optional[str] = None) -> None:
         """Choose the receiver later plays go to. Nothing is sent yet."""
         del credentials  # AirPlay here needs no pairing
         self._require_running()
+        request = self.begin_playback_request()
+        with self._transition_lock:
+            if self.is_current_request(request):
+                self._select_device(device)
+
+    def _select_device(self, device):
         if self.active_device is not None and self.active_device.device is not device.device:
-            self.stop_playback()
+            self._stop_playback()
         self.active_device = device
 
     def is_connected(self) -> bool:
         return self.active_device is not None
 
-    def disconnect(self) -> None:
-        self.stop_playback()
-        self.active_device = None
+    def disconnect(self, *, request=None) -> bool:
+        request = self.begin_playback_request() if request is None else request
+        with self._transition_lock:
+            if not self.is_current_request(request):
+                return False
+            try:
+                self._stop_playback()
+            finally:
+                self.active_device = None
+            return True
 
     def play(self, url: str, title: str = "IPTV Stream",
              channel: Optional[Dict[str, str]] = None,
              headers: Optional[Dict[str, object]] = None,
-             *, exclusive: bool = False, is_live: Optional[bool] = None) -> None:
-        """Play ``url`` on the chosen receiver; returns once it is playing.
-
-        ``exclusive`` marks a provider that allows one connection at a time.
-        """
+             *, exclusive: bool = False, is_live: Optional[bool] = None,
+             request=None, device=None) -> None:
+        """Play on the selected receiver, ignoring superseded requests."""
         self._require_running()
-        device = self.active_device
-        if device is None:
-            raise ConnectionError("No cast device is selected.")
+        request = self.begin_playback_request() if request is None else request
         from http_headers import channel_http_headers, merge_headers, split_stream_modifiers
 
         fetch_url, pipe_headers = split_stream_modifiers(url)
         request_headers = merge_headers(
             headers if headers is not None else channel_http_headers(channel), pipe_headers)
+        with self._transition_lock:
+            if not self.is_current_request(request):
+                return
+            if device is not None:
+                self._select_device(device)
+            device = self.active_device
+            if device is None:
+                raise ConnectionError("No cast device is selected.")
+            self._stop_playback()
+            with self._lock:
+                if request is not self._playback_request:
+                    return
+                generation = self._generation
         source = self._source_url(fetch_url, request_headers)
-        self.stop_playback()
-        with self._lock:
-            generation = self._generation
+        if not self.is_current_request(request):
+            return
         kind = device.kind
         LOG.info("Casting %s to %s", title, device.display_name)
         if kind == "chromecast":
@@ -472,6 +506,12 @@ class CastingManager:
 
     def stop_playback(self) -> None:
         """Stop whatever is playing on the receiver; keep it selected."""
+        request = self.begin_playback_request()
+        with self._transition_lock:
+            if self.is_current_request(request):
+                self._stop_playback()
+
+    def _stop_playback(self) -> None:
         with self._lock:
             self._generation += 1
             relays, self._relays = list(self._relays), []

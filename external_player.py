@@ -197,6 +197,11 @@ class ExternalPlayerLauncher:
         
         if ok:
             self._notify_playback_result(playback_result_cb, True, "", generation)
+        else:
+            with self._launch_guard_lock:
+                if generation == self._launch_generation:
+                    self._last_launch_key = None
+                    self._last_launch_ts = 0.0
         return ok, err
 
     def _notify_playback_result(self, callback, ok, error, generation, session=None, token=None):

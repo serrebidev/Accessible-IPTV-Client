@@ -583,6 +583,116 @@ def test_shutdown_guard_counts_exited_process_until_its_watcher_settles_output()
     assert not manager.has_unsettled_recordings()
 
 
+@pytest.mark.parametrize("archive", [False, True])
+def test_library_protects_output_until_its_metadata_is_saved(tmp_path, monkeypatch, archive):
+    from types import SimpleNamespace
+    import recording_library as library
+    from recording_library_ui import RecordingLibraryDialog
+
+    manager = recorder.RecordingManager()
+    dialog = SimpleNamespace(owner=SimpleNamespace(recorder=manager))
+    final = tmp_path / "programme.mkv"
+    partial = str(final) + ".part" if archive else ""
+    with open(partial or final, "wb") as file:
+        file.write(b"programme data")
+    process = SimpleNamespace(wait=lambda: None, poll=lambda: 0, stdin=None, returncode=0)
+    rec = recorder.Recording(1, "key", "", "Actual title", "provider_mkv", str(final), process,
+                              metadata={"channel_name": "Test channel"}, partial_path=partial)
+    manager._recordings[rec.id] = rec
+
+    def protected_row():
+        assert manager.list_active() == []
+        active = RecordingLibraryDialog.active_paths(dialog)
+        assert str(final) in active
+        assert library.scan(tmp_path, active) == []
+        row, = library.scan(tmp_path)
+        with pytest.raises(ValueError, match="still in use"):
+            library.trash(tmp_path, row, active)
+        return row
+
+    original_settle = manager._settle_partial_output
+    original_remember = library.remember
+    observed = []
+
+    def settle(recording, code):
+        if partial:
+            assert partial in manager.pending_output_paths()
+        keeps_output = original_settle(recording, code)
+        protected_row()
+        observed.append("published")
+        return keeps_output
+
+    def completed(recording, code):
+        assert recording is rec and code == 0
+        assert not manager.has_unsettled_recordings()
+        protected_row()
+        observed.append("callback")
+
+    def remember(recording, code):
+        protected_row()
+        original_remember(recording, code)
+        observed.append("indexed")
+
+    monkeypatch.setattr(manager, "_settle_partial_output", settle)
+    monkeypatch.setattr(library, "remember", remember)
+    manager._watch(rec, completed)
+
+    assert observed == ["published", "callback", "indexed"]
+    assert RecordingLibraryDialog.active_paths(dialog) == []
+    row, = library.scan(tmp_path)
+    assert (row["title"], row["channel"], row["status"]) == ("Actual title", "Test channel", "completed")
+    library.trash(tmp_path, row, manager.pending_output_paths())
+    assert not final.exists()
+
+
+@pytest.mark.parametrize("failure", ["server_close", "lease_release"])
+def test_failed_live_buffer_cleanup_preserves_recording_completion(tmp_path, monkeypatch, failure):
+    from unittest.mock import Mock
+    from types import SimpleNamespace
+    import live_buffer
+    import recording_library
+
+    manager = recorder.RecordingManager()
+    final = tmp_path / "programme.mkv"
+    partial = tmp_path / "programme.mkv.part"
+    partial.write_bytes(b"finished programme")
+    process = SimpleNamespace(wait=lambda: None, poll=lambda: 0, stdin=None, returncode=0)
+    rec = recorder.Recording(1, "key", "", "Actual title", "provider_mkv", str(final), process,
+                              partial_path=str(partial))
+    manager._recordings[rec.id] = rec
+    completed = Mock()
+
+    def fail():
+        raise OSError("injected local close failure")
+
+    if failure == "server_close":
+        session = live_buffer.LiveBufferSession(directory=tmp_path)
+        rec.buffer_lease = live_buffer.BufferLease(session)
+        original_close = session._server.server_close
+        monkeypatch.setattr(session._server, "server_close", fail)
+        try:
+            manager._watch(rec, completed)
+            assert session.cleanup_failed
+            assert session._shutdown_finished.is_set()
+            assert not session._server_thread.is_alive()
+            assert not os.path.exists(session._temp.name)
+        finally:
+            session.close()
+            original_close()
+    else:
+        rec.buffer_lease = SimpleNamespace(release=fail)
+        manager._watch(rec, completed)
+
+    completed.assert_called_once_with(rec, 0)
+    assert rec.buffer_lease is None
+    assert not manager.has_unsettled_recordings()
+    assert manager.pending_output_paths() == []
+    assert not partial.exists()
+    assert final.read_bytes() == b"finished programme"
+    row, = recording_library.scan(tmp_path)
+    assert (row["title"], row["status"]) == ("Actual title", "completed")
+
+
 @pytest.mark.parametrize("code,canceled,timed_out", [(1, False, False), (0, True, False), (0, False, True)])
 def test_discarded_archive_does_not_index_or_claim_an_independent_recording(tmp_path, code, canceled, timed_out):
     from types import SimpleNamespace

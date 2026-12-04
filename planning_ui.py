@@ -12,7 +12,7 @@ import recording_storage
 from i18n import gettext as _
 from modal_guard import message_box, show_modal
 from options import get_dvr_schedule_path, get_recordings_dir, save_config
-from background_tasks import start_operation
+from background_tasks import LatestTask, start_operation
 from planning_tools_ui import ReminderAlert
 
 LOG = logging.getLogger(__name__)
@@ -275,6 +275,14 @@ class PlanningMixin:
         timer = getattr(self, '_reminder_timer', None)
         if timer is not None:
             timer.Stop()
+        worker = getattr(self, '_reminder_playback_worker', None)
+        if worker is not None:
+            worker.close()
+            self._reminder_playback_worker = None
+        request = getattr(self, '_reminder_playback_request', None)
+        if request is not None and request is getattr(self, '_playback_request', None):
+            self._playback_request = None
+        self._reminder_playback_request = None
 
     def _reminder_modal_open(self):
         if self._modal_box_is_open():
@@ -349,11 +357,46 @@ class PlanningMixin:
         self._reminder_pending_choice = (row['id'], target, row)
         self._save_alert_choice(*self._reminder_pending_choice)
         if action == 'play':
-            channel = reminders.resolve_channel(row, self.all_channels)
-            if channel is None:
-                message_box(_("Channel Not Found"), _("Programme Reminder"), wx.OK | wx.ICON_INFORMATION)
+            self._play_reminder_channel(row)
+
+    def _play_reminder_channel(self, row):
+        if self._reminders_stopped or getattr(self, '_closing_application', False):
+            return
+        channels = self.all_channels
+        request = self._reminder_playback_request = self._playback_request = object()
+        worker = getattr(self, '_reminder_playback_worker', None)
+        if worker is None:
+            worker = self._reminder_playback_worker = LatestTask(wx.CallAfter)
+
+        def find(canceled):
+            return reminders.resolve_channel(
+                row, channels,
+                canceled=lambda: canceled() or self._playback_request is not request
+                or channels is not self.all_channels,
+            )
+
+        def ready(channel, error):
+            if self._reminder_playback_request is not request:
+                return
+            self._reminder_playback_request = None
+            if self._playback_request is not request:
+                return
+            self._playback_request = None
+            if (self._reminders_stopped or getattr(self, '_closing_application', False)
+                    or channels is not self.all_channels):
+                return
+            if error is not None:
+                self._reminder_failed(error)
+            elif channel is None:
+                self._show_or_queue_message_box(
+                    _("Channel Not Found"), _("Programme Reminder"), wx.OK | wx.ICON_INFORMATION)
             else:
                 self._play_live_channel(channel)
+
+        try:
+            worker.submit(find, ready)
+        except RuntimeError as error:
+            ready(None, error)
 
     def _save_alert_choice(self, key, target, expected):
         generation = getattr(self, '_reminder_generation', 0)

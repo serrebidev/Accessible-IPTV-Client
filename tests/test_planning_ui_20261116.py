@@ -33,7 +33,7 @@ def owner(tmp_path, monkeypatch):
         pass
     frame = Owner(None)
     frame.config = {'playlists': [], 'epgs': [], 'recordings_dir': str(tmp_path), 'saved_programme_searches': []}
-    frame.recorder = SimpleNamespace(list_active=lambda: [], has_active=lambda: False)
+    frame.recorder = SimpleNamespace(list_active=lambda: [], pending_output_paths=lambda: [], has_active=lambda: False)
     frame._reminder_seen = set()
     frame._reminders_stopped = False
     frame._reminder_store = programme_reminders.ReminderStore(str(tmp_path / 'reminders.json'))

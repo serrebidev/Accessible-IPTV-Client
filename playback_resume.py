@@ -182,17 +182,20 @@ def find_current(key, entries, items):
 def resolve_current(key, entries, channels, clients):
     """Worker-only resolution through current catalogues; no saved stream URLs.
 
-    None = unavailable/ambiguous. Provider errors propagate so the UI can say
-    'could not check' instead of falsely declaring the content removed.
+    None = unavailable/ambiguous. An incomplete lookup without a match raises
+    the provider error so the UI can distinguish it from confirmed absence.
     """
     import vod
+    from providers import ProviderError
     records = normalize(entries)
     if key not in records:
         return None
     info = records[key].get("metadata", {}).get("locator", {})
     if info:
+        catalog_method = "get_series_info" if info["type"] == "episode" else "get_vod_streams"
         providers = [(pid, c) for pid, c in clients.items()
-                     if source_key({"provider-id": pid}) == info["source"]]
+                     if source_key({"provider-id": pid}) == info["source"]
+                     and callable(getattr(c, catalog_method, None))]
         if len(providers) != 1:
             return None
         pid, client = providers[0]
@@ -214,6 +217,15 @@ def resolve_current(key, entries, channels, clients):
         return known
     # Legacy Xtream URL hashes have no locator. Exact URL re-identification is
     # possible for movies; do not enumerate every episode of every series.
+    failure = None
     for pid, client in clients.items():
-        local.extend(vod.xtream_movie_items(client, pid))
-    return find_current(key, records, local)
+        if callable(getattr(client, "get_vod_streams", None)):
+            try:
+                local.extend(vod.xtream_movie_items(client, pid))
+            except (ProviderError, OSError, ValueError) as error:
+                if failure is None:
+                    failure = error
+    known = find_current(key, records, local)
+    if known is None and failure is not None:
+        raise failure
+    return known

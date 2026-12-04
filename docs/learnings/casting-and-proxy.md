@@ -34,3 +34,5 @@ grep it for the module, symbol or error you are about to touch.
 - A cast that is still starting must notice a stop. The Sonos and Kodi paths probe the stream before they start the receiver, and the probe takes as long as the provider answers; they carry the launch generation like every other receiver and refuse to start a cast that was stopped.
 - The proxy's handler threads are daemon threads. As ordinary threads they are joined when the server closes and when the interpreter exits, so the app stays alive for as long as a cast is playing.
 - Everything the app starts has to be stopped when the app quits. The cast proxy was never stopped, so the FFmpeg that transcodes a cast outlived the app: it kept the provider's stream slot, kept writing into its temp folder and left the firewall rule behind. The proxy is stopped in the exit path now.
+
+- Reserve cast request ownership before starting a worker. Keep receiver stop and admission serialized off the UI thread, test ownership before disconnecting a failed attempt, and recheck it when delivering the result.

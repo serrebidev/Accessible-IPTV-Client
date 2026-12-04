@@ -336,7 +336,7 @@ def test_archive_recovery_uses_the_original_window_and_checks_limits(gui, monkey
     job = dvr.build_job(ch, show, "provider_mkv", pre_padding_minutes=5, post_padding_minutes=3)
     job.update(status=state, output_path="original-part.mkv")
     owner.config, owner.all_channels = {}, [ch]
-    owner.recorder = SimpleNamespace(list_active=lambda: [])
+    owner.recorder = SimpleNamespace(list_active=lambda: [], pending_output_paths=lambda: [])
     owner._channel_has_catchup = lambda current: available
     owner._within_catchup_window = lambda current, stamp: stamp == start
     owner._prepare_archive_download = Mock(return_value=("prepared",))

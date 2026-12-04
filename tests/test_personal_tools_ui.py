@@ -1,16 +1,22 @@
 """Real native controls, worker lifetime guards and seek/bookmark integration."""
 import copy
 import time
+from threading import Event
 from types import SimpleNamespace
+from unittest.mock import Mock
 
 import pytest
 import wx
+import dvr
 import favorite_collections
 import internal_player
 import media_navigation
 from media_navigation_ui import MediaNavigationMixin
 import options
 import personal_tools_ui as ui
+import planning_ui
+import programme_reminders
+import recorder
 import saved_searches
 import subtitle_cues
 from subtitle_pipeline import TimedTextSource, PlaybackPosition
@@ -300,3 +306,180 @@ def test_manual_edit_dispatches_only_one_pending_or_running_job(owner):
         assert calls[0]["job"] == job and calls[0]["job"] is not job
     finally:
         dialog.Destroy()
+
+
+def _wait_for_restore(predicate):
+    deadline = time.monotonic() + 5
+    while not predicate() and time.monotonic() < deadline:
+        wx.GetApp().Yield()
+        time.sleep(0.002)
+    assert predicate()
+
+
+@pytest.mark.parametrize("outcome", ["play", "stop", "new-playback", "reload", "shutdown", "ambiguous", "error"])
+def test_reminder_channel_lookup_runs_off_wx_and_ignores_stale_results(owner, monkeypatch, outcome):
+    from main import IPTVClient
+
+    entered, release, heartbeat = Event(), Event(), Event()
+    original = programme_reminders.resolve_channel
+
+    def slow_lookup(row, channels, *, canceled):
+        assert not wx.IsMainThread()
+        entered.set()
+        assert release.wait(5)
+        if outcome == "error":
+            raise OSError("lookup failed")
+        return original(row, channels, canceled=canceled)
+
+    monkeypatch.setattr(programme_reminders, "resolve_channel", slow_lookup)
+    if outcome == "ambiguous":
+        owner.all_channels.append(dict(CHANNEL, url="https://example.invalid/another"))
+    owner._reminders_stopped = False
+    owner._play_live_channel = Mock()
+    owner._show_or_queue_message_box = Mock()
+    owner._reminder_failed = Mock()
+    row = {"channel_key": programme_reminders.station_key(CHANNEL)}
+    planning_ui.PlanningMixin._play_reminder_channel(owner, row)
+    worker = owner._reminder_playback_worker
+    try:
+        _wait_for_restore(entered.is_set)
+        wx.CallAfter(heartbeat.set)
+        _wait_for_restore(heartbeat.is_set)
+        owner._play_live_channel.assert_not_called()
+
+        if outcome == "stop":
+            IPTVClient._cancel_pending_portal_playback(owner)
+        elif outcome == "new-playback":
+            newer = owner._playback_request = object()
+        elif outcome == "reload":
+            owner.all_channels = []
+        elif outcome == "shutdown":
+            planning_ui.PlanningMixin._stop_reminders(owner)
+
+        release.set()
+        _wait_for_restore(lambda: worker.running == 0 and owner._reminder_playback_request is None)
+        if outcome == "new-playback":
+            assert owner._playback_request is newer
+        else:
+            assert owner._playback_request is None
+
+        if outcome == "play":
+            owner._play_live_channel.assert_called_once_with(CHANNEL)
+        else:
+            owner._play_live_channel.assert_not_called()
+        if outcome == "ambiguous":
+            owner._show_or_queue_message_box.assert_called_once()
+            assert owner._show_or_queue_message_box.call_args.args[0] == "Channel Not Found"
+        else:
+            owner._show_or_queue_message_box.assert_not_called()
+        if outcome == "error":
+            owner._reminder_failed.assert_called_once()
+            assert str(owner._reminder_failed.call_args.args[0]) == "lookup failed"
+        else:
+            owner._reminder_failed.assert_not_called()
+    finally:
+        release.set()
+        worker.close()
+
+
+@pytest.mark.parametrize("phase", ["finalizing", "completion", "admission", "retry", "late-start", "idle"])
+def test_backup_restore_checks_recording_work_before_stopping_services(owner, tmp_path, monkeypatch, phase):
+    manager = owner.recorder = recorder.RecordingManager()
+    scheduler = Mock()
+    scheduler.list_jobs.return_value = []
+    owner._ensure_dvr_scheduler = lambda: scheduler
+    owner._start_reminders = Mock()
+    owner._start_saved_searches = Mock()
+    owner._stop_reminders = Mock()
+    owner.Close = Mock()
+    stage = Mock()
+    error = Mock()
+    monkeypatch.setattr(ui.full_backup, "stage_restore", stage)
+    monkeypatch.setattr(ui, "error_box", error)
+    monkeypatch.setattr(ui, "confirm", lambda *_: True)
+    if phase == "finalizing":
+        manager._recordings[1] = SimpleNamespace(process=SimpleNamespace(poll=lambda: 0))
+    elif phase == "completion":
+        manager._watchers.add(object())
+    elif phase == "admission":
+        owner._recording_start_lanes = {"one": Event()}
+    elif phase == "retry":
+        owner._catchup_retry_state = {"one": 1}
+    elif phase == "late-start":
+        def finish_stop(**_kwargs):
+            with manager._lock:
+                manager._starting.add(object())
+            return True
+        scheduler.stop.side_effect = finish_stop
+
+    backup = {"config": {"playlists": [], "epgs": []}}
+    owner._backup_import_ready(backup, None)
+
+    if phase == "idle":
+        _wait_for_restore(lambda: owner.Close.called)
+        scheduler.stop.assert_called_once_with(wait=True)
+        stage.assert_called_once_with(backup, {"search_seen": str(tmp_path / "seen.json")})
+        error.assert_not_called()
+        assert owner._exit_requested and owner._exit_forced
+    else:
+        _wait_for_restore(lambda: error.called)
+        error.assert_called_once()
+        assert "Finish recordings" in str(error.call_args.args[1])
+        if phase == "late-start":
+            scheduler.stop.assert_called_once_with(wait=True)
+            scheduler.start.assert_called_once()
+            owner._start_reminders.assert_called_once()
+        else:
+            scheduler.stop.assert_not_called()
+            owner._stop_reminders.assert_not_called()
+        stage.assert_not_called()
+        owner.Close.assert_not_called()
+        assert owner.IsEnabled()
+
+
+def test_refused_restore_restarts_a_scheduler_whose_old_poll_is_still_running(owner, tmp_path, monkeypatch):
+    now = time.time()
+    waiting, release, recorded = Event(), Event(), Event()
+    scheduler = dvr.DVRScheduler(
+        str(tmp_path / "scheduled.json"), on_start=lambda _: (recorded.set() or 1),
+        on_stop=lambda _: None, clock=lambda: now,
+    )
+    scheduler.add_job({"id": "next", "status": dvr.STATUS_SCHEDULED, "start_ts": now - 1, "stop_ts": now + 600})
+    real_tick, real_stop = scheduler.tick, scheduler.stop
+
+    def slow_first_tick():
+        if not waiting.is_set():
+            waiting.set()
+            release.wait(5)
+            return
+        real_tick()
+
+    monkeypatch.setattr(scheduler, "tick", slow_first_tick)
+    monkeypatch.setattr(scheduler, "stop", lambda *, wait: real_stop(wait=wait, timeout=0.025))
+    owner.recorder = recorder.RecordingManager()
+    owner._ensure_dvr_scheduler = lambda: scheduler
+    owner._stop_reminders = Mock()
+    owner._start_reminders = Mock()
+    owner._start_saved_searches = Mock()
+    owner.Close = Mock()
+    stage, error = Mock(), Mock()
+    monkeypatch.setattr(ui.full_backup, "stage_restore", stage)
+    monkeypatch.setattr(ui, "error_box", error)
+    monkeypatch.setattr(ui, "confirm", lambda *_: True)
+
+    scheduler.start()
+    try:
+        assert waiting.wait(2)
+        owner._backup_import_ready({"config": {}}, None)
+        _wait_for_restore(lambda: error.called)
+        stage.assert_not_called()
+        owner.Close.assert_not_called()
+        owner._start_reminders.assert_called_once()
+        owner._start_saved_searches.assert_called_once()
+        assert owner.IsEnabled()
+        release.set()
+        _wait_for_restore(recorded.is_set)
+        assert scheduler._thread is not None and scheduler._thread.is_alive()
+    finally:
+        release.set()
+        real_stop(wait=True, timeout=None)

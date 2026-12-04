@@ -119,3 +119,7 @@ DVR state transitions can overtake a durable edit. Keep jobs in an in-flight JSO
 - Collect a failed archive download's first diagnostic while the recorder streams its log summary. The progress dialog presents the cached text without opening the log.
 - Only an explicit action in the current run can arm automatic shutdown. A failed settings write leaves the application disarmed and must prevent an OS shutdown request. Reloading the menu must preserve the session state so a stale setting cannot re-arm it.
 - Read archive download progress and file size on a bounded worker. Pause sampling when the window is hidden and discard any outstanding result when it is hidden, frozen for a retry, or destroyed.
+
+- Library operations, the recording queue and resume resolution must protect paths through log finalization, the completion callback and the library write. The completion callback can check for idle recordings, so protect the path separately after removing the finished capture from the recorder's active work. A live-buffer release error must leave the capture's output and completion callback intact.
+
+- Catch-up clock offsets are provider metadata. An invalid or unrepresentable shift leaves both endpoints untouched. Use the same validation for templates, explicit paths and implicit Xtream URLs.

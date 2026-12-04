@@ -118,7 +118,7 @@ from catchup_urls import (
     _catchup_failure_is_retryable,
     _catchup_wall_clock, _expand_catchup_template, _ffmpeg_error_tag,  # noqa: F401 - tests read it
     _ffmpeg_exit_reason,
-    _implicit_catchup_source, _schedule_retry,
+    _implicit_catchup_source, _schedule_retry, _shift_catchup_window,
     _xtream_timeshift_url, single_stream_provider_key,
 )
 from dialog_utils import _bind_report_list_context_menu, _context_row_index, _show_on_taskbar, _window_alive
@@ -375,9 +375,10 @@ class UserGuideDialog(wx.Dialog):
         # loop is running, so a SetFocus made here would not last.
         wx.CallAfter(self._focus_text)
 
-    @staticmethod
-    def _fold(text: str) -> str:
+    def _fold(self, text: str) -> str:
         """Lower-case ``text`` without changing its length, so Find offsets stay exact."""
+        if self.guide.language == "tr":
+            text = text.translate(str.maketrans({"I": "ı", "İ": "i"}))
         # str.lower() can lengthen a string (a Turkish dotted capital I becomes
         # two code points), which would shift every match after it.
         return "".join(ch.lower() if len(ch.lower()) == 1 else ch for ch in text)
@@ -1052,6 +1053,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
         self._tray_ready_timer: Optional[wx.CallLater] = None
         self.provider_clients: Dict[str, object] = {}
         self.provider_epg_sources: List[str] = []
+        self.provider_epg_by_source: Dict[str, List[str]] = {}
         # Guides named by plain M3U playlists' #EXTM3U headers (x-tvg-url),
         # kept apart so EPG Manager's checkbox can switch them off. Tracked per
         # playlist, so refreshing one playlist replaces only its own guides.
@@ -1366,11 +1368,12 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
         """
         if self._favorites_cache is None:
             self._favorites_cache = favorites.filter_channels(
-                self.scoped_all_channels(), self.favorite_keys)
+                self.scoped_all_channels(), self._favorite_key_set)
         return self._favorites_cache
 
     def _invalidate_favorites_cache(self):
         self._favorites_cache = None
+        self._favorite_key_set = set(favorites.resolve_legacy_keys(self.favorite_keys, self.all_channels))
 
     def _invalidate_program_match_index(self):
         """Drop EPG channel-match work that belongs to the old playlist."""
@@ -1459,6 +1462,8 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
                 channel for channel in self.scoped_all_channels()
                 if str(channel.get("playlist-id") or "") == scope
             ]
+        if isinstance(group, tuple) and len(group) == 2 and group[0] == "category":
+            group = group[1]
         return self.scoped_channels_by_group().get(group, [])
 
     # ------------------------------------------------------------------ #
@@ -1526,7 +1531,11 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             self.filter_box.ChangeValue("")
         except Exception:
             LOG.debug("IPTVClient.on_playlist_scope_changed: ignored exception", exc_info=True)
-        self._refresh_group_ui(preserve_focus=True)
+        IPTVClient._invalidate_vod_catalog(self)
+        if getattr(self, "view_mode", "live") == "vod":
+            self._load_vod_catalog(preserve_focus=True)
+        else:
+            self._refresh_group_ui(preserve_focus=True)
         if _event is None and hasattr(self.playlist_scope_combo, "SetFocus"):
             self.playlist_scope_combo.SetFocus()
 
@@ -1834,7 +1843,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
                           wx.OK | wx.ICON_WARNING)
             return
         was_favorite = self._is_favorite(channel)
-        keys, is_favorite = favorites.toggle(self.favorite_keys, channel)
+        keys, is_favorite = favorites.toggle(self.favorite_keys, channel, channels=self.all_channels)
         self.favorite_keys = keys
         self._favorite_key_set = set(keys)
         self.config["favorites"] = keys
@@ -2056,7 +2065,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
         keep = None
         if only is not None:
             keep = (list(self.all_channels), dict(getattr(self, "provider_clients", None) or {}),
-                    list(getattr(self, "provider_epg_sources", None) or []),
+                    dict(getattr(self, "provider_epg_by_source", None) or {}),
                     dict(getattr(self, "playlist_epg_by_source", None) or {}))
         # A failed source keeps its channels, provider session and M3U guides.
         # A partial refresh carries the same snapshot in `keep`.
@@ -2065,6 +2074,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             previous = {
                 "channels": list(self.all_channels),
                 "clients": dict(getattr(self, "provider_clients", None) or {}),
+                "provider_guides": dict(getattr(self, "provider_epg_by_source", None) or {}),
                 "playlist_guides": dict(getattr(self, "playlist_epg_by_source", None) or {}),
             }
         self._playlist_load_token += 1
@@ -2318,6 +2328,24 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
                 previous_by_scope.setdefault(scope_id, []).append(ch)
         failed_sources: List[str] = []
 
+        def collect(channels, scope_id, seen, by_group, collected):
+            for channel in channels:
+                key = (scope_id, channel.get("name", ""), channel.get("url", ""), channel.get("provider-id", ""))
+                if channel.get("provider-type") == "stalker":
+                    key += (programme_reminders.portal_identity(channel),)
+                if key in seen:
+                    continue
+                seen.add(key)
+                group = channel.get("group") or "Uncategorized"
+                if not isinstance(group, str):
+                    # Older results may still hold numeric provider genre IDs.
+                    group = str(group)
+                    channel = dict(channel, group=group)
+                if scope_id:
+                    channel["playlist-id"] = scope_id
+                by_group.setdefault(group, []).append(channel)
+                collected.append(channel)
+
         # Fast prefill from parsed caches (no network) so UI shows something immediately.
         prefilled_by_group: Dict[str, List[Dict[str, str]]] = {}
         prefilled_all: List[Dict[str, str]] = []
@@ -2362,16 +2390,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             # scope combo can show a single playlist's categories.
             scope_id = _source_scope_id(src)
             cached_by_scope[scope_id] = cached
-            for ch in cached:
-                key = (scope_id, ch.get("name", ""), ch.get("url", ""), ch.get("provider-id", ""))
-                if key in prefill_seen:
-                    continue
-                if scope_id:
-                    ch["playlist-id"] = scope_id
-                prefill_seen.add(key)
-                grp = ch.get("group") or "Uncategorized"
-                prefilled_by_group.setdefault(grp, []).append(ch)
-                prefilled_all.append(ch)
+            collect(cached, scope_id, prefill_seen, prefilled_by_group, prefilled_all)
 
         # A partial refresh leaves the channels on screen until it is done.
         for _src in (playlist_sources if only is None else ()):
@@ -2394,7 +2413,8 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
                 IPTVClient._warm_program_match_index(self)
                 self._invalidate_favorites_cache()
                 self._fill_playlist_scope_combo()
-                self._refresh_group_ui()
+                if self.view_mode != "vod":
+                    self._refresh_group_ui()
                 warm_index = getattr(self, "_warm_playlist_index_background", None)
                 if warm_index is not None:
                     warm_index()
@@ -2403,7 +2423,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
 
         # We will collect these from the workers
         provider_clients_local: Dict[str, object] = {}
-        provider_epg_sources: List[str] = list(keep[2]) if keep else []
+        provider_guides = dict(keep[2] if keep else previous.get("provider_guides", {}))
         previous_playlist_epg: Dict[str, List[str]] = keep[3] if keep else previous.get("playlist_guides", {})
         fetched_playlist_epg: Dict[str, List[str]] = {}
 
@@ -2415,7 +2435,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             result = {
                 "channels": [],
                 "clients": {},
-                "epg_sources": [],
+                "epg_sources": None,  # Unchanged until a provider is refreshed successfully.
                 # None unless this load read the playlist's text.
                 "playlist_epg_sources": None,
                 "valid_cache": None,
@@ -2466,9 +2486,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
                         
                         result["channels"] = channels or []
                         result["clients"][provider_id] = client
-                        if cfg.auto_epg:
-                            for epg in client.epg_urls():
-                                if epg: result["epg_sources"].append(epg)
+                        result["epg_sources"] = [epg for epg in client.epg_urls() if epg] if cfg.auto_epg else []
 
                     elif stype == "stalker":
                         cfg = StalkerPortalConfig(
@@ -2488,8 +2506,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
                         
                         result["channels"] = channels
                         result["clients"][provider_id] = client
-                        for epg in epgs:
-                            if epg: result["epg_sources"].append(epg)
+                        result["epg_sources"] = [epg for epg in epgs if epg] if cfg.auto_epg else []
                     else:
                         pass # Unknown dict source
                     return result
@@ -2605,28 +2622,23 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
                     valid_caches.add(res["valid_cache"])
                 
                 provider_clients_local.update(res["clients"])
-                for epg in res["epg_sources"]:
-                    if epg not in provider_epg_sources:
-                        provider_epg_sources.append(epg)
+                scope_id = _source_scope_id(src)
+                if isinstance(src, dict) and not failed and res["epg_sources"] is not None:
+                    provider_guides[scope_id] = res["epg_sources"]
                 # A playlist fetched in this load replaces its own header guides
                 # (even with none, when its header dropped them); one kept from
                 # the previous load during a partial refresh keeps them.
                 if isinstance(src, str) and not failed and res["playlist_epg_sources"] is not None:
                     fetched_playlist_epg[src] = list(res["playlist_epg_sources"])
                 
-                for ch in res["channels"]:
-                    scope_id = _source_scope_id(src)
-                    key = (scope_id, ch.get("name", ""), ch.get("url", ""), ch.get("provider-id", ""))
-                    if key in seen_channel_keys:
-                        continue
-                    seen_channel_keys.add(key)
-                    # Remember which playlist each channel belongs to so the
-                    # playlist scope combo can filter categories per playlist.
-                    if scope_id:
-                        ch["playlist-id"] = scope_id
-                    grp = ch.get("group") or "Uncategorized"
-                    channels_by_group.setdefault(grp, []).append(ch)
-                    all_channels.append(ch)
+                collect(res["channels"], scope_id, seen_channel_keys, channels_by_group, all_channels)
+
+        provider_guides = {
+            scope: provider_guides[scope]
+            for src in playlist_sources if isinstance(src, dict) and src.get("auto_epg", True)
+            if (scope := _source_scope_id(src)) in provider_guides
+        }
+        provider_epg_sources = list(dict.fromkeys(epg for guides in provider_guides.values() for epg in guides))
 
         def finish_playlist_load_and_start_background_tasks():
             # A stale background load (e.g. the refresh timer firing during a slow
@@ -2649,6 +2661,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
                 self._program_match_cache = None  # holds the old channel list
             self._invalidate_favorites_cache()
             self.provider_clients = provider_clients_local
+            self.provider_epg_by_source = provider_guides
             self.provider_epg_sources = provider_epg_sources
             self.playlist_epg_by_source, self.playlist_epg_sources = _merge_playlist_header_guides(
                 previous_playlist_epg, fetched_playlist_epg, playlist_sources)
@@ -2656,9 +2669,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             self._pending_epg_autostart = True
             self._pending_epg_autostart_token = refresh_token
             # A reload invalidates any previously built VOD catalogue.
-            self.vod_loaded = False
-            self.vod_groups = {}
-            self.vod_group_order = []
+            IPTVClient._invalidate_vod_catalog(self)
             self._fill_playlist_scope_combo()
             if self.view_mode == "vod":
                 # The catalogue being built belongs to the playlist that was
@@ -2978,7 +2989,8 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
         recent = favorites.normalize(getattr(self, "recent_channel_keys", []))
         if recent and recent[0] == key:
             return
-        self.recent_channel_keys = ([key] + [item for item in recent if item not in (key, favorites.channel_key(channel))])[:20]
+        aliases = {key, favorites.legacy_channel_key(channel)}
+        self.recent_channel_keys = ([key] + [item for item in recent if item not in aliases])[:20]
         self.config["recent_channels"] = self.recent_channel_keys
         save_config(self.config)
 
@@ -6647,7 +6659,18 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
                 self._maybe_autostart_epg_import()
                 return
 
-            self.group_list.Append(_("All Channels") + f" ({len(scoped_channels)})")
+            all_label = _("All Channels")
+            reserved_keys = {"All Channels", favorites.FAVORITES_GROUP}
+            reserved_labels = {all_label, _("Favorites")}
+
+            def category_path(group):
+                parts = _AccessibleCategoryTree._path_parts(group)
+                if parts[0] in reserved_labels:
+                    name = parts[0]
+                    parts[0] = ("category", name, f"{name} — {_('Playlist')}")
+                return parts
+
+            self.group_list.Append(all_label + f" ({len(scoped_channels)})")
             keys = ["All Channels"]
             favorite_channels = self._favorite_channels()
             if favorite_channels:
@@ -6690,13 +6713,13 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
                     for group in sorted(groups):
                         self.group_list.Append(
                             f"{group} ({groups[group]})",
-                            tree_path=[provider_path] + _AccessibleCategoryTree._path_parts(group),
+                            tree_path=[provider_path] + category_path(group),
                         )
                         keys.append(("playlist-group", scope, group))
             else:
                 for grp in sorted(scoped_groups):
-                    self.group_list.Append(f"{grp} ({len(scoped_groups[grp])})")
-                    keys.append(grp)
+                    self.group_list.Append(f"{grp} ({len(scoped_groups[grp])})", tree_path=category_path(grp))
+                    keys.append(("category", grp) if grp in reserved_keys else grp)
             self._group_keys = keys
 
             # Restore the selection by key, not by label: the sentinel categories
@@ -6780,7 +6803,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
 
         def resolve(key, entries):
             if key in local_keys:
-                active = [rec.written_path for rec in recorder.list_active()] if recorder else []
+                active = recorder.pending_output_paths() if recorder else []
                 return recording_library.resolve_resume(key, entries, recording_library.folders(folder_config), active)
             def catalogues():
                 from itertools import chain
@@ -6820,6 +6843,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
         if mode == self.view_mode:
             return
         self.view_mode = mode
+        self._vod_episode_request = None
         self._sync_view_menu()
         # Leaving a filter behind between modes is confusing; clear it.
         try:
@@ -6844,22 +6868,30 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
                 except Exception:
                     LOG.debug("IPTVClient._sync_view_menu: ignored exception", exc_info=True)
 
-    def _load_vod_catalog(self, *, supersede: bool = False):
+    def _invalidate_vod_catalog(self):
+        self._vod_load_token = getattr(self, "_vod_load_token", 0) + 1
+        self._vod_episode_request = None
+        self.vod_loading = False
+        self.vod_loaded = False
+        self.vod_groups = {}
+        self.vod_group_order = []
+        self.vod_current_group = None
+        self._vod_series_return_group = None
+
+    def _load_vod_catalog(self, *, supersede: bool = False, preserve_focus: bool = False):
         """Build the VOD catalogue in the background, then show it."""
-        if self.vod_loading:
-            if not supersede:
-                return
-            # A catalogue is already being built and its result belongs to the
-            # playlist that was loaded before this one: drop it and build the
-            # current one instead.
-            self._vod_load_token += 1
+        if self.vod_loading and not supersede:
+            return
+        IPTVClient._invalidate_vod_catalog(self)
         self.vod_loading = True
-        self._vod_load_token += 1
+        self._vod_preserve_focus = preserve_focus
         token = self._vod_load_token
 
         self.group_list.Freeze()
         try:
             self.group_list.Clear()
+            self._populate_token = getattr(self, "_populate_token", 0) + 1
+            self.displayed = []
             self.channel_list.Clear()
             self.group_list.Append(_("Loading Video on Demand…"))
             self.group_list.SetSelection(0)
@@ -6887,11 +6919,15 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             catalogs = []
             try:
                 for pid, client in clients.items():
+                    if token != self._vod_load_token:
+                        return
                     if isinstance(client, XtreamCodesClient):
                         try:
                             catalogs.append(vod.build_xtream_catalog(client, pid))
                         except Exception:
                             continue
+                if token != self._vod_load_token:
+                    return
                 if m3u_channels:
                     try:
                         catalogs.append(vod.categorize_m3u_vod(m3u_channels))
@@ -6902,20 +6938,28 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
                 order, groups = [], {}
             wx.CallAfter(self._on_vod_catalog_ready, token, order, groups)
 
-        threading.Thread(target=worker, daemon=True).start()
+        try:
+            threading.Thread(target=worker, daemon=True).start()
+        except RuntimeError:
+            LOG.exception("Could not start the video catalogue worker")
+            self._on_vod_catalog_ready(token, [], {})
 
     def _on_vod_catalog_ready(self, token: int, order: List[str], groups: Dict[str, List[Dict]]):
-        if token != self._vod_load_token:
-            return  # a newer load (or a switch back to live) superseded this one
+        if token != self._vod_load_token or getattr(self, "_closing_application", False):
+            return
         self.vod_loading = False
         self.vod_loaded = True
         self.vod_group_order = order
         self.vod_groups = groups
         if self.view_mode != "vod":
             return
+        focus = wx.Window.FindFocus() if getattr(self, "_vod_preserve_focus", False) else None
         self._refresh_vod_group_ui()
+        if _window_alive(focus) and wx.Window.FindFocus() is not focus:
+            focus.SetFocus()
 
     def _refresh_vod_group_ui(self):
+        self._vod_episode_request = None
         self.vod_current_group = None
         self._vod_series_return_group = None
         self.group_list.Freeze()
@@ -6953,13 +6997,17 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
 
     def _vod_show_items(self, items: List[Dict]):
         """Render a category listing: movies play directly, series drill in."""
+        self._vod_episode_request = None
+        aliases = {_source_scope_id(src): self._scope_choice_label(src) for src in self._scoped_sources()}
         displayed = []
-        for it in items:
-            if it.get("kind") == vod.KIND_SERIES:
-                displayed.append({"type": "vod_series", "data": it,
-                                  "label": it.get("name", "")})
+        for item, label in zip(items, favorites.history_labels(items, aliases)):
+            if item.get("kind") == vod.KIND_SERIES:
+                displayed.append({"type": "vod_series", "data": item, "label": label})
             else:
-                displayed.append({"type": "channel", "data": it})
+                row = {"type": "channel", "data": item}
+                if label != item.get("name"):
+                    row["label"] = self._decorate_channel_label(label, item)
+                displayed.append(row)
         self._populate_token += 1
         IPTVClient._replace_displayed(self, displayed)
         if displayed:
@@ -6972,6 +7020,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
 
     def _vod_open_series(self, series: Dict):
         """Drill into a series: list its episodes (in order) with a Back entry."""
+        request = self._vod_episode_request = object()
         self._vod_series_return_group = self.vod_current_group
         name = series.get("name", "")
         # M3U series carry their episodes inline; Xtream series load lazily.
@@ -6995,22 +7044,31 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
         ])
         self.channel_list.SetSelection(0)
         self.url_display.SetValue("")
-        token = self._vod_load_token
 
         def worker():
-            try:
-                episodes = vod.xtream_series_episodes(client, series_id, series.get("provider-id"))
-            except Exception as e:
-                wx.CallAfter(lambda err=e: message_box(
-                    _("Could not load episodes:\n{error}").format(error=err),
-                    _("Video on Demand"), wx.OK | wx.ICON_ERROR))
+            if request is not self._vod_episode_request:
                 return
-            wx.CallAfter(self._on_series_episodes_ready, token, name, episodes)
+            try:
+                episodes = vod.xtream_series_episodes(client, series_id, series.get("provider-id"), strict=True)
+            except Exception as error:
+                wx.CallAfter(self._on_series_episodes_ready, request, name, [], error)
+            else:
+                wx.CallAfter(self._on_series_episodes_ready, request, name, episodes)
 
-        threading.Thread(target=worker, daemon=True).start()
+        try:
+            threading.Thread(target=worker, daemon=True).start()
+        except RuntimeError as error:
+            self._on_series_episodes_ready(request, name, [], error)
 
-    def _on_series_episodes_ready(self, token: int, name: str, episodes: List[Dict]):
-        if token != self._vod_load_token or self.view_mode != "vod":
+    def _on_series_episodes_ready(self, request, name: str, episodes: List[Dict], error=None):
+        if (request is not self._vod_episode_request or self.view_mode != "vod"
+                or getattr(self, "_closing_application", False)):
+            return
+        self._vod_episode_request = None
+        if error is not None:
+            self._vod_go_back()
+            message_box(_("Could not load episodes:\n{error}").format(error=error),
+                        _("Video on Demand"), wx.OK | wx.ICON_ERROR)
             return
         self._vod_show_episodes(name, episodes)
 
@@ -7676,14 +7734,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
                 return ""
             return _xtream_timeshift_url(channel, start_dt, end_dt)
 
-        offset = channel.get("catchup-offset")
-        offset_hours = 0.0
-        try:
-            if offset:
-                offset_hours = float(offset)
-        except (TypeError, ValueError):
-            offset_hours = 0.0
-            LOG.debug("IPTVClient._build_generic_catchup_url: ignored exception", exc_info=True)
+        offset_hours = channel.get("catchup-offset")
 
         # Absolute archive templates stand alone; relative templates append
         # to the live URL (e.g. teleelevidenie's "?utc=${start}").
@@ -7717,13 +7768,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
         catchup_tz = channel.get("catchup-timezone", "")
         start_local = _catchup_wall_clock(start_dt, catchup_tz)
         end_local = _catchup_wall_clock(end_dt, catchup_tz)
-        try:
-            if offset_hours:
-                delta = datetime.timedelta(hours=offset_hours)
-                start_local -= delta
-                end_local -= delta
-        except (TypeError, ValueError):
-            LOG.debug("IPTVClient._build_generic_catchup_url: ignored exception", exc_info=True)
+        start_local, _end_local = _shift_catchup_window(start_local, end_local, offset_hours)
 
         # Compute duration from the UTC instants (DST-safe); the offset shifts start and end
         # equally, so it doesn't affect duration. start_token still uses adjusted local time.
@@ -8449,32 +8494,18 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
         caster = getattr(self, "caster", None)
         if not force_internal and caster and caster.is_connected():
             try:
-                device_name = caster.active_device.display_name
+                device = caster.active_device
+                device_name = device.display_name
                 self._subtitle_session.cancel_session(stop_playback=True)
 
-                # Run async cast play in background thread
-                def do_cast():
-                    try:
-                        caster.play(url, title or _("IPTV Stream"), channel=channel,
-                                    exclusive=bool(single_stream_provider_key(url)))
-                        self._active_cast_source_url = url
-                    except Exception as e:
-                        err_msg = str(e)
-                        # The current cast device is incompatible or unreachable
-                        # for this stream. Drop the session so the user is not
-                        # stuck re-trying the same dead device on every channel
-                        # change — they can re-select from the cast menu.
-                        try:
-                            caster.disconnect()
-                        except Exception:
-                            LOG.debug("IPTVClient._launch_stream.do_cast: ignored exception", exc_info=True)
-                        wx.CallAfter(lambda: message_box(
-                            _("Casting failed: {error}").format(error=err_msg) + "\n\n"
-                            + _("Disconnected from the cast device. "
-                                "Open the cast menu to pick another device."),
-                            _("Casting Error"), wx.OK | wx.ICON_ERROR))
+                def failed(error):
+                    message_box(_("Casting failed: {error}").format(error=error) + "\n\n"
+                                + _("Disconnected from the cast device. "
+                                    "Open the cast menu to pick another device."),
+                                _("Casting Error"), wx.OK | wx.ICON_ERROR)
 
-                threading.Thread(target=do_cast, daemon=True).start()
+                IPTVClient._start_cast_request(self, caster, url, title or _("IPTV Stream"),
+                                               failed=failed, channel=channel, device=device)
 
                 message_box(_("Casting to {device}...").format(device=device_name), _("Casting"), wx.OK | wx.ICON_INFORMATION)
                 return
@@ -8680,29 +8711,20 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
                 player.Raise()
                 player.cast_btn.SetFocus()
 
-        def do_cast(device):
+        def start_cast(device):
+            def finished():
+                self._handoff_internal_player_after_cast(url, title)
+                message_box(_("Casting to {device}...").format(device=device.display_name),
+                            _("Casting"), wx.OK | wx.ICON_INFORMATION)
+
             try:
-                caster.connect(device)
-                # The player's own headers: it may be showing a stream that is
-                # not a channel row (catch-up, a recording's relay).
-                caster.play(url, title, headers=headers,
-                            exclusive=bool(single_stream_provider_key(url)))
-                self._active_cast_source_url = url
-                wx.CallAfter(self._handoff_internal_player_after_cast, url, title)
-                wx.CallAfter(lambda: message_box(_("Casting to {device}...").format(device=device.display_name), _("Casting"), wx.OK | wx.ICON_INFORMATION))
-            except Exception as e:
-                # A failed cast can leave its relay pulling the stream, and on a
-                # one-stream provider that held the account's only connection:
-                # the next catch-up download got 403. _launch_stream's cast
-                # already drops the session on failure; do the same here.
-                try:
-                    caster.disconnect()
-                except Exception:
-                    LOG.debug("IPTVClient._cast_from_internal_player: ignored exception", exc_info=True)
-                wx.CallAfter(cast_failed, e)
+                IPTVClient._start_cast_request(self, caster, url, title, failed=cast_failed,
+                                               finished=finished, device=device, headers=headers)
+            except RuntimeError as error:
+                cast_failed(error)
 
         if caster.is_connected() and caster.active_device:
-            threading.Thread(target=lambda: do_cast(caster.active_device), daemon=True).start()
+            start_cast(caster.active_device)
             return
 
         dlg = CastDiscoveryDialog(owner, caster)
@@ -8710,9 +8732,39 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             if dlg.ShowModal() == wx.ID_OK:
                 device = dlg.get_selected_device()
                 if device:
-                    threading.Thread(target=lambda: do_cast(device), daemon=True).start()
+                    start_cast(device)
         finally:
             dlg.Destroy()
+
+    def _start_cast_request(self, caster, url, title, *, failed, finished=None, **options):
+        request = caster.begin_playback_request()
+        playback = getattr(self, "_continuation_request", None)
+
+        def deliver(error):
+            if (not caster.is_current_request(request)
+                    or getattr(self, "_closing_application", False)):
+                return
+            self._active_cast_source_url = url if error is None else ""
+            if error is not None:
+                failed(error)
+            elif finished is not None and playback == getattr(self, "_continuation_request", None):
+                finished()
+
+        def work():
+            try:
+                caster.play(url, title, request=request,
+                            exclusive=bool(single_stream_provider_key(url)), **options)
+            except Exception as error:
+                try:
+                    if not caster.disconnect(request=request):
+                        return
+                except Exception:
+                    LOG.debug("Could not clean up failed cast", exc_info=True)
+                wx.CallAfter(deliver, error)
+            else:
+                wx.CallAfter(deliver, None)
+
+        threading.Thread(target=work, daemon=True).start()
 
     def _handoff_internal_player_after_cast(self, url=None, title=None, stream_kind=None, channel=None):
         self._subtitle_session.cancel_session(stop_playback=True)

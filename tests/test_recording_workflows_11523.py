@@ -274,7 +274,7 @@ def test_unconfirmed_queue_entry_can_be_retried_after_failure(tmp_path):
     stat = source.stat()
     dispatch = Queue()
     launch = Mock(return_value=True)
-    owner = SimpleNamespace(recorder=SimpleNamespace(list_active=lambda: []), _launch_stream=launch)
+    owner = SimpleNamespace(recorder=SimpleNamespace(list_active=lambda: [], pending_output_paths=lambda: []), _launch_stream=launch)
     queue = recording_queue.RecordingQueue(owner, lambda fn, *args: dispatch.put((fn, args)))
     queue.add([dict(path=str(source), directory=str(tmp_path), size=stat.st_size,
         title="recording", modified_ns=stat.st_mtime_ns)])

@@ -491,3 +491,42 @@ class TestDeleteKey:
         client = self._deleting_client("B", ["B"])
         assert self._press(client, main.wx.WXK_DELETE, modifiers=True) == [True]
         assert client.toggled == []
+
+
+def test_stalker_favorites_and_history_distinguish_same_name_and_keep_safe_legacy_keys(monkeypatch):
+    from types import SimpleNamespace
+    import main
+
+    def portal(identifier, command):
+        return {"name": "News", "provider-type": "stalker", "provider-id": "portal", "url": "",
+                "provider-data": {"id": identifier, "cmd": command}}
+
+    a = portal(1, "auto https://example.invalid/first")
+    b = portal(2, "auto https://example.invalid/second")
+    without_id = portal(None, "auto https://example.invalid/other")
+    updated_b = portal("2", "auto https://example.invalid/new-address")
+    channels = [a, b, without_id]
+    old = favorites.legacy_channel_key(b)
+    key = favorites.channel_key(b)
+    assert len({favorites.channel_key(ch) for ch in channels}) == 3
+    assert favorites.channel_key(updated_b) == key and "https" not in key
+
+    assert favorites.resolve_legacy_keys([old], channels) == [old]
+    assert favorites.filter_channels(channels, [old]) == []
+    assert favorites.resolve_legacy_keys([old], [b, updated_b]) == [key]
+    assert favorites.toggle([old], b, channels=[b]) == ([], False)
+    keys, added = favorites.toggle([old], b, channels=channels)
+    assert added and favorites.filter_channels(channels, keys) == [b]
+    assert favorites.toggle(keys, b, channels=channels) == ([old], False)
+
+    frame = SimpleNamespace(config={}, all_channels=channels, recent_channel_keys=[old])
+    monkeypatch.setattr(main, "save_config", lambda _config: None)
+    assert main.IPTVClient._recent_channels(frame) == []
+    frame.all_channels = [b]
+    assert main.IPTVClient._recent_channels(frame) == [b]
+    frame.all_channels = channels
+    main.IPTVClient._remember_played_channel(frame, b)
+    assert main.IPTVClient._recent_channels(frame) == [b]
+    main.IPTVClient._remember_played_channel(frame, a)
+    assert main.IPTVClient._recent_channels(frame) == [a, b]
+    assert len(set(favorites.history_labels([a, b], {"portal": "Home"}))) == 2

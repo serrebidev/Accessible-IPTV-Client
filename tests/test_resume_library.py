@@ -112,6 +112,45 @@ def test_movie_resolves_fresh_url_from_the_correct_account_only():
     assert resume.resolve_current(resume.item_key(a), record(a), [], {'account-B': Client()}) is None
 
 
+@pytest.mark.parametrize("legacy", [True, False])
+def test_stalker_provider_does_not_break_xtream_resume(legacy):
+    from providers import StalkerPortalClient, StalkerPortalConfig
+
+    client = Client()
+    current, = vod.xtream_movie_items(client, "account-A")
+    portal = StalkerPortalClient(StalkerPortalConfig(base_url="https://local.invalid", mac="", provider_id="portal"))
+    if legacy:
+        key = resume.legacy_key(current)
+        history = resume.checkpoint({}, key, 90000, 600000, now=10)
+    else:
+        key = resume.item_key(current)
+        history = record(current)
+    assert resume.resolve_current(key, history, [], {"portal": portal, "account-A": client}) == current
+    assert resume.resolve_current(key, history, [], {"account-A": portal}) is None
+
+
+@pytest.mark.parametrize("bad_account_first", [True, False])
+def test_legacy_xtream_resume_can_match_when_another_account_is_offline(bad_account_first):
+    from providers import ProviderError
+
+    class OfflineClient(Client):
+        def get_vod_streams(self):
+            raise ProviderError("unavailable")
+
+    available = Client()
+    current, = vod.xtream_movie_items(available, "account-A")
+    key = resume.legacy_key(current)
+    history = resume.checkpoint({}, key, 90000, 600000, now=10)
+    pairs = [("offline", OfflineClient()), ("account-A", available)]
+    clients = dict(pairs if bad_account_first else reversed(pairs))
+    assert resume.resolve_current(key, history, [], clients) == current
+
+    available.get_vod_streams = lambda: []
+    with pytest.raises(ProviderError, match="unavailable"):
+        resume.resolve_current(key, history, [], clients)
+    assert resume.resolve_current(key, history, [], {"account-A": available}) is None
+
+
 def test_episode_fetches_only_its_own_series_and_preserves_episode_identity():
     a = movie(**{'resume-type': 'episode', 'series_id': 8});client = Client()
     item = resume.resolve_current(resume.item_key(a), record(a), [], {'account-A': client})

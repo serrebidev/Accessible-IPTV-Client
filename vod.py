@@ -140,9 +140,8 @@ def categorize_m3u_vod(channels: List[Dict]) -> Tuple[List[str], Dict[str, List[
     # First pass: bucket candidates by category, splitting movie vs series hint.
     order: List[str] = []
     movie_by_cat: Dict[str, List[Dict]] = {}
-    # category -> show_title_lower -> [(se, channel), ...]
-    series_by_cat: Dict[str, Dict[str, List[Tuple[Optional[Tuple[int, int]], Dict]]]] = {}
-    show_display: Dict[Tuple[str, str], str] = {}
+    # Category -> (provider, playlist, title) -> episodes.
+    series_by_cat = {}
 
     def note_category(cat: str):
         if cat not in movie_by_cat and cat not in series_by_cat and cat not in order:
@@ -162,27 +161,27 @@ def categorize_m3u_vod(channels: List[Dict]) -> Tuple[List[str], Dict[str, List[
         note_category(category)
         if is_series and not is_movie:
             show = _series_title(name)
-            key = show.lower()
-            bucket = series_by_cat.setdefault(category, {}).setdefault(key, [])
-            bucket.append((parse_season_episode(name), ch))
-            show_display.setdefault((category, key), show)
+            key = (ch.get("provider-id"), ch.get("playlist-id"), show.lower())
+            _title, episodes = series_by_cat.setdefault(category, {}).setdefault(key, (show, []))
+            episodes.append((parse_season_episode(name), ch))
         else:
             movie_by_cat.setdefault(category, []).append(_flat_item(ch, category))
 
     seen_urls: Dict[str, set] = {}
 
     def add_flat(category: str, item: Dict):
-        # Collapse duplicate listings of the same stream within a category.
+        # Duplicate URLs in another playlist have independent playback history.
         url = item.get("url", "")
-        urls = seen_urls.setdefault(category, set())
-        if url and url in urls:
-            return
         if url:
-            urls.add(url)
+            streams = seen_urls.setdefault(category, set())
+            key = (item.get("provider-id"), item.get("playlist-id"), url)
+            if key in streams:
+                return
+            streams.add(key)
         _add(group_order, groups, category, item)
 
     for category in order:
-        for key, entries in series_by_cat.get(category, {}).items():
+        for (provider, playlist, _title_key), (title, entries) in series_by_cat.get(category, {}).items():
             markers = [se for se, _ in entries if se]
             if len(entries) >= 2 and len(set(markers)) >= 2:
                 # Genuinely episodic: a browsable series folder.
@@ -194,8 +193,10 @@ def categorize_m3u_vod(channels: List[Dict]) -> Tuple[List[str], Dict[str, List[
                     episodes.append(ep)
                 series = {
                     "kind": KIND_SERIES,
-                    "name": show_display.get((category, key), key),
+                    "name": title,
                     "group": category,
+                    "provider-id": provider,
+                    "playlist-id": playlist,
                     "episodes": _sort_episodes(episodes),
                 }
                 _add(group_order, groups, category, series)

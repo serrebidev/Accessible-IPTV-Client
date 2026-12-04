@@ -359,7 +359,7 @@ def test_schedule_refresh_and_delete_confirmation_preserve_selection(app, monkey
 def test_new_native_dialogs_have_named_controls_and_late_workers_are_ignored(app, tmp_path, monkeypatch):
     host = wx.Frame(None)
     host.config = {}
-    host.recorder = SimpleNamespace(list_active=lambda: [])
+    host.recorder = SimpleNamespace(list_active=lambda: [], pending_output_paths=lambda: [])
     monkeypatch.setattr(ui.options, "get_recordings_dir", lambda config: str(tmp_path))
     monkeypatch.setattr(ui.threading, "Thread", lambda **kwargs: SimpleNamespace(start=lambda: None))
     storage = ui.SpaceSettingsDialog(host)

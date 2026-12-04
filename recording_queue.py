@@ -130,7 +130,7 @@ class RecordingQueue:
             return
         self.loading = True
         row, ticket = self.pending[0], self.ticket
-        active = [rec.written_path for rec in self.owner.recorder.list_active()]
+        active = self.owner.recorder.pending_output_paths()
         worker = self.worker = LatestTask(self.dispatch)
 
         def resolve(canceled):

@@ -13,6 +13,7 @@ import time
 
 import dvr
 import favorites
+from favorites import portal_identity
 from http_headers import channel_http_headers
 from i18n import gettext as _
 
@@ -25,7 +26,7 @@ def channel_key(channel):
     if not isinstance(channel, dict):
         return ''
     source = str(channel.get('provider-id') or channel.get('playlist-id') or '')
-    identity = favorites.channel_key(channel)
+    identity = favorites.legacy_channel_key(channel)
     if not identity:
         return ''
     return hashlib.sha256(json.dumps([source, identity]).encode()).hexdigest()
@@ -111,17 +112,6 @@ def build(channel, program, lead=5, *, now=None):
     return row
 
 
-def portal_identity(channel):
-    if channel.get('provider-type') != 'stalker' or not channel.get('provider-id'):
-        return None
-    data = channel.get('provider-data') or {}
-    if not isinstance(data, dict) or not data.get('cmd'):
-        return None
-    identifier = data.get('id')
-    return ('stalker', str(channel['provider-id']), 'id', str(identifier)) if identifier not in (None, '') else (
-        'stalker', str(channel['provider-id']), 'cmd', str(data['cmd']))
-
-
 def station_key(channel):
     portal = portal_identity(channel)
     return hashlib.sha256(json.dumps(portal).encode()).hexdigest() if portal else channel_key(channel)
@@ -138,10 +128,12 @@ def media_identity(channel):
     return str(channel['url']), json.dumps(channel_http_headers(channel), sort_keys=True, default=str)
 
 
-def resolve_channel(row, channels):
+def resolve_channel(row, channels, *, canceled=None):
     key = row['channel_key']
     matches = {}
-    for channel in channels:
+    for index, channel in enumerate(channels):
+        if canceled is not None and index % 256 == 0 and canceled():
+            return None
         if not playable(channel):
             continue
         if channel_key(channel) == key or (channel.get('provider-type') == 'stalker' and station_key(channel) == key):

@@ -3,6 +3,7 @@
 import types
 
 import main
+from casting import CastingManager
 
 
 def test_failed_cast_keeps_focus_in_the_player(monkeypatch):
@@ -12,7 +13,7 @@ def test_failed_cast_keeps_focus_in_the_player(monkeypatch):
         cast_btn=types.SimpleNamespace(SetFocus=lambda: focused.append(True)))
     device = types.SimpleNamespace(display_name="RB Room")
 
-    class FailingCaster:
+    class FailingCaster(CastingManager):
         def is_connected(self):
             return False
 
@@ -22,8 +23,9 @@ def test_failed_cast_keeps_focus_in_the_player(monkeypatch):
         def play(self, *_a, **_k):
             raise RuntimeError("no answer")
 
-        def disconnect(self):
+        def disconnect(self, *, request=None):
             shown.append(("disconnected", None))
+            return True
 
     class Dialog:
         def __init__(self, parent, _caster):
@@ -82,7 +84,7 @@ def test_a_cast_failure_after_the_player_closed_does_not_raise(monkeypatch):
 
     player.IsShown = _is_shown
 
-    class FailingCaster:
+    class FailingCaster(CastingManager):
         def is_connected(self):
             return False
 
@@ -92,8 +94,8 @@ def test_a_cast_failure_after_the_player_closed_does_not_raise(monkeypatch):
         def play(self, *_a, **_k):
             raise RuntimeError("no answer")
 
-        def disconnect(self):
-            pass
+        def disconnect(self, *, request=None):
+            return True
 
     class Dialog:
         def __init__(self, parent, _caster):

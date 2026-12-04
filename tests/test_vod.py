@@ -295,3 +295,33 @@ def test_a_playlist_reload_supersedes_the_catalogue_being_built(monkeypatch):
     main.IPTVClient._load_vod_catalog(client, supersede=True)
 
     assert client._vod_load_token > 5, "the catalogue being built was not superseded"
+
+
+def test_m3u_series_folders_and_next_episode_are_playlist_scoped():
+    from episode_continuation import following_item
+
+    channels = [
+        {"name": f"Show S01E{number:02}", "group": "Series", "playlist-id": source,
+         "url": f"https://media.invalid/{source}/{number}.mp4"}
+        for source in ("a", "b") for number in (1, 2)
+    ]
+    _, groups = vod.categorize_m3u_vod(channels)
+    assert [folder["playlist-id"] for folder in groups["Series"]] == ["a", "b"]
+    for folder in groups["Series"]:
+        first, second = folder["episodes"]
+        assert first["playlist-id"] == second["playlist-id"] == folder["playlist-id"]
+        assert following_item(first, folder["episodes"]) == second
+
+
+def test_identical_movie_addresses_in_two_playlists_keep_independent_bookmarks():
+    import playback_resume
+
+    url = "https://media.invalid/film.mp4"
+    a, b = [dict(name="Film", group="Movies", url=url, **{"playlist-id": source})
+            for source in ("a", "b")]
+    _, groups = vod.categorize_m3u_vod([a, dict(a), b])
+    assert [item["playlist-id"] for item in groups["Movies"]] == ["a", "b"]
+    for row in (a, b):
+        key = playback_resume.item_key(dict(row, kind="movie"))
+        saved = playback_resume.checkpoint({}, key, 60_000, 300_000)
+        assert playback_resume.resolve_current(key, saved, [a, b], {}) == dict(row, kind="movie")

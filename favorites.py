@@ -20,6 +20,8 @@ and junk has to come back as "no key" instead of an exception.
 
 from __future__ import annotations
 
+import hashlib
+import json
 from functools import lru_cache
 from typing import Iterable, List, Optional, Sequence, Set, Tuple, TypeVar
 
@@ -41,8 +43,8 @@ def display_name(channel: object) -> str:
     return ""
 
 
-def channel_key(channel: object) -> str:
-    """Stable identity for a channel, or "" when there is nothing to key on."""
+def legacy_channel_key(channel: object) -> str:
+    """The original display-metadata key used by older saved records."""
     if not isinstance(channel, dict):
         return ""
     parts = [
@@ -56,9 +58,48 @@ def channel_key(channel: object) -> str:
     return "|".join(_escape_key_part(part) for part in cleaned)
 
 
+def portal_identity(channel):
+    if not isinstance(channel, dict) or channel.get('provider-type') != 'stalker' or not channel.get('provider-id'):
+        return None
+    data = channel.get('provider-data') or {}
+    if not isinstance(data, dict) or not data.get('cmd'):
+        return None
+    identifier = data.get('id')
+    return ('stalker', str(channel['provider-id']), 'id', str(identifier)) if identifier not in (None, '') else (
+        'stalker', str(channel['provider-id']), 'cmd', str(data['cmd']))
+
+
+def channel_key(channel: object) -> str:
+    """Use a stable portal identity whenever the row carries one."""
+    portal = portal_identity(channel)
+    if portal:
+        return "stalker:" + hashlib.sha256(json.dumps(portal).encode()).hexdigest()
+    return legacy_channel_key(channel)
+
+
+def resolve_legacy_keys(keys, channels):
+    """Upgrade only Stalker keys with one unambiguous current destination."""
+    wanted = {key for key in keys if key.startswith("stalker|")}
+    if not wanted:
+        return keys
+    matches = {}
+    for channel in channels:
+        if channel.get("provider-type") != "stalker":
+            continue
+        old = legacy_channel_key(channel)
+        if old in wanted:
+            key = channel_key(channel)
+            if matches.setdefault(old, key) != key:
+                matches[old] = None
+    return list(dict.fromkeys(matches.get(key) or key for key in keys))
+
+
 def history_key(channel):
     """Qualify ordinary M3U entries without changing default favourite keys."""
-    key = channel_key(channel)
+    return _history_key(channel, channel_key(channel))
+
+
+def _history_key(channel, key):
     if not key or channel.get("provider-id") or not channel.get("playlist-id"):
         return key
     return "m3u-history:" + _history_source(str(channel['playlist-id'])) + ":" + key
@@ -66,7 +107,6 @@ def history_key(channel):
 
 @lru_cache(maxsize=128)
 def _history_source(source):
-    import hashlib
     return hashlib.sha256(source.encode()).hexdigest()
 
 
@@ -77,13 +117,19 @@ def history_channels(keys, channels):
     legacy_names = {key.split(':', 2)[-1] if key.startswith('m3u-history:') else key for key in keys}
     matches = {}
     for ch in channels:
-        old = channel_key(ch)
-        if old not in legacy_names:
+        if not isinstance(ch, dict):
             continue
-        current = history_key(ch)
+        if ch.get("provider-type") == "stalker":
+            old, current = legacy_channel_key(ch), channel_key(ch)
+        else:
+            old = channel_key(ch)
+            if old not in legacy_names:
+                continue
+            current = _history_key(ch, old)
         for key in {old, current} & wanted:
             previous = matches.setdefault(key, ch)
-            if previous is not None and (history_key(previous) != current or previous.get("url") != ch.get("url")):
+            if previous is not None and (history_key(previous) != current or
+                    (not current.startswith("stalker:") and previous.get("url") != ch.get("url"))):
                 matches[key] = None
     result, seen = [], set()
     for key in keys:
@@ -113,6 +159,14 @@ def history_labels(channels, aliases):
             number = sources.setdefault(source, len(sources) + 1)
             number_label = _("Source {number}").format(number=number)
             names[i] = f"{label} ({number_label})"
+    repeated_labels = Counter(label.casefold() for label in names)
+    variants = Counter()
+    for i, label in enumerate(names):
+        folded = label.casefold()
+        if repeated_labels[folded] > 1:
+            variants[folded] += 1
+            number_label = _("Variant {number}").format(number=variants[folded])
+            names[i] = f"{label} — {number_label}"
     return names
 
 
@@ -151,12 +205,17 @@ def filter_channels(channels: Sequence[ChannelT], keys: Iterable[str]) -> List[C
     return [ch for ch in channels if channel_key(ch) in wanted]
 
 
-def toggle(keys: Iterable[str], channel: object) -> Tuple[List[str], bool]:
+def toggle(keys: Iterable[str], channel: object, *, channels=()) -> Tuple[List[str], bool]:
     """Add or remove ``channel``. Returns (new key list, whether it is now a favorite)."""
     key = channel_key(channel)
     current = normalize(keys)
     if not key:
         return current, False
-    if key in current:
-        return [existing for existing in current if existing != key], False
+    remove = {key}
+    if key.startswith("stalker:"):
+        old = legacy_channel_key(channel)
+        if old in current and resolve_legacy_keys([old], channels) == [key]:
+            remove.add(old)
+    if remove.intersection(current):
+        return [existing for existing in current if existing not in remove], False
     return current + [key], True

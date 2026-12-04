@@ -357,11 +357,11 @@ class StalkerPortalClient:
         for row in data:
             if not isinstance(row, dict):
                 continue
-            name = row.get("name") or row.get("tv_genre_title") or ""
-            cmd = row.get("cmd") or ""
-            if not name or not cmd:
+            name = str(row.get("name") or row.get("tv_genre_title") or "").strip()
+            cmd = row.get("cmd")
+            if not name or not isinstance(cmd, str) or not cmd.strip():
                 continue
-            group = row.get("tv_genre_title") or row.get("tv_genre_id") or "Stalker"
+            group = str(row.get("tv_genre_title") or row.get("tv_genre_id") or "Stalker")
             channel = {
                 "name": name,
                 "group": group,

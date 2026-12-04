@@ -185,7 +185,7 @@ def _device(kind, key, sinks=frozenset()):
 def manager(monkeypatch):
     mgr = casting.CastingManager()
     mgr._running = True            # no asyncio loop needed for these kinds
-    monkeypatch.setattr(casting.CastingManager, "stop_playback", lambda self: None)
+    monkeypatch.setattr(casting.CastingManager, "_stop_playback", lambda self: None)
     return mgr
 
 
@@ -309,3 +309,69 @@ def test_a_live_source_that_failed_is_not_reopened_for_good():
     assert casting._live_source_error(None, 0) is None
     # A source that ends again straight away was never working.
     assert casting._live_source_error(0, casting.LIVE_REOPEN_LIMIT) is not None
+
+
+@pytest.mark.parametrize("late_error", [True, False])
+def test_old_cast_completion_cannot_disconnect_or_replace_the_new_channel(monkeypatch, late_error):
+    from queue import Queue
+    from types import SimpleNamespace
+    import threading
+    import caster_devices
+    import main
+
+    old, new = "https://media.invalid/old", "https://media.invalid/new"
+    waiting, release = threading.Event(), threading.Event()
+    dispatched = Queue()
+    workers = []
+    real_thread = threading.Thread
+
+    def thread(*args, **kwargs):
+        worker = real_thread(*args, **kwargs)
+        workers.append(worker)
+        return worker
+
+    manager = casting.CastingManager()
+    manager._running = True
+    manager.connect(_device("kodi", {"base": "simulated"}))
+    state = {"playing": None, "stops": 0}
+    messages = []
+
+    def play(_base, url):
+        if url == old:
+            waiting.set()
+            assert release.wait(5)
+            if late_error:
+                raise OSError("the old stream failed")
+        else:
+            state["playing"] = url
+
+    def stop(_base):
+        state["playing"] = None
+        state["stops"] += 1
+
+    monkeypatch.setattr(caster_devices, "kodi_play", play)
+    monkeypatch.setattr(caster_devices, "kodi_stop", stop)
+    monkeypatch.setattr(main.threading, "Thread", thread)
+    monkeypatch.setattr(main.wx, "CallAfter", lambda fn, *args: dispatched.put((fn, args)))
+    monkeypatch.setattr(main, "message_box", lambda text, *_args: messages.append(text))
+    frame = SimpleNamespace(default_player="Built-in Player", show_player_on_enter=False, caster=manager,
+                            _subtitle_session=SimpleNamespace(cancel_session=lambda **_kwargs: None))
+    try:
+        main.IPTVClient._launch_stream(frame, old, "Old")
+        assert waiting.wait(5)
+        main.IPTVClient._launch_stream(frame, new, "New")
+        callback, args = dispatched.get(timeout=5)
+        callback(*args)
+        assert frame._active_cast_source_url == new
+        assert manager.is_connected() and state["playing"] == new
+    finally:
+        release.set()
+        for worker in workers:
+            worker.join(5)
+    while not dispatched.empty():
+        callback, args = dispatched.get_nowait()
+        callback(*args)
+    assert all(not worker.is_alive() for worker in workers)
+    assert len(messages) == 2 and all(text.startswith("Casting to ") for text in messages)
+    assert manager.is_connected()
+    assert frame._active_cast_source_url == new and state == {"playing": new, "stops": 2}

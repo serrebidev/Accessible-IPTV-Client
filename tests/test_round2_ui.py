@@ -20,7 +20,7 @@ def owner():
     frame = wx.Frame(None)
     frame.config = {}
     frame.all_channels = []
-    frame.recorder = SimpleNamespace(list_active=lambda: [])
+    frame.recorder = SimpleNamespace(list_active=lambda: [], pending_output_paths=lambda: [])
     def save(key, operation):
         frame.config[key] = operation(copy.deepcopy(frame.config.get(key)))
     frame._save_tool_setting = save

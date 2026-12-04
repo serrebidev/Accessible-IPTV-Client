@@ -401,6 +401,58 @@ def test_finished_recording_of_a_canceled_job_stays_canceled(tmp_path):
     assert job["output_path"] == "C:/rec.mkv"
 
 
+@pytest.mark.parametrize("outcome", [
+    dvr.STATUS_COMPLETED, dvr.STATUS_PARTIAL, dvr.STATUS_STOPPED, dvr.STATUS_FAILED,
+])
+def test_late_recording_result_replaces_timeout_and_is_written_once(tmp_path, outcome):
+    now = [1010.0]
+    original_path = str(tmp_path / "intended.mkv")
+    final_path = str(tmp_path / "retained.mkv.part")
+    started = types.SimpleNamespace(id=42, out_path=original_path)
+    events = []
+    scheduler = _job_scheduler(tmp_path, lambda job: started, lambda job: None, now)
+    assert scheduler.set_repeat("job1", "daily")
+    scheduler.on_update = lambda: events.append(scheduler.get_job("job1")["status"])
+    scheduler.tick()
+    scheduler.stop(wait=True, timeout=None)
+    job = scheduler.get_job("job1")
+    assert job["recording_id"] == 42
+    now[0] = job["stop_ts"] + 1
+    scheduler.tick()
+    assert scheduler.get_job("job1")["status"] == dvr.STATUS_STOPPING
+    now[0] += dvr.STOP_TIMEOUT_SECONDS + 1
+    scheduler.tick()
+    scheduler.stop(wait=True, timeout=None)
+    timeout = scheduler.get_job("job1")
+    assert timeout["status"] == dvr.STATUS_FAILED
+    assert timeout["message"] == "Stop timed out."
+    successor, = scheduler.list_jobs(include_done=False)
+
+    scheduler.mark_finished("job1", success=False, message="Stop callback failed", _scheduler_error=True)
+    assert scheduler.get_job("job1") == timeout
+    before_callback = len(events)
+    scheduler.mark_finished(
+        "job1", success=outcome == dvr.STATUS_COMPLETED, outcome=outcome,
+        output_path=final_path, message="Final recorder result",
+    )
+    finished = scheduler.get_job("job1")
+    assert finished["status"] == outcome
+    assert finished["message"] == "Final recorder result"
+    assert finished["output_path"] == final_path
+    assert finished["recording_id"] is None
+    assert events[before_callback:] == [outcome]
+    assert scheduler.list_jobs(include_done=False) == [successor]
+
+    scheduler.mark_finished("job1", success=True, output_path=original_path)
+    assert scheduler.get_job("job1") == finished
+    assert events[before_callback:] == [outcome]
+    reloaded = dvr.DVRScheduler(
+        scheduler.path, on_start=lambda job: None, on_stop=lambda job: None, clock=lambda: now[0],
+    )
+    assert reloaded.get_job("job1") == finished
+    assert reloaded.list_jobs(include_done=False) == [successor]
+
+
 def test_saves_from_several_threads_do_not_collide(tmp_path):
     """The scheduler thread and the UI both save; a shared .tmp broke os.replace."""
     now = [0.0]

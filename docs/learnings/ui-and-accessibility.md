@@ -53,3 +53,5 @@ grep it for the module, symbol or error you are about to touch.
 - A saved-search worker owns the request until the GUI callback consumes it, even after the thread exits. Deliver valid committed matches before a queued refresh; the refresh can otherwise see them as already reported.
 
 - Linux rebuilds its popup menu on each opening. Drop stored references to its native recording and player items before destroying the menu. On GTK, cycling virtual-list focus can clear the selected row even if it stays focused. Restore the selection if wx dropped it during the announcement.
+
+- Guide search uses the loaded guide's language, including after an English fallback. Fold Turkish dotted and dotless I within their own pairs without changing text length so both search directions and the native selection use the original offsets.

@@ -35,7 +35,15 @@ def sync_directory(path):
         os.close(fd)
 
 
-def atomic_json(path, value, *, max_bytes=None):
+def _sync_committed_directory(directory):
+    """Keep the caller's result consistent with an already visible commit."""
+    try:
+        sync_directory(directory)
+    except OSError:
+        LOG.warning("Could not sync directory after committing the restore: %s", directory, exc_info=True)
+
+
+def atomic_json(path, value, *, max_bytes=None, require_directory_sync=True):
     directory = os.path.dirname(os.path.abspath(path))
     os.makedirs(directory, exist_ok=True)
     fd, temporary = tempfile.mkstemp(dir=directory, prefix="restore-", suffix=".tmp")
@@ -47,7 +55,10 @@ def atomic_json(path, value, *, max_bytes=None):
                 raise ValueError(_("Backup file is too large."))
             os.fsync(handle.fileno())
         os.replace(temporary, path)
-        sync_directory(directory)
+        if require_directory_sync:
+            sync_directory(directory)
+        else:
+            _sync_committed_directory(directory)
     finally:
         if os.path.exists(temporary):
             os.unlink(temporary)
@@ -156,7 +167,9 @@ def pending_path(targets):
 
 def stage_restore(bundle, targets):
     checked = validate(bundle)
-    atomic_json(pending_path(targets), checked, max_bytes=LIMIT)
+    # Startup can replay the journal from the moment the rename succeeds.
+    # Reporting failure after that point would leave a refused restore queued.
+    atomic_json(pending_path(targets), checked, max_bytes=LIMIT, require_directory_sync=False)
 
 
 def apply_pending(targets=None):
@@ -193,5 +206,5 @@ def apply_pending(targets=None):
             value = {"version": 1, "reminders": value}
         atomic_json(targets[key], value)
     os.unlink(pending)
-    sync_directory(os.path.dirname(os.path.abspath(pending)))
+    _sync_committed_directory(os.path.dirname(os.path.abspath(pending)))
     return True

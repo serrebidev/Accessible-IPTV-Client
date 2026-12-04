@@ -189,7 +189,7 @@ class RecordingLibraryDialog(wx.Dialog):
         self.Destroy()
 
     def active_paths(self):
-        paths = [rec.written_path for rec in self.owner.recorder.list_active()]
+        paths = self.owner.recorder.pending_output_paths()
         playing = (getattr(self.owner, '_internal_player_channel', None) or {}).get('local-recording')
         if playing:
             paths.append(playing)

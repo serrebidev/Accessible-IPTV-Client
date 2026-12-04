@@ -114,7 +114,7 @@ def test_large_mp4_completion_outlasts_size_budget_and_orphan_still_expires(tmp_
     monkeypatch.setattr(recorder.os.path, "getsize", lambda _: 16 * 1024**3)
     budget = recorder.finalize_timeout_seconds("provider_mp4", "sample.mp4")
     assert budget == 2078
-    for elapsed, expected in ((1801, "completed"), (budget, "completed"), (dvr.STOP_TIMEOUT_SECONDS + 1, "failed")):
+    for elapsed, expected in ((1801, "stopping"), (budget, "stopping"), (dvr.STOP_TIMEOUT_SECONDS + 1, "failed")):
         now[0] = NOW
         s = dvr.DVRScheduler(
             str(tmp_path / str(elapsed)), on_start=Mock(return_value=1), on_stop=Mock(), clock=lambda: now[0]
@@ -132,8 +132,9 @@ def test_large_mp4_completion_outlasts_size_budget_and_orphan_still_expires(tmp_
         s.tick()
         now[0] += elapsed
         s.tick()
-        s.mark_finished(job["id"], success=True, output_path="sample.mp4")
         assert s.get_job(job["id"])["status"] == expected
+        s.mark_finished(job["id"], success=True, output_path="sample.mp4")
+        assert s.get_job(job["id"])["status"] == dvr.STATUS_COMPLETED
         s.on_stop.assert_called_once()
     assert dvr.STOP_TIMEOUT_SECONDS > recorder.FINALIZE_TIMEOUT_CAP_SECONDS + recorder.TERMINATE_GRACE_SECONDS
 

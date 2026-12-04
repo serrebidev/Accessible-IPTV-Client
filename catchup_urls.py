@@ -181,6 +181,23 @@ def _catchup_token_value(kind: str, start_dt, end_dt, now, wall_start=None, wall
     return ""
 
 
+def _shift_catchup_window(start, end, hours, *, timezone=None):
+    """Apply an offset to both endpoints or keep the entire original window."""
+    if not hours:
+        return start, end
+    try:
+        shift = datetime.timedelta(hours=float(hours))
+        first, last = start - shift, end - shift
+        if timezone is not None:
+            # Even a representable UTC date can overflow on the provider clock.
+            _catchup_wall_clock(first, timezone)
+            _catchup_wall_clock(last, timezone)
+        return first, last
+    except (TypeError, ValueError, OverflowError):
+        LOG.debug("Ignoring invalid catch-up time offset")
+        return start, end
+
+
 def _expand_catchup_template(source: str, start_dt, end_dt, offset_hours: float = 0.0,
                              tz_name: str = ""):
     """Fill an EPG-template ``catchup-source`` in, or return None if it is not one.
@@ -203,13 +220,7 @@ def _expand_catchup_template(source: str, start_dt, end_dt, offset_hours: float 
     if not matched:
         return None
 
-    if offset_hours:
-        try:
-            shift = datetime.timedelta(hours=float(offset_hours))
-        except (TypeError, ValueError):
-            shift = datetime.timedelta(0)
-        start_dt = start_dt - shift
-        end_dt = end_dt - shift
+    start_dt, end_dt = _shift_catchup_window(start_dt, end_dt, offset_hours, timezone=tz_name or "")
     wall_start = _catchup_wall_clock(start_dt, tz_name)
     wall_end = _catchup_wall_clock(end_dt, tz_name)
     now = datetime.datetime.now(datetime.timezone.utc)
@@ -281,6 +292,8 @@ def _catchup_wall_clock(dt: datetime.datetime, tz_name: str = "") -> datetime.da
         try:
             from zoneinfo import ZoneInfo
             return dt.astimezone(ZoneInfo(name))
+        except OverflowError:
+            raise
         except Exception:
             LOG.debug("_catchup_wall_clock: unknown catch-up timezone %r", name, exc_info=True)
     return utc_to_local(dt)
@@ -310,13 +323,10 @@ def _xtream_timeshift_url(channel: Dict[str, str], start_dt: datetime.datetime,
         return ""
     user, password, stream_id = m.groups()
     duration = max(1, int((end_dt - start_dt).total_seconds() // 60))
-    start = _catchup_wall_clock(start_dt, channel.get("catchup-timezone", ""))
-    try:
-        offset = channel.get("catchup-offset")
-        if offset:
-            start -= datetime.timedelta(hours=float(offset))
-    except (TypeError, ValueError):
-        LOG.debug("_xtream_timeshift_url: ignored catch-up offset", exc_info=True)
+    timezone = channel.get("catchup-timezone", "")
+    start = _catchup_wall_clock(start_dt, timezone)
+    end = _catchup_wall_clock(end_dt, timezone)
+    start, _end = _shift_catchup_window(start, end, channel.get("catchup-offset"))
     token = start.strftime("%Y-%m-%d:%H-%M")
     url = (f"{parsed.scheme}://{parsed.netloc}/timeshift/{user}/{password}/"
            f"{duration}/{token}/{stream_id}.ts")

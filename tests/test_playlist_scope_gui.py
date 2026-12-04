@@ -230,3 +230,111 @@ def test_large_playlist_arrow_previews_do_no_scope_work_until_enter(scope_frame)
         assert frame.playlist_scope == frame.config["playlist_scope"] == "p2"
         assert frame.channel_list.GetCount() == 50_000
         assert wx.Window.FindFocus() is combo
+
+
+@pytest.mark.parametrize("all_playlists", [False, True])
+def test_imported_categories_do_not_share_the_builtin_tree_nodes(scope_frame, all_playlists):
+    import favorites
+
+    frame, _saves, app = scope_frame
+    channels = {
+        group: {"name": "Station " + group, "group": group, "playlist-id": "p1",
+                "url": "https://media.invalid/" + slug}
+        for group, slug in (("All Channels", "all"), ("Favorites", "fav"), ("Favorites/Sports", "sports"))
+    }
+    frame.all_channels = list(channels.values())
+    frame.channels_by_group = {group: [channel] for group, channel in channels.items()}
+    if all_playlists:
+        frame.playlist_scope = main.ALL_PLAYLISTS_SCOPE
+    frame.favorite_keys = [favorites.channel_key(channels["Favorites/Sports"])]
+    frame._favorite_key_set = set(frame.favorite_keys)
+    frame._invalidate_favorites_cache()
+    frame._refresh_group_ui()
+
+    imported = (lambda group: ("playlist-group", "p1", group)) if all_playlists else (
+        lambda group: ("category", group))
+    tree = frame.group_list
+    native_all_key = ("playlist-all", "p1") if all_playlists else "All Channels"
+    for group, builtin in (("All Channels", native_all_key), ("Favorites", favorites.FAVORITES_GROUP)):
+        index = frame._group_keys.index(imported(group))
+        builtin_index = frame._group_keys.index(builtin)
+        assert tree._index_items[index] != tree._index_items[builtin_index]
+        assert tree.GetItemText(tree._index_items[index]) != tree.GetItemText(tree._index_items[builtin_index])
+        tree.SetSelection(index)
+        _key(tree, wx.WXK_RETURN)
+        app.Yield()
+        assert [row["data"] for row in frame.displayed] == [channels[group]]
+    if not all_playlists:
+        frame.favorite_keys.clear()
+        frame._favorite_key_set.clear()
+        frame._invalidate_favorites_cache()
+        frame._update_favorites_group_row()
+        assert favorites.FAVORITES_GROUP not in frame._group_keys
+        assert ("category", "Favorites") in frame._group_keys
+
+
+def test_vod_scope_change_discards_the_displayed_and_pending_catalogue(scope_frame, monkeypatch):
+    frame, saves, app = scope_frame
+    from types import SimpleNamespace
+
+    pending = []
+    monkeypatch.setattr(main.threading, "Thread", lambda *, target, daemon:
+                        SimpleNamespace(start=lambda: pending.append(target)))
+    channels = [dict(name=f"Film {scope}", group="Movies", url=f"https://media.invalid/{scope}",
+                     **{"playlist-id": scope}) for scope in ("p1", "p2")]
+    frame.all_channels = channels
+    frame.view_mode = "vod"
+    frame._schedule_media_probe = lambda *_args: None
+
+    frame._load_vod_catalog()
+    pending.pop()()  # The old result is queued on wx, but has not been installed.
+    frame.on_playlist_scope_changed(None, "p2")
+    app.Yield()
+    assert saves == ["p2"]
+    assert frame.vod_loading and frame.displayed == []
+    assert len(pending) == 1
+    pending.pop()()
+    app.Yield()
+    assert [row["data"]["playlist-id"] for row in frame.displayed] == ["p2"]
+    assert wx.Window.FindFocus() == frame.playlist_scope_combo
+
+    frame._set_view_mode("live")
+    frame.on_playlist_scope_changed(None, "p1")
+    assert not frame.vod_loaded
+    frame._set_view_mode("vod")
+    pending.pop()()
+    app.Yield()
+    assert [row["data"]["playlist-id"] for row in frame.displayed] == ["p1"]
+
+
+@pytest.mark.parametrize("fails", [False, True])
+def test_back_discards_a_late_xtream_episode_result(scope_frame, monkeypatch, fails):
+    frame, _saves, app = scope_frame
+    from types import SimpleNamespace
+
+    pending, messages = [], []
+    monkeypatch.setattr(main.threading, "Thread", lambda *, target, daemon:
+                        SimpleNamespace(start=lambda: pending.append(target)))
+    monkeypatch.setattr(main, "message_box", lambda *args: messages.append(args))
+    frame._schedule_media_probe = lambda *_args: None
+    frame.view_mode = "vod"
+    frame.vod_current_group = "Series"
+    series = {"kind": "series", "name": "Show", "series_id": 1, "provider-id": "p1"}
+    frame.vod_groups = {"Series": [series]}
+    frame.vod_group_order = ["Series"]
+    frame.provider_clients = {"p1": main.XtreamCodesClient(
+        main.XtreamCodesConfig("https://portal.invalid", "user", "password"))}
+
+    def episodes(*args, **kwargs):
+        if fails:
+            raise OSError("old request failed")
+        return [{"kind": "movie", "name": "Late Episode", "url": "https://media.invalid/episode"}]
+
+    monkeypatch.setattr(main.vod, "xtream_series_episodes", episodes)
+    frame._vod_open_series(series)
+    assert frame.displayed[0]["type"] == "vod_back"
+    pending.pop()()  # Queue delivery without running the GUI callback yet.
+    frame._vod_go_back()
+    app.Yield()
+    assert frame.displayed[0]["type"] == "vod_series"
+    assert not messages

@@ -151,6 +151,38 @@ def test_recording_lease_and_protected_cursor_outlive_player_seeks_and_stop():
         registry.close()
 
 
+def test_recording_cannot_take_a_buffer_after_the_last_reader_releases_it(monkeypatch):
+    session, registry = LiveBufferSession(max_bytes=65536), LiveBufferRegistry()
+    source = "https://example.invalid/live"
+    closing, resume_cleanup = threading.Event(), threading.Event()
+    close = session.close
+
+    def slow_close():
+        closing.set()
+        resume_cleanup.wait(5)
+        close()
+
+    monkeypatch.setattr(session, "close", slow_close)
+    try:
+        segment(session.window, 0)
+        session.window.publish(manifest(0, 0))
+        registry.put(source, {}, session)
+        player = threading.Thread(target=session.release)
+        player.start()
+        try:
+            assert closing.wait(2)
+            with pytest.raises(BufferError, match="still closing"):
+                registry.recording_input(source, {})
+            assert session.lease_count == 0
+        finally:
+            resume_cleanup.set()
+            player.join()
+        assert session._shutdown_finished.is_set()
+        assert registry.recording_input(source, {}) == (source, {}, None)
+    finally:
+        registry.close()
+
+
 def test_hls_master_selects_one_variant_and_preserves_headers(monkeypatch):
     from io import BytesIO
     from live_buffer import resolve_hls_input

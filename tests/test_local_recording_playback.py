@@ -215,7 +215,7 @@ def test_cancelling_worker_kills_a_running_process():
 def session(files):
     tasks = Queue()
     owner = SimpleNamespace(
-        recorder=SimpleNamespace(list_active=lambda: []),
+        recorder=SimpleNamespace(list_active=lambda: [], pending_output_paths=lambda: []),
         _launch_stream=Mock(return_value=True),
         _show_or_queue_message_box=Mock(),
     )
@@ -315,7 +315,7 @@ def test_changed_deleted_and_active_files_do_not_start_the_wrong_recording(tmp_p
     file.write_bytes(b"original")
     owner, queue, deliver = session([file])
     for action in ("active", "changed", "deleted"):
-        owner.recorder.list_active = lambda: [SimpleNamespace(written_path=str(file))] if action == "active" else []
+        owner.recorder.pending_output_paths = lambda: [str(file)] if action == "active" else []
         if action == "changed":
             file.write_bytes(b"changed version")
         if action == "deleted":

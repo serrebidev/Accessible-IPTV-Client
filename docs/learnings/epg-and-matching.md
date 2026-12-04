@@ -101,3 +101,7 @@ An all-channel airing is identified by the EPG channel ID and programme window. 
 
 - Import channel and programme records only as immediate children of the XMLTV root. Nested extension metadata can reuse those element names, so processing it as records can rename existing channels, delete their schedule, or mark a source with no actual channel definitions as successful.
 - An alert candidate from the reminder poll can become stale before wx receives it. Compare it with the current in-memory reminder before opening the dialog. Apply acknowledgements and postponements only to the same snapshot inside the store's write lock.
+
+- Use the portal channel ID or unresolved command to distinguish same-name Stalker rows in both playlist prefill and refresh. Normalize provider genre IDs to text before building the group index. Give imported categories separate keys and tree nodes when their names match the built-in categories.
+
+- Default favourites and recent playback use the portal channel ID or unresolved command through an opaque key. Resolve an old name-based key only when all matching portal rows represent the same channel, and preserve the original keys used by existing reminders and named lists.

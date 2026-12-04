@@ -472,3 +472,17 @@ def test_channel_lists_switch_to_the_vod_topic(appmod):
     assert appmod.IPTVClient._list_help_topic(frame, "channel-list") == "video-on-demand"
     frame.view_mode = "live"
     assert appmod.IPTVClient._list_help_topic(frame, "channel-list") == "channel-list"
+
+
+def test_turkish_search_selects_the_correct_heading_in_both_cases(appmod, host):
+    dialog = appmod.UserGuideDialog(host, language="tr")
+    try:
+        for query in ("ilk adımlar", "İLK ADIMLAR"):
+            dialog.text.SetInsertionPoint(0)
+            dialog.find_box.SetValue(query)
+            assert dialog.find()
+            assert dialog.text.GetStringSelection() == "İlk adımlar"
+            assert dialog.topics_list.GetStringSelection() == "İlk adımlar"
+        assert dialog._fold("Iİıi") == "ıiıi"
+    finally:
+        dialog.Destroy()

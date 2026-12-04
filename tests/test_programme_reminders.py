@@ -120,10 +120,19 @@ def planning_fixture(store,*,play=False,save_fails=False):
         def Destroy(self):pass
     wx=SimpleNamespace(MessageDialog=Dialog,YES_NO=1,NO_DEFAULT=2,ICON_INFORMATION=4,
                        ICON_ERROR=8,ICON_WARNING=16,ID_YES=42,YES=42,OK=1,CallAfter=lambda fn,*args:fn(*args))
+    class ImmediateTask:
+        def __init__(self, _dispatch):
+            pass
+
+        def submit(self, work, ready):
+            ready(work(lambda: False), None)
+
     cls,env=extract_class('planning_ui.py','PlanningMixin',['_poll_reminders','_reminders_ready','_reminder_failed',
+                                                            '_play_reminder_channel',
                                                             '_save_alert_choice','_confirm_reminder_exit'],{
         'wx':wx,'reminders':reminders,'show_modal':lambda dialog:42 if play else 43,
         'ReminderAlert':Dialog,'start_operation':immediate_operation,
+        'LatestTask':ImmediateTask,
         'datetime':datetime,'time':SimpleNamespace(time=lambda:NOW+500,monotonic=lambda:100),
         'message_box':lambda *args,**kwargs:43,
     })

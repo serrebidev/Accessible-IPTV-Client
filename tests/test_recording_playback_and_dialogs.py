@@ -152,7 +152,7 @@ def test_folder_switch_while_default_drive_is_blocked(frame, monkeypatch, tmp_pa
         path.mkdir()
     frame.config = {"recordings_dir": str(tmp_path), "recording_library_folders": [str(slow), str(other)]}
     frame.recorder = Mock()
-    frame.recorder.list_active.return_value = []
+    frame.recorder.pending_output_paths.return_value = []
     def default(_config):
         assert not wx.IsMainThread()
         entered.set()
@@ -298,7 +298,7 @@ def test_all_folders_publish_healthy_results_while_share_is_still_scanning(
     entered, release, finished = threading.Event(), threading.Event(), threading.Event()
     frame.config = {"recordings_dir": str(offline), "recording_library_folders": [str(healthy)]}
     frame.recorder = Mock()
-    frame.recorder.list_active.return_value = []
+    frame.recorder.pending_output_paths.return_value = []
     scan = recording_library.scan
     def folder_scan(path, *args, **kwargs):
         if path != str(offline):

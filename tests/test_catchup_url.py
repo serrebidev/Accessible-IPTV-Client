@@ -377,3 +377,16 @@ def test_radio_hint_does_not_leak_onto_a_bare_url_entry():
     channels = main.IPTVClient._parse_m3u_return(_client(), text)
     assert channels[0].get("media_hint") == "audio"
     assert "media_hint" not in channels[1]
+
+
+@pytest.mark.parametrize("source", ["?utc={utc}&seconds={duration}", "https://tv.example/archive/42", ""])
+@pytest.mark.parametrize("offset", ["inf", "-inf", "NaN", "1e100", "-100000000", "garbage"])
+def test_invalid_archive_offset_preserves_the_unadjusted_window(source, offset):
+    channel = {"url": "https://tv.example/live/user/pass/42.ts", "catchup": "xc",
+               "catchup-timezone": "UTC", "catchup-source": source}
+    expected = main.IPTVClient._build_generic_catchup_url(_client(), channel, START, END)
+    assert expected
+    assert main.IPTVClient._build_generic_catchup_url(
+        _client(), dict(channel, **{"catchup-offset": offset}), START, END) == expected
+    assert main.IPTVClient._build_generic_catchup_url(
+        _client(), dict(channel, **{"catchup-offset": "0.5"}), START, END) != expected

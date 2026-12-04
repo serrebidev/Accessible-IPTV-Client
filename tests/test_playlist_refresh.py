@@ -101,7 +101,7 @@ def test_a_failed_refresh_keeps_the_channels_and_says_it_failed(monkeypatch, tmp
     app = _refresh_app([url], previous)
 
     main.IPTVClient._do_playlist_refresh(
-        app, 1, only=[url], keep=(list(previous), {}, [], {}))
+        app, 1, only=[url], keep=(list(previous), {}, {}, {}))
 
     assert [ch["name"] for ch in app.all_channels] == ["Sports 1"]
     assert app.spoken == ["Playlist refresh failed: Sports"]
@@ -178,6 +178,65 @@ def _bind_playlist_cache(app, cache, source):
         setattr(app, name, types.MethodType(getattr(main.IPTVClient, name), app))
     app._parsed_cache_path_for_key = lambda key: str(cache) if key == source else ""
     app._store_cached_playlist_async = app._store_cached_playlist
+
+
+@pytest.mark.parametrize("kind", ["stalker", "xtream"])
+def test_provider_guide_survives_failure_and_can_be_replaced_or_removed(monkeypatch, kind):
+    a = {"id": "a", "type": kind, "base_url": "https://a.example.invalid"}
+    b = {"id": "b", "type": kind, "base_url": "https://b.example.invalid"}
+    app = _refresh_app([a, b])
+    guides = {"a": ["https://a.example.invalid/tv.xml"], "b": ["https://b.example.invalid/tv.xml"]}
+    offline = set()
+
+    class Provider:
+        def __init__(self, config):
+            self.key = config.provider_id
+
+        def fetch_playlist(self):
+            if self.key in offline:
+                raise OSError("temporarily offline")
+            return f"#EXTM3U\n#EXTINF:-1,{self.key}\nhttps://local.invalid/{self.key}\n"
+
+        def epg_urls(self):
+            return guides[self.key]
+
+        def fetch_channels(self):
+            return app._parse_m3u_return(self.fetch_playlist()), self.epg_urls()
+
+    monkeypatch.setattr(main, "StalkerPortalClient" if kind == "stalker" else "XtreamCodesClient", Provider)
+    monkeypatch.setattr(main.wx, "CallAfter", lambda f, *args, **kwargs: f(*args, **kwargs))
+    _bind_playlist_cache(app, None, None)
+    app.reload_epg_sources = types.MethodType(main.IPTVClient.reload_epg_sources, app)
+    app._do_playlist_refresh = types.MethodType(main.IPTVClient._do_playlist_refresh, app)
+    app._cancel_epg_autostart_timer = lambda: None
+    app.start_playlist_load = types.MethodType(main.IPTVClient.start_playlist_load, app)
+    finished = threading.Event()
+    app._schedule_auto_update_check = finished.set
+
+    def refresh(only=None):
+        finished.clear()
+        app.start_playlist_load(only=only)
+        assert finished.wait(5)
+
+    refresh()
+    client_a = app.provider_clients["a"]
+    old_a = list(guides["a"])
+    offline.add("a")
+    guides["b"] = ["https://b.example.invalid/new.xml"]
+    refresh()
+    assert app.provider_clients["a"] is client_a
+    assert {ch["name"] for ch in app.all_channels} == {"a", "b"}
+    assert app.epg_sources == old_a + guides["b"]
+
+    guides["b"] = []
+    refresh(only=[b])
+    assert app.epg_sources == old_a
+    assert app.provider_epg_by_source == {"a": old_a, "b": []}
+
+    app.config["playlists"] = [dict(a, auto_epg=False), b]
+    refresh(only=app.config["playlists"][:1])
+    assert app.epg_sources == []
+    assert "a" not in app.provider_epg_by_source
 
 
 @pytest.mark.parametrize("cache_kind", ["stale", "broken-row", "broken-field", "unchanged"])
@@ -331,3 +390,55 @@ def test_the_playlist_cache_is_written_by_one_writer_at_a_time():
 
     source = inspect.getsource(main.IPTVClient._store_cached_playlist)
     assert "_PLAYLIST_CACHE_WRITE_LOCK" in source
+
+
+def test_stalker_refresh_preserves_same_name_channels_and_normalizes_genres(monkeypatch, tmp_path):
+    import providers
+
+    source = {"type": "stalker", "id": "p1", "base_url": "https://portal.example.invalid"}
+    rows = [
+        {"name": "News", "id": 11, "cmd": "auto http://media.invalid/11", "tv_genre_title": "Named"},
+        {"name": "News", "id": 22, "cmd": "auto http://media.invalid/22", "tv_genre_id": 7},
+        {"name": "News", "cmd": "auto http://media.invalid/33", "tv_genre_id": "7"},
+        {"name": "News", "cmd": "auto http://media.invalid/44", "tv_genre_id": 7},
+    ]
+    app = _refresh_app([source])
+    cache = tmp_path / "portal.json"
+    _bind_playlist_cache(app, cache, "provider:p1")
+    cfg = providers.StalkerPortalConfig(base_url=source["base_url"], mac="00:00:00:00:00:00",
+                                        provider_id=source["id"])
+    calls = []
+
+    def portal_call(_client, params, **_kwargs):
+        if params["action"] == "get_all_channels":
+            return {"js": {"data": rows + [dict(rows[0], id="11"), rows[-1]]}}
+        calls.append(params["cmd"])
+        return {"js": {"cmd": params["cmd"]}}
+
+    monkeypatch.setattr(main.wx, "CallAfter", lambda fn, *a, **k: fn(*a, **k))
+    monkeypatch.setattr(providers.StalkerPortalClient, "_ensure_token", lambda self: None)
+    monkeypatch.setattr(providers.StalkerPortalClient, "_portal_call", portal_call)
+    cached, _ = providers.StalkerPortalClient(cfg).fetch_channels()
+    cache.write_text(json.dumps({"hash": "old", "channels": cached}), encoding="utf-8")
+    published = []
+    app._refresh_group_ui = lambda: published.append((list(app.all_channels), dict(app.channels_by_group)))
+
+    main.IPTVClient._do_playlist_refresh(app, 1)
+    assert len(published) == 2  # cache prefill and fetched playlist
+    for channels, groups in published:
+        assert [channel["provider-data"]["id"] for channel in channels] == [11, 22, None, None]
+        assert [len(groups[group]) for group in sorted(groups)] == [3, 1]
+    client = app.provider_clients["p1"]
+    for row, channel in zip(rows, app.all_channels):
+        assert client.resolve_stream(channel["provider-data"]) == row["cmd"].removeprefix("auto ")
+    assert calls == [row["cmd"] for row in rows]
+
+    # A failed refresh can still expose channels loaded by an older build.
+    previous = [dict(app.all_channels[0]), dict(app.all_channels[1], group=7)]
+    def offline(*_args):
+        raise providers.ProviderError("offline")
+    monkeypatch.setattr(providers.StalkerPortalClient, "_portal_call", offline)
+    main.IPTVClient._do_playlist_refresh(app, 1, only=[source],
+                                         keep=(previous, app.provider_clients, {}, {}))
+    assert sorted(app.channels_by_group) == ["7", "Named"]
+    assert app.all_channels[1]["group"] == "7"

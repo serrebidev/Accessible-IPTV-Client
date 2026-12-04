@@ -144,3 +144,24 @@ def test_a_superseded_adapter_launch_does_not_start_the_old_channel(monkeypatch)
     time.sleep(0.2)
     assert handed_off == ["https://example.test/new.ts"], \
         "the superseded launch started the old channel"
+
+
+def test_failed_plain_launch_can_be_retried_without_debounce(monkeypatch):
+    from unittest.mock import Mock
+
+    launcher = ExternalPlayerLauncher()
+    spawn = Mock(side_effect=[(False, "temporarily unavailable"), (True, "")])
+    playback_result = Mock()
+    monkeypatch.setattr("external_player.time.monotonic", lambda: 100.0)
+    monkeypatch.setattr("external_player.platform.system", lambda: "Linux")
+    monkeypatch.setattr(launcher, "_spawn_posix", spawn)
+
+    def play():
+        return launcher.launch("VLC", "https://example.invalid/live.ts", playback_result_cb=playback_result)
+
+    assert play() == (False, "temporarily unavailable")
+    playback_result.assert_not_called()
+    assert play() == (True, "")
+    assert play() == (True, "")  # An actual successful launch remains debounced.
+    assert spawn.call_count == 2
+    playback_result.assert_called_once_with(True, "")

@@ -588,6 +588,9 @@ class LiveBufferSession:
         with self._lease_lock:
             self._leases -= 1
             last = self._leases == 0
+            if last:
+                # Reject new readers before releasing the admission lock.
+                self._closed.set()
         if last:
             self.close()
 
@@ -595,7 +598,8 @@ class LiveBufferSession:
         with self._close_lock:
             if self._shutdown_finished.is_set():
                 return
-            self._closed.set()
+            with self._lease_lock:
+                self._closed.set()
             try:
                 if self.process is not None and self.process.poll() is None:
                     self.process.terminate()
@@ -624,7 +628,11 @@ class LiveBufferSession:
                     except OSError:
                         LOG.debug('Buffer socket already closed', exc_info=True)
             self._server.shutdown()
-            self._server.server_close()
+            try:
+                self._server.server_close()
+            except OSError:
+                self.cleanup_failed = True
+                LOG.warning('Could not close the live buffer server', exc_info=True)
             self._server_thread.join(timeout=2)
             try:
                 self._temp.cleanup()

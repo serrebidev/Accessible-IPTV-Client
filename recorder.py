@@ -1033,6 +1033,7 @@ class RecordingManager:
         self._recordings: "Dict[int, Recording]" = {}
         self._reserved_connection_keys = set()
         self._watchers = set()
+        self._completing_outputs: Dict[int, str] = {}
         self._closing = False
         # Output paths chosen for recordings that are still starting.
         self._reserved_paths = set()
@@ -1053,13 +1054,24 @@ class RecordingManager:
         with self._lock:
             return [r for r in self._recordings.values() if r.process and r.process.poll() is None]
 
+    def pending_output_paths(self) -> List[str]:
+        """Snapshot paths owned by a capture until its library entry is settled."""
+        with self._lock:
+            paths = set(self._completing_outputs.values())
+            for rec in self._recordings.values():
+                paths.add(rec.out_path)
+                if rec.partial_path:
+                    paths.add(rec.partial_path)
+            return list(paths)
+
     def has_active(self) -> bool:
         return bool(self.list_active())
 
-    def has_unsettled_recordings(self) -> bool:
+    def has_unsettled_recordings(self, *, include_completion=False) -> bool:
         """Include recordings whose watcher is still finalizing their output."""
         with self._lock:
-            return bool(self._recordings or self._starting_accounts)
+            return bool(self._recordings or self._starting_accounts
+                        or include_completion and (self._watchers or self._starting))
 
     def is_recording(self, key: str) -> bool:
         if not key:
@@ -1488,8 +1500,11 @@ class RecordingManager:
             rec.relay.close()
         lease = getattr(rec, 'buffer_lease', None)
         if lease is not None:
-            lease.release()
             rec.buffer_lease = None
+            try:
+                lease.release()
+            except Exception:
+                LOG.exception("Could not release the recording's live buffer")
         rc = proc.returncode if proc else -1
         rec.ended_at = time.time()
         if rec.log_path:
@@ -1516,18 +1531,25 @@ class RecordingManager:
         if rec.log_path:
             self._append_log_summary(rec, rc, summary, keeps_output=keeps_output)
         with self._lock:
+            # Completion callbacks can check for idle recordings. Keep the
+            # output protected separately while the callback and index run.
+            if keeps_output:
+                self._completing_outputs[rec.id] = rec.out_path
             self._recordings.pop(rec.id, None)
-        LOG.info("Recording finished: %s (rc=%s, log=%s)", rec.out_path, rc, rec.log_path or "-")
-        if on_finish:
-            try:
-                on_finish(rec, rc if rc is not None else -1)
-            except Exception:
-                LOG.exception("Recording on_finish callback failed")
-        if keeps_output:
-            try:
+        try:
+            LOG.info("Recording finished: %s (rc=%s, log=%s)", rec.out_path, rc, rec.log_path or "-")
+            if on_finish:
+                try:
+                    on_finish(rec, rc if rc is not None else -1)
+                except Exception:
+                    LOG.exception("Recording on_finish callback failed")
+            if keeps_output:
                 recording_library.remember(rec, rc)
-            except (OSError, ValueError):
-                LOG.exception("Could not save recording library metadata")
+        except (OSError, ValueError):
+            LOG.exception("Could not save recording library metadata")
+        finally:
+            with self._lock:
+                self._completing_outputs.pop(rec.id, None)
 
     @staticmethod
     def _append_log_summary(rec: Recording, rc: Optional[int], summary, *, keeps_output=True) -> None:

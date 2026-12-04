@@ -382,6 +382,60 @@ def test_restore_interruption_is_completed_before_next_startup(tmp_path, monkeyp
     assert json.loads(open(targets["reminders"], encoding="utf-8").read())["version"] == 1
 
 
+def test_published_restore_remains_accepted_if_directory_sync_fails(tmp_path, monkeypatch, caplog):
+    targets = {"config": str(tmp_path / "config.json"), "jobs": str(tmp_path / "jobs.json")}
+    current = {"playlists": ["current.m3u"], "epgs": []}
+    restored = {"playlists": ["restored.m3u"], "epgs": []}
+    (tmp_path / "config.json").write_text(json.dumps(current))
+    pending = full_backup.pending_path(targets)
+
+    def failed_sync(_directory):
+        raise OSError("directory sync failed")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(full_backup, "sync_directory", failed_sync)
+        full_backup.stage_restore({"config": restored}, targets)
+    assert "Could not sync directory" in caplog.text
+    assert full_backup.read_json(pending) == {"config": restored}
+    assert full_backup.read_json(targets["config"]) == current
+
+    # Writes to the destination still require a sync. Only the final
+    # journal-removal sync is after the restore has finished.
+    sync_directory = full_backup.sync_directory
+    def fail_after_removal(directory):
+        if not os.path.exists(pending):
+            failed_sync(directory)
+        sync_directory(directory)
+
+    monkeypatch.setattr(full_backup, "sync_directory", fail_after_removal)
+    assert full_backup.apply_pending(targets)
+    assert full_backup.read_json(targets["config"]) == restored
+    assert not full_backup.apply_pending(targets)
+
+
+@pytest.mark.parametrize("existing", [False, True])
+def test_restore_publication_failure_never_queues_the_new_backup(tmp_path, monkeypatch, existing):
+    targets = {"config": str(tmp_path / "config.json"), "jobs": str(tmp_path / "jobs.json")}
+    previous = {"config": {"playlists": ["previous.m3u"], "epgs": []}}
+    if existing:
+        full_backup.stage_restore(previous, targets)
+    pending = full_backup.pending_path(targets)
+
+    def fail_replace(_source, _target):
+        raise OSError("replace failed")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(full_backup.os, "replace", fail_replace)
+        with pytest.raises(OSError, match="replace failed"):
+            full_backup.stage_restore({"config": {"playlists": ["new.m3u"], "epgs": []}}, targets)
+    assert full_backup.apply_pending(targets) is existing
+    if existing:
+        assert full_backup.read_json(targets["config"]) == previous["config"]
+    else:
+        assert not os.path.exists(pending)
+        assert not os.path.exists(targets["config"])
+
+
 @pytest.mark.parametrize("change", [lambda d: d.update(unexpected="/etc/file"),
     lambda d: d["jobs"][0].update(start_ts=float("nan")),
     lambda d: d["jobs"].append(copy.deepcopy(d["jobs"][0])),
