@@ -325,9 +325,11 @@ class PlanningMixin:
             self._reminder_load_warning_shown = True
             self._show_or_queue_message_box(warning, _("Programme Reminders"), wx.OK | wx.ICON_WARNING)
         self._reminder_seen.intersection_update(r['id'] for r in rows)
-        if self._reminder_modal_open() or 'reminder-ack' in getattr(self, '_background_operations', ()):
+        writes = {'reminder-ack', 'reminder-add', 'reminder-edit'}
+        if not due or self._reminder_modal_open() or writes.intersection(getattr(self, '_background_operations', ())):
             return
-        row = next((r for r in due if r['id'] not in self._reminder_seen and time.time() < r['end']), None)
+        store = self._ensure_reminders()
+        row = store.current_alert(due, self._reminder_seen, time.time())
         if row is None:
             return
         self._reminder_seen.add(row['id'])
@@ -341,16 +343,19 @@ class PlanningMixin:
         finally:
             dialog.Destroy()
         target = row['start'] if action == 'start' else time.time() + 300 if action == 'snooze' else None
-        self._reminder_pending_choice = (row['id'], target)
-        self._save_alert_choice(row['id'], target)
-        if action == 'play' and not self._reminders_stopped:
+        if self._reminders_stopped or store.current_alert((row,), (), time.time()) is None:
+            self._reminder_seen.discard(row['id'])
+            return
+        self._reminder_pending_choice = (row['id'], target, row)
+        self._save_alert_choice(*self._reminder_pending_choice)
+        if action == 'play':
             channel = reminders.resolve_channel(row, self.all_channels)
             if channel is None:
                 message_box(_("Channel Not Found"), _("Programme Reminder"), wx.OK | wx.ICON_INFORMATION)
             else:
                 self._play_live_channel(channel)
 
-    def _save_alert_choice(self, key, target):
+    def _save_alert_choice(self, key, target, expected):
         generation = getattr(self, '_reminder_generation', 0)
         def saved(_result, failure):
             if generation != getattr(self, '_reminder_generation', 0):
@@ -364,9 +369,9 @@ class PlanningMixin:
         def commit():
             store = self._ensure_reminders()
             if target is None:
-                store.acknowledge(key)
+                store.acknowledge(key, expected=expected)
             else:
-                store.save_alert_choice(key, target)
+                store.save_alert_choice(key, target, expected=expected)
         start_operation(self, 'reminder-ack', commit, saved, wx.CallAfter)
 
     def _confirm_reminder_exit(self):

@@ -51,3 +51,5 @@ grep it for the module, symbol or error you are about to touch.
 
 - In Xtream account reports, an omitted expiry field means the server did not report expiry. Preserve the existing no-expiry treatment when the server explicitly sends null, an empty string, or zero.
 - A saved-search worker owns the request until the GUI callback consumes it, even after the thread exits. Deliver valid committed matches before a queued refresh; the refresh can otherwise see them as already reported.
+
+- Linux rebuilds its popup menu on each opening. Drop stored references to its native recording and player items before destroying the menu. On GTK, cycling virtual-list focus can clear the selected row even if it stays focused. Restore the selection if wx dropped it during the announcement.

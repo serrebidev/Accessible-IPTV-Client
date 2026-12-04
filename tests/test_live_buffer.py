@@ -1,5 +1,6 @@
 """Store limits, HTTP capability boundaries and real shared TS source tests."""
 from pathlib import Path
+import threading
 import urllib.error
 import urllib.request
 import pytest
@@ -41,6 +42,49 @@ def test_time_window_preserves_absolute_positions_after_eviction(tmp_path):
         window.publish(manifest(max(0, i - 2), i))
     assert [(r.sequence, r.start, r.end) for r in window.snapshot()] == [(3, 6, 8), (4, 8, 10)]
     assert window.used == 376
+
+
+def test_history_snapshot_is_available_during_a_slow_segment_write(tmp_path):
+    window = DiskWindow(tmp_path)
+    segment(window, 0)
+    window.publish(manifest(0, 0))
+    old_history = window.snapshot()
+    window.begin('seg-000000001.ts')
+    name, handle, size = window._active
+    writing, release, received = threading.Event(), threading.Event(), threading.Event()
+    snapshots = []
+
+    class SlowFile:
+        def write(self, data):
+            writing.set()
+            release.wait(5)
+            return handle.write(data)
+
+        def close(self):
+            handle.close()
+
+    window._active = name, SlowFile(), size
+    writer = threading.Thread(target=window.append, args=(b'x' * 188,))
+    def read_history():
+        snapshots.append(window.snapshot())
+        received.set()
+
+    reader = threading.Thread(target=read_history)
+    writer.start()
+    try:
+        assert writing.wait(2)
+        reader.start()
+        assert received.wait(1), "position polling waited for the disk writer"
+        assert snapshots == [old_history]
+    finally:
+        release.set()
+        writer.join()
+        if reader.ident is not None:
+            reader.join()
+        window.finish()
+    window.publish(manifest(0, 1))
+    assert [row.sequence for row in window.snapshot()] == [0, 1]
+    assert [row.sequence for row in old_history] == [0]
 
 
 @pytest.mark.parametrize('payload', [b'bad', manifest(0, 0, 'nan'), manifest(0, 0, -1),

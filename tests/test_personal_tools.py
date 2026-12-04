@@ -209,6 +209,25 @@ def test_saved_search_unicode_description_scope_and_disabled(tmp_path):
     assert searches.scan(path, [rule], [CHANNEL], now=NOW) == []
 
 
+def test_saved_search_matches_and_resolves_only_the_saved_favourite_variant(tmp_path):
+    path = epg(tmp_path)
+    alternative = dict(CHANNEL, url="https://example.invalid/alternative")
+    channels = [alternative, CHANNEL]
+    entry = favourites.selected_entry(CHANNEL, channels)
+    scoped = searches.new_rule("árvíztűrő", channels=[entry["key"]])
+    unrestricted = searches.new_rule("árvíztűrő")
+
+    limited, full = searches.scan(path, [scoped, unrestricted], channels, now=NOW)
+
+    match, = limited["matches"]
+    assert match["channel_keys"] == [entry["key"]]
+    assert [channel for _, channel in favourites.resolve(match["channel_entries"], channels)] == [CHANNEL]
+    assert favourites.resolve(match["channel_entries"], [alternative])[0][1] is None
+    unscoped, = full["matches"]
+    assert unscoped["channel_keys"] == [reminders.station_key(CHANNEL)]
+    assert searches.scan(path, [scoped], [alternative], now=NOW)[0]["matches"] == []
+
+
 def test_search_cancellation_timeout_and_readonly_missing_file(tmp_path):
     path = epg(tmp_path)
     with pytest.raises(searches.ScanCanceled):

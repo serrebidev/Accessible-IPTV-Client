@@ -34,6 +34,7 @@ def test_countdown_rechecks_recordings_before_requesting_shutdown(monkeypatch, w
         frame._recorded_since_shutdown_armed = bool(active or jobs) if armed else False
         if work == "during-save" and not armed:
             active.append(object())
+        return True
 
     frame._set_shutdown_after_recordings = set_shutdown
     monkeypatch.setattr(power, "shutdown_computer", lambda: requests.append("shutdown"))
@@ -55,6 +56,55 @@ def test_countdown_rechecks_recordings_before_requesting_shutdown(monkeypatch, w
         assert requests == []
         assert frame._shutdown_after_recordings is True
         assert frame._recorded_since_shutdown_armed is True
+
+
+
+@pytest.mark.parametrize("operation", ["arm", "cancel", "expiry"])
+def test_failed_shutdown_setting_save_leaves_session_disarmed(tmp_path, monkeypatch, operation):
+    import json
+    from unittest.mock import Mock
+
+    import main
+    import options
+
+    stored = operation != "arm"
+    config_path = tmp_path / "iptvclient.conf"
+    config_path.write_text(json.dumps({"shutdown_after_recordings": stored}))
+    frame = SimpleNamespace(
+        config={"shutdown_after_recordings": stored},
+        _shutdown_after_recordings=stored, _recorded_since_shutdown_armed=stored,
+        _shutdown_after_item=Mock(), _shutdown_dialog=object() if stored else None,
+        recorder=SimpleNamespace(has_unsettled_recordings=lambda: False), Close=Mock(),
+    )
+    frame._destroy_shutdown_dialog = lambda: setattr(frame, "_shutdown_dialog", None)
+    frame._set_shutdown_after_recordings = lambda enabled: main.IPTVClient._set_shutdown_after_recordings(frame, enabled)
+    warn = Mock()
+    shutdown = Mock()
+    monkeypatch.setattr(main, "message_box", warn)
+    monkeypatch.setattr(main, "save_config", options.save_config)
+    monkeypatch.setattr(options, "get_config_write_target", lambda: str(config_path))
+    monkeypatch.setattr(options, "_log_error", Mock())
+    monkeypatch.setattr(options.os, "replace", Mock(side_effect=PermissionError("read-only storage")))
+    monkeypatch.setattr(power, "shutdown_computer", shutdown)
+    monkeypatch.setattr(main.wx, "CallAfter", lambda fn, *args: fn(*args))
+
+    if operation == "arm":
+        assert frame._set_shutdown_after_recordings(True) is False
+    elif operation == "cancel":
+        main.IPTVClient._cancel_pending_shutdown(frame)
+    else:
+        main.IPTVClient._shutdown_computer_now(frame)
+
+    assert not frame._shutdown_after_recordings
+    assert not frame._recorded_since_shutdown_armed
+    assert not frame.config["shutdown_after_recordings"]
+    assert frame._shutdown_dialog is None
+    frame._shutdown_after_item.Check.assert_called_once_with(False)
+    shutdown.assert_not_called()
+    warn.assert_called_once()
+    assert "could not be saved" in warn.call_args.args[0]
+    assert json.loads(config_path.read_text()) == {"shutdown_after_recordings": stored}
+
 
 
 def test_countdown_restarts_only_after_new_recording_work_finishes(monkeypatch):
@@ -89,6 +139,65 @@ def test_countdown_restarts_only_after_new_recording_work_finishes(monkeypatch):
     frame._maybe_shutdown_after_recordings()
     assert countdowns == [frame._shutdown_dialog]
     assert frame._shutdown_dialog is not None
+
+
+@pytest.mark.parametrize("stage", ["timer", "probe", "probe-error"])
+def test_shutdown_waits_for_the_archive_retry_and_resumes_when_it_ends(monkeypatch, stage):
+    from unittest.mock import Mock
+
+    import main
+
+    scheduled = []
+    timer = Mock()
+    frame = SimpleNamespace(
+        _shutdown_after_recordings=True, _recorded_since_shutdown_armed=True, _shutdown_dialog=object(),
+        recorder=SimpleNamespace(has_unsettled_recordings=lambda: False, stop=Mock()),
+        _catchup_retry_state={}, _catchup_retry_timers={}, _catchup_downloads={},
+        _begin_shutdown_countdown=Mock(), _close_catchup_dialog=Mock(),
+    )
+    frame._destroy_shutdown_dialog = lambda: setattr(frame, "_shutdown_dialog", None)
+    frame._maybe_shutdown_after_recordings = lambda: main.IPTVClient._maybe_shutdown_after_recordings(frame)
+    frame._set_shutdown_after_recordings = Mock()
+    shutdown = Mock()
+    monkeypatch.setattr(power, "shutdown_computer", shutdown)
+    monkeypatch.setattr(main.wx, "CallAfter", lambda fn, *args: fn(*args))
+    monkeypatch.setattr(main, "_schedule_retry", lambda fn, _delay: scheduled.append(fn) or timer)
+    report_failure = Mock()
+    monkeypatch.setattr(main.IPTVClient, "_report_catchup_preparation_error", report_failure)
+    rec = SimpleNamespace(
+        id=7, key="catchup:test", stderr_tail=["Server returned 403 Forbidden"],
+        stopped_by_user=False, metadata={}, url="https://example.invalid", title="Example",
+    )
+
+    def expire_during_probe(*args, **kwargs):
+        assert not frame._catchup_retry_timers
+        main.IPTVClient._shutdown_computer_now(frame)
+        if stage == "probe-error":
+            raise OSError("archive source could not be opened")
+
+    frame._begin_catchup_download = expire_during_probe
+    assert main.IPTVClient._maybe_retry_catchup_download(
+        frame, rec, 1, channel={}, show={}, duration=60, fmt="provider_mkv")
+
+    if stage == "timer":
+        main.IPTVClient._shutdown_computer_now(frame)
+    else:
+        scheduled[0]()
+
+    shutdown.assert_not_called()
+    frame._set_shutdown_after_recordings.assert_not_called()
+    assert frame._shutdown_dialog is None
+
+    if stage != "probe-error":
+        frame._begin_shutdown_countdown.assert_not_called()
+        main.IPTVClient._cancel_catchup_download(frame, rec.id)
+        report_failure.assert_not_called()
+    else:
+        report_failure.assert_called_once()
+
+    timer.cancel.assert_called_once()
+    assert not frame._catchup_retry_state
+    frame._begin_shutdown_countdown.assert_called_once()
 
 
 class TestShouldShutdown:

@@ -104,6 +104,11 @@ _LOG_LINE_RE = re.compile(
     r"\[(panic|fatal|error|warning|info|verbose|debug|trace)\] ?(.*)$",
     re.IGNORECASE)
 _PROBLEM_LEVELS = frozenset({"panic", "fatal", "error", "warning"})
+_ARCHIVE_DIAGNOSTIC_RE = re.compile(
+    r"\[(?:error|fatal|panic|warning)\]|HTTP error|failed|refused|reset|timed? ?out",
+    re.IGNORECASE,
+)
+_MAX_INLINE_DIAGNOSTIC = 2048
 _LOG_DATETIME_FORMAT = "%Y-%m-%d %H:%M:%S.%f"
 # Without ``-loglevel repeat`` ffmpeg may fold identical lines into this one.
 _REPEATED_RE = re.compile(r"Last message repeated (\d+) times?")
@@ -329,7 +334,7 @@ def _problem_counts(summary):
 _COUNT_KEYS = {"warning": "warnings", "error": "errors", "fatal": "fatals", "panic": "fatals"}
 
 
-def summarize_log(path: str, *, timed_limit=None) -> Dict[str, object]:
+def summarize_log(path: str, *, timed_limit=None, capture_first_diagnostic=False) -> Dict[str, object]:
     """Group a recording log's problems by kind, split at the start of writing.
 
     ``phases["opening"]`` holds what ffmpeg reported before the output file was
@@ -338,7 +343,8 @@ def summarize_log(path: str, *, timed_limit=None) -> Dict[str, object]:
     ``level``, ``component``, ``message`` (the first occurrence), ``count`` and
     ``offsets``: seconds since the output opened, one per occurrence, empty
     when ffmpeg did not time-stamp its lines. ``output_opened`` says whether
-    the recording got as far as writing at all.
+    the recording got as far as writing at all. For a failed archive download,
+    collect the first diagnostic in the same streaming pass as the summary.
     """
     phases: Dict[str, List[Dict[str, object]]] = {"opening": [], "recording": []}
     index: Dict[tuple, Dict[str, object]] = {}
@@ -348,9 +354,14 @@ def summarize_log(path: str, *, timed_limit=None) -> Dict[str, object]:
     last_kind: Optional[Dict[str, object]] = None
     media_clock = ""
     media_when = None
+    first_diagnostic = ""
     for line in _read_log_lines(path) if path else []:
         if line.strip() == _SUMMARY_MARKER:
             break
+        if capture_first_diagnostic and not first_diagnostic:
+            text = line.strip()
+            if text and not text.startswith("#") and _ARCHIVE_DIAGNOSTIC_RE.search(text):
+                first_diagnostic = strip_log_timestamp(text)[:_MAX_INLINE_DIAGNOSTIC]
         repeated = _REPEATED_RE.search(line)
         if repeated:
             if last_kind is not None:
@@ -400,8 +411,11 @@ def summarize_log(path: str, *, timed_limit=None) -> Dict[str, object]:
                 kind["media"].append(media_clock if media_when and media_when <= parsed["when"] else "")
             kind["offsets"].append(max(0.0, (parsed["when"] - opened_at).total_seconds()))
         last_kind = kind
-    return {"phases": phases, "output_opened": output_opened,
-            "timestamps": timestamps and opened_at is not None}
+    summary = {"phases": phases, "output_opened": output_opened,
+               "timestamps": timestamps and opened_at is not None}
+    if capture_first_diagnostic:
+        summary["first_diagnostic"] = first_diagnostic
+    return summary
 
 
 def _clock(seconds: float) -> str:
@@ -962,6 +976,7 @@ class Recording:
         self.process = process
         self.started_at = time.time()
         self.stderr_tail: List[str] = []
+        self.first_diagnostic = ""
         self.stopped_by_user = False
         self.stop_reason = ""
         self.stopping = False
@@ -1481,7 +1496,11 @@ class RecordingManager:
             # Deliberately not rewritten: the log keeps the stream URL and
             # credentials so a failed capture can be diagnosed from it.
             rec.stderr_tail = read_log_problems(rec.log_path)
-            summary = summarize_log(rec.log_path)
+            summary = summarize_log(
+                rec.log_path,
+                capture_first_diagnostic=bool(rec.metadata.get("catchup") and rc != 0 and not rec.stopped_by_user),
+            )
+            rec.first_diagnostic = summary.get("first_diagnostic", "")
             rec.problem_counts = _problem_counts(summary)
             if any(rec.problem_counts.values()):
                 LOG.info(
@@ -1493,9 +1512,9 @@ class RecordingManager:
         # How much media ffmpeg had actually written when it exited, from the
         # newest ``time=`` stats line (None when the log carries none).
         rec.media_written_seconds = parse_ffmpeg_progress(rec.log_path) if rec.log_path else None
-        self._settle_partial_output(rec, rc)
+        keeps_output = self._settle_partial_output(rec, rc)
         if rec.log_path:
-            self._append_log_summary(rec, rc, summary)
+            self._append_log_summary(rec, rc, summary, keeps_output=keeps_output)
         with self._lock:
             self._recordings.pop(rec.id, None)
         LOG.info("Recording finished: %s (rc=%s, log=%s)", rec.out_path, rc, rec.log_path or "-")
@@ -1504,18 +1523,19 @@ class RecordingManager:
                 on_finish(rec, rc if rc is not None else -1)
             except Exception:
                 LOG.exception("Recording on_finish callback failed")
-        try:
-            recording_library.remember(rec, rc)
-        except (OSError, ValueError):
-            LOG.exception("Could not save recording library metadata")
+        if keeps_output:
+            try:
+                recording_library.remember(rec, rc)
+            except (OSError, ValueError):
+                LOG.exception("Could not save recording library metadata")
 
     @staticmethod
-    def _append_log_summary(rec: Recording, rc: Optional[int], summary) -> None:
+    def _append_log_summary(rec: Recording, rc: Optional[int], summary, *, keeps_output=True) -> None:
         """Close the recording's log with a readable summary of how it went."""
         try:
-            path = rec.out_path if os.path.exists(rec.out_path) else rec.written_path
+            path = rec.out_path if keeps_output else rec.partial_path
             try:
-                stamp = os.stat(path)
+                stamp = os.stat(path) if keeps_output else None
             except OSError:
                 stamp = None
             size = stamp.st_size if stamp else None
@@ -1529,7 +1549,7 @@ class RecordingManager:
             else:
                 ending = "ffmpeg failed (exit code {rc}).".format(rc=rc)
             lines = format_recording_summary(
-                out_path=path if size is not None else rec.out_path,
+                out_path=path,
                 started_at=rec.started_at,
                 ended_at=time.time(),
                 planned_seconds=rec.planned_seconds,
@@ -1545,8 +1565,8 @@ class RecordingManager:
         except Exception:
             LOG.debug("RecordingManager._append_log_summary: ignored exception", exc_info=True)
 
-    def _settle_partial_output(self, rec: Recording, rc: int) -> None:
-        """Rename a download's ``.part`` output into place, or discard it.
+    def _settle_partial_output(self, rec: Recording, rc: int) -> bool:
+        """Settle a download's ``.part`` file and report whether it was kept.
 
         Used when ``keep_partial=False``: only a clean, finished capture is
         worth a file in the recordings folder. ffmpeg cannot resume a partial
@@ -1554,7 +1574,7 @@ class RecordingManager:
         would be unplayable junk and is deleted instead.
         """
         if not rec.partial_path:
-            return
+            return True
         keep = rc == 0 and not rec.stopped_by_user and not rec.finalize_timed_out
         if keep:
             try:
@@ -1572,11 +1592,12 @@ class RecordingManager:
                 except OSError:
                     LOG.warning("Could not remove published download's temporary name %s",
                                 rec.partial_path, exc_info=True)
-            return
+            return True
         try:
             os.remove(rec.partial_path)
         except OSError:
             LOG.debug("RecordingManager._settle_partial_output: ignored exception", exc_info=True)
+        return False
 
     @staticmethod
     def _stop_for_exit(rec: Recording, proc: "subprocess.Popen") -> None:

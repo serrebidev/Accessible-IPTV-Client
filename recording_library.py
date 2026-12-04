@@ -108,6 +108,10 @@ def _write(directory, rows):
             os.remove(temporary)
 
 
+def _matches_media(info, size, modified_ns):
+    return isinstance(info, dict) and info.get("size") == size and info.get("modified_ns") == modified_ns
+
+
 def remember(rec, returncode):
     path = Path(rec.out_path)
     if not path.is_file() or path.is_symlink():
@@ -120,7 +124,11 @@ def remember(rec, returncode):
              "status": getattr(rec, "outcome", None) or recording_outcome.classify(rec, returncode)}
     with _lock_for(path.parent):
         rows = _read(path.parent, preserve=True)
-        rows.pop(path.name, None)
+        previous = rows.pop(path.name, None)
+        if _matches_media(previous, stamp.st_size, stamp.st_mtime_ns):
+            # The file becomes visible before the watcher writes its metadata.
+            # Keep a title the user saved in that interval.
+            entry["title"] = _local_title(previous.get("title")) or entry["title"]
         rows[path.name] = entry
         _write(path.parent, dict(list(rows.items())[-10000:]))
 
@@ -147,7 +155,7 @@ def scan(directory, active_paths=(), *, canceled=lambda: False, warnings=None):
         except OSError:
             continue
         info = index.get(path.name, {})
-        if not isinstance(info, dict) or info.get("size") != stamp.st_size or info.get("modified_ns") != stamp.st_mtime_ns:
+        if not _matches_media(info, stamp.st_size, stamp.st_mtime_ns):
             info = {}
         info = _clean_info(info)
         duration = info['duration']
@@ -248,8 +256,12 @@ def rename_title(directory, row, title, active_paths=()):
     with _lock_for(directory):
         path = checked_path(directory, row, active_paths)
         rows = _read(path.parent, preserve=True)
-        rows[path.name] = {key: row[key] for key in ("channel", "duration", "status", "size", "modified_ns")}
-        rows[path.name]["title"] = title
+        existing = rows.get(path.name)
+        # A scan can predate the final metadata write. Prefer the current
+        # entry only if it still describes the same media.
+        if not _matches_media(existing, row["size"], row["modified_ns"]):
+            existing = {key: row[key] for key in ("channel", "duration", "status", "size", "modified_ns")}
+        rows[path.name] = dict(existing, title=title)
         _write(path.parent, rows)
 
 
@@ -267,9 +279,13 @@ def trash(directory, row, active_paths=()):
     """Journal metadata before the atomic, same-volume move. Never erase media."""
     with _lock_for(directory):
         path = checked_path(directory, row, active_paths)
+        latest = _read(path.parent).get(path.name)
+        if not _matches_media(latest, row["size"], row["modified_ns"]):
+            latest = row
+        entry = {key: latest.get(key, row[key])
+                 for key in ("title", "channel", "duration", "status", "size", "modified_ns")}
         target = _trash_root(directory, create=True) / uuid.uuid4().hex
         target.mkdir()
-        entry = {key: row[key] for key in ("title", "channel", "duration", "status", "size", "modified_ns")}
         try:
             _write(target, {"file": path.name, "entry": entry})
             os.replace(path, target / path.name)

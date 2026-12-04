@@ -583,6 +583,118 @@ def test_shutdown_guard_counts_exited_process_until_its_watcher_settles_output()
     assert not manager.has_unsettled_recordings()
 
 
+@pytest.mark.parametrize("code,canceled,timed_out", [(1, False, False), (0, True, False), (0, False, True)])
+def test_discarded_archive_does_not_index_or_claim_an_independent_recording(tmp_path, code, canceled, timed_out):
+    from types import SimpleNamespace
+    import recording_library
+
+    final = tmp_path / "archive.mkv"
+    partial = tmp_path / "archive.mkv.part"
+    final.write_bytes(b"independent recording")
+    partial.write_bytes(b"failed attempt")
+    existing = recorder.Recording(1, "original", "", "Independent title", "provider_mkv", str(final), None)
+    recording_library.remember(existing, 0)
+    original_rows = recording_library.scan(tmp_path)
+    log = tmp_path / "download.log"
+    log.touch()
+    proc = SimpleNamespace(wait=lambda: None, stdin=None, returncode=code)
+    download = recorder.Recording(2, "archive", "", "Failed archive title", "provider_mkv", str(final), proc,
+                                  log_path=str(log), partial_path=str(partial))
+    download.stopped_by_user = canceled
+    download.finalize_timed_out = timed_out
+
+    recorder.RecordingManager()._watch(download, None)
+
+    assert not partial.exists()
+    assert final.read_bytes() == b"independent recording"
+    assert recording_library.scan(tmp_path) == original_rows
+    summary = log.read_text()
+    assert f"# File: {partial}" in summary
+    assert "# Media signature:" not in summary
+
+
+@pytest.mark.parametrize("rename_first", [False, True])
+def test_watcher_and_user_rename_merge_metadata_for_the_same_file(tmp_path, rename_first):
+    from types import SimpleNamespace
+    import recording_library
+
+    final = tmp_path / "archive.mkv"
+    final.write_bytes(b"recorded programme")
+    proc = SimpleNamespace(wait=lambda: None, stdin=None, returncode=0)
+    rec = recorder.Recording(1, "archive", "", "Automatic programme title", "provider_mkv", str(final), proc)
+    old_row, = recording_library.scan(tmp_path)
+    local_title = "My title"
+
+    def rename(*_args):
+        recording_library.rename_title(tmp_path, old_row, local_title)
+
+    recorder.RecordingManager()._watch(rec, rename if rename_first else None)
+    if not rename_first:
+        rename()
+
+    (row,) = recording_library.scan(tmp_path)
+    assert row["title"] == local_title
+    assert row["status"] == "completed"
+    assert final.read_bytes() == b"recorded programme"
+
+
+@pytest.mark.parametrize("same_file", [True, False])
+def test_trash_uses_current_metadata_only_when_it_matches_the_media(tmp_path, same_file):
+    import recording_library
+
+    path = tmp_path / "programme.mkv"
+    path.write_bytes(b"recorded programme")
+    old_row, = recording_library.scan(tmp_path)
+    rec = recorder.Recording(1, "archive", "", "Provider title", "provider_mkv", str(path), None)
+    rec.media_written_seconds = 89
+    recording_library.remember(rec, 0)
+    if same_file:
+        recording_library.rename_title(tmp_path, old_row, "User title")
+        selected = old_row
+    else:
+        path.write_bytes(b"replacement with a different size")
+        selected, = recording_library.scan(tmp_path)
+
+    recording_library.trash(tmp_path, selected)
+    trashed, = recording_library.scan_trash(tmp_path)
+    recording_library.restore(tmp_path, trashed)
+
+    row, = recording_library.scan(tmp_path)
+    if same_file:
+        assert (row["title"], row["duration"], row["status"]) == ("User title", 89, "completed")
+        assert path.read_bytes() == b"recorded programme"
+    else:
+        assert (row["title"], row["duration"], row["status"]) == ("programme", None, "unknown")
+        assert path.read_bytes() == b"replacement with a different size"
+
+
+def test_archive_retries_name_a_separate_output_and_keep_the_existing_result(tmp_path):
+    import datetime
+    import recording_library
+
+    manager = recorder.RecordingManager()
+    aired = datetime.datetime(2026, 9, 12, 19, 0)
+    first = manager._unique_output_path(str(tmp_path), "News", "mkv", when=aired)
+    with open(first, "wb") as saved:
+        saved.write(b"programme prefix")
+    retry_path = manager._unique_output_path(str(tmp_path), "News", "mkv", when=aired)
+    assert retry_path != first
+    with open(retry_path, "wb") as saved:
+        saved.write(b"complete programme")
+
+    for path, seconds in ((first, 30), (retry_path, 120)):
+        rec = recorder.Recording(1, "archive", "", "News", "provider_mkv", path, None,
+                                 metadata={"catchup": True, "expected_media_seconds": 120})
+        rec.media_written_seconds = seconds
+        rec.planned_seconds = 180  # Includes padding and differs from the archive comparison window.
+        recording_library.remember(rec, 0)
+
+    rows = {row["path"]: row["status"] for row in recording_library.scan(tmp_path)}
+    assert rows == {first: "partial", retry_path: "completed"}
+    with open(first, "rb") as saved:
+        assert saved.read() == b"programme prefix"
+
+
 def test_settle_partial_output_renames_only_a_clean_download(tmp_path):
     """A finished download takes its real name; anything else is discarded."""
     manager = recorder.RecordingManager()

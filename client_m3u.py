@@ -328,7 +328,14 @@ class M3uCacheMixin:
             with open(cache_path, "r", encoding="utf-8") as f:
                 data = json.load(f)
             channels = data.get("channels")
-            if not isinstance(channels, list):
+            if not isinstance(channels, list) or not all(
+                isinstance(channel, dict)
+                and isinstance(channel.get("name"), str)
+                and isinstance(channel.get("url"), str)
+                and isinstance(channel.get("group", ""), str)
+                and isinstance(channel.get("provider-id", ""), str)
+                for channel in channels
+            ):
                 return None, None
             return data.get("hash"), channels
         except Exception:

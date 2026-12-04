@@ -15,6 +15,7 @@ Run: python tools/smoke_favorites_shutdown.py
 import os
 import sys
 import tempfile
+from unittest.mock import patch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -30,7 +31,7 @@ CONFIG = {
     "show_player_on_enter": True, "language": "en", "recordings_dir": tempfile.gettempdir(),
     "recording_format": "provider_mkv", "recording_pre_padding_minutes": 0,
     "recording_post_padding_minutes": 2, "favorites": [], "preferred_audio_tracks": [],
-    "prefer_audio_description": False, "shutdown_after_recordings": False,
+    "prefer_audio_description": False, "shutdown_after_recordings": True,
     "internal_player_buffer_seconds": 2.0, "internal_player_max_buffer_seconds": 18.0,
     "internal_player_variant_max_mbps": 0.0,
 }
@@ -44,7 +45,12 @@ CHANNELS = [
 
 def build_frame():
     main.load_config = lambda: dict(CONFIG)
-    main.save_config = lambda cfg: SAVED.update(cfg)
+
+    def save(cfg):
+        SAVED.update(cfg)
+        return True
+
+    main.save_config = save
     main.IPTVClient._run_deferred_startup_tasks = lambda self: None
     frame = main.IPTVClient()
     frame.all_channels = CHANNELS
@@ -55,15 +61,33 @@ def build_frame():
     return frame
 
 
-def test_menus(frame):
-    labels = []
+def menu_labels(frame):
+    def labels(menu):
+        for item in menu.GetMenuItems():
+            yield item.GetItemLabelText()
+            submenu = item.GetSubMenu()
+            if submenu is not None:
+                yield from labels(submenu)
+
     menu_bar = frame.GetMenuBar()
-    if menu_bar is None:
-        print("menus: skipped (this platform uses the button menu)")
-        return
-    for index in range(menu_bar.GetMenuCount()):
-        for item in menu_bar.GetMenu(index).GetMenuItems():
-            labels.append(item.GetItemLabelText())
+    if menu_bar is not None:
+        return [label for index in range(menu_bar.GetMenuCount()) for label in labels(menu_bar.GetMenu(index))]
+
+    captured = []
+    button = frame.menu_button
+    original = button.PopupMenu
+    button.PopupMenu = lambda menu: captured.extend(labels(menu))
+    try:
+        event = wx.CommandEvent(wx.EVT_BUTTON.typeId, button.GetId())
+        event.SetEventObject(button)
+        button.GetEventHandler().ProcessEvent(event)
+    finally:
+        button.PopupMenu = original
+    return captured
+
+
+def test_menus(frame):
+    labels = menu_labels(frame)
     for wanted in ("Add to Favorites", "Go to Favorites", "Preferred Audio Track...",
                    "Shut Down the Computer When Recordings Finish"):
         assert any(wanted in label for label in labels), (wanted, labels)
@@ -84,7 +108,8 @@ def test_favorites(frame):
     # makes NVDA read the change back to the user.
     assert frame.channel_list.OnGetItemText(0, 0) == "BBC One (Favorite)"
     assert frame.channel_list.GetFocusedItem() == 0
-    assert frame.favorite_menu_item.GetItemLabelText().startswith("Remove from Favorites")
+    labels = menu_labels(frame)
+    assert any(label.startswith("Remove from Favorites") for label in labels), (frame._selected_channel(), labels)
 
     frame._go_to_favorites()
     assert frame.current_group == favorites.FAVORITES_GROUP, frame.current_group
@@ -92,7 +117,8 @@ def test_favorites(frame):
     assert frame.channel_list.OnGetItemText(0, 0) == "BBC One", "marker not suppressed in Favorites"
 
     frame.channel_list.SetSelection(0)
-    frame._toggle_favorite(CHANNELS[0])
+    with patch.object(main, "message_box"):
+        frame._toggle_favorite(CHANNELS[0])
     assert SAVED["favorites"] == []
     assert favorites.FAVORITES_GROUP not in frame._group_keys, frame._group_keys
     assert frame.current_group == "All Channels", frame.current_group
@@ -100,6 +126,16 @@ def test_favorites(frame):
 
 
 def test_shutdown_arming(frame):
+    assert not frame._shutdown_after_recordings
+    assert not frame.config["shutdown_after_recordings"]
+    import options
+
+    event = wx.CommandEvent()
+    with patch.object(options, "load_config", return_value=dict(CONFIG)):
+        frame.on_menu_open(event)
+    assert not frame._shutdown_after_recordings
+    assert not frame.config["shutdown_after_recordings"]
+
     frame._set_shutdown_after_recordings(True)
     assert SAVED["shutdown_after_recordings"] is True
     assert frame._recorded_since_shutdown_armed is False, "armed with nothing to wait for"

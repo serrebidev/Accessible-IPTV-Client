@@ -30,7 +30,6 @@ _CATCHUP_RETRY_BASE_DELAY_SECONDS = 2.0
 # share of the programme length. Stats rounding and streams that end a
 # second early are normal; anything shorter means the provider closed the
 # connection mid-file and the download is retried rather than celebrated.
-_CATCHUP_SHORT_COMPLETION_RATIO = 0.95
 _CATCHUP_RETRYABLE_RE = re.compile(
 r"403\b|429\b|50[0-9]\b|connection (?:reset|refused|closed)|timed? ?out|"
 r"temporarily unavailable|no route to host|server returned", re.IGNORECASE)

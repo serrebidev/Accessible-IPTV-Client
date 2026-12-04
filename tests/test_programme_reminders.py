@@ -136,6 +136,47 @@ def planning_fixture(store,*,play=False,save_fails=False):
     return obj,dialogs,opened,spoken
 
 
+@pytest.mark.parametrize("change", ["remove", "snooze", "replace"])
+@pytest.mark.parametrize("timing", ["between reads", "after polling"])
+def test_alert_is_ignored_when_the_due_snapshot_no_longer_matches(tmp_path, change, timing):
+    store = reminders.ReminderStore(str(tmp_path / "r.json"))
+    row = reminders.build(CHANNEL, program(), 5, now=NOW)
+    store.add(row)
+    result = store.due(NOW + 500)
+    assert len(result) == 1
+    old_rows = store.list()
+    if change == "remove":
+        store.remove(row["id"])
+    elif change == "snooze":
+        store.snooze(row["id"], minutes=1, now=NOW + 500)
+    else:
+        store.add(dict(row, title="Replacement"))
+        store.due(NOW + 500)
+    listed = store.list() if timing == "between reads" else old_rows
+    owner, dialogs, opened, errors = planning_fixture(store, play=True)
+
+    owner._reminders_ready((result, listed, None), None)
+
+    assert not dialogs and not opened and not errors
+    assert row["id"] not in owner._reminder_seen
+
+
+@pytest.mark.parametrize("action", ["acknowledge", "snooze"])
+def test_a_delayed_alert_action_does_not_change_a_replacement_reminder(tmp_path, action):
+    store = reminders.ReminderStore(str(tmp_path / "r.json"))
+    row = reminders.build(CHANNEL, program(), 5, now=NOW)
+    store.add(row)
+    snapshot, = store.due(NOW + 500)
+    store.add(dict(row, title="Replacement"))
+    replacement, = store.due(NOW + 500)
+    if action == "acknowledge":
+        store.acknowledge(row["id"], expected=snapshot)
+    else:
+        store.save_alert_choice(row["id"], NOW + 550, now=NOW + 500, expected=snapshot)
+    assert store.list() == [replacement]
+    assert replacement["status"] == "ready"
+
+
 def test_notification_does_not_open_a_channel_without_explicit_choice(tmp_path):
     store=reminders.ReminderStore(str(tmp_path/'r.json'));store.add(reminders.build(CHANNEL,program(),5,now=NOW))
     # Align the store clock with the test's app clock without replacing its due/ack implementation.
@@ -156,7 +197,7 @@ def test_user_can_open_only_a_uniquely_resolved_current_channel(tmp_path):
 def test_ack_failure_keeps_durable_ready_state_without_repeating_popup_in_process(tmp_path,monkeypatch):
     store=reminders.ReminderStore(str(tmp_path/'r.json'));store.add(reminders.build(CHANNEL,program(),5,now=NOW))
     original=store.due;store.due=lambda:original(NOW+500)
-    def fail(key):raise OSError('readonly')
+    def fail(key, **kwargs):raise OSError('readonly')
     monkeypatch.setattr(store,'acknowledge',fail)
     obj,dialogs,_,errors=planning_fixture(store)
     obj._poll_reminders();obj._poll_reminders()

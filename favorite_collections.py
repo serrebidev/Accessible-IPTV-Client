@@ -96,9 +96,7 @@ def selected_entry(channel, channels=None):
         if not found:
             raise ValueError(_("The channel list changed. Try again."))
         if ambiguous:
-            variant = variant_key(channel)
-            entry.update(match_key=key, variant=variant,
-                         key=hashlib.sha256((key + variant).encode("ascii")).hexdigest())
+            entry.update(variant_entry(channel, key))
     return entry
 
 
@@ -156,6 +154,12 @@ def relink(collections, identity, old_key, channel, *, selection=None):
 def variant_key(channel):
     identity = programme_reminders.media_identity(channel)
     return hashlib.sha256(json.dumps(identity).encode()).hexdigest()
+
+
+def variant_entry(channel, station):
+    variant = variant_key(channel)
+    return {"key": hashlib.sha256((station + variant).encode("ascii")).hexdigest(),
+            "match_key": station, "variant": variant}
 
 
 def resolve(entries, channels):

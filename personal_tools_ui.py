@@ -703,7 +703,7 @@ class SavedSearchesDialog(ToolDialog):
         channels = self.owner.all_channels
         self.resolving = True
         def work():
-            entries = [{"key": key, "name": ""} for key in result["channel_keys"]]
+            entries = result.get("channel_entries") or [{"key": key} for key in result["channel_keys"]]
             found = [channel for entry, channel in collections.resolve(entries, channels) if channel]
             wx.CallAfter(done, found)
         def done(found):

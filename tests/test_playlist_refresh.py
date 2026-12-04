@@ -1,8 +1,10 @@
+import json
 import threading
 import time
 import types
 
 import main
+import pytest
 
 
 def _app(sources):
@@ -105,18 +107,24 @@ def test_a_failed_refresh_keeps_the_channels_and_says_it_failed(monkeypatch, tmp
     assert app.spoken == ["Playlist refresh failed: Sports"]
 
 
-def test_a_failed_refresh_in_a_full_load_keeps_the_channels_too(monkeypatch, tmp_path):
+@pytest.mark.parametrize("kind", ["remote", "local", "parse-error"])
+def test_a_failed_full_refresh_keeps_the_channels_and_header_guides(monkeypatch, tmp_path, kind):
     """The same holds for the full reload the refresh timer runs.
 
     A source that cannot be fetched keeps the channels it had, so one broken
     download cannot empty a playlist.
     """
-    url = "http://example.invalid/tv.m3u"
+    local = tmp_path / "source.m3u"
+    url = "http://example.invalid/tv.m3u" if kind == "remote" else str(local)
+    if kind == "parse-error":
+        local.write_text('#EXTM3U x-tvg-url="https://example.invalid/new.xml"\n', encoding="utf-8")
     monkeypatch.setattr(main, "get_cache_path_for_url", lambda _u: str(tmp_path / "tv.m3u"))
     monkeypatch.setattr(main, "save_config", lambda _cfg: None)
     monkeypatch.setattr(main.wx, "CallAfter", lambda fn, *a, **k: fn(*a, **k))
 
     def _boom(*_args, **_kwargs):
+        if kind == "parse-error":
+            raise OSError()
         raise OSError("the provider is down")
 
     monkeypatch.setattr(main.urllib.request, "urlopen", _boom)
@@ -124,6 +132,14 @@ def test_a_failed_refresh_in_a_full_load_keeps_the_channels_too(monkeypatch, tmp
     scope_id = main._source_scope_id(url)
     previous = [{"name": "Sports 1", "url": "http://example/1", "playlist-id": scope_id}]
     app = _refresh_app([url], previous)
+    app.playlist_epg_by_source = {
+        url: ["https://example.invalid/guide.xml"],
+        "https://example.invalid/removed.m3u": ["https://example.invalid/removed.xml"],
+    }
+    app.reload_epg_sources = types.MethodType(main.IPTVClient.reload_epg_sources, app)
+    _bind_playlist_cache(app, tmp_path / "parsed.json", f"file:{local}")
+    parse = app._parse_m3u_return
+    app._parse_m3u_return = _boom
     spoken = []
     finished = threading.Event()
 
@@ -140,6 +156,82 @@ def test_a_failed_refresh_in_a_full_load_keeps_the_channels_too(monkeypatch, tmp
 
     assert finished.wait(10), "the refresh never finished"
     assert [ch["name"] for ch in app.all_channels] == ["Sports 1"]
+    assert app.playlist_epg_by_source == {url: ["https://example.invalid/guide.xml"]}
+    assert app.epg_sources == ["https://example.invalid/guide.xml"]
+    assert spoken == ["Playlist refresh failed: Sports"]
+
+    if kind == "parse-error":
+        local.write_text("#EXTM3U\n#EXTINF:-1,New station\nhttps://example.invalid/2\n", encoding="utf-8")
+        app._parse_m3u_return = parse
+        app._announce_playlists_refreshed = "Playlist refreshed: Sports"
+        finished.clear()
+        app.start_playlist_load()
+        assert finished.wait(10)
+        assert [ch["name"] for ch in app.all_channels] == ["New station"]
+        assert app.playlist_epg_by_source == {url: []}
+        assert app.epg_sources == []
+
+
+def _bind_playlist_cache(app, cache, source):
+    for name in ("_read_cached_playlist_file", "_apply_cached_provider_meta", "_playlist_text_hash",
+                 "_parse_m3u_return", "_extract_stream_id", "_load_cached_playlist", "_store_cached_playlist"):
+        setattr(app, name, types.MethodType(getattr(main.IPTVClient, name), app))
+    app._parsed_cache_path_for_key = lambda key: str(cache) if key == source else ""
+    app._store_cached_playlist_async = app._store_cached_playlist
+
+
+@pytest.mark.parametrize("cache_kind", ["stale", "broken-row", "broken-field", "unchanged"])
+def test_full_refresh_replaces_the_preview_and_recovers_invalid_caches(tmp_path, monkeypatch, cache_kind):
+    source = tmp_path / "channels.m3u"
+    text = ("#EXTM3U\n#EXTINF:-1 group-title=\"New\",Retained\nhttps://local.invalid/1\n"
+            "#EXTINF:-1 group-title=\"New\",Added\nhttps://local.invalid/3\n")
+    source.write_text(text, encoding="utf-8")
+    other = tmp_path / "other.m3u"
+    other.write_text("#EXTM3U\n#EXTINF:-1,Other\nhttps://local.invalid/4\n", encoding="utf-8")
+    cache = tmp_path / "parsed.json"
+    app = _refresh_app([str(source), str(other)])
+    _bind_playlist_cache(app, cache, f"file:{source}")
+    cached = [{"name": "Retained", "url": "https://local.invalid/1", "group": "Old"},
+              {"name": "Removed", "url": "https://local.invalid/2", "group": "Old"}]
+    if cache_kind == "unchanged":
+        cached = app._parse_m3u_return(text)
+    if cache_kind == "broken-row":
+        cached.append(None)
+    if cache_kind == "broken-field":
+        cached[0]["group"] = []
+    stamp = "old" if cache_kind == "stale" else app._playlist_text_hash(text)
+    cache.write_text(json.dumps({"hash": stamp, "channels": cached}), encoding="utf-8")
+    snapshots = []
+    app._refresh_group_ui = lambda: snapshots.append({ch["name"]: ch.get("group") for ch in app.all_channels})
+    monkeypatch.setattr(main.wx, "CallAfter", lambda fn, *args, **kwargs: fn(*args, **kwargs))
+
+    main.IPTVClient._do_playlist_refresh(app, 1)
+
+    if cache_kind == "stale":
+        assert snapshots[0] == {"Retained": "Old", "Removed": "Old"}
+    assert len(snapshots) == (2 if cache_kind in {"stale", "unchanged"} else 1)
+    assert snapshots[-1] == {"Retained": "New", "Added": "New", "Other": ""}
+    assert {ch["name"] for ch in json.loads(cache.read_text())["channels"]} == {"Retained", "Added"}
+
+
+def test_full_refresh_keeps_valid_cache_on_startup_when_source_is_offline(tmp_path, monkeypatch):
+    url = "https://local.invalid/channels.m3u"
+    cache = tmp_path / "parsed.json"
+    cache.write_text(json.dumps({"hash": "old", "channels": [{"name": "Cached", "url": url}]}))
+    app = _refresh_app([url])
+    _bind_playlist_cache(app, cache, url)
+    monkeypatch.setattr(main, "get_cache_path_for_url", lambda path: str(tmp_path / "raw.m3u"))
+    monkeypatch.setattr(main.wx, "CallAfter", lambda fn, *args, **kwargs: fn(*args, **kwargs))
+
+    def offline(*args, **kwargs):
+        raise OSError("the source is offline")
+
+    monkeypatch.setattr(main.urllib.request, "urlopen", offline)
+    main.IPTVClient._do_playlist_refresh(app, 1)
+
+    assert [ch["name"] for ch in app.all_channels] == ["Cached"]
+    assert app.spoken == ["Playlist refresh failed: Sports"]
+
 
 class _FakeGroupList:
     def __init__(self):

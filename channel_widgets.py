@@ -284,9 +284,13 @@ class _VirtualChannelList(wx.ListCtrl):
         if index is None or not (0 <= index < self.GetItemCount()):
             return
         try:
+            selected = self.GetFirstSelected() == index
             self.RefreshItem(index)
             self.SetItemState(index, 0, wx.LIST_STATE_FOCUSED)
             self.SetItemState(index, wx.LIST_STATE_FOCUSED, wx.LIST_STATE_FOCUSED)
+            # GTK can clear selection as a side effect of cycling focus.
+            if selected and self.GetFirstSelected() == wx.NOT_FOUND:
+                self.Select(index)
         except Exception:
             LOG.debug("_VirtualChannelList.announce_item: ignored exception", exc_info=True)
 

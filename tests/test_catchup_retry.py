@@ -36,9 +36,10 @@ def wx_app():
 def _rec_with_log(tmp_path, log_text: str):
     log_path = tmp_path / "rec.log"
     log_path.write_text(log_text, encoding="utf-8")
+    diagnostic = appmod.recorder.summarize_log(str(log_path), capture_first_diagnostic=True)["first_diagnostic"]
     return types.SimpleNamespace(
         title="Sky Mix: Evening News", log_path=str(log_path),
-        written_path=str(tmp_path / "out.mp4"))
+        written_path=str(tmp_path / "out.mp4"), first_diagnostic=diagnostic)
 
 
 class TestInlineErrors:
@@ -86,6 +87,140 @@ class TestInlineErrors:
             assert "23" in text
         finally:
             dlg.Destroy()
+
+
+def test_archive_watcher_prepares_inline_error_without_opening_log_on_wx(wx_app, tmp_path, monkeypatch):
+    from pathlib import Path
+    from threading import Event, Thread
+    from time import monotonic, sleep
+
+    import recorder
+
+    log = tmp_path / "archive.log"
+    log.write_text("frame=12  time=00:00:01.00\r" * 10_000
+                   + "[warning] First provider problem\n[error] Last provider problem\n",
+                   encoding="utf-8")
+    process = types.SimpleNamespace(returncode=1, wait=lambda: None, stdin=None)
+    rec = recorder.Recording(7, "archive", "", "Programme", "provider_mkv", str(tmp_path / "archive.mkv"),
+                             process, metadata={"catchup": True}, log_path=str(log))
+    dlg = CatchupDownloadDialog(None, rec, duration=60, on_cancel=lambda: None)
+    dlg._timer.Stop()
+    opened_on_gui, entered, release, pulse = [], Event(), Event(), Event()
+    line_reader = recorder._read_log_lines
+    original_open = open
+
+    def blocking_lines(path):
+        assert not wx.IsMainThread()
+        entered.set()
+        assert release.wait(5)
+        yield from line_reader(path)
+
+    def checked_open(path, *args, **kwargs):
+        if isinstance(path, (str, os.PathLike)) and Path(path) == log and wx.IsMainThread():
+            opened_on_gui.append(path)
+        return original_open(path, *args, **kwargs)
+
+    def pump(predicate):
+        deadline = monotonic() + 5
+        while not predicate() and monotonic() < deadline:
+            wx_app.Yield()
+            sleep(0.002)
+        assert predicate()
+
+    monkeypatch.setattr(recorder, "_read_log_lines", blocking_lines)
+    monkeypatch.setattr("builtins.open", checked_open)
+    manager = recorder.RecordingManager()
+    watcher = Thread(target=manager._watch, args=(rec, lambda _rec, code: wx.CallAfter(dlg.show_failure, code)))
+    watcher.start()
+    try:
+        pump(entered.is_set)
+        wx.CallAfter(pulse.set)
+        pump(pulse.is_set)
+        release.set()
+        pump(lambda: "First provider problem" in dlg.details_field.GetValue())
+        assert "Last provider problem" not in dlg.details_field.GetValue()
+        assert not opened_on_gui
+    finally:
+        release.set()
+        watcher.join(5)
+        dlg.Destroy()
+
+
+@pytest.mark.parametrize("completion", ["reopen", "retry", "destroy"])
+def test_progress_sampling_stays_off_wx_and_invalidates_hidden_updates(wx_app, tmp_path, monkeypatch, completion):
+    from threading import Event
+    from time import monotonic, sleep
+
+    rec = _rec_with_log(tmp_path, "")
+    entered, release, pulse = Event(), Event(), Event()
+    reads, sizes = [], []
+
+    def read_progress(_path):
+        reads.append(wx.IsMainThread())
+        if len(reads) == 1:
+            entered.set()
+            assert release.wait(5)
+            return 15
+        return 48
+
+    def read_size(_rec):
+        sizes.append(wx.IsMainThread())
+        return 4096
+
+    def pump(predicate):
+        deadline = monotonic() + 5
+        while not predicate() and monotonic() < deadline:
+            wx_app.Yield()
+            sleep(0.002)
+        assert predicate()
+
+    monkeypatch.setattr(appmod, "parse_ffmpeg_progress", read_progress)
+    monkeypatch.setattr(appmod, "written_size", read_size)
+    monkeypatch.setattr(CatchupDownloadDialog, "UPDATE_INTERVAL_MS", 60_000)
+    dlg = CatchupDownloadDialog(None, rec, duration=60, on_cancel=lambda: None)
+    worker = dlg._progress_worker
+    try:
+        dlg._on_tick(None)
+        assert not worker.workers
+        dlg.Show()
+        pump(entered.is_set)
+        assert reads == [False]
+        wx.CallAfter(pulse.set)
+        pump(pulse.is_set)
+        for _ in range(3):
+            dlg._on_tick(None)
+        assert worker.pending is None
+
+        if completion == "reopen":
+            dlg.hide_window()
+            assert not dlg._timer.IsRunning()
+            dlg._on_tick(None)
+            assert worker.pending is None
+            dlg.reveal()
+            assert dlg._timer.IsRunning()
+            release.set()
+            pump(lambda: "80%" in dlg.details_field.GetValue())
+            assert reads == [False, False]
+            assert sizes == [False]
+        elif completion == "retry":
+            dlg.show_retry_pending(1, 3, 5)
+            release.set()
+            pump(lambda: worker.running == 0)
+            wx_app.Yield()
+            assert "retrying" in dlg.status_text.GetLabel()
+            assert not dlg._timer.IsRunning()
+            assert reads == [False] and not sizes
+        else:
+            dlg.Destroy()
+            pump(lambda: worker.closed)
+            release.set()
+            pump(lambda: worker.running == 0)
+            assert reads == [False] and not sizes
+    finally:
+        release.set()
+        if dlg:
+            dlg.Destroy()
+        wx_app.Yield()
 
 
 class TestTruncatedDownloads:
@@ -138,16 +273,35 @@ class TestTruncatedDownloads:
         rec = self._rec(tmp_path, written=300.0, expected=1920.0, stopped_by_user=True)
         assert appmod.IPTVClient._catchup_download_is_truncated(client, rec) is False
 
-    def test_short_download_schedules_retry_and_removes_partial(self, tmp_path, monkeypatch):
+    @pytest.mark.parametrize("replaced", [False, True])
+    def test_short_download_retry_and_cancel_preserve_media_at_the_existing_path(self, tmp_path, monkeypatch, replaced):
+        from pathlib import Path
+        from unittest.mock import Mock
+
         client = self._client()
         client._catchup_retry_state = {}
         client._catchup_retry_timers = {}
+        client._catchup_downloads = {}
+        client.recorder = types.SimpleNamespace(stop=Mock())
         rec = self._rec(tmp_path, written=1115.0, expected=1920.0)
-        monkeypatch.setattr(appmod, "_schedule_retry", lambda fn, delay: None)
-        scheduled = appmod.IPTVClient._handle_truncated_catchup_download(client, rec)
-        assert scheduled is True
-        assert not os.path.exists(rec.out_path)  # the short file is dropped
+        path = Path(rec.out_path)
+        data = b"x"
+        if replaced:
+            other = tmp_path / "replacement.mp3"
+            data = b"another recording"
+            other.write_bytes(data)
+            other.replace(path)
+        timer = Mock()
+        monkeypatch.setattr(appmod, "_schedule_retry", lambda fn, delay: timer)
+
+        assert appmod.IPTVClient._handle_truncated_catchup_download(client, rec)
         assert client._catchup_retry_state
+        assert path.read_bytes() == data
+
+        appmod.IPTVClient._cancel_catchup_download(client, rec.id)
+
+        timer.cancel.assert_called_once()
+        assert path.read_bytes() == data
 
     def test_short_scheduled_download_retries_with_the_original_padding(self, tmp_path, monkeypatch):
         client = self._client()

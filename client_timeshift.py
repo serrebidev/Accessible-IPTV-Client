@@ -77,8 +77,18 @@ class LiveBufferMixin:
         save_config(self.config)
         channel = getattr(self, '_internal_player_channel', None)
         if channel and getattr(self, '_internal_player_stream_kind', '') == 'live':
-            self._launch_stream(self._resolve_live_url(channel), self._channel_display_name(channel), channel=channel,
-                                show_internal_player=frame.IsShown(), focus_player=False)
+            self._restart_buffered_channel(frame, channel, self._channel_display_name(channel))
+
+    def _restart_buffered_channel(self, frame, channel, title):
+        generation = frame._vlc_generation
+
+        def ready(url, _catchup):
+            if (self._internal_player_frame is frame and not frame._destroyed
+                    and frame._vlc_generation == generation):
+                self._launch_stream(url, title, stream_kind='live', channel=channel,
+                                    show_internal_player=frame.IsShown(), focus_player=False)
+
+        self._resolve_for_playback(channel, None, ready)
 
     def _intercept_live_buffer(self, url, title, kind, channel, shown, focus):
         registry = getattr(self, '_live_buffers', None)
@@ -374,8 +384,7 @@ class LiveBufferMixin:
         channel = getattr(self, '_live_buffer_last_channel', None)
         if (current is None and channel and frame is not None and getattr(frame, '_manual_stop', False)
                 and frame._current_url == getattr(self, '_live_buffer_last_view', None)):
-            self._launch_stream(self._resolve_live_url(channel), self._live_buffer_last_title, channel=channel,
-                                show_internal_player=frame.IsShown(), focus_player=False)
+            self._restart_buffered_channel(frame, channel, self._live_buffer_last_title)
             return True
         if current and rows and position is not None and position < rows[0].start:
             self._jump_live_buffer(rows[-1].start - rows[0].start)

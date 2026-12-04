@@ -96,6 +96,43 @@ def test_search_editor_keeps_scope_and_has_named_native_controls(owner):
         dialog.Destroy()
 
 
+@pytest.mark.parametrize("recording", [True, False])
+def test_search_result_action_uses_the_exact_favourite_variant(owner, recording):
+    alternative = dict(CHANNEL, url="https://example.invalid/alternative")
+    owner.all_channels = [alternative, CHANNEL]
+    entry = favorite_collections.selected_entry(CHANNEL, owner.all_channels)
+    owner.config["favorite_collections"] = [{"id": "a" * 32, "name": "TV", "entries": [entry]}]
+    rule_dialog = ui.SearchRuleDialog(owner, owner)
+    try:
+        rule_dialog.query.SetValue("Hírek")
+        rule_dialog.scope.SetSelection(rule_dialog.scope.GetItems().index("TV"))
+        rule_dialog.EndModal = lambda code: None
+        rule_dialog._accept(None)
+        rule = rule_dialog.value
+        assert rule["channels"] == [entry["key"]]
+    finally:
+        rule_dialog.Destroy()
+
+    owner.config["saved_programme_searches"] = [rule]
+    match = {"id": "one", "title": "Hírek", "start": "20301210190000", "channel": "Test",
+             "description": "", "channel_keys": [entry["key"]], "channel_entries": [entry]}
+    owner._saved_search_results = [{"rule": rule["id"], "matches": [match]}]
+    calls = []
+    callback = "_schedule_program_recording" if recording else "_set_programme_reminder"
+    setattr(owner, callback, lambda channel, programme: calls.append((channel, programme)))
+    dialog = ui.SavedSearchesDialog(owner)
+    try:
+        dialog._action(recording)
+        deadline = time.monotonic() + 2
+        while dialog.resolving and time.monotonic() < deadline:
+            wx.GetApp().Yield()
+            time.sleep(0.002)
+        assert calls == [(CHANNEL, match)]
+    finally:
+        dialog.closed = True
+        dialog.Destroy()
+
+
 def test_closed_dialog_does_not_receive_worker_result(owner, monkeypatch):
     rows, key = favorite_collections.create([], "A")
     owner.config["favorite_collections"] = favorite_collections.edit(rows, key, add=CHANNEL)

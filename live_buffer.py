@@ -115,7 +115,7 @@ class DiskWindow:
         self.directory = Path(directory)
         self.directory.mkdir(parents=True, exist_ok=True)
         self.max_bytes, self.seconds, self.used = max_bytes, seconds, 0
-        self.files, self.timeline, self._known = OrderedDict(), [], {}
+        self.files, self.timeline, self._known = OrderedDict(), (), {}
         self._last_end, self._active, self._manifest = 0.0, None, None
         self.closed, self.ended, self.error = False, False, ''
         self.target_duration = None
@@ -125,7 +125,7 @@ class DiskWindow:
     def _remove(self, name):
         (self.directory / name).unlink(missing_ok=True)
         self.used -= self.files.pop(name)
-        self.timeline = [row for row in self.timeline if row.name != name]
+        self.timeline = tuple(row for row in self.timeline if row.name != name)
 
     def begin(self, name):
         with self._lock:
@@ -227,8 +227,7 @@ class DiskWindow:
                     timeline.append(Segment(name, seq, start, dur, self.files[name], discontinuity))
                 start += dur
             self._known, self._last_end = known, start
-            self.timeline = timeline
-            self.ended = '#EXT-X-ENDLIST' in text and rows[-1][1] in self.files
+            ended = '#EXT-X-ENDLIST' in text and rows[-1][1] in self.files
             if timeline:
                 cutoff = timeline[-1].end - self.seconds
                 by_name = {row.name: row for row in timeline}
@@ -236,11 +235,15 @@ class DiskWindow:
                     row = by_name.get(name)
                     if (row is None and int(name[4:-3]) < first) or (row is not None and row.end <= cutoff):
                         self._remove(name)
+                timeline = [row for row in timeline if row.name in self.files]
+            self.timeline = tuple(timeline)
+            self.ended = ended
             self.changed.notify_all()
 
     def snapshot(self):
-        with self._lock:
-            return tuple(self.timeline)
+        # Writers replace the tuple under the disk lock. The player can read
+        # the last published positions even while a disk operation is blocked.
+        return self.timeline
 
     def read(self, name, offset):
         with self._lock:

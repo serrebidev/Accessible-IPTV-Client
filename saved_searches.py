@@ -12,6 +12,7 @@ import time
 import uuid
 
 import channel_identity
+import favorite_collections
 import programme_reminders
 from i18n import gettext as _
 
@@ -83,6 +84,7 @@ def scan(path, rules, channels, *, canceled=lambda: False, now=None, budget=20):
         requested = {key for rule in enabled for key in rule["channels"]}
         by_source = {}
         mapped = {}
+        variants = {}
         for i, channel in enumerate(channels):
             if i % 256 == 0:
                 checkpoint()
@@ -92,9 +94,18 @@ def scan(path, rules, channels, *, canceled=lambda: False, now=None, budget=20):
             if entry:
                 stable = programme_reminders.station_key(channel)
                 legacy = programme_reminders.channel_key(channel) if channel.get("provider-type") == "stalker" else stable
+                names = mapped.setdefault(entry["id"], {})
+                name = programme_reminders.safe_title(channel.get("name"))
                 for key in ({stable, legacy} if legacy in requested else {stable}) - {""}:
-                    mapped.setdefault(entry["id"], {})[key] = programme_reminders.safe_title(channel.get("name"))
+                    names[key] = name
                     if key in requested:
+                        by_source.setdefault(key, set()).add(entry["id"])
+                if requested and stable and programme_reminders.playable(channel):
+                    selector = favorite_collections.variant_entry(channel, stable)
+                    key = selector["key"]
+                    if key in requested:
+                        names[key] = name
+                        variants[key] = selector
                         by_source.setdefault(key, set()).add(entry["id"])
         stamp = lambda x: dt.datetime.fromtimestamp(x, dt.timezone.utc).strftime("%Y%m%d%H%M%S")
         db.create_function("search_fold", 1, lambda x: str(x or "").casefold(), deterministic=True)
@@ -126,6 +137,8 @@ def scan(path, rules, channels, *, canceled=lambda: False, now=None, budget=20):
                 eligible = mapped.get(str(cid), {})
                 if scope:
                     eligible = {key: name for key, name in eligible.items() if key in scope}
+                elif variants:
+                    eligible = {key: name for key, name in eligible.items() if key not in variants}
                 if not eligible:
                     continue
                 try:
@@ -144,10 +157,13 @@ def scan(path, rules, channels, *, canceled=lambda: False, now=None, budget=20):
                     truncated = True
                     break
                 identities.add(identity)
-                matches.append({"id": identity, "rule": rule["id"], "channel_keys": list(eligible),
-                                "channel": next(iter(eligible.values())), "channel_id": str(cid),
-                                "title": programme_reminders.safe_title(title), "start": start, "end": end,
-                                "end_ts": end_ts, "description": str(description or "")[:16000]})
+                match = {"id": identity, "rule": rule["id"], "channel_keys": list(eligible),
+                         "channel": next(iter(eligible.values())), "channel_id": str(cid),
+                         "title": programme_reminders.safe_title(title), "start": start, "end": end,
+                         "end_ts": end_ts, "description": str(description or "")[:16000]}
+                if scope and variants:
+                    match["channel_entries"] = [variants.get(key) or {"key": key} for key in eligible]
+                matches.append(match)
             output.append({"rule": rule["id"], "query": rule["query"], "matches": matches, "truncated": truncated})
         return output
     except sqlite3.OperationalError:

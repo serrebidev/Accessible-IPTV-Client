@@ -30,6 +30,80 @@ def wait_for_gui(predicate):
     assert predicate()
 
 
+@pytest.mark.parametrize("outcome", ["play", "cancel", "switch", "close-player", "error"])
+def test_stopped_portal_buffer_resumes_without_waiting_on_the_gui(monkeypatch, outcome):
+    from client_epg import EpgRoutingMixin
+    from client_timeshift import LiveBufferMixin
+    from internal_player import InternalPlayerFrame
+
+    app = wx.GetApp() or wx.App(False)
+    entered, release, heartbeat = Event(), Event(), Event()
+    errors = Mock()
+    launch = Mock()
+    monkeypatch.setattr(main, "message_box", errors)
+    monkeypatch.setattr(main.IPTVClient, "_retire_media_probes", lambda *_: None)
+    channel = {"name": "Portal", "provider-type": "stalker", "provider-id": "portal"}
+    resolved = "https://example.invalid/resolved"
+
+    def resolve(_data):
+        assert not wx.IsMainThread()
+        entered.set()
+        assert release.wait(5)
+        if outcome == "error":
+            raise OSError("portal offline")
+        return resolved
+
+    class Owner(LiveBufferMixin, EpgRoutingMixin):
+        _resolve_for_playback = main.IPTVClient._resolve_for_playback
+        _channel_display_name = main.IPTVClient._channel_display_name
+        _launch_stream = staticmethod(launch)
+        _show_playing_info = Mock()
+        provider_clients = {"portal": SimpleNamespace(resolve_stream=resolve)}
+        _live_buffer_current = None
+        _live_buffer_last_channel = channel
+        _live_buffer_last_title = "Portal"
+        _live_buffer_last_view = "http://127.0.0.1/local-buffer/index.m3u8"
+
+    owner = Owner()
+    frame = owner._internal_player_frame = SimpleNamespace(
+        _manual_stop=True, _is_paused=True, _vlc_generation=1, _destroyed=False,
+        _current_url=owner._live_buffer_last_view, IsShown=lambda: True,
+        _on_buffer_resume=owner._resume_live_buffer,
+    )
+    try:
+        InternalPlayerFrame._on_toggle_pause(frame)
+        wait_for_gui(entered.is_set)
+        wx.CallAfter(heartbeat.set)
+        wait_for_gui(heartbeat.is_set)
+        assert not launch.called and not errors.called
+        if outcome == "cancel":
+            main.IPTVClient._cancel_pending_portal_playback(owner)
+        elif outcome == "switch":
+            main.IPTVClient._play_live_channel(owner, CHANNEL)
+        elif outcome == "close-player":
+            frame._destroyed = True
+        release.set()
+        wait_for_gui(lambda: owner._portal_playback_worker.running == 0)
+        app.Yield()
+        if outcome == "play":
+            wait_for_gui(lambda: launch.called)
+            launch.assert_called_once_with(resolved, "Portal", stream_kind="live",
+                                           channel=channel, show_internal_player=True, focus_player=False)
+        elif outcome == "switch":
+            launch.assert_called_once_with(CHANNEL["url"], "Station", stream_kind="live", channel=CHANNEL)
+        elif outcome == "error":
+            wait_for_gui(lambda: errors.called)
+            assert "portal offline" in errors.call_args.args[0]
+            assert not launch.called
+        else:
+            assert not launch.called
+    finally:
+        release.set()
+        worker = getattr(owner, "_portal_playback_worker", None)
+        if worker is not None:
+            worker.close()
+
+
 @pytest.fixture
 def client(monkeypatch, tmp_path):
     app = wx.GetApp() or wx.App(False)
@@ -98,6 +172,62 @@ def test_pending_recording_keeps_wx_responsive(client, monkeypatch, entry, stage
         released.set()
     wait_for_gui(lambda: client._note_recording_started.called)
     assert len(main.message_box.call_args_list) == 1
+
+
+@pytest.mark.parametrize("stage", ["canceled preparation", "failed preparation", "canceled admission", "stop all"])
+def test_shutdown_resumes_when_manual_start_work_ends(client, monkeypatch, stage):
+    entered, release = Event(), Event()
+    client._shutdown_after_recordings = True
+    client._recorded_since_shutdown_armed = True
+    client._shutdown_dialog = object()
+    client._destroy_shutdown_dialog = lambda: setattr(client, "_shutdown_dialog", None)
+    client._begin_shutdown_countdown = Mock()
+    client._maybe_shutdown_after_recordings = lambda: main.IPTVClient._maybe_shutdown_after_recordings(client)
+    client._set_shutdown_after_recordings = Mock()
+    client.recorder.has_unsettled_recordings.return_value = False
+    client.recorder.stop_all.return_value = 0
+    shutdown = Mock()
+    monkeypatch.setattr(main.power, "shutdown_computer", shutdown)
+
+    def prepare(channel):
+        entered.set()
+        assert release.wait(8)
+        if stage == "failed preparation":
+            raise OSError("channel is unavailable")
+        return channel["url"]
+
+    def admit(*_args, **_kwargs):
+        entered.set()
+        assert release.wait(8)
+        return SimpleNamespace(id=9)
+
+    if stage == "canceled admission":
+        client.recorder.start.side_effect = admit
+    else:
+        client._resolve_live_url = prepare
+    client._record_selected()
+    try:
+        wait_for_gui(entered.is_set)
+        main.IPTVClient._shutdown_computer_now(client)
+        shutdown.assert_not_called()
+        assert client._shutdown_dialog is None
+        client._begin_shutdown_countdown.assert_not_called()
+
+        if stage == "canceled preparation":
+            client._stop_selected_recording()
+        if stage == "stop all":
+            main.IPTVClient._stop_all_recordings(client)
+        if stage == "canceled admission":
+            client._stop_selected_recording()
+            client._begin_shutdown_countdown.assert_not_called()
+    finally:
+        release.set()
+
+    wait_for_gui(lambda: client._begin_shutdown_countdown.called)
+    shutdown.assert_not_called()
+    client._begin_shutdown_countdown.assert_called_once()
+    if stage == "canceled admission":
+        client.recorder.stop.assert_called_once_with(9, wait=True)
 
 
 def test_cancel_restart_ignores_a_stale_audio_probe(client):
@@ -440,6 +570,14 @@ def test_archive_download_waits_for_storage_off_wx(client, monkeypatch, tmp_path
     client._catchup_retry_timers = {}
     client._close_catchup_dialog = Mock()
     client._catchup_download_finished = Mock()
+    checks_on_gui = []
+    check_output = main.IPTVClient._catchup_output_unusable
+
+    def checked(rec, code):
+        checks_on_gui.append(wx.IsMainThread())
+        return check_output(rec, code)
+
+    monkeypatch.setattr(main.IPTVClient, "_catchup_output_unusable", staticmethod(checked))
 
     def destination(_config):
         assert not wx.IsMainThread()
@@ -450,7 +588,9 @@ def test_archive_download_waits_for_storage_off_wx(client, monkeypatch, tmp_path
 
     def recorder_start(*_args, **kwargs):
         # Very short downloads can finish before the GUI is told they started.
-        rec = SimpleNamespace(id=9, out_path="archive.mkv")
+        path = tmp_path / "archive.mkv"
+        path.write_bytes(b"completed archive")
+        rec = SimpleNamespace(id=9, out_path=str(path), stopped_by_user=False)
         kwargs["on_finish"](rec, 0)
         return rec
     client.recorder.start.side_effect = recorder_start
@@ -471,10 +611,13 @@ def test_archive_download_waits_for_storage_off_wx(client, monkeypatch, tmp_path
         client.recorder.start.assert_not_called()
         dialog.Show.assert_not_called()
         client._catchup_download_finished.assert_not_called()
+        assert checks_on_gui == []
     else:
         dialog.Show.assert_called_once()
         client._catchup_download_finished.assert_called_once()
-        assert client._catchup_download_finished.call_args.args[0].id == 9
+        rec, code, unusable = client._catchup_download_finished.call_args.args
+        assert (rec.id, code, unusable) == (9, 0, False)
+        assert checks_on_gui == [False]
 
 
 

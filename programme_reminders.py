@@ -305,6 +305,18 @@ class ReminderStore:
                 self._commit(rows)
             return [r for r in rows if r['status'] == 'ready' and r.get('notify_at', r['start'] - r['lead'] * 60) <= now < r['end']]
 
+    def current_alert(self, candidates, seen, now):
+        """Return a still-due candidate from memory without waiting for disk writes."""
+        with self._lock:
+            current = {row['id']: row for row in self.rows}
+            for snapshot in candidates:
+                key = snapshot['id']
+                row = current.get(key)
+                if (key not in seen and row == snapshot and row['status'] == 'ready'
+                        and row.get('notify_at', row['start'] - row['lead'] * 60) <= now < row['end']):
+                    return dict(row)
+        return None
+
     def snooze(self, key, *, minutes=5, at_start=False, now=None):
         now = time.time() if now is None else now
         if not valid_time(now) or type(minutes) is not int or not 1 <= minutes <= 120:
@@ -318,21 +330,21 @@ class ReminderStore:
             row.update(status='scheduled', notify_at=target)
             self._commit(rows)
 
-    def acknowledge(self, key):
+    def acknowledge(self, key, *, expected=None):
         with self._write_lock:
             rows = self.list()
-            for row in rows:
-                if row['id'] == key and row['status'] == 'ready':
-                    row['status'] = 'notified'
-            self._commit(rows)
+            row = next((r for r in rows if r['id'] == key and r['status'] == 'ready'), None)
+            if row is not None and (expected is None or row == expected):
+                row['status'] = 'notified'
+                self._commit(rows)
 
-    def save_alert_choice(self, key, target, *, now=None):
+    def save_alert_choice(self, key, target, *, now=None, expected=None):
         """A retry keeps the originally requested time and respects subsequent edits."""
         now = time.time() if now is None else now
         with self._write_lock:
             rows = self.list()
             row = next((r for r in rows if r['id'] == key), None)
-            if not row or row['status'] != 'ready':
+            if not row or row['status'] != 'ready' or (expected is not None and row != expected):
                 return
             if row['end'] <= now:
                 row['status'] = 'expired'

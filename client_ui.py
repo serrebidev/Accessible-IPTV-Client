@@ -265,7 +265,15 @@ class UiMixin:
                 self.Bind(wx.EVT_MENU, self.import_epg, id=1003)
                 self.Bind(wx.EVT_MENU, self.show_account_info, id=1007)
                 self.Bind(wx.EVT_MENU, self.request_exit, id=1004)
-                self.menu_button.PopupMenu(menu)
+                try:
+                    self.menu_button.PopupMenu(menu)
+                finally:
+                    # These native items belong to this temporary popup.
+                    # Selection and recording callbacks can run after it closes.
+                    self._recording_menu_items = ()
+                    self._shutdown_after_item = None
+                    self._player_radio_items.clear()
+                    menu.Destroy()
             self.menu_button.Bind(wx.EVT_BUTTON, on_menu_btn)
             sizer_with_menu = wx.BoxSizer(wx.VERTICAL)
             sizer_with_menu.Add(self.menu_button, 0, wx.EXPAND | wx.ALL, 5)
