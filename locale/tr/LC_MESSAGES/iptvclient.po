@@ -16,7 +16,7 @@ msgstr ""
 msgid "&Playback"
 msgstr "&Oynatma"
 
-#: main.py:4582
+#: main.py:4594
 msgid "(No EPG debug log has been written yet.)"
 msgstr "(Henüz EPG hata ayıklama günlüğü yazılmadı.)"
 
@@ -29,7 +29,7 @@ msgstr "(Kanal adı belirtilmemiş)"
 #: channel_widgets.py:386
 #: dialogs_misc.py:628
 #: planning_ui.py:168
-#: planning_ui.py:338
+#: planning_ui.py:346
 #: recording_conflicts_ui.py:146
 #: recording_conflicts_ui.py:185
 msgid "(No title)"
@@ -39,7 +39,7 @@ msgstr "(Başlık yok)"
 msgid "(thumbprint {thumbprint})."
 msgstr "(parmak izi {thumbprint})."
 
-#: main.py:2132
+#: main.py:2142
 #: settings_backup.py:20
 msgid "A backup password is required."
 msgstr "Yedekleme şifresi gereklidir."
@@ -48,7 +48,7 @@ msgstr "Yedekleme şifresi gereklidir."
 msgid "A bookmark with this name already exists for this item."
 msgstr "Bu içerik için aynı adda bir yer işareti zaten var."
 
-#: main.py:6119
+#: main.py:6131
 msgid "A download is still in progress.\n\nIf you exit now it will stop, and only the part captured so far is kept.\n\nExit anyway?"
 msgstr "Bir indirme veya kayıt devam ediyor.\n\nŞimdi çıkarsanız duracak ve yalnızca şu ana kadar yakalanan kısım korunacak.\n\nYine de çıkılsın mı?"
 
@@ -69,11 +69,11 @@ msgstr "Seçilen klasörde bu adda bir dosya zaten var."
 msgid "A list with this name already exists."
 msgstr "Bu adda bir liste zaten var."
 
-#: main.py:6096
+#: main.py:6108
 msgid "A recording is in progress and {count} recording is still scheduled.\n\n{names}\n\nThe app must stay open to start them. Exit anyway?"
 msgstr "Bir kayıt devam ediyor ve {count} kayıt hâlâ zamanlanmış durumda.\n\n{names}\n\nUygulamanın, kaydı başlatmak için açık kalması gerekiyor. Yine de çıkılsın mı?"
 
-#: dvr.py:755
+#: dvr.py:766
 msgid "A running recording's start time cannot be changed."
 msgstr "Devam eden bir kaydın başlangıç saati değiştirilemez."
 
@@ -142,7 +142,7 @@ msgstr "Hesaplar"
 msgid "Active"
 msgstr "Etkin"
 
-#: main.py:4577
+#: main.py:4589
 msgid "Active recordings: {count}"
 msgstr "Etkin kayıtlar: {count}"
 
@@ -198,7 +198,7 @@ msgid "Add a named bookmark to mark a point inside the recording first."
 msgstr "Önce kaydın içinde adlandırılmış bir yer imi ekleyin."
 
 #: client_ui.py:320
-#: main.py:1998
+#: main.py:2007
 #: shortcuts.py:93
 msgid "Add to Favorites"
 msgstr "Sık kullanılanlara ekle"
@@ -207,14 +207,14 @@ msgstr "Sık kullanılanlara ekle"
 msgid "Add to Playback Queue"
 msgstr "Oynatma sırasına ekle"
 
-#: main.py:9829
+#: main.py:9881
 msgid "All"
 msgstr "Tümü"
 
-#: main.py:6650
-#: main.py:6686
-#: main.py:6687
-#: main.py:7552
+#: main.py:6662
+#: main.py:6709
+#: main.py:6710
+#: main.py:7610
 #: personal_tools_ui.py:179
 #: personal_tools_ui.py:582
 #: personal_tools_ui.py:584
@@ -236,12 +236,12 @@ msgstr "Tüm Kayıtlar"
 msgid "All files"
 msgstr "Tüm dosyalar"
 
-#: main.py:1499
-#: main.py:7350
+#: main.py:1504
+#: main.py:7408
 msgid "All playlists"
 msgstr "Tüm oynatma listeleri"
 
-#: main.py:7348
+#: main.py:7406
 msgid "All playlists refreshed."
 msgstr "Tüm oynatma listeleri yenilendi."
 
@@ -265,7 +265,7 @@ msgstr "İzin verilen biçimler"
 msgid "Also use the guide each playlist links to"
 msgstr "Her oynatma listesinin belirttiği EPG'yi de kullan"
 
-#: main.py:5135
+#: main.py:5147
 msgid "An update is already in progress."
 msgstr "Zaten bir güncelleme sürüyor."
 
@@ -273,7 +273,7 @@ msgstr "Zaten bir güncelleme sürüyor."
 msgid "Announce and save in history"
 msgstr "Sesli bildir ve geçmişe kaydet"
 
-#: main.py:8276
+#: main.py:8321
 msgid "Application voice output"
 msgstr "Uygulama sesi çıkışı"
 
@@ -281,11 +281,11 @@ msgstr "Uygulama sesi çıkışı"
 msgid "Application voice output..."
 msgstr "Uygulama sesi çıkışı..."
 
-#: main.py:8308
+#: main.py:8353
 msgid "Application voice output: {name}"
 msgstr "Uygulama sesi çıkışı: {name}"
 
-#: main.py:8232
+#: main.py:8277
 msgid "Application voice speed"
 msgstr "Uygulama sesinin konuşma hızı"
 
@@ -293,7 +293,7 @@ msgstr "Uygulama sesinin konuşma hızı"
 msgid "Application voice speed..."
 msgstr "Uygulama sesinin konuşma hızı…"
 
-#: main.py:8201
+#: main.py:8246
 msgid "Application voice volume"
 msgstr "Uygulama sesi düzeyi"
 
@@ -317,7 +317,7 @@ msgstr "Program rehberi ata"
 msgid "Assign Programme Guide..."
 msgstr "Program rehberi ata..."
 
-#: programme_reminders.py:249
+#: programme_reminders.py:241
 msgid "At most {limit} reminders can be active at the same time."
 msgstr "Aynı anda en fazla {limit} hatırlatıcı etkin olabilir."
 
@@ -345,23 +345,23 @@ msgstr "Ses parçası"
 msgid "Audio Track: {name}"
 msgstr "Ses parçası: {name}"
 
-#: main.py:3397
+#: main.py:3409
 msgid "Audio only (AAC, M4A)"
 msgstr "Yalnızca ses (AAC, M4A)"
 
-#: main.py:3395
+#: main.py:3407
 msgid "Audio only (FLAC)"
 msgstr "Yalnızca ses (FLAC)"
 
-#: main.py:3394
+#: main.py:3406
 msgid "Audio only (MP3 V0)"
 msgstr "Yalnızca ses (MP3 V0)"
 
-#: main.py:3398
+#: main.py:3410
 msgid "Audio only (Opus)"
 msgstr "Yalnızca ses (Opus)"
 
-#: main.py:3396
+#: main.py:3408
 msgid "Audio only (WAV)"
 msgstr "Yalnızca ses (WAV)"
 
@@ -374,7 +374,7 @@ msgstr "Ses çıkış cihazları"
 msgid "Audio track unavailable"
 msgstr "Ses parçası kullanılamıyor"
 
-#: main.py:4030
+#: main.py:4042
 msgid "Audio-only stream detected. Recording started ({fmt}):\n{path}"
 msgstr "Yalnızca ses akışı algılandı. Kayıt başladı ({fmt}):\n{path}"
 
@@ -457,13 +457,13 @@ msgstr "10 Saniye Geri"
 msgid "Back 60 Seconds"
 msgstr "60 Saniye Geri"
 
-#: full_backup.py:47
-#: full_backup.py:58
+#: full_backup.py:55
+#: full_backup.py:69
 #: settings_backup.py:53
 msgid "Backup file is too large."
 msgstr "Yedek dosyası çok büyük."
 
-#: full_backup.py:65
+#: full_backup.py:76
 #: settings_backup.py:79
 msgid "Backup settings are invalid."
 msgstr "Yedekteki ayarlar geçersiz."
@@ -518,16 +518,16 @@ msgstr "Hata düzeltmeleri"
 msgid "Built-in IPTV Player"
 msgstr "Yerleşik IPTV oynatıcısı"
 
-#: main.py:936
-#: main.py:8342
+#: main.py:937
+#: main.py:8387
 msgid "Built-in Player"
 msgstr "Yerleşik oynatıcı"
 
-#: main.py:682
+#: main.py:683
 msgid "Built-in player is unavailable."
 msgstr "Yerleşik oynatıcı kullanılamıyor."
 
-#: main.py:8496
+#: main.py:8527
 msgid "Built-in player unavailable:\n{detail}"
 msgstr "Yerleşik oynatıcı kullanılamıyor:\n{detail}"
 
@@ -548,10 +548,10 @@ msgstr "Takvim dosyası (*.ics)"
 #: dialogs_misc.py:811
 #: episode_continuation_ui.py:86
 #: internal_player.py:150
-#: main.py:8213
-#: main.py:8246
-#: main.py:9521
-#: main.py:10026
+#: main.py:8258
+#: main.py:8291
+#: main.py:9573
+#: main.py:10078
 #: options.py:1010
 #: personal_tools_ui.py:94
 #: playlist.py:3268
@@ -562,7 +562,7 @@ msgstr "Takvim dosyası (*.ics)"
 msgid "Cancel"
 msgstr "İptal"
 
-#: main.py:9642
+#: main.py:9694
 msgid "Cancel Download"
 msgstr "İndirmeyi iptal et"
 
@@ -571,11 +571,11 @@ msgid "Cancel Shutdown"
 msgstr "Kapatmayı iptal et"
 
 #: buffer_clip.py:22
-#: main.py:10071
+#: main.py:10123
 msgid "Canceled"
 msgstr "İptal edildi"
 
-#: main.py:460
+#: main.py:461
 msgid "Cannot find \"{text}\"."
 msgstr "\"{text}\" bulunamadı."
 
@@ -585,7 +585,7 @@ msgstr "Yayınla"
 
 #: client_ui.py:136
 #: client_ui.py:305
-#: main.py:857
+#: main.py:858
 #: shortcuts.py:88
 msgid "Cast / Connect..."
 msgstr "Yayınla / Bağlan..."
@@ -607,21 +607,21 @@ msgstr "Yayınla..."
 #: internal_player.py:2033
 #: internal_player.py:2037
 #: internal_player.py:2056
-#: main.py:8479
-#: main.py:8663
-#: main.py:8692
-#: main.py:9426
+#: main.py:8510
+#: main.py:8694
+#: main.py:8718
+#: main.py:9478
 msgid "Casting"
 msgstr "Yayınlanıyor"
 
 #: internal_player.py:2056
-#: main.py:8475
-#: main.py:8482
-#: main.py:8675
+#: main.py:8505
+#: main.py:8513
+#: main.py:8706
 msgid "Casting Error"
 msgstr "Yayınlama hatası"
 
-#: main.py:8472
+#: main.py:8502
 msgid "Casting failed: {error}"
 msgstr "Yayınlama başarısız oldu: {error}"
 
@@ -629,31 +629,31 @@ msgstr "Yayınlama başarısız oldu: {error}"
 msgid "Casting is unavailable because the caster is not initialised."
 msgstr "Yayınlayıcı başlatılmadığı için yayınlama kullanılamıyor."
 
-#: main.py:8479
-#: main.py:8692
+#: main.py:8510
+#: main.py:8717
 msgid "Casting to {device}..."
 msgstr "{device} cihazına yayınlanıyor..."
 
 #: dialogs_misc.py:559
-#: main.py:2851
-#: main.py:8776
-#: main.py:8799
-#: main.py:8829
+#: main.py:2862
+#: main.py:8828
+#: main.py:8851
+#: main.py:8881
 msgid "Catch-up"
 msgstr "Geri izleme"
 
-#: main.py:8916
-#: main.py:8928
-#: main.py:8970
-#: main.py:9055
-#: main.py:9063
-#: main.py:9111
-#: main.py:9215
-#: main.py:9253
-#: main.py:9273
-#: main.py:9277
-#: main.py:9933
-#: main.py:9940
+#: main.py:8968
+#: main.py:8980
+#: main.py:9022
+#: main.py:9107
+#: main.py:9115
+#: main.py:9163
+#: main.py:9267
+#: main.py:9305
+#: main.py:9325
+#: main.py:9329
+#: main.py:9985
+#: main.py:9992
 msgid "Catch-up Download"
 msgstr "Geri izleme indirmesi"
 
@@ -676,7 +676,7 @@ msgstr "Kategoriler"
 msgid "Changes in each version of {app}, newest first. Notes for the latest versions appear in your language once they have been translated; older entries stay in English."
 msgstr "{app} uygulamasının her sürümündeki değişiklikler, en yenisi önce. En son sürümlerin notları çevrildikten sonra sizin dilinizde görünür; daha eski girişler İngilizce kalır."
 
-#: main.py:9815
+#: main.py:9867
 #: personal_tools_ui.py:719
 #: planning_tools.py:103
 #: planning_ui.py:94
@@ -686,15 +686,15 @@ msgstr "Kanal"
 
 #: favorite_collections.py:83
 #: favourite_transfer_ui.py:42
-#: main.py:3517
-#: main.py:7510
-#: main.py:9913
+#: main.py:3529
+#: main.py:7568
+#: main.py:9965
 #: personal_tools_ui.py:291
 #: personal_tools_ui.py:508
 #: personal_tools_ui.py:562
 #: personal_tools_ui.py:714
-#: planning_ui.py:354
-#: planning_ui.py:417
+#: planning_ui.py:392
+#: planning_ui.py:460
 msgid "Channel Not Found"
 msgstr "Kanal bulunamadı"
 
@@ -703,7 +703,7 @@ msgstr "Kanal bulunamadı"
 msgid "Channel missing command reference"
 msgstr "Kanalda komut referansı eksik"
 
-#: main.py:3133
+#: main.py:3145
 msgid "Channel number {number} was not found."
 msgstr "Kanal numarası {number} bulunamadı."
 
@@ -730,7 +730,7 @@ msgstr "Bölüm {number}"
 msgid "Check Availability"
 msgstr "Kullanılabilirliği Kontrol Et"
 
-#: main.py:4932
+#: main.py:4944
 msgid "Check Recording Storage..."
 msgstr "Kayıt Alanını Kontrol Et…"
 
@@ -746,7 +746,7 @@ msgstr "Güncellemeleri denetle"
 msgid "Check for Updates..."
 msgstr "Güncellemeleri denetle..."
 
-#: main.py:7315
+#: main.py:7373
 msgid "Check that the EPG sources in File > EPG Manager are reachable, then try again."
 msgstr "Dosya > EPG Yöneticisi'ndeki EPG kaynaklarına erişilebildiğini denetleyin, sonra yeniden deneyin."
 
@@ -754,7 +754,7 @@ msgstr "Dosya > EPG Yöneticisi'ndeki EPG kaynaklarına erişilebildiğini denet
 msgid "Checking account, please wait..."
 msgstr "Hesap denetleniyor, lütfen bekleyin..."
 
-#: main.py:5314
+#: main.py:5326
 msgid "Checking for update details..."
 msgstr "Güncelleme ayrıntıları denetleniyor..."
 
@@ -767,7 +767,7 @@ msgstr "Kayıt çakışmaları denetleniyor…"
 msgid "Checking saved content…"
 msgstr "Kayıtlı içerik kontrol ediliyor…"
 
-#: main.py:4648
+#: main.py:4660
 msgid "Checking stream type…"
 msgstr "Akış türü denetleniyor…"
 
@@ -796,12 +796,12 @@ msgstr "EPG XML dosyasını seç"
 msgid "Choose M3U file"
 msgstr "M3U dosyasını seç"
 
-#: main.py:7338
+#: main.py:7396
 msgid "Choose OK to save the new playlist, then refresh it."
 msgstr "Yeni oynatma listesini kaydetmek için Tamam'ı seçin, sonra yenileyin."
 
-#: main.py:3079
-#: main.py:3118
+#: main.py:3091
+#: main.py:3130
 msgid "Choose a channel to play:"
 msgstr "Oynatılacak kanalı seçin:"
 
@@ -809,7 +809,7 @@ msgstr "Oynatılacak kanalı seçin:"
 msgid "Choose a chapter:"
 msgstr "Bir bölüm seçin:"
 
-#: main.py:2186
+#: main.py:2196
 msgid "Choose a command to change:"
 msgstr "Değiştirilecek komutu seçin:"
 
@@ -903,7 +903,7 @@ msgstr "Bu oturumun bildirim geçmişi temizlensin mi?"
 #: dialogs_misc.py:421
 #: dialogs_misc.py:969
 #: main.py:339
-#: main.py:9744
+#: main.py:9796
 #: personal_tools_ui.py:94
 #: planning_tools_ui.py:195
 #: planning_ui.py:121
@@ -920,7 +920,7 @@ msgstr "Kapat"
 msgid "Community and support"
 msgstr "Topluluk ve destek"
 
-#: main.py:10066
+#: main.py:10118
 #: planning_tools.py:104
 #: recording_library_ui.py:65
 #: recording_library_ui.py:345
@@ -935,7 +935,7 @@ msgstr "Yapılandırılmış EPG kaynakları"
 msgid "Configured playlists and providers"
 msgstr "Yapılandırılmış oynatma listeleri ve sağlayıcılar"
 
-#: main.py:4576
+#: main.py:4588
 msgid "Configured playlists: {count}"
 msgstr "Yapılandırılmış oynatma listeleri: {count}"
 
@@ -947,15 +947,15 @@ msgstr "Onayla"
 msgid "Connect"
 msgstr "Bağlan"
 
-#: main.py:9439
+#: main.py:9491
 msgid "Connected"
 msgstr "Bağlandı"
 
-#: main.py:9439
+#: main.py:9491
 msgid "Connected to {device}"
 msgstr "{device} cihazına bağlandı"
 
-#: main.py:3050
+#: main.py:3062
 msgid "Connecting to {channel}…"
 msgstr "{channel} kanalına bağlanılıyor…"
 
@@ -972,9 +972,9 @@ msgid "Connections needed: {count}. Account limit: {limit}."
 msgstr "Gereken bağlantı sayısı: {count}. Hesap sınırı: {limit}."
 
 #: internal_player.py:3424
-#: main.py:6802
-#: main.py:6812
-#: main.py:8518
+#: main.py:6825
+#: main.py:6835
+#: main.py:8549
 #: resume_dialogs.py:30
 #: resume_dialogs.py:242
 msgid "Continue Watching"
@@ -986,7 +986,7 @@ msgid "Continue Watching..."
 msgstr "İzlemeye Devam Et…"
 
 #: dialogs_misc.py:420
-#: main.py:9741
+#: main.py:9793
 #: session_tools_ui.py:160
 msgid "Copy Details"
 msgstr "Ayrıntıları kopyala"
@@ -1004,7 +1004,7 @@ msgstr "Bildirimi kopyala"
 msgid "Copy URL"
 msgstr "URL'yi kopyala"
 
-#: main.py:8257
+#: main.py:8302
 msgid "Could not change the application voice speed."
 msgstr "Uygulama sesinin konuşma hızı değiştirilemedi."
 
@@ -1016,7 +1016,7 @@ msgstr "Kullanılabilirlik kontrol edilemedi."
 msgid "Could not check this account.\n\n{error}"
 msgstr "Bu hesap denetlenemedi.\n\n{error}"
 
-#: main.py:4592
+#: main.py:4604
 msgid "Could not copy diagnostic information:\n{error}"
 msgstr "Tanılama bilgileri kopyalanamadı:\n{error}"
 
@@ -1028,36 +1028,36 @@ msgstr "Metin kopyalanamadı. Bildiriminize hâlâ erişebilirsiniz."
 msgid "Could not create libVLC media player object."
 msgstr "libVLC medya oynatıcı nesnesi oluşturulamadı."
 
-#: main.py:3670
-#: main.py:3896
+#: main.py:3682
+#: main.py:3908
 msgid "Could not find a stream URL for this channel."
 msgstr "Bu kanal için bir yayın URL'si bulunamadı."
 
-#: main.py:3515
-#: main.py:7510
+#: main.py:3527
+#: main.py:7568
 msgid "Could not find channel '{channel}' in your playlist."
 msgstr "'{channel}' kanalı oynatma listenizde bulunamadı."
 
-#: main.py:8434
+#: main.py:8479
 msgid "Could not find stream URL for this selection."
 msgstr "Bu seçim için yayın URL'si bulunamadı."
 
-#: main.py:992
+#: main.py:993
 msgid "Could not finish restoring the backup. No background services were started.\n{error}"
 msgstr "Yedek geri yükleme tamamlanamadı. Arka plan hizmetleri başlatılmadı.\n{error}"
 
-#: main.py:3418
-#: main.py:7505
+#: main.py:3430
+#: main.py:7563
 msgid "Could not identify the channel."
 msgstr "Kanal tanımlanamadı."
 
-#: main.py:6986
+#: main.py:7035
 msgid "Could not load episodes for this series."
 msgstr "Bu dizinin bölümleri yüklenemedi."
 
 #: episode_continuation_ui.py:51
 #: episode_continuation_ui.py:139
-#: main.py:7005
+#: main.py:7070
 msgid "Could not load episodes:\n{error}"
 msgstr "Bölümler yüklenemedi:\n{error}"
 
@@ -1070,34 +1070,34 @@ msgid "Could not locate {player} app."
 msgstr "{player} uygulaması bulunamadı."
 
 #: external_player.py:182
-#: external_player.py:332
+#: external_player.py:337
 msgid "Could not locate {player} executable."
 msgstr "{player} yürütülebilir dosyası bulunamadı."
 
-#: main.py:7412
+#: main.py:7470
 msgid "Could not look for provider accounts: {error}"
 msgstr "Sağlayıcı hesapları aranamadı: {error}"
 
-#: main.py:7773
+#: main.py:7818
 msgid "Could not match this programme to a playlist channel."
 msgstr "Bu program bir oynatma listesi kanalıyla eşleştirilemedi."
 
-#: main.py:4534
-#: main.py:4549
+#: main.py:4546
+#: main.py:4561
 msgid "Could not open folder:\n{error}"
 msgstr "Klasör açılamadı:\n{error}"
 
-#: main.py:5050
+#: main.py:5062
 msgid "Could not open the EPG window: {error}"
 msgstr "EPG penceresi açılamadı: {error}"
 
 #: dialogs_misc.py:525
-#: main.py:9777
+#: main.py:9829
 #: playlist.py:3170
 msgid "Could not open the clipboard."
 msgstr "Pano açılamadı."
 
-#: main.py:8517
+#: main.py:8548
 msgid "Could not prepare saved playback:\n{error}"
 msgstr "Kayıtlı konumdan oynatma hazırlanamadı:\n{error}"
 
@@ -1118,8 +1118,8 @@ msgstr "Kaydın parça bilgileri okunamadı."
 msgid "Could not read this subtitle track."
 msgstr "Bu altyazı parçası okunamadı."
 
-#: main.py:3020
-#: main.py:3894
+#: main.py:3032
+#: main.py:3906
 msgid "Could not resolve stream URL:\n{error}"
 msgstr "Yayın URL'si çözümlenemedi:\n{error}"
 
@@ -1129,7 +1129,7 @@ msgstr "Authenticode doğrulaması çalıştırılamadı: {detail}"
 
 #: internal_player.py:3362
 #: internal_player.py:3416
-#: main.py:6767
+#: main.py:6790
 #: resume_dialogs.py:193
 #: resume_dialogs.py:219
 msgid "Could not save playback history changes."
@@ -1143,20 +1143,20 @@ msgstr "Kayıt kitaplığı görünüm tercihleri kaydedilemedi."
 msgid "Could not save the recording excerpt."
 msgstr "Kayıt kesiti kaydedilemedi."
 
-#: main.py:3433
-#: main.py:3455
+#: main.py:3445
+#: main.py:3467
 msgid "Could not schedule recording:\n{error}"
 msgstr "Kayıt zamanlanamadı:\n{error}"
 
-#: main.py:8293
+#: main.py:8338
 msgid "Could not select that output device."
 msgstr "Bu çıkış aygıtı seçilemedi."
 
-#: main.py:4365
+#: main.py:4377
 msgid "Could not shut down the computer:\n{error}"
 msgstr "Bilgisayar kapatılamadı:\n{error}"
 
-#: main.py:9110
+#: main.py:9162
 msgid "Could not start catch-up download:\n{error}"
 msgstr "Geri izleme indirmesi başlatılamadı:\n{error}"
 
@@ -1164,11 +1164,11 @@ msgstr "Geri izleme indirmesi başlatılamadı:\n{error}"
 msgid "Could not start playback: {error}"
 msgstr "Oynatma başlatılamadı: {error}"
 
-#: main.py:3901
-#: main.py:3937
-#: main.py:3969
-#: main.py:3991
-#: main.py:3996
+#: main.py:3913
+#: main.py:3949
+#: main.py:3981
+#: main.py:4003
+#: main.py:4008
 msgid "Could not start recording:\n{error}"
 msgstr "Kayıt başlatılamadı:\n{error}"
 
@@ -1180,7 +1180,7 @@ msgstr "Oluşturulma"
 msgid "Currently airing programs"
 msgstr "Şu anda yayınlanan programlar"
 
-#: main.py:9424
+#: main.py:9476
 msgid "Currently connected to: {device}\n\nDisconnect?"
 msgstr "Şu anda şuna bağlı: {device}\n\nBağlantı kesilsin mi?"
 
@@ -1203,7 +1203,7 @@ msgstr "Kalan gün"
 msgid "Days since expiry"
 msgstr "Bitişten sonra geçen gün"
 
-#: main.py:10028
+#: main.py:10080
 #: personal_tools_ui.py:623
 #: planning_ui.py:102
 #: playlist.py:3206
@@ -1264,7 +1264,7 @@ msgid "Describe what you did, what happened, and what you expected.\nYour browse
 msgstr "Ne yaptığınızı, ne olduğunu ve ne beklediğinizi anlatın.\nArdından tarayıcınız GitHub'ı bunlar doldurulmuş olarak açar. Oturum açın ve “Create” düğmesine basın."
 
 #: dialogs_misc.py:579
-#: main.py:10233
+#: main.py:10285
 #: personal_tools_ui.py:619
 msgid "Description"
 msgstr "Açıklama"
@@ -1285,12 +1285,12 @@ msgstr "Ayrıntılar"
 msgid "Detected from"
 msgstr "Şuradan algılandı"
 
-#: main.py:4593
-#: main.py:4596
+#: main.py:4605
+#: main.py:4608
 msgid "Diagnostic Information"
 msgstr "Tanılama bilgileri"
 
-#: main.py:4595
+#: main.py:4607
 msgid "Diagnostic information was copied to the clipboard. You can paste it into a message to the developer."
 msgstr "Tanılama bilgileri panoya kopyalandı. Geliştiriciye göndereceğiniz mesaja yapıştırabilirsiniz."
 
@@ -1300,7 +1300,7 @@ msgstr "Tanılama bilgileri panoya kopyalandı. Geliştiriciye göndereceğiniz 
 msgid "Disabled"
 msgstr "Devre dışı"
 
-#: main.py:8473
+#: main.py:8503
 msgid "Disconnected from the cast device. Open the cast menu to pick another device."
 msgstr "Yayınlama cihazının bağlantısı kesildi. Başka bir cihaz seçmek için yayınlama menüsünü açın."
 
@@ -1309,7 +1309,7 @@ msgstr "Yayınlama cihazının bağlantısı kesildi. Başka bir cihaz seçmek i
 msgid "Display name"
 msgstr "Görünen ad"
 
-#: main.py:9640
+#: main.py:9692
 msgid "Do you really want to cancel this download? It cannot be resumed afterwards."
 msgstr "Bu indirmeyi gerçekten iptal etmek istiyor musunuz? Daha sonra devam edilemez."
 
@@ -1321,72 +1321,72 @@ msgstr "Belgeler"
 msgid "Download"
 msgstr "İndir"
 
-#: main.py:5227
+#: main.py:5239
 msgid "Download and install now? The app will restart after the update."
 msgstr "Şimdi indirilip yüklensin mi? Güncellemeden sonra uygulama yeniden başlatılacak."
 
-#: main.py:9252
+#: main.py:9304
 msgid "Download canceled. The incomplete file was discarded."
 msgstr "İndirme iptal edildi. Eksik dosya atıldı."
 
-#: main.py:9276
+#: main.py:9328
 msgid "Download complete:\n{path}"
 msgstr "İndirme tamamlandı:\n{path}"
 
-#: main.py:9529
+#: main.py:9581
 msgid "Download details"
 msgstr "İndirme ayrıntıları"
 
-#: main.py:9266
+#: main.py:9318
 msgid "Download ended early:\n{path}\n\nOnly {written} of {expected} arrived before the provider closed the connection. The incomplete file was kept."
 msgstr "İndirme erken sona erdi:\n{path}\n\nSağlayıcı bağlantıyı kapatmadan önce {expected} yerine yalnızca {written} alındı. Eksik dosya korunmuş durumda."
 
-#: main.py:9567
+#: main.py:9619
 msgid "Download failed (code {code})."
 msgstr "İndirme başarısız (kod {code})."
 
-#: main.py:9314
+#: main.py:9366
 msgid "Download failed (code {code}):\n{path}\n\n{detail}"
 msgstr "İndirme başarısız (kod {code}):\n{path}\n\n{detail}"
 
-#: main.py:9584
+#: main.py:9636
 msgid "Download failed - retrying (attempt {attempt} of {total}) in {seconds} seconds..."
 msgstr "İndirme başarısız - yeniden deneniyor ({attempt}/{total} deneme) {seconds} saniye içinde..."
 
-#: main.py:9311
+#: main.py:9363
 msgid "Download failed:\n{path}\n\n{reason}\n\n{detail}"
 msgstr "İndirme başarısız:\n{path}\n\n{reason}\n\n{detail}"
 
-#: main.py:6122
+#: main.py:6134
 msgid "Download in progress"
 msgstr "İndirme sürüyor"
 
-#: main.py:9528
+#: main.py:9580
 msgid "Download progress"
 msgstr "İndirme ilerlemesi"
 
-#: main.py:9527
+#: main.py:9579
 msgid "Download status"
 msgstr "İndirme durumu"
 
-#: main.py:5340
-#: main.py:5381
+#: main.py:5352
+#: main.py:5393
 msgid "Downloaded update failed SHA-256 verification."
 msgstr "İndirilen güncelleme SHA-256 doğrulamasında başarısız oldu."
 
-#: main.py:9635
+#: main.py:9687
 msgid "Downloaded: {size}"
 msgstr "İndirilen: {size}"
 
-#: main.py:5332
-#: main.py:5336
-#: main.py:5373
-#: main.py:5377
+#: main.py:5344
+#: main.py:5348
+#: main.py:5385
+#: main.py:5389
 msgid "Downloading update..."
 msgstr "Güncelleme indiriliyor..."
 
-#: main.py:9483
-#: main.py:9615
+#: main.py:9535
+#: main.py:9667
 msgid "Downloading {name}"
 msgstr "{name} indiriliyor"
 
@@ -1400,13 +1400,13 @@ msgstr "Süre"
 msgid "Duration (seconds)"
 msgstr "Süre (saniye)"
 
-#: main.py:5039
-#: main.py:10217
-#: main.py:10219
+#: main.py:5051
+#: main.py:10269
+#: main.py:10271
 msgid "EPG"
 msgstr "EPG"
 
-#: main.py:2890
+#: main.py:2901
 msgid "EPG Database Update Needed"
 msgstr "EPG Veritabanı Güncellemesi Gerekli"
 
@@ -1417,40 +1417,40 @@ msgstr "EPG Veritabanı Güncellemesi Gerekli"
 msgid "EPG Manager"
 msgstr "EPG Yöneticisi"
 
-#: main.py:7437
-#: main.py:7455
-#: main.py:8776
+#: main.py:7495
+#: main.py:7513
+#: main.py:8828
 #: personal_tools_ui.py:737
 msgid "EPG Not Available"
 msgstr "EPG kullanılamıyor"
 
-#: main.py:4579
+#: main.py:4591
 msgid "EPG debug log (latest 128 KiB):"
 msgstr "EPG hata ayıklama günlüğü (son 128 KiB):"
 
-#: main.py:4575
+#: main.py:4587
 msgid "EPG enabled: {enabled}"
 msgstr "EPG etkin: {enabled}"
 
-#: main.py:7429
+#: main.py:7487
 msgid "EPG import is already in progress."
 msgstr "EPG içe aktarma zaten devam ediyor."
 
-#: main.py:7448
+#: main.py:7506
 msgid "EPG import will start in the background. You can keep using the app; a message will tell you when the import has finished."
 msgstr "EPG içe aktarma arka planda başlayacak. Uygulamayı kullanmaya devam edebilirsiniz; içe aktarma bittiğinde bir ileti sizi bilgilendirecek."
 
-#: main.py:7437
-#: main.py:7455
+#: main.py:7495
+#: main.py:7513
 #: personal_tools_ui.py:737
 msgid "EPG is not enabled."
 msgstr "EPG etkin değil."
 
-#: main.py:10208
+#: main.py:10260
 msgid "EPG: {channel}"
 msgstr "EPG: {channel}"
 
-#: main.py:9841
+#: main.py:9893
 #: recording_conflicts_ui.py:94
 msgid "Edit Times..."
 msgstr "Saatleri Düzenle..."
@@ -1463,7 +1463,7 @@ msgstr "Düzenle..."
 msgid "Elapsed: {elapsed}. Total: {total}. Remaining: {remaining}."
 msgstr "Geçen: {elapsed}. Toplam: {total}. Kalan: {remaining}."
 
-#: main.py:9633
+#: main.py:9685
 msgid "Elapsed: {time}"
 msgstr "Geçen süre: {time}"
 
@@ -1503,7 +1503,7 @@ msgstr "M3U URL'sini girin"
 msgid "Enter a bookmark name of 1 to 120 characters."
 msgstr "1 ile 120 karakter arasında bir yer işareti adı girin."
 
-#: main.py:3094
+#: main.py:3106
 msgid "Enter a channel number:"
 msgstr "Bir kanal numarası girin:"
 
@@ -1515,11 +1515,11 @@ msgstr "Yerel tarih ve saati YYYY-AA-GG SS:DD biçiminde girin."
 msgid "Enter a name of 1 to 80 characters."
 msgstr "1 ile 80 karakter arasında bir ad girin."
 
-#: main.py:2123
+#: main.py:2133
 msgid "Enter a password for the settings backup:"
 msgstr "Ayarların yedeğini almak için bir şifre girin:"
 
-#: main.py:3104
+#: main.py:3116
 msgid "Enter a positive channel number."
 msgstr "Pozitif bir kanal numarası girin."
 
@@ -1535,7 +1535,7 @@ msgstr "1 ile 240 karakter arasında bir kayıt başlığı girin."
 msgid "Enter a search of 2 to 100 characters and choose at most 2000 channels."
 msgstr "2 ile 100 karakter arasında bir arama girin ve en fazla 2000 kanal seçin."
 
-#: main.py:2196
+#: main.py:2206
 msgid "Enter a shortcut (leave blank to restore the default):"
 msgstr "Bir kısayol girin (varsayılanı geri yüklemek için boş bırakın):"
 
@@ -1543,7 +1543,7 @@ msgstr "Bir kısayol girin (varsayılanı geri yüklemek için boş bırakın):"
 msgid "Enter a title of 1 to 240 characters."
 msgstr "1 ile 240 karakter arasında bir başlık girin."
 
-#: dvr.py:809
+#: dvr.py:820
 msgid "Enter a valid start date and an end date on or after it."
 msgstr "Geçerli bir başlangıç tarihi girin. Bitiş tarihi başlangıç tarihinden önce olamaz."
 
@@ -1556,18 +1556,18 @@ msgstr "Oynatıcı yürütülebilir dosyasını veya yolunu girin:"
 msgid "Enter seconds, MM:SS or HH:MM:SS."
 msgstr "Saniye, DD:SS veya SS:DD:SS biçiminde girin."
 
-#: main.py:2136
+#: main.py:2146
 msgid "Enter the password again:"
 msgstr "Şifreyi tekrar girin:"
 
 #: client_ui.py:90
 #: client_ui.py:92
 #: dialogs_misc.py:582
-#: main.py:10236
+#: main.py:10288
 msgid "Episode description"
 msgstr "Bölüm açıklaması"
 
-#: vod.py:331
+#: vod.py:332
 msgid "Episode {num}"
 msgstr "{num}. bölüm"
 
@@ -1577,21 +1577,21 @@ msgstr "Bölüm: {episode}"
 
 #: accessible_tools_ui.py:15
 #: internal_player.py:2070
-#: main.py:2875
-#: main.py:2929
-#: main.py:5051
-#: main.py:7413
-#: main.py:7483
-#: main.py:7505
-#: main.py:9442
+#: main.py:2886
+#: main.py:2940
+#: main.py:5063
+#: main.py:7471
+#: main.py:7541
+#: main.py:7563
+#: main.py:9494
 #: personal_tools_ui.py:28
 #: recording_limits_ui.py:90
 #: session_tools_ui.py:14
 msgid "Error"
 msgstr "Hata"
 
-#: main.py:2875
-#: main.py:2928
+#: main.py:2886
+#: main.py:2939
 msgid "Error fetching EPG: {error}"
 msgstr "EPG alınırken hata: {error}"
 
@@ -1604,14 +1604,14 @@ msgstr "Hata: {error}"
 msgid "Errors only"
 msgstr "Yalnızca hatalar"
 
-#: external_player.py:409
-#: external_player.py:419
+#: external_player.py:414
+#: external_player.py:424
 msgid "Executable not found: {path}"
 msgstr "Yürütülebilir dosya bulunamadı: {path}"
 
 #: client_ui.py:262
 #: client_ui.py:298
-#: main.py:868
+#: main.py:869
 #: shortcuts.py:85
 msgid "Exit"
 msgstr "Çıkış"
@@ -1625,7 +1625,7 @@ msgstr "Tam ekrandan çık"
 msgid "Exit Player"
 msgstr "Oynatıcıdan çık"
 
-#: main.py:6079
+#: main.py:6091
 msgid "Exiting will stop these recordings:\n{titles}\n\nExit anyway?"
 msgstr "Çıkarsanız şu kayıtlar durdurulacak:\n{titles}\n\nYine de çıkılsın mı?"
 
@@ -1657,7 +1657,7 @@ msgstr "Favori listesini dışa aktar…"
 msgid "Export List to CSV..."
 msgstr "Listeyi CSV Olarak Dışa Aktar…"
 
-#: main.py:10033
+#: main.py:10085
 #: planning_tools_ui.py:55
 msgid "Export Selected Recordings to Calendar..."
 msgstr "Seçili kayıtları takvime aktar…"
@@ -1677,7 +1677,7 @@ msgid "Export saved."
 msgstr "Dışa aktarma kaydedildi."
 
 #: dialogs_misc.py:1180
-#: main.py:10316
+#: main.py:10368
 #: planning_tools_ui.py:170
 #: planning_tools_ui.py:173
 #: planning_ui.py:104
@@ -1689,7 +1689,7 @@ msgstr "Takvime Dışa Aktar…"
 msgid "External subtitle files are not synchronized with the local live buffer. Use the stream's embedded subtitles."
 msgstr "Harici altyazı dosyaları yerel canlı yayın arabelleğiyle eşzamanlı değildir. Akışın gömülü altyazılarını kullanın."
 
-#: main.py:5383
+#: main.py:5395
 msgid "Extracting update..."
 msgstr "Güncelleme çıkarılıyor..."
 
@@ -1701,24 +1701,24 @@ msgstr "F1 Yardım için ayrılmıştır."
 msgid "Fade-out duration before stopping (seconds); 0 disables fading."
 msgstr "Durdurmadan önce sesi kademeli azaltma süresi (saniye); 0 bu özelliği kapatır."
 
-#: main.py:3621
-#: main.py:10069
+#: main.py:3633
+#: main.py:10121
 #: planning_tools.py:105
 #: recording_library_ui.py:65
 #: recording_library_ui.py:346
 msgid "Failed"
 msgstr "Başarısız"
 
-#: main.py:9830
+#: main.py:9882
 msgid "Failed and Partial"
 msgstr "Başarısız ve kısmi"
 
-#: main.py:8482
-#: main.py:8675
+#: main.py:8513
+#: main.py:8706
 msgid "Failed to cast: {error}"
 msgstr "Yayınlama başarısız oldu: {error}"
 
-#: main.py:9442
+#: main.py:9494
 msgid "Failed to connect: {error}"
 msgstr "Bağlanılamadı: {error}"
 
@@ -1730,7 +1730,7 @@ msgstr "Bildirim indirilemedi ({code})."
 msgid "Failed to download update ({code})."
 msgstr "Güncelleme indirilemedi ({code})."
 
-#: main.py:7483
+#: main.py:7541
 msgid "Failed to fetch EPG data: {error}"
 msgstr "EPG verileri alınamadı: {error}"
 
@@ -1746,19 +1746,20 @@ msgstr "libVLC örneği başlatılamadı."
 msgid "Failed to initialise media player: {error}"
 msgstr "Medya oynatıcı başlatılamadı: {error}"
 
-#: main.py:8603
+#: main.py:8634
 msgid "Failed to launch {player}:\n{error}"
 msgstr "{player} başlatılamadı:\n{error}"
 
-#: main.py:8595
+#: main.py:8626
 msgid "Failed to start built-in player:\n{error}"
 msgstr "Yerleşik oynatıcı başlatılamadı:\n{error}"
 
-#: main.py:1358
-#: main.py:1825
-#: main.py:1833
-#: main.py:1949
-#: main.py:2008
+#: main.py:1360
+#: main.py:1834
+#: main.py:1842
+#: main.py:1958
+#: main.py:2017
+#: main.py:6664
 #: personal_tools_ui.py:179
 msgid "Favorites"
 msgstr "Sık kullanılanlar"
@@ -1795,7 +1796,7 @@ msgstr "Dosya Boyutu"
 msgid "Filter (Tab):"
 msgstr "Filtre (Tab):"
 
-#: main.py:9824
+#: main.py:9876
 msgid "Filter by title or channel"
 msgstr "Başlığa veya kanala göre filtrele"
 
@@ -1805,11 +1806,11 @@ msgstr "Programları filtrele"
 
 #: main.py:335
 #: main.py:337
-#: main.py:2172
+#: main.py:2182
 msgid "Find"
 msgstr "Bul"
 
-#: main.py:10042
+#: main.py:10094
 #: recording_conflicts_ui.py:97
 #: recording_edits_ui.py:183
 #: recording_edits_ui.py:217
@@ -1825,11 +1826,11 @@ msgstr "Sonrakini bul"
 msgid "Find Text in Recording Subtitles..."
 msgstr "Kaydın altyazılarında metin ara…"
 
-#: personal_tools_ui.py:985
+#: personal_tools_ui.py:986
 msgid "Finish recordings and downloads before restoring a backup."
 msgstr "Yedeği geri yüklemeden önce kayıtları ve indirmeleri bitirin."
 
-#: main.py:4387
+#: main.py:4399
 msgid "Finishing recordings before exit…"
 msgstr "Çıkmadan önce kayıtlar sonlandırılıyor…"
 
@@ -1849,7 +1850,7 @@ msgstr "Serrebi'yi Forgejo'da takip et"
 msgid "Forgejo API rate limit exceeded. Please try again later."
 msgstr "Forgejo API istek sınırı aşıldı. Lütfen daha sonra tekrar deneyin."
 
-#: main.py:9817
+#: main.py:9869
 msgid "Format"
 msgstr "Biçim"
 
@@ -1896,10 +1897,10 @@ msgstr "GZip XML"
 msgid "Go to Bookmark"
 msgstr "Yer İşaretine Git"
 
-#: main.py:3095
-#: main.py:3105
-#: main.py:3119
-#: main.py:3134
+#: main.py:3107
+#: main.py:3117
+#: main.py:3131
+#: main.py:3146
 msgid "Go to Channel Number"
 msgstr "Kanal Numarasına Git"
 
@@ -1927,7 +1928,7 @@ msgstr "Zamana Git..."
 msgid "Guide"
 msgstr "Rehber"
 
-#: main.py:1901
+#: main.py:1910
 msgid "Guide information unavailable"
 msgstr "Kılavuz bilgisi mevcut değil"
 
@@ -1954,11 +1955,11 @@ msgstr "Pencereyi gizle"
 msgid "Hide older releases"
 msgstr "Eski sürümleri gizle"
 
-#: favorites.py:100
-#: main.py:2972
-#: main.py:7801
-#: main.py:8458
-#: main.py:8498
+#: favorites.py:146
+#: main.py:2983
+#: main.py:7846
+#: main.py:8507
+#: main.py:8529
 msgid "IPTV Stream"
 msgstr "IPTV Yayını"
 
@@ -1968,15 +1969,15 @@ msgstr "IPTV Yayını"
 msgid "Idle"
 msgstr "Boşta"
 
-#: main.py:8328
+#: main.py:8373
 msgid "If the output device disappears, subtitle speech pauses until it returns."
 msgstr "Çıkış aygıtı kaybolursa, aygıt dönene kadar altyazı seslendirme duraklatılır."
 
-#: main.py:8332
+#: main.py:8377
 msgid "If the output device disappears, the application voice falls back to the system default."
 msgstr "Çıkış aygıtı kaybolursa, uygulama sesi sistem varsayılanına döner."
 
-#: main.py:7306
+#: main.py:7364
 msgid "Import Complete"
 msgstr "İçe aktarma tamamlandı"
 
@@ -1986,9 +1987,9 @@ msgstr "İçe aktarma tamamlandı"
 msgid "Import EPG to DB"
 msgstr "EPG'yi veritabanına aktar"
 
-#: main.py:2897
-#: main.py:7313
-#: main.py:7443
+#: main.py:2908
+#: main.py:7371
+#: main.py:7501
 msgid "Import Failed"
 msgstr "İçe aktarma başarısız"
 
@@ -2007,7 +2008,7 @@ msgstr "Ayarları İçe Aktarma"
 msgid "Import Settings..."
 msgstr "Ayarları İçe Aktar..."
 
-#: main.py:7450
+#: main.py:7508
 msgid "Import Started"
 msgstr "İçe aktarma başladı"
 
@@ -2024,7 +2025,7 @@ msgstr "EPG içe aktarılıyor"
 msgid "Importing EPG data…"
 msgstr "EPG verileri içe aktarılıyor…"
 
-#: main.py:7429
+#: main.py:7487
 #: media_navigation_ui.py:218
 #: planning_ui.py:237
 msgid "In Progress"
@@ -2038,7 +2039,7 @@ msgstr "Sağlayıcının XMLTV kılavuzunu otomatik olarak dahil et"
 msgid "Installer message: {message}"
 msgstr "Yükleyici iletisi: {message}"
 
-#: main.py:5566
+#: main.py:5578
 msgid "Installing the update. {app} will close and start again by itself - please do not open it yourself in the meantime."
 msgstr "Güncelleme yükleniyor. {app} kapanacak ve kendiliğinden yeniden başlayacak; bu sırada lütfen kendiniz açmayın."
 
@@ -2054,8 +2055,8 @@ msgstr "Favori listesi dosyası geçersiz."
 msgid "Invalid keyboard shortcut."
 msgstr "Geçersiz klavye kısayolu."
 
-#: dvr.py:271
-#: main.py:8857
+#: dvr.py:272
+#: main.py:8909
 #: planning_tools.py:195
 #: planning_tools_ui.py:168
 msgid "Invalid programme times."
@@ -2065,15 +2066,15 @@ msgstr "Program saatleri geçersiz."
 msgid "Invalid recording time."
 msgstr "Geçersiz kayıt saati."
 
-#: programme_reminders.py:323
+#: programme_reminders.py:315
 msgid "Invalid reminder postponement."
 msgstr "Hatırlatma ertelemesi geçersiz."
 
-#: programme_reminders.py:216
+#: programme_reminders.py:208
 msgid "Invalid reminders could not be backed up. Changes are disabled to protect the original file."
 msgstr "Geçersiz hatırlatmalar yedeklenemedi. Özgün dosyayı korumak için değişiklikler devre dışı bırakıldı."
 
-#: programme_reminders.py:209
+#: programme_reminders.py:201
 msgid "Invalid reminders were skipped. The original file was preserved at {path}."
 msgstr "Geçersiz hatırlatmalar atlandı. Özgün dosya {path} konumunda korundu."
 
@@ -2107,7 +2108,7 @@ msgstr "Seçilen kanalları koru"
 msgid "Keep the postponement relative to the new start time? Choose No to use the usual lead time."
 msgstr "Erteleme süresi yeni başlangıç saatine göre korunsun mu? Alışılmış ön bildirim süresini kullanmak için Hayır'ı seçin."
 
-#: main.py:8301
+#: main.py:8346
 msgid "Keep this output device?\n{name}"
 msgstr "Bu çıkış aygıtı korunsun mu?\n{name}"
 
@@ -2115,12 +2116,12 @@ msgstr "Bu çıkış aygıtı korunsun mu?\n{name}"
 msgid "Keep up to this many minutes of live TV (1–30); 0 disables the local buffer."
 msgstr "Canlı yayının 1–30 dakikasını saklayın; 0 yerel arabelleği kapatır."
 
-#: main.py:2172
 #: main.py:2182
-#: main.py:2187
+#: main.py:2192
 #: main.py:2197
 #: main.py:2207
-#: main.py:2211
+#: main.py:2217
+#: main.py:2221
 msgid "Keyboard Shortcuts"
 msgstr "Klavye Kısayolları"
 
@@ -2131,7 +2132,7 @@ msgstr "Klavye Kısayolları..."
 
 #: client_ui.py:198
 #: client_ui.py:362
-#: main.py:5113
+#: main.py:5125
 msgid "Language"
 msgstr "Dil"
 
@@ -2151,14 +2152,14 @@ msgstr "Son hata: {reason}"
 msgid "Last subtitle: {text}"
 msgstr "Son altyazı: {text}"
 
-#: main.py:5165
+#: main.py:5177
 msgid "Latest release tag is missing or invalid."
 msgstr "En son sürüm etiketi eksik veya geçersiz."
 
-#: main.py:8443
-#: main.py:8496
-#: main.py:8595
-#: main.py:8604
+#: main.py:8488
+#: main.py:8527
+#: main.py:8626
+#: main.py:8635
 msgid "Launch Error"
 msgstr "Başlatma hatası"
 
@@ -2200,7 +2201,7 @@ msgstr "Altyazı Dosyasını Yükle..."
 msgid "Load a text subtitle file or select an embedded text track first."
 msgstr "Önce metin tabanlı bir altyazı dosyası yükleyin veya gömülü bir metin altyazı izi seçin."
 
-#: main.py:6864
+#: main.py:6896
 msgid "Loading Video on Demand…"
 msgstr "İstek üzerine video yükleniyor…"
 
@@ -2208,7 +2209,7 @@ msgstr "İstek üzerine video yükleniyor…"
 msgid "Loading accounts..."
 msgstr "Hesaplar yükleniyor..."
 
-#: main.py:6994
+#: main.py:7043
 msgid "Loading episodes…"
 msgstr "Bölümler yükleniyor…"
 
@@ -2217,8 +2218,8 @@ msgstr "Bölümler yükleniyor…"
 msgid "Loading guide channels..."
 msgstr "Rehber kanalları yükleniyor..."
 
-#: main.py:1215
-#: main.py:6644
+#: main.py:1217
+#: main.py:6656
 msgid "Loading playlists..."
 msgstr "Oynatma listeleri yükleniyor..."
 
@@ -2244,7 +2245,7 @@ msgstr "Yerel Canlı Yayın Arabelleği…"
 msgid "Local date and time (YYYY-MM-DD HH:MM)"
 msgstr "Yerel tarih ve saat (YYYY-AA-GG SS:DD)"
 
-#: main.py:4550
+#: main.py:4562
 msgid "Logs"
 msgstr "Günlükler"
 
@@ -2265,19 +2266,19 @@ msgstr "MAC adresi altı sekizli içermelidir (örn. 00:1A:79:12:34:56)."
 msgid "MAC address presented to the portal"
 msgstr "Portala sunulan MAC adresi"
 
-#: main.py:3393
+#: main.py:3405
 msgid "MKA (all audio tracks, original encoding)"
 msgstr "MKA (tüm ses izleri özgün kodlamayla)"
 
-#: main.py:3390
+#: main.py:3402
 msgid "MP4 (original video, AAC audio)"
 msgstr "MP4 (özgün video, AAC ses)"
 
-#: main.py:8367
+#: main.py:8412
 msgid "MPV subtitle speech on."
 msgstr "MPV altyazı seslendirme açık."
 
-#: main.py:8370
+#: main.py:8415
 msgid "MPV subtitle speech unavailable."
 msgstr "MPV altyazı seslendirme kullanılamıyor."
 
@@ -2312,7 +2313,7 @@ msgid "Message from provider"
 msgstr "Sağlayıcıdan mesaj"
 
 #: client_timeshift.py:68
-#: planning_ui.py:446
+#: planning_ui.py:489
 msgid "MiB:"
 msgstr "MiB:"
 
@@ -2321,11 +2322,11 @@ msgstr "MiB:"
 msgid "Minimize to System Tray"
 msgstr "Sistem tepsisine küçült"
 
-#: main.py:4943
+#: main.py:4955
 msgid "Minimum Free Space..."
 msgstr "En Az Boş Alan…"
 
-#: planning_ui.py:445
+#: planning_ui.py:488
 msgid "Minimum free space to keep before starting a recording (MiB):"
 msgstr "Kayıt başlamadan önce gereken en az boş alan (MiB):"
 
@@ -2349,8 +2350,8 @@ msgstr "Programdan önceki dakika:"
 msgid "Minutes:"
 msgstr "Dakika:"
 
-#: main.py:3621
-#: main.py:10070
+#: main.py:3633
+#: main.py:10122
 msgid "Missed"
 msgstr "Kaçırıldı"
 
@@ -2381,8 +2382,8 @@ msgstr "Kayıt Çöp Kutusuna Taşı..."
 msgid "Move {count} selected recordings to the recording trash?"
 msgstr "Seçilen {count} kayıt, kayıt çöp kutusuna taşınsın mı?"
 
-#: vod.py:244
-#: vod.py:264
+#: vod.py:245
+#: vod.py:265
 msgid "Movies"
 msgstr "Filmler"
 
@@ -2429,7 +2430,7 @@ msgstr "Yeni program eşleşmeleri: {count}."
 msgid "New..."
 msgstr "Yeni..."
 
-#: main.py:9829
+#: main.py:9881
 msgid "Next 7 Days"
 msgstr "Gelecek 7 gün"
 
@@ -2450,11 +2451,11 @@ msgstr "Sonraki altyazı"
 msgid "Next recording after the pause: {time}"
 msgstr "Aradan sonraki ilk kayıt: {time}"
 
-#: main.py:9891
+#: main.py:9943
 msgid "Next recording: {time}"
 msgstr "Sonraki kayıt: {time}"
 
-#: main.py:1731
+#: main.py:1740
 msgid "Next: {programme}"
 msgstr "Sırada: {programme}"
 
@@ -2463,37 +2464,37 @@ msgid "Next: {title} ({start} – {end})"
 msgstr "Sıradaki: {title} ({start} – {end})"
 
 #: account_info.py:359
-#: main.py:1911
+#: main.py:1920
 msgid "No"
 msgstr "Hayır"
 
-#: main.py:7421
+#: main.py:7479
 msgid "No Accounts"
 msgstr "Hesap yok"
 
-#: main.py:7486
+#: main.py:7544
 msgid "No Data"
 msgstr "Veri yok"
 
-#: main.py:7433
+#: main.py:7491
 msgid "No EPG sources configured. Please add one in File > EPG Manager."
 msgstr "Yapılandırılmış EPG kaynağı yok. Lütfen Dosya > EPG Yöneticisi'nden bir tane ekleyin."
 
-#: main.py:7433
+#: main.py:7491
 msgid "No Sources"
 msgstr "Kaynak yok"
 
-#: main.py:6926
-#: main.py:6930
+#: main.py:6970
+#: main.py:6974
 msgid "No Video on Demand content found."
 msgstr "İstek üzerine video içeriği bulunamadı."
 
 #: internal_player.py:2037
-#: main.py:8663
+#: main.py:8694
 msgid "No active stream to cast."
 msgstr "Yayınlanacak etkin yayın yok."
 
-#: main.py:8066
+#: main.py:8111
 msgid "No active subtitle session."
 msgstr "Etkin altyazı oturumu yok."
 
@@ -2521,7 +2522,7 @@ msgstr "Kullanılabilir ses parçası yok"
 msgid "No buffered audio or video is available."
 msgstr "Arabellekte kaydedilebilecek ses veya görüntü yok."
 
-#: main.py:8798
+#: main.py:8850
 msgid "No catch-up programmes are available for this channel."
 msgstr "Bu kanal için geri izleme programı yok."
 
@@ -2533,7 +2534,7 @@ msgstr "Yaklaşan kayıtların saatlerinde değişiklik bulunmadı."
 msgid "No changes were found to upcoming reminder times."
 msgstr "Yaklaşan hatırlatmaların saatleri değişmedi."
 
-#: main.py:1874
+#: main.py:1883
 msgid "No channel is selected."
 msgstr "Hiçbir kanal seçilmedi."
 
@@ -2542,13 +2543,13 @@ msgstr "Hiçbir kanal seçilmedi."
 msgid "No channel selected."
 msgstr "Kanal seçilmedi."
 
-#: main.py:6645
+#: main.py:6657
 msgid "No channels found."
 msgstr "Kanal bulunamadı."
 
 #: dialogs_misc.py:648
-#: main.py:2784
-#: main.py:10362
+#: main.py:2795
+#: main.py:10414
 #: personal_tools_ui.py:322
 msgid "No description available for this programme."
 msgstr "Bu program için açıklama yok."
@@ -2569,13 +2570,13 @@ msgstr "Gömülü altyazı parçası bulunamadı."
 msgid "No enabled saved searches."
 msgstr "Etkin kayıtlı arama yok."
 
-#: main.py:7026
+#: main.py:7084
 msgid "No episodes found for this series."
 msgstr "Bu dizi için bölüm bulunamadı."
 
-#: external_player.py:297
-#: external_player.py:348
-#: main.py:9577
+#: external_player.py:302
+#: external_player.py:353
+#: main.py:9629
 msgid "No error details were reported."
 msgstr "Hata ayrıntısı bildirilmedi."
 
@@ -2608,11 +2609,11 @@ msgstr "Altyazılarda eşleşme bulunamadı."
 msgid "No notable changes."
 msgstr "Kayda değer değişiklik yok."
 
-#: main.py:3068
+#: main.py:3080
 msgid "No previous channel is available."
 msgstr "Önceki kanal mevcut değil."
 
-#: main.py:8077
+#: main.py:8122
 msgid "No previous subtitle."
 msgstr "Önceki altyazı yok."
 
@@ -2620,7 +2621,7 @@ msgstr "Önceki altyazı yok."
 msgid "No program currently airing."
 msgstr "Şu anda yayında program yok."
 
-#: main.py:2909
+#: main.py:2920
 msgid "No programme guide has been imported yet, so there is nothing to schedule from.\n\nImport a guide first (File > EPG Manager, then File > Import EPG to DB), then try scheduling again."
 msgstr "Henüz hiçbir program rehberi içe aktarılmadı, bu yüzden zamanlanacak bir şey yok.\n\nÖnce bir rehber içe aktarın (Dosya > EPG Yöneticisi, ardından Dosya > EPG'yi Veritabanına İçe Aktar) ve zamanlamayı yeniden deneyin."
 
@@ -2628,7 +2629,7 @@ msgstr "Henüz hiçbir program rehberi içe aktarılmadı, bu yüzden zamanlanac
 msgid "No programmes were found for this time and channel selection."
 msgstr "Seçilen saat ve kanallar için program bulunamadı."
 
-#: main.py:7486
+#: main.py:7544
 msgid "No programs are currently airing, or EPG data has not been imported yet."
 msgstr "Şu anda yayınlanan program yok veya EPG verileri henüz içe aktarılmadı."
 
@@ -2636,20 +2637,20 @@ msgstr "Şu anda yayınlanan program yok veya EPG verileri henüz içe aktarılm
 msgid "No provider accounts found."
 msgstr "Sağlayıcı hesabı bulunamadı."
 
-#: main.py:7417
+#: main.py:7475
 msgid "No provider accounts were found.\n\nXtream Codes and Stalker Portal accounts added in the Playlist Manager are listed here, along with any account detected from a playlist or stream URL."
 msgstr "Hiçbir sağlayıcı hesabı bulunamadı.\n\nOynatma listesi yöneticisinde eklenen Xtream Codes ve Stalker Portal hesapları, bir oynatma listesi veya yayın URL'sinden algılanan hesaplarla birlikte burada listelenir."
 
-#: main.py:8088
+#: main.py:8133
 msgid "No recent subtitles."
 msgstr "Son altyazı yok."
 
-#: main.py:3076
+#: main.py:3088
 msgid "No recently watched channels are available."
 msgstr "Yakın zamanda izlenen kanal yok."
 
-#: main.py:4188
-#: main.py:4209
+#: main.py:4200
+#: main.py:4221
 msgid "No recordings are currently active."
 msgstr "Şu anda etkin kayıt yok."
 
@@ -2678,7 +2679,7 @@ msgstr "Yayın URL'si sağlanmadı."
 msgid "No subtitle has been shown yet."
 msgstr "Henüz hiçbir altyazı gösterilmedi."
 
-#: main.py:8068
+#: main.py:8113
 msgid "No subtitle text available yet."
 msgstr "Henüz altyazı metni yok."
 
@@ -2691,19 +2692,19 @@ msgstr "Bu dosyada altyazı metni bulunamadı."
 msgid "No subtitle text to read. Load a supported subtitle file."
 msgstr "Okunacak altyazı metni yok. Desteklenen biçimde bir altyazı dosyası yükleyin."
 
-#: main.py:9727
+#: main.py:9779
 msgid "No timed problems were found for this recording."
 msgstr "Bu kaydın günlüğünde zaman bilgisi içeren bir sorun bulunamadı."
 
-#: main.py:9728
+#: main.py:9780
 msgid "No timed problems were found in the newest recording log."
 msgstr "En son kayıt günlüğünde zaman bilgisi olan bir sorun bulunamadı."
 
-#: main.py:5039
+#: main.py:5051
 msgid "No upcoming schedule found for this channel."
 msgstr "Bu kanal için yaklaşan program bulunamadı."
 
-#: main.py:9260
+#: main.py:9312
 msgid "No usable download file was created.\n{path}"
 msgstr "Kullanılabilir bir indirme dosyası oluşturulamadı.\n{path}"
 
@@ -2722,13 +2723,13 @@ msgstr "Yok"
 msgid "Normal speed"
 msgstr "Normal hız"
 
-#: main.py:2182
-#: main.py:7774
-#: main.py:8434
+#: main.py:2192
+#: main.py:7819
+#: main.py:8479
 msgid "Not Found"
 msgstr "Bulunamadı"
 
-#: full_backup.py:134
+#: full_backup.py:145
 #: settings_backup.py:61
 #: settings_backup.py:63
 msgid "Not an Accessible IPTV settings backup."
@@ -2748,7 +2749,7 @@ msgstr "Kaydı başlatmak için yeterli boş alan yok: {free} MiB kullanılabili
 msgid "Not reported by the server"
 msgstr "Sunucu bildirmedi"
 
-#: main.py:8632
+#: main.py:8663
 msgid "Nothing is playing in the built-in player."
 msgstr "Yerleşik oynatıcıda hiçbir şey oynatılmıyor."
 
@@ -2779,7 +2780,7 @@ msgstr "Bildirildi"
 msgid "Notify before the programme starts (minutes):"
 msgstr "Program başlamadan önce bildir (dakika):"
 
-#: main.py:9851
+#: main.py:9903
 msgid "Notify me of recording time changes after guide updates"
 msgstr "Yayın rehberi güncellendiğinde kayıt saatlerindeki değişiklikleri bildir"
 
@@ -2796,8 +2797,8 @@ msgstr "Şimdi: {title} ({start} – {end})"
 #: dialogs_misc.py:744
 #: dialogs_misc.py:810
 #: internal_player.py:149
-#: main.py:8212
-#: main.py:8245
+#: main.py:8257
+#: main.py:8290
 #: options.py:1010
 #: personal_tools_ui.py:91
 #: playlist.py:3267
@@ -2827,7 +2828,7 @@ msgstr "Aygıt kaybında: sistem varsayılanını kullan"
 msgid "Only part of the programme was recorded. The available file has been kept:\n{path}"
 msgstr "Programın yalnızca bir bölümü kaydedildi. Oluşturulan dosya korundu:\n{path}"
 
-#: main.py:8345
+#: main.py:8390
 msgid "Only players with a documented timed-text API can provide subtitle words. The built-in player reads SRT, ASS, SSA and WebVTT files; MPV works through the application's own session."
 msgstr "Yalnızca belgelenmiş zamanlı metin API'sine sahip oynatıcılar altyazı sözcüklerini sağlayabilir. Yerleşik oynatıcı SRT, ASS, SSA ve WebVTT dosyalarını okur; MPV, uygulamanın kendi oturumu üzerinden çalışır."
 
@@ -2852,7 +2853,7 @@ msgstr "Kanalı Aç"
 msgid "Open Logs Folder"
 msgstr "Günlük klasörünü aç"
 
-#: main.py:4963
+#: main.py:4975
 msgid "Open Recordings Folder"
 msgstr "Kayıt klasörünü aç"
 
@@ -2884,7 +2885,7 @@ msgstr "Accessible IPTV Client projesini Forgejo'da aç"
 msgid "Open the Accessible IPTV Client project on GitHub"
 msgstr "Accessible IPTV Client projesini GitHub'da aç"
 
-#: main.py:9732
+#: main.py:9784
 msgid "Open the recorded file in VLC, press Ctrl+T, and enter a listed time. Times use the file's media clock when FFmpeg reported it; otherwise they are elapsed recording time and may be slightly later after an interruption."
 msgstr "Kaydedilen dosyayı VLC'de açın, Ctrl+T'ye basın ve listelenen zamanlardan birini girin. FFmpeg bildirdiyse dosyanın medya zamanı kullanılır; aksi halde kaydın başlangıcından beri geçen süre kullanılır ve bu süre bir kesintiden sonra biraz ileride olabilir."
 
@@ -2921,11 +2922,11 @@ msgstr "Diğer değişiklikler"
 msgid "Other details reported by the server"
 msgstr "Sunucunun bildirdiği diğer ayrıntılar"
 
-#: main.py:6680
+#: main.py:6703
 msgid "Other playlists"
 msgstr "Diğer oynatma listeleri"
 
-#: main.py:8275
+#: main.py:8320
 msgid "Output device for the application voice:"
 msgstr "Uygulama sesi için çıkış aygıtı:"
 
@@ -2947,18 +2948,18 @@ msgid "Package"
 msgstr "Paket"
 
 #: dialogs_misc.py:774
-#: main.py:10040
+#: main.py:10092
 msgid "Padding for This Recording..."
 msgstr "Bu kaydın ön ve son ek süreleri…"
 
-#: main.py:10067
+#: main.py:10119
 #: planning_tools.py:104
 #: recording_library_ui.py:65
 #: recording_library_ui.py:345
 msgid "Partial"
 msgstr "Kısmi"
 
-#: main.py:7309
+#: main.py:7367
 msgid "Partial EPG Import"
 msgstr "Program rehberi kısmen içe aktarıldı"
 
@@ -2975,7 +2976,7 @@ msgstr "Parola"
 msgid "Pause"
 msgstr "Duraklat"
 
-#: main.py:10048
+#: main.py:10100
 #: planning_tools_ui.py:65
 msgid "Pause Recording Rule..."
 msgstr "Kayıt kuralını duraklat…"
@@ -2986,11 +2987,11 @@ msgstr "{first} ile {last} arasında, her iki gün dahil, ara verilsin mi?"
 
 #: internal_player.py:2067
 #: internal_player.py:2285
-#: main.py:10104
+#: main.py:10156
 msgid "Paused"
 msgstr "Duraklatıldı"
 
-#: main.py:9830
+#: main.py:9882
 msgid "Paused Recording Rules"
 msgstr "Duraklatılan kayıt kuralları"
 
@@ -2999,7 +3000,7 @@ msgstr "Duraklatılan kayıt kuralları"
 msgid "Pending"
 msgstr "Beklemede"
 
-#: planning_ui.py:383
+#: planning_ui.py:426
 msgid "Pending programme reminders: {count}.\n\nNotifications require the application to remain running. Exit anyway?"
 msgstr "Bekleyen program hatırlatıcıları: {count}.\n\nBildirimleri göstermek için uygulama çalışır durumda kalmalıdır. Yine de çıkılsın mı?"
 
@@ -3011,7 +3012,7 @@ msgstr "Seçilen {count} kayıt dosyası kalıcı olarak silinsin mi? Bu işlem 
 msgid "Phone"
 msgstr "Telefon"
 
-#: main.py:4572
+#: main.py:4584
 msgid "Platform: {platform}"
 msgstr "Platform: {platform}"
 
@@ -3019,7 +3020,7 @@ msgstr "Platform: {platform}"
 #: dialogs_misc.py:1175
 #: internal_player.py:964
 #: internal_player.py:2083
-#: main.py:2818
+#: main.py:2829
 #: personal_tools_ui.py:362
 msgid "Play"
 msgstr "Oynat"
@@ -3040,7 +3041,7 @@ msgstr "Sırayı oynat"
 msgid "Play from Beginning"
 msgstr "Baştan Oynat"
 
-#: main.py:9747
+#: main.py:9799
 msgid "Play from This Time"
 msgstr "Bu Noktadan Oynat"
 
@@ -3051,7 +3052,7 @@ msgstr "Oynat veya duraklat"
 #: client_ui.py:134
 #: client_ui.py:303
 #: internal_player.py:557
-#: main.py:853
+#: main.py:854
 #: shortcuts.py:86
 #: shortcuts.py:113
 msgid "Play/Pause"
@@ -3064,7 +3065,7 @@ msgstr "Oynatma"
 
 #: internal_player.py:908
 #: internal_player.py:2291
-#: main.py:3021
+#: main.py:3033
 msgid "Playback Error"
 msgstr "Oynatma hatası"
 
@@ -3091,7 +3092,7 @@ msgstr "Uyku zamanlayıcısı oynatmayı durdurmadan önce ses kademeli olarak a
 msgid "Player"
 msgstr "Oynatıcı"
 
-#: main.py:864
+#: main.py:865
 msgid "Player Controls"
 msgstr "Oynatıcı denetimleri"
 
@@ -3103,7 +3104,8 @@ msgstr "Oynatıcı penceresi kapatıldı."
 msgid "Playing"
 msgstr "Oynatılıyor"
 
-#: main.py:1479
+#: main.py:1484
+#: main.py:6670
 msgid "Playlist"
 msgstr "Oynatma listesi"
 
@@ -3114,12 +3116,12 @@ msgstr "Oynatma listesi"
 msgid "Playlist Manager"
 msgstr "Oynatma listesi yöneticisi"
 
-#: main.py:7349
-#: main.py:7355
+#: main.py:7407
+#: main.py:7413
 msgid "Playlist refresh failed: {name}"
 msgstr "Oynatma listesi yenilenemedi: {name}"
 
-#: main.py:7354
+#: main.py:7412
 msgid "Playlist refreshed: {name}"
 msgstr "Oynatma listesi yenilendi: {name}"
 
@@ -3198,20 +3200,20 @@ msgstr "Tercih edilen yayın kapsayıcı biçimi"
 msgid "Preferred track names or languages, most wanted first:"
 msgstr "Tercih edilen parça adları veya diller, en çok istenen önce:"
 
-#: main.py:9498
+#: main.py:9550
 msgid "Preparing download..."
 msgstr "İndirme hazırlanıyor..."
 
-#: main.py:5358
-#: main.py:5412
+#: main.py:5370
+#: main.py:5424
 msgid "Preparing to restart..."
 msgstr "Yeniden başlatmaya hazırlanıyor..."
 
-#: main.py:9732
+#: main.py:9784
 msgid "Press Enter to play the recording from the selected time."
 msgstr "Kaydı seçili noktadan oynatmak için Enter tuşuna basın."
 
-#: main.py:9512
+#: main.py:9564
 msgid "Press Escape to hide this window; the download continues. View > Show Downloads (Ctrl+Shift+D) brings it back."
 msgstr "Bu pencereyi gizlemek için Escape tuşuna basın; indirme devam eder. Görünüm > İndirmeleri göster (Ctrl+Shift+D) pencereyi geri getirir."
 
@@ -3221,7 +3223,7 @@ msgstr "Kayıt Sırasında Otomatik Uykuyu Önle"
 
 #: client_ui.py:156
 #: client_ui.py:322
-#: main.py:3068
+#: main.py:3080
 #: shortcuts.py:96
 msgid "Previous Channel"
 msgstr "Önceki Kanal"
@@ -3250,7 +3252,7 @@ msgstr "Kayıtlar işleniyor…"
 msgid "Program - Channel"
 msgstr "Program - Kanal"
 
-#: dvr.py:273
+#: dvr.py:274
 msgid "Program end time must be after the start time."
 msgstr "Programın bitiş saati başlangıç saatinden sonra olmalıdır."
 
@@ -3269,7 +3271,7 @@ msgid "Programme Guide by Time"
 msgstr "Saate Göre Yayın Akışı"
 
 #: planning_tools_ui.py:179
-#: planning_ui.py:354
+#: planning_ui.py:392
 msgid "Programme Reminder"
 msgstr "Program Hatırlatıcısı"
 
@@ -3281,17 +3283,17 @@ msgstr "Program Hatırlatıcısı"
 #: planning_ui.py:116
 #: planning_ui.py:203
 #: planning_ui.py:228
-#: planning_ui.py:314
-#: planning_ui.py:326
-#: planning_ui.py:385
-#: planning_ui.py:392
-#: planning_ui.py:409
-#: planning_ui.py:417
-#: planning_ui.py:440
+#: planning_ui.py:322
+#: planning_ui.py:334
+#: planning_ui.py:428
+#: planning_ui.py:435
+#: planning_ui.py:452
+#: planning_ui.py:460
+#: planning_ui.py:483
 msgid "Programme Reminders"
 msgstr "Program Hatırlatıcıları"
 
-#: main.py:4930
+#: main.py:4942
 msgid "Programme Reminders..."
 msgstr "Program Hatırlatıcıları…"
 
@@ -3303,12 +3305,12 @@ msgstr "Program rehberi kanalları"
 msgid "Programmes"
 msgstr "Programlar"
 
-#: main.py:9632
+#: main.py:9684
 msgid "Progress: {percent}%"
 msgstr "İlerleme: {percent}%"
 
 #: account_info.py:111
-#: main.py:1482
+#: main.py:1487
 #: playlist.py:3488
 msgid "Provider"
 msgstr "Sağlayıcı"
@@ -3317,22 +3319,22 @@ msgstr "Sağlayıcı"
 msgid "Provider accounts"
 msgstr "Sağlayıcı hesapları"
 
-#: main.py:3892
-#: main.py:8827
-#: main.py:8967
+#: main.py:3904
+#: main.py:8879
+#: main.py:9019
 msgid "Provider error: {error}"
 msgstr "Sağlayıcı hatası: {error}"
 
-#: main.py:3389
+#: main.py:3401
 msgid "Provider quality (copy, MKV)"
 msgstr "Sağlayıcı kalitesi (kopya, MKV)"
 
-#: main.py:1487
+#: main.py:1492
 #: playlist.py:3493
 msgid "Provider – {name}"
 msgstr "Sağlayıcı – {name}"
 
-#: main.py:4573
+#: main.py:4585
 msgid "Python: {version}"
 msgstr "Python: {version}"
 
@@ -3370,12 +3372,12 @@ msgstr "Gömülü altyazılar okunurken zaman aşımına uğrandı."
 msgid "Ready."
 msgstr "Hazır."
 
-#: main.py:8096
+#: main.py:8141
 msgid "Recent Subtitles"
 msgstr "Son Altyazılar"
 
-#: main.py:3077
-#: main.py:3080
+#: main.py:3089
+#: main.py:3092
 msgid "Recently Watched"
 msgstr "Son İzlenenler"
 
@@ -3398,26 +3400,26 @@ msgstr "Yeniden bağlanılıyor..."
 #: internal_player.py:574
 #: internal_player.py:2004
 #: internal_player.py:2020
-#: main.py:2827
-#: main.py:3786
-#: main.py:8633
-#: main.py:8641
+#: main.py:2838
+#: main.py:3798
+#: main.py:8664
+#: main.py:8672
 #: shortcuts.py:115
 msgid "Record"
 msgstr "Kaydet"
 
 #: dialogs_misc.py:1193
-#: main.py:10326
+#: main.py:10378
 msgid "Record Daily"
 msgstr "Her gün kaydet"
 
 #: dialogs_misc.py:1195
-#: main.py:10328
+#: main.py:10380
 msgid "Record Series"
 msgstr "Diziyi kaydet"
 
 #: dialogs_misc.py:1194
-#: main.py:10327
+#: main.py:10379
 msgid "Record Weekly"
 msgstr "Her hafta kaydet"
 
@@ -3426,16 +3428,16 @@ msgid "Record this airing instead?"
 msgstr "Bunun yerine bu yayın kaydedilsin mi?"
 
 #: accessible_tools_ui.py:184
-#: main.py:4035
-#: main.py:4036
-#: main.py:4038
-#: main.py:4170
-#: main.py:4173
-#: main.py:4186
-#: main.py:4189
-#: main.py:4207
-#: main.py:4210
-#: main.py:10064
+#: main.py:4047
+#: main.py:4048
+#: main.py:4050
+#: main.py:4182
+#: main.py:4185
+#: main.py:4198
+#: main.py:4201
+#: main.py:4219
+#: main.py:4222
+#: main.py:10116
 msgid "Recording"
 msgstr "Kaydediliyor"
 
@@ -3448,14 +3450,14 @@ msgstr "Kaydın bölümleri…"
 msgid "Recording Complete"
 msgstr "Kayıt tamamlandı"
 
-#: main.py:9970
+#: main.py:10022
 #: recording_conflicts_ui.py:73
 #: recording_edits_ui.py:165
 #: recording_edits_ui.py:171
 msgid "Recording Conflicts"
 msgstr "Kayıt Çakışmaları"
 
-#: main.py:9844
+#: main.py:9896
 msgid "Recording Conflicts..."
 msgstr "Kayıt Çakışmaları…"
 
@@ -3463,16 +3465,16 @@ msgstr "Kayıt Çakışmaları…"
 msgid "Recording Connection Limits"
 msgstr "Kayıt Bağlantısı Sınırları"
 
-#: main.py:4941
+#: main.py:4953
 msgid "Recording Connection Limits..."
 msgstr "Kayıt Bağlantısı Sınırları..."
 
 #: client_recording.py:108
-#: main.py:3879
+#: main.py:3891
 msgid "Recording Error"
 msgstr "Kayıt hatası"
 
-#: main.py:4951
+#: main.py:4963
 msgid "Recording Format"
 msgstr "Kayıt biçimi"
 
@@ -3481,12 +3483,12 @@ msgstr "Kayıt biçimi"
 msgid "Recording Library"
 msgstr "Kayıt kitaplığı"
 
-#: main.py:4938
+#: main.py:4950
 msgid "Recording Library..."
 msgstr "Kayıt kitaplığı..."
 
 #: client_recording.py:48
-#: main.py:4936
+#: main.py:4948
 msgid "Recording Notifications..."
 msgstr "Kayıt bildirimleri…"
 
@@ -3504,11 +3506,11 @@ msgstr "Kayıt oynatma sırası…"
 msgid "Recording Playback Speed..."
 msgstr "Kayıt oynatma hızı…"
 
-#: main.py:4897
-#: main.py:4961
-#: main.py:9706
-#: main.py:9712
-#: main.py:9778
+#: main.py:4909
+#: main.py:4973
+#: main.py:9758
+#: main.py:9764
+#: main.py:9830
 #: recording_library_ui.py:96
 msgid "Recording Problem Times"
 msgstr "Kayıt Sorunlarının Zamanları"
@@ -3517,13 +3519,13 @@ msgstr "Kayıt Sorunlarının Zamanları"
 msgid "Recording Space Monitor"
 msgstr "Kayıt alanı izleme"
 
-#: main.py:4934
+#: main.py:4946
 msgid "Recording Space Monitor..."
 msgstr "Kayıt alanı izleme..."
 
 #: accessible_tools_ui.py:286
-#: planning_ui.py:446
-#: planning_ui.py:483
+#: planning_ui.py:489
+#: planning_ui.py:526
 msgid "Recording Storage"
 msgstr "Kayıt Alanı"
 
@@ -3542,7 +3544,7 @@ msgstr "Kayıt bağlantısı sınırı kaydedildi."
 msgid "Recording folder:"
 msgstr "Kayıt klasörü:"
 
-#: planning_ui.py:466
+#: planning_ui.py:509
 msgid "Recording folder: {path}\nFree space: {free} MiB\nRequired reserve: {reserve} MiB.\n\nThis check does not guarantee sufficient space for the entire recording."
 msgstr "Kayıt klasörü: {path}\nBoş alan: {free} MiB\nGereken yedek alan: {reserve} MiB.\n\nBu kontrol, kaydın tamamı için yeterli alanı garanti etmez."
 
@@ -3578,7 +3580,7 @@ msgstr "Kayıt kaydedildi: {title}"
 msgid "Recording schedule saved."
 msgstr "Kayıt planı kaydedildi."
 
-#: main.py:3497
+#: main.py:3509
 msgid "Recording scheduled.\n\nThe programme guide has not been imported yet, so the Scheduled Recordings window may not list anything, and this may be the only episode you can schedule. Import the guide from File > Import EPG to DB to see and schedule upcoming programmes."
 msgstr "Kayıt zamanlandı.\n\nProgram rehberi henüz içe aktarılmadı, bu yüzden Zamanlanmış Kayıtlar penceresi hiçbir şey listelemeyebilir ve bu, zamanlayabileceğiniz tek bölüm olabilir. Yaklaşan programları görmek ve zamanlamak için rehberi Dosya > EPG'yi Veritabanına İçe Aktar menüsünden içe aktarın."
 
@@ -3590,7 +3592,7 @@ msgstr "Boş alan kritik düzeyde az ({free} MiB). Bu sürücüdeki {count} kay�
 msgid "Recording space is running low: {free} MiB remains.\n{path}"
 msgstr "Kayıt alanı azalıyor: {free} MiB kaldı.\n{path}"
 
-#: main.py:4032
+#: main.py:4044
 msgid "Recording started ({fmt}):\n{path}"
 msgstr "Kayıt başladı ({fmt}):\n{path}"
 
@@ -3602,20 +3604,20 @@ msgstr "Kayıt durduruldu ancak ffmpeg {code} kodunu bildirdi.\n\n{detail}\n\nDo
 msgid "Recording title:"
 msgstr "Kayıt başlığı:"
 
-#: main.py:3483
+#: main.py:3495
 msgid "Recording updated to repeat."
 msgstr "Kayıt tekrarlanacak şekilde güncellendi."
 
 #: client_ui.py:187
 #: client_ui.py:462
-#: main.py:4535
-#: main.py:4913
+#: main.py:4547
+#: main.py:4925
 #: recording_library_ui.py:83
 #: resume_dialogs.py:37
 msgid "Recordings"
 msgstr "Kayıtlar"
 
-#: main.py:6080
+#: main.py:6092
 msgid "Recordings in progress"
 msgstr "Süren kayıtlar"
 
@@ -3623,13 +3625,13 @@ msgstr "Süren kayıtlar"
 msgid "Recordings in the playback queue: {count}."
 msgstr "Oynatma sırasındaki kayıt sayısı: {count}."
 
-#: main.py:10054
+#: main.py:10106
 msgid "Recover from Channel Archive..."
 msgstr "Kanal Arşivinden Al..."
 
 #: dialogs_misc.py:419
-#: main.py:9820
-#: main.py:10022
+#: main.py:9872
+#: main.py:10074
 #: personal_tools_ui.py:623
 #: planning_ui.py:120
 #: playlist.py:3201
@@ -3642,11 +3644,11 @@ msgstr "Yenile"
 msgid "Refresh All Playlists"
 msgstr "Tüm Oynatma Listelerini Yenile"
 
-#: main.py:7351
+#: main.py:7409
 msgid "Refreshing all playlists..."
 msgstr "Tüm oynatma listeleri yenileniyor..."
 
-#: main.py:7356
+#: main.py:7414
 msgid "Refreshing playlist: {name}"
 msgstr "Oynatma listesi yenileniyor: {name}"
 
@@ -3678,7 +3680,7 @@ msgstr "5 Dakika Sonra Yeniden Hatırlat"
 msgid "Remind at Programme Start"
 msgstr "Program Başladığında Hatırlat"
 
-#: planning_ui.py:409
+#: planning_ui.py:452
 msgid "Reminder set."
 msgstr "Hatırlatıcı ayarlandı."
 
@@ -3710,11 +3712,11 @@ msgstr "Tüm hatırlatıcılar kaldırılsın mı?"
 msgid "Remove all saved playback positions?"
 msgstr "Tüm kayıtlı oynatma konumları kaldırılsın mı?"
 
-#: main.py:10174
+#: main.py:10226
 msgid "Remove all scheduled recordings from the list?"
 msgstr "Tüm zamanlanmış kayıtlar listeden kaldırılsın mı?"
 
-#: main.py:1998
+#: main.py:2007
 msgid "Remove from Favorites"
 msgstr "Sık kullanılanlardan kaldır"
 
@@ -3722,7 +3724,7 @@ msgstr "Sık kullanılanlardan kaldır"
 msgid "Remove from Queue"
 msgstr "Sıradan kaldır"
 
-#: main.py:10179
+#: main.py:10231
 msgid "Remove scheduled recording '{title}' from the list?"
 msgstr "Zamanlanmış '{title}' kaydı listeden kaldırılsın mı?"
 
@@ -3730,7 +3732,7 @@ msgstr "Zamanlanmış '{title}' kaydı listeden kaldırılsın mı?"
 msgid "Remove the pause"
 msgstr "Arayı kaldır"
 
-#: main.py:10176
+#: main.py:10228
 msgid "Remove the {count} selected scheduled recordings from the list? Recording files will be kept."
 msgstr "Seçili {count} zamanlanmış kayıt listeden kaldırılsın mı? Kayıt dosyaları korunacak."
 
@@ -3758,7 +3760,7 @@ msgstr "Başlığı Değiştir..."
 msgid "Rename..."
 msgstr "Yeniden Adlandır..."
 
-#: main.py:9863
+#: main.py:9915
 #: planning_tools_ui.py:13
 msgid "Repeat on Weekdays..."
 msgstr "Seçilen Günlerde Tekrarla…"
@@ -3797,7 +3799,7 @@ msgstr "Sorun bildir"
 msgid "Reset Timing"
 msgstr "Zamanlamayı Sıfırla"
 
-#: main.py:849
+#: main.py:850
 msgid "Restore"
 msgstr "Geri yükle"
 
@@ -3821,7 +3823,7 @@ msgstr "Oynatmaya {time} konumundan devam edilsin mi?"
 msgid "Return to Live"
 msgstr "Canlı Yayına Dön"
 
-#: main.py:9848
+#: main.py:9900
 #: planning_tools_ui.py:128
 #: planning_ui.py:106
 #: recording_edits_ui.py:106
@@ -3910,7 +3912,7 @@ msgstr "Kayıtlı Program Aramaları..."
 msgid "Saved playback positions"
 msgstr "Kayıtlı oynatma konumları"
 
-#: main.py:6810
+#: main.py:6833
 msgid "Saved positions can only be restored in the built-in player. Select it and disconnect casting before continuing."
 msgstr "Kayıtlı konumlar yalnızca yerleşik oynatıcıda geri yüklenebilir. Bu oynatıcıyı seçin ve başka cihaza aktarımı kesin."
 
@@ -3939,29 +3941,29 @@ msgstr "Yine de Zamanla"
 msgid "Schedule Padding"
 msgstr "Zamanlama payı"
 
-#: main.py:4957
+#: main.py:4969
 msgid "Schedule Padding..."
 msgstr "Zamanlama payı..."
 
 #: dialogs_misc.py:968
 #: dialogs_misc.py:1190
-#: main.py:2834
-#: main.py:2913
-#: main.py:3418
-#: main.py:3434
-#: main.py:3438
-#: main.py:3456
-#: main.py:3465
-#: main.py:3483
-#: main.py:3502
-#: main.py:3509
-#: main.py:10323
-#: main.py:10371
+#: main.py:2845
+#: main.py:2924
+#: main.py:3430
+#: main.py:3446
+#: main.py:3450
+#: main.py:3468
+#: main.py:3477
+#: main.py:3495
+#: main.py:3514
+#: main.py:3521
+#: main.py:10375
+#: main.py:10423
 #: personal_tools_ui.py:191
 msgid "Schedule Recording"
 msgstr "Kayıt zamanla"
 
-#: main.py:2843
+#: main.py:2854
 #: personal_tools_ui.py:625
 msgid "Schedule Recording..."
 msgstr "Kayıt zamanla..."
@@ -3970,60 +3972,60 @@ msgstr "Kayıt zamanla..."
 msgid "Schedule by Time"
 msgstr "Saate Göre Planla"
 
-#: main.py:4945
+#: main.py:4957
 msgid "Schedule by Time..."
 msgstr "Saate Göre Planla..."
 
-#: main.py:9831
+#: main.py:9883
 msgid "Schedule view"
 msgstr "Zamanlama görünümü"
 
-#: main.py:10063
+#: main.py:10115
 #: planning_ui.py:160
 msgid "Scheduled"
 msgstr "Zamanlandı"
 
-#: main.py:3626
-#: main.py:3729
+#: main.py:3638
+#: main.py:3741
 #: planning_tools.py:176
 msgid "Scheduled Recording"
 msgstr "Zamanlanmış kayıt"
 
-#: main.py:1273
-#: main.py:1279
-#: main.py:9800
-#: main.py:9889
-#: main.py:9892
-#: main.py:9949
-#: main.py:9960
-#: main.py:9980
-#: main.py:10154
-#: main.py:10161
-#: main.py:10167
-#: main.py:10180
-#: main.py:10190
+#: main.py:1275
+#: main.py:1281
+#: main.py:9852
+#: main.py:9941
+#: main.py:9944
+#: main.py:10001
+#: main.py:10012
+#: main.py:10032
+#: main.py:10206
+#: main.py:10213
+#: main.py:10219
+#: main.py:10232
+#: main.py:10242
 #: recording_edits_ui.py:100
 msgid "Scheduled Recordings"
 msgstr "Zamanlanmış kayıtlar"
 
-#: main.py:4947
+#: main.py:4959
 msgid "Scheduled Recordings..."
 msgstr "Zamanlanmış kayıtlar..."
 
-#: main.py:3667
+#: main.py:3679
 msgid "Scheduled recording is missing channel data."
 msgstr "Zamanlanmış kayıtta kanal verileri eksik."
 
-#: main.py:3726
+#: main.py:3738
 msgid "Scheduled recording started:\n{title}"
 msgstr "Zamanlanmış kayıt başladı:\n{title}"
 
-#: main.py:3505
+#: main.py:3517
 msgid "Scheduled recording:\n{title}\n{time}"
 msgstr "Zamanlanmış kayıt:\n{title}\n{time}"
 
-#: main.py:6109
-#: main.py:9812
+#: main.py:6121
+#: main.py:9864
 msgid "Scheduled recordings"
 msgstr "Zamanlanmış kayıtlar"
 
@@ -4085,11 +4087,11 @@ msgstr "Yayınlanacak cihazı seç"
 msgid "Select Player Executable"
 msgstr "Oynatıcı yürütülebilir dosyasını seç"
 
-#: main.py:1825
+#: main.py:1834
 msgid "Select a channel first."
 msgstr "Önce bir kanal seçin."
 
-#: main.py:3786
+#: main.py:3798
 msgid "Select a channel to record first."
 msgstr "Önce kaydedilecek bir kanal seçin."
 
@@ -4097,11 +4099,11 @@ msgstr "Önce kaydedilecek bir kanal seçin."
 msgid "Select a live channel first."
 msgstr "Önce bir canlı kanal seçin."
 
-#: main.py:9909
+#: main.py:9961
 msgid "Select a missed, failed or partial recording."
 msgstr "Kaçırılmış, başarısız veya kısmi bir kayıt seçin."
 
-#: main.py:10371
+#: main.py:10423
 msgid "Select a programme first."
 msgstr "Önce bir program seçin."
 
@@ -4113,9 +4115,9 @@ msgstr "Bir program rehberi kanalı seçin veya otomatik eşleştirmeyi kullanı
 msgid "Select a programme, then press Enter to open it, or use the context menu to download it. Press Escape to close."
 msgstr "Bir program seçin, ardından açmak için Enter tuşuna basın veya indirmek için bağlam menüsünü kullanın. Kapatmak için Escape tuşuna basın."
 
-#: main.py:9970
-#: main.py:10154
-#: main.py:10167
+#: main.py:10022
+#: main.py:10206
+#: main.py:10219
 msgid "Select a scheduled recording first."
 msgstr "Önce zamanlanmış bir kayıt seçin."
 
@@ -4123,17 +4125,17 @@ msgstr "Önce zamanlanmış bir kayıt seçin."
 msgid "Select an account to check its status:"
 msgstr "Durumunu denetlemek için bir hesap seçin:"
 
-#: main.py:9979
+#: main.py:10031
 msgid "Select one pending or running recording to edit its times."
 msgstr "Saatlerini düzenlemek için bekleyen veya devam eden bir kayıt seçin."
 
-#: dvr.py:686
-#: dvr.py:766
-#: main.py:9948
+#: dvr.py:697
+#: dvr.py:777
+#: main.py:10000
 msgid "Select one pending recording that is not a series rule."
 msgstr "Dizi kuralı olmayan tek bir bekleyen kayıt seçin."
 
-#: dvr.py:839
+#: dvr.py:850
 msgid "Select one pending recurring recording."
 msgstr "Henüz başlamamış, yinelenen bir kayıt seçin."
 
@@ -4167,8 +4169,8 @@ msgstr "Seçilen: {count}; toplam boyut: {size} MiB."
 msgid "Separate them with commas, for example: audio description, English. A track is used when its name contains one of these words. Leave this empty to keep whatever track the channel starts on."
 msgstr "Bunları virgülle ayırın, örneğin: sesli betimleme, Türkçe. Adında bu kelimelerden biri geçen parça kullanılır. Kanalın başladığı parçayı korumak için burayı boş bırakın."
 
-#: vod.py:277
-#: vod.py:286
+#: vod.py:278
+#: vod.py:287
 msgid "Series"
 msgstr "Diziler"
 
@@ -4189,33 +4191,33 @@ msgstr "Sunucu saati"
 msgid "Server time zone"
 msgstr "Sunucu saat dilimi"
 
-#: main.py:4965
+#: main.py:4977
 msgid "Set Download Folder..."
 msgstr "İndirme klasörünü ayarla..."
 
 #: dialogs_misc.py:1178
-#: main.py:2831
-#: main.py:10313
+#: main.py:2842
+#: main.py:10365
 #: personal_tools_ui.py:192
 #: personal_tools_ui.py:624
 #: planning_ui.py:101
 msgid "Set Reminder..."
 msgstr "Hatırlatıcı Ayarla…"
 
-#: main.py:4601
+#: main.py:4613
 msgid "Set download folder"
 msgstr "İndirme klasörünü ayarla"
 
-#: main.py:993
-#: main.py:2124
-#: main.py:2132
-#: main.py:2137
+#: main.py:994
+#: main.py:2134
 #: main.py:2142
+#: main.py:2147
+#: main.py:2152
 #: personal_tools_ui.py:947
 msgid "Settings Backup"
 msgstr "Ayarlar Yedekleme"
 
-#: full_backup.py:125
+#: full_backup.py:136
 #: settings_backup.py:29
 #: settings_backup.py:37
 msgid "Settings are too large to back up."
@@ -4225,7 +4227,7 @@ msgstr "Ayarlar yedeklenemeyecek kadar büyük."
 msgid "Shortcut conflicts with {command}."
 msgstr "Kısayol {command} ile çakışıyor."
 
-#: main.py:2210
+#: main.py:2220
 msgid "Shortcut saved. Restart the app to use it."
 msgstr "Kısayol kaydedildi. Kullanmak için uygulamayı yeniden başlatın."
 
@@ -4244,7 +4246,7 @@ msgstr "Silinen Kayıtları Göster"
 msgid "Show Downloads"
 msgstr "İndirmeleri göster"
 
-#: main.py:852
+#: main.py:853
 msgid "Show Player"
 msgstr "Oynatıcıyı göster"
 
@@ -4276,10 +4278,10 @@ msgid "Showing {count} of {total} matching channels. Refine the search if needed
 msgstr "Eşleşen {total} kanaldan {count} tanesi gösteriliyor. Gerekirse aramayı daraltın."
 
 #: dialogs_misc.py:856
-#: main.py:4242
-#: main.py:4265
-#: main.py:4345
-#: main.py:4366
+#: main.py:4254
+#: main.py:4277
+#: main.py:4357
+#: main.py:4378
 msgid "Shut Down After Recordings"
 msgstr "Kayıtlardan sonra kapat"
 
@@ -4287,11 +4289,11 @@ msgstr "Kayıtlardan sonra kapat"
 msgid "Shut Down Now"
 msgstr "Şimdi kapat"
 
-#: main.py:4969
+#: main.py:4981
 msgid "Shut Down the Computer When Recordings Finish"
 msgstr "Kayıtlar bittiğinde bilgisayarı kapat"
 
-#: main.py:4344
+#: main.py:4356
 msgid "Shutdown canceled. Automatic shutdown after recordings is now off."
 msgstr "Kapatma iptal edildi. Kayıtlardan sonra otomatik kapatma artık kapalı."
 
@@ -4299,16 +4301,16 @@ msgstr "Kapatma iptal edildi. Kayıtlardan sonra otomatik kapatma artık kapalı
 msgid "Size (bytes)"
 msgstr "Boyut (bayt)"
 
-#: main.py:9884
-#: main.py:10051
+#: main.py:9936
+#: main.py:10103
 msgid "Skip This Occurrence"
 msgstr "Yalnızca Bu Kaydı Atla"
 
-#: main.py:9883
+#: main.py:9935
 msgid "Skip this occurrence of {title}?"
 msgstr "“{title}” için bu kayıt atlansın mı?"
 
-#: main.py:10072
+#: main.py:10124
 msgid "Skipped"
 msgstr "Atlandı"
 
@@ -4329,8 +4331,8 @@ msgstr "Sıralama ölçütü"
 msgid "Sound restored"
 msgstr "Ses açıldı"
 
-#: favorites.py:107
-#: favorites.py:114
+#: favorites.py:153
+#: favorites.py:160
 #: favourite_transfer_ui.py:56
 #: playlist.py:2442
 #: recording_edits_ui.py:195
@@ -4355,7 +4357,7 @@ msgstr "Uygulama sesiyle seslendir"
 msgid "Speak through screen reader"
 msgstr "Ekran okuyucuyla seslendir"
 
-#: main.py:8237
+#: main.py:8282
 msgid "Speech speed (-10 to 10; 0 is normal):"
 msgstr "Konuşma hızı (-10 ile 10 arası; 0 normal hızdır):"
 
@@ -4363,7 +4365,7 @@ msgstr "Konuşma hızı (-10 ile 10 arası; 0 normal hızdır):"
 msgid "Stalker Portal"
 msgstr "Stalker Portal"
 
-#: main.py:1486
+#: main.py:1491
 #: playlist.py:3492
 msgid "Stalker Portal – {name}"
 msgstr "Stalker Portal – {name}"
@@ -4382,7 +4384,7 @@ msgstr "Stalker portalı kaydında sağlayıcı kimliği eksik."
 msgid "Start (local time, YYYY-MM-DD HH:MM)"
 msgstr "Başlangıç (yerel saat, YYYY-AA-GG SS:DD)"
 
-#: main.py:4923
+#: main.py:4935
 #: shortcuts.py:91
 msgid "Start Recording"
 msgstr "Kaydı başlat"
@@ -4399,7 +4401,7 @@ msgstr "Önce yerleşik oynatıcıda oynatmayı başlatın."
 msgid "Start scheduled recordings early or keep recording after the programme ends. Manual recordings are not changed."
 msgstr "Zamanlanmış kayıtları erken başlatın ya da program bittikten sonra kaydı sürdürün. Elle başlatılan kayıtlar değişmez."
 
-#: main.py:5245
+#: main.py:5257
 msgid "Starting update..."
 msgstr "Güncelleme başlatılıyor..."
 
@@ -4411,7 +4413,7 @@ msgstr "{start} tarihinde başlıyor: {title}"
 #: account_info.py:552
 #: account_info.py:554
 #: account_info.py:604
-#: main.py:9816
+#: main.py:9868
 #: planning_tools.py:103
 #: planning_ui.py:94
 #: recording_library_ui.py:64
@@ -4423,13 +4425,13 @@ msgstr "Durum"
 #: client_ui.py:304
 #: internal_player.py:453
 #: internal_player.py:558
-#: main.py:854
+#: main.py:855
 #: shortcuts.py:87
 #: shortcuts.py:114
 msgid "Stop"
 msgstr "Durdur"
 
-#: main.py:4927
+#: main.py:4939
 msgid "Stop All Recordings"
 msgstr "Tüm kayıtları durdur"
 
@@ -4438,12 +4440,12 @@ msgid "Stop Playback"
 msgstr "Oynatmayı durdur"
 
 #: internal_player.py:2020
-#: main.py:2825
-#: main.py:4925
+#: main.py:2836
+#: main.py:4937
 msgid "Stop Recording"
 msgstr "Kaydı durdur"
 
-#: main.py:866
+#: main.py:867
 msgid "Stop Recording(s)"
 msgstr "Kaydı/kayıtları durdur"
 
@@ -4476,26 +4478,26 @@ msgstr "Durduruldu"
 msgid "Stopped because the app exited."
 msgstr "Uygulamadan çıkıldığı için kayıt durduruldu."
 
-#: main.py:10068
+#: main.py:10120
 #: planning_tools.py:104
 #: recording_library_ui.py:65
 #: recording_library_ui.py:345
 msgid "Stopped by user"
 msgstr "Kullanıcı tarafından durduruldu"
 
-#: main.py:10065
+#: main.py:10117
 msgid "Stopping"
 msgstr "Durduruluyor"
 
-#: main.py:4168
+#: main.py:4180
 msgid "Stopping recording for {name}..."
 msgstr "{name} kaydı durduruluyor..."
 
-#: main.py:4186
+#: main.py:4198
 msgid "Stopping recording..."
 msgstr "Kayıt durduruluyor..."
 
-#: main.py:4206
+#: main.py:4218
 msgid "Stopping {count} recording(s)..."
 msgstr "{count} kayıt durduruluyor..."
 
@@ -4532,16 +4534,16 @@ msgstr "Yayın çıkışı"
 msgid "Subscription"
 msgstr "Abonelik"
 
-#: main.py:8348
+#: main.py:8393
 msgid "Subtitle Capabilities"
 msgstr "Altyazı özellikleri"
 
 #: client_ui.py:453
-#: main.py:8187
-#: main.py:8258
-#: main.py:8294
-#: main.py:8298
-#: main.py:8302
+#: main.py:8232
+#: main.py:8303
+#: main.py:8339
+#: main.py:8343
+#: main.py:8347
 msgid "Subtitle Speech"
 msgstr "Altyazı seslendirme"
 
@@ -4575,13 +4577,13 @@ msgstr "Altyazı dosyaları (*.srt;*.ass;*.ssa;*.vtt)"
 msgid "Subtitle matches"
 msgstr "Altyazı eşleşmeleri"
 
-#: main.py:8052
+#: main.py:8097
 msgid "Subtitle speech %s."
 msgstr "Altyazı sesi %s."
 
-#: main.py:8148
-#: main.py:8157
-#: main.py:8297
+#: main.py:8193
+#: main.py:8202
+#: main.py:8342
 msgid "Subtitle speech failed."
 msgstr "Altyazı seslendirme başarısız oldu."
 
@@ -4601,15 +4603,15 @@ msgstr "Altyazı seslendirme açık"
 msgid "Subtitle speech on. Load a subtitle file to hear subtitles."
 msgstr "Altyazıları sesli okuma açık. Metni dinlemek için bir altyazı dosyası yükleyin."
 
-#: main.py:8151
+#: main.py:8196
 msgid "Subtitle speech paused: the selected audio output is unavailable."
 msgstr "Altyazı sesi duraklatıldı: seçili ses çıkışı kullanılamıyor."
 
-#: main.py:8194
+#: main.py:8239
 msgid "Subtitle speech will use the application voice."
 msgstr "Altyazı seslendirme, uygulama sesini kullanacak."
 
-#: main.py:8196
+#: main.py:8241
 msgid "Subtitle speech will use your screen reader."
 msgstr "Altyazı seslendirme, ekran okuyucunuzu kullanacak."
 
@@ -4639,7 +4641,7 @@ msgid "Sunday"
 msgstr "Pazar"
 
 #: internal_player.py:121
-#: main.py:8268
+#: main.py:8313
 msgid "System default"
 msgstr "Sistem varsayılanı"
 
@@ -4651,24 +4653,24 @@ msgstr "Metin dosyası (*.txt)"
 msgid "Text to find:"
 msgstr "Aranacak metin:"
 
-#: main.py:2887
+#: main.py:2898
 msgid "The EPG database was created by an older version and is missing newer fields. Import the guide again to update it?\n\n(Without this, the EPG views cannot show programme descriptions.)"
 msgstr "EPG veritabanı eski bir sürüm tarafından oluşturulmuş ve yeni alanlar eksik. Güncellemek için kılavuzu yeniden içe aktarmak ister misiniz?\n\n(Bu olmadan, EPG görünümleri program açıklamalarını gösteremez.)"
 
-#: main.py:2897
-#: main.py:7443
+#: main.py:2908
+#: main.py:7501
 msgid "The EPG import could not be started."
 msgstr "EPG içe aktarma başlatılamadı."
 
-#: main.py:7314
+#: main.py:7372
 msgid "The EPG import did not finish. The programme guide may be incomplete or unchanged."
 msgstr "EPG içe aktarma tamamlanmadı. Yayın rehberi eksik veya değişmemiş olabilir."
 
-#: main.py:7305
+#: main.py:7363
 msgid "The EPG import has finished. The programme guide is up to date."
 msgstr "EPG içe aktarma tamamlandı. Yayın rehberi güncel."
 
-#: main.py:7310
+#: main.py:7368
 msgid "The EPG import loaded {loaded} of {total} sources. The programme guide may be incomplete."
 msgstr "{total} kaynağın {loaded} tanesi içe aktarıldı. Program rehberi eksik olabilir."
 
@@ -4676,12 +4678,12 @@ msgstr "{total} kaynağın {loaded} tanesi içe aktarıldı. Program rehberi eks
 msgid "The app will close. Open it again to finish restoring the backup."
 msgstr "Uygulama kapanacak. Geri yüklemeyi bitirmek için yeniden açın."
 
-#: recorder.py:1147
-#: recorder.py:1197
+#: recorder.py:1159
+#: recorder.py:1209
 msgid "The application is closing."
 msgstr "Uygulama kapatılıyor."
 
-#: main.py:8186
+#: main.py:8231
 msgid "The application voice is only available on Windows with SAPI."
 msgstr "Uygulama sesi yalnızca SAPI ile Windows'ta kullanılabilir."
 
@@ -4714,7 +4716,7 @@ msgstr "Kanal kesin olarak belirlenemedi."
 #: favorite_collections.py:143
 #: favourite_transfer_ui.py:107
 #: favourite_transfer_ui.py:120
-#: main.py:9931
+#: main.py:9983
 #: personal_tools_ui.py:264
 #: personal_tools_ui.py:286
 #: personal_tools_ui.py:312
@@ -4731,11 +4733,11 @@ msgstr "Kanal listesi değişti. Yeniden deneyin."
 msgid "The channel volume could not be saved:\n{error}"
 msgstr "Kanalın ses düzeyi kaydedilemedi:\n{error}"
 
-#: main.py:4586
+#: main.py:4598
 msgid "The clipboard is unavailable."
 msgstr "Pano kullanılamıyor."
 
-#: main.py:4260
+#: main.py:4272
 msgid "The computer will shut down once every recording that is running or still scheduled has finished.\n\nYou get a countdown you can cancel first, and this setting turns itself off again as soon as it has been used.\n\nShut down the computer when recordings finish?"
 msgstr "Çalışan veya hâlâ zamanlanmış olan her kayıt tamamlandığında bilgisayar kapatılacak.\n\nÖnce iptal edebileceğiniz bir geri sayım görürsünüz ve bu ayar kullanıldığı anda kendiliğinden kapanır.\n\nKayıtlar bittiğinde bilgisayar kapatılsın mı?"
 
@@ -4767,7 +4769,7 @@ msgstr "Yükleyici {code} çıkış koduyla durdu."
 msgid "The installer was still running after 15 minutes."
 msgstr "Yükleyici 15 dakika sonra hâlâ çalışıyordu."
 
-#: main.py:5111
+#: main.py:5123
 msgid "The language has been changed. Please restart Accessible IPTV Client for the change to take full effect."
 msgstr "Dil değiştirildi. Değişikliğin tam olarak etkili olması için lütfen Accessible IPTV Client'ı yeniden başlatın."
 
@@ -4775,7 +4777,7 @@ msgstr "Dil değiştirildi. Değişikliğin tam olarak etkili olması için lüt
 msgid "The library can contain up to 20 folders."
 msgstr "Kitaplık en fazla 20 klasör içerebilir."
 
-#: main.py:3674
+#: main.py:3686
 msgid "The live buffer is switching sources. The scheduled recording could not start."
 msgstr "Canlı yayın arabelleği kaynak değiştiriyor. Zamanlanmış kayıt başlatılamadı."
 
@@ -4814,8 +4816,8 @@ msgstr "İşlem tamamlanamadı. Yenileyip yeniden deneyin."
 
 #: accessible_tools_ui.py:15
 #: internal_player.py:3423
-#: main.py:10160
-#: main.py:10189
+#: main.py:10212
+#: main.py:10241
 #: personal_tools_ui.py:28
 #: personal_tools_ui.py:906
 #: planning_tools_ui.py:44
@@ -4823,7 +4825,7 @@ msgstr "İşlem tamamlanamadı. Yenileyip yeniden deneyin."
 msgid "The operation failed:\n{error}"
 msgstr "İşlem başarısız oldu:\n{error}"
 
-#: main.py:2142
+#: main.py:2152
 msgid "The passwords do not match."
 msgstr "Şifreler eşleşmiyor."
 
@@ -4851,7 +4853,7 @@ msgid "The player could not seek to the requested position."
 msgstr "Oynatıcı istenen konuma gidemedi."
 
 #: internal_player.py:3348
-#: main.py:6800
+#: main.py:6823
 msgid "The playlists changed while checking this content. Reopen Continue Watching and try again."
 msgstr "Kontrol sırasında oynatma listeleri değişti. İzlemeye Devam Et penceresini yeniden açıp tekrar deneyin."
 
@@ -4859,7 +4861,7 @@ msgstr "Kontrol sırasında oynatma listeleri değişti. İzlemeye Devam Et penc
 msgid "The playlists changed. Select the channel again."
 msgstr "Oynatma listeleri değişti. Kanalı yeniden seçin."
 
-#: programme_reminders.py:268
+#: programme_reminders.py:260
 msgid "The postponed alert falls outside the new time window."
 msgstr "Ertelenen uyarının saati yeni zaman aralığının dışında kalıyor."
 
@@ -4872,7 +4874,7 @@ msgstr "Ertelenen uyarının saati yeni zaman aralığının dışında kalıyor
 msgid "The programme guide changed. Refresh the list and try again."
 msgstr "Yayın rehberi değişti. Listeyi yenileyip tekrar deneyin."
 
-#: planning_ui.py:391
+#: planning_ui.py:434
 msgid "The programme has already started or its times are invalid."
 msgstr "Program zaten başladı veya saatleri geçersiz."
 
@@ -4908,8 +4910,8 @@ msgstr "Sağlayıcının sunucusu bağlantıyı reddetti."
 msgid "The queue could not be saved."
 msgstr "Sıra kaydedilemedi."
 
-#: dvr.py:752
-#: main.py:3475
+#: dvr.py:763
+#: main.py:3487
 msgid "The recording changed. Reopen its timing dialog."
 msgstr "Kayıt değişti. Saat penceresini yeniden açın."
 
@@ -4935,7 +4937,7 @@ msgstr "Kayıt, planlanan sürenin tamamını kapsamadı."
 msgid "The recording file changed. Refresh the library."
 msgstr "Kayıt dosyası değişti. Kitaplığı yenileyin."
 
-#: main.py:8508
+#: main.py:8539
 #: recording_library.py:174
 #: recording_library.py:341
 #: recording_library.py:344
@@ -4951,8 +4953,8 @@ msgstr "Kayıt klasörü kullanılamıyor veya yazılabilir değil:\n{error}"
 msgid "The recording is still in use."
 msgstr "Kayıt hâlâ kullanımda."
 
-#: dvr.py:699
-#: dvr.py:817
+#: dvr.py:710
+#: dvr.py:828
 #: planning_tools_ui.py:53
 #: recording_edits.py:36
 #: recording_edits.py:42
@@ -4962,17 +4964,17 @@ msgstr "Kayıt hâlâ kullanımda."
 msgid "The recording schedule changed. Check the times and try again."
 msgstr "Kayıt zamanlaması değişti. Saatleri kontrol edip yeniden deneyin."
 
-#: dvr.py:384
-#: dvr.py:400
+#: dvr.py:385
+#: dvr.py:401
 msgid "The recording schedule could not be read or backed up. Changes are disabled to protect the original file. Check the file permissions and available disk space, then restart the application."
 msgstr "Kayıt zamanlaması okunamadı veya yedeklenemedi. Özgün dosyayı korumak için değişiklikler devre dışı bırakıldı. Dosya izinlerini ve boş disk alanını kontrol edip uygulamayı yeniden başlatın."
 
-#: dvr.py:381
-#: dvr.py:397
+#: dvr.py:382
+#: dvr.py:398
 msgid "The recording schedule could not be read. The original file was preserved at {path}. Check your scheduled recordings before adding new ones."
 msgstr "Kayıt zamanlaması okunamadı. Özgün dosya {path} konumunda korundu. Yeni kayıt eklemeden önce zamanlanmış kayıtlarınızı kontrol edin."
 
-#: main.py:1272
+#: main.py:1274
 msgid "The recording schedule could not be saved. Check available disk space and write permissions."
 msgstr "Kayıt zamanlaması kaydedilemedi. Diskteki boş alanı ve yazma izinlerini kontrol edin."
 
@@ -4980,7 +4982,7 @@ msgstr "Kayıt zamanlaması kaydedilemedi. Diskteki boş alanı ve yazma izinler
 msgid "The recording start time has already passed."
 msgstr "Kaydın başlangıç saati geçti."
 
-#: dvr.py:425
+#: dvr.py:426
 #: recording_edits.py:21
 msgid "The recording times are invalid. Check the recording schedule."
 msgstr "Kayıt saatleri geçersiz. Kayıt zamanlamasını kontrol edin."
@@ -4989,21 +4991,21 @@ msgstr "Kayıt saatleri geçersiz. Kayıt zamanlamasını kontrol edin."
 msgid "The recording trash folder is not available."
 msgstr "Kayıt çöp kutusu klasörüne erişilemiyor."
 
-#: dvr.py:431
+#: dvr.py:432
 msgid "The recovered recording schedule could not be saved. Check the recording schedule and available disk space."
 msgstr "Kurtarılan kayıt zamanlaması kaydedilemedi. Zamanlamayı ve diskteki boş alanı kontrol edin."
 
-#: programme_reminders.py:329
+#: programme_reminders.py:321
 msgid "The reminder cannot be postponed beyond the programme's end."
 msgstr "Hatırlatma yalnızca program bitmeden önceki daha ileri bir zamana ertelenebilir."
 
-#: programme_reminders.py:260
+#: programme_reminders.py:252
 msgid "The reminder changed or the programme has started. Review the times again."
 msgstr "Hatırlatma değişti veya program başladı. Saatleri yeniden kontrol edin."
 
 #: planning_ui.py:227
-#: planning_ui.py:313
-#: planning_ui.py:439
+#: planning_ui.py:321
+#: planning_ui.py:482
 msgid "The reminder operation failed:\n{error}"
 msgstr "Hatırlatıcı işlemi başarısız oldu:\n{error}"
 
@@ -5024,7 +5026,7 @@ msgstr "Kayıtlı sıra sınırına ulaşıldı."
 msgid "The saved search history is damaged."
 msgstr "Kayıtlı arama geçmişi bozuk."
 
-#: main.py:8168
+#: main.py:8213
 msgid "The selected audio output is unavailable. Subtitle speech is paused."
 msgstr "Seçili ses çıkışı kullanılamıyor. Altyazı sesi duraklatıldı."
 
@@ -5049,7 +5051,7 @@ msgstr "Sunucu hiçbir hesap ayrıntısı bildirmedi."
 
 #: accessible_tools_ui.py:252
 #: accessible_tools_ui.py:267
-#: main.py:4241
+#: main.py:4253
 #: personal_tools_ui.py:757
 msgid "The settings could not be saved. Check the free space and write permissions, then try again."
 msgstr "Ayarlar kaydedilemedi. Boş alanı ve yazma izinlerini denetleyip yeniden deneyin."
@@ -5062,11 +5064,11 @@ msgstr "Yayın okunamayan veriler gönderdi."
 msgid "The subtitle data is too large to read."
 msgstr "Altyazı verileri okunamayacak kadar büyük."
 
-#: main.py:5646
+#: main.py:5658
 msgid "The update to v{version} did not finish, so {app} is still v{current}. You can try again from Help > Check for Updates..."
 msgstr "v{version} sürümüne güncelleme tamamlanmadı, bu yüzden {app} hâlâ v{current} sürümünde. Yardım > Güncellemeleri denetle... yolundan yeniden deneyebilirsiniz."
 
-#: main.py:515
+#: main.py:516
 msgid "The user guide could not be opened: {error}"
 msgstr "Kullanım kılavuzu açılamadı: {error}"
 
@@ -5074,7 +5076,7 @@ msgstr "Kullanım kılavuzu açılamadı: {error}"
 msgid "The warning threshold must be at least as high as the stop threshold."
 msgstr "Uyarı eşiği, durdurma eşiğinden düşük olamaz."
 
-#: programme_reminders.py:263
+#: programme_reminders.py:255
 msgid "There is already a reminder for the new time."
 msgstr "Yeni saat için zaten bir hatırlatma var."
 
@@ -5082,8 +5084,8 @@ msgstr "Yeni saat için zaten bir hatırlatma var."
 msgid "There is not enough free space to save the buffered programme."
 msgstr "Arabellekteki bölümü kaydetmek için yeterli boş alan yok."
 
-#: main.py:8915
-#: main.py:9054
+#: main.py:8967
+#: main.py:9106
 msgid "This catch-up programme is already downloading."
 msgstr "Bu program zaten indiriliyor."
 
@@ -5091,7 +5093,7 @@ msgstr "Bu program zaten indiriliyor."
 msgid "This channel does not provide catch-up streaming."
 msgstr "Bu kanal geçmiş yayınları izleme olanağı sunmuyor."
 
-#: main.py:4172
+#: main.py:4184
 msgid "This channel is not currently recording."
 msgstr "Bu kanal şu anda kaydedilmiyor."
 
@@ -5100,7 +5102,7 @@ msgstr "Bu kanal şu anda kaydedilmiyor."
 msgid "This command is available during on-demand playback."
 msgstr "Bu komut isteğe bağlı içerik oynatılırken kullanılabilir."
 
-#: main.py:1833
+#: main.py:1842
 msgid "This entry cannot be added to Favorites."
 msgstr "Bu öğe sık kullanılanlara eklenemez."
 
@@ -5108,11 +5110,11 @@ msgstr "Bu öğe sık kullanılanlara eklenemez."
 msgid "This favourite is already available."
 msgstr "Bu sık kullanılan kanal zaten kullanılabilir."
 
-#: main.py:8639
+#: main.py:8670
 msgid "This is a catch-up stream. Use Download in the catch-up list to save it."
 msgstr "Bu bir catch-up yayınıdır. Kaydetmek için catch-up listesindeki İndir seçeneğini kullanın."
 
-#: main.py:8296
+#: main.py:8341
 msgid "This is the application voice."
 msgstr "Bu, uygulama sesidir."
 
@@ -5132,17 +5134,17 @@ msgstr "Bu eski yedek yalnızca ayarları değiştirir. Kayıt planları ve hat�
 msgid "This overlaps {count} recording(s). Continue?"
 msgstr "Bu işlem {count} kayıtla çakışıyor. Devam edilsin mi?"
 
-#: dvr.py:612
-#: main.py:3438
+#: dvr.py:623
+#: main.py:3450
 #: recording_edits.py:62
 msgid "This programme has already ended."
 msgstr "Bu program zaten sona erdi."
 
-#: main.py:3464
+#: main.py:3476
 msgid "This programme is already scheduled to record."
 msgstr "Bu program zaten kayıt için zamanlandı."
 
-#: main.py:8870
+#: main.py:8922
 msgid "This programme is not available as catch-up content yet."
 msgstr "Bu program henüz geri izlemede yok."
 
@@ -5150,7 +5152,7 @@ msgstr "Bu program henüz geri izlemede yok."
 msgid "This programme is older than the catch-up window allows."
 msgstr "Bu program kanal arşivinde tutulan dönemden önce yayınlanmış."
 
-#: main.py:9920
+#: main.py:9972
 msgid "This programme is unavailable in the channel archive."
 msgstr "Bu program kanal arşivinde bulunmuyor."
 
@@ -5162,9 +5164,9 @@ msgstr "Bu programın başlangıç ve bitiş saatleri geçersiz."
 msgid "This recording has no chapters."
 msgstr "Bu kayıtta bölüm yok."
 
-#: dvr.py:609
-#: dvr.py:617
-#: dvr.py:739
+#: dvr.py:620
+#: dvr.py:628
+#: dvr.py:750
 #: recording_edits.py:85
 #: recording_edits.py:188
 msgid "This recording is already scheduled."
@@ -5189,19 +5191,19 @@ msgstr "Bu altyazı parçası seslendirilemiyor."
 msgid "Thursday"
 msgstr "Perşembe"
 
-#: main.py:9813
-#: main.py:10220
+#: main.py:9865
+#: main.py:10272
 #: media_navigation_ui.py:24
 #: planning_ui.py:93
 msgid "Time"
 msgstr "Saat"
 
-#: main.py:9634
+#: main.py:9686
 msgid "Time remaining: {time}"
 msgstr "Kalan süre: {time}"
 
-#: main.py:9814
-#: main.py:10221
+#: main.py:9866
+#: main.py:10273
 #: personal_tools_ui.py:119
 #: planning_tools.py:103
 #: planning_ui.py:93
@@ -5273,11 +5275,11 @@ msgstr "Bildirim indirilemedi. Lütfen bağlantınızı kontrol edin."
 msgid "Unable to download update. Please check your connection."
 msgstr "Güncelleme indirilemedi. Lütfen bağlantınızı kontrol edin."
 
-#: main.py:8969
+#: main.py:9021
 msgid "Unable to prepare catch-up download:\n{error}"
 msgstr "Geri izleme indirmesi hazırlanamadı:\n{error}"
 
-#: main.py:8828
+#: main.py:8880
 msgid "Unable to prepare catch-up stream:\n{error}"
 msgstr "Geri izleme yayını hazırlanamadı:\n{error}"
 
@@ -5293,7 +5295,7 @@ msgstr "Seslendirme kullanılamıyor"
 msgid "Unavailable or ambiguous"
 msgstr "Kullanılamıyor veya eşleşme belirsiz"
 
-#: vod.py:225
+#: vod.py:226
 msgid "Uncategorized"
 msgstr "Kategorisiz"
 
@@ -5317,7 +5319,7 @@ msgstr "Bilinmiyor"
 msgid "Unknown command."
 msgstr "Bilinmeyen komut."
 
-#: main.py:3413
+#: main.py:3425
 #: planning_ui.py:166
 #: recording_conflicts_ui.py:21
 #: resume_dialogs.py:88
@@ -5328,26 +5330,26 @@ msgstr "Bilinmeyen saat"
 msgid "Upcoming recordings"
 msgstr "Oynatılmayı bekleyen kayıtlar"
 
-#: main.py:5229
+#: main.py:5241
 msgid "Update Available"
 msgstr "Güncelleme mevcut"
 
-#: main.py:5661
+#: main.py:5673
 msgid "Update Complete"
 msgstr "Güncelleme tamamlandı"
 
-#: main.py:5432
-#: main.py:5448
-#: main.py:5491
-#: main.py:5535
+#: main.py:5444
+#: main.py:5460
+#: main.py:5503
+#: main.py:5547
 msgid "Update Error"
 msgstr "Güncelleme hatası"
 
-#: main.py:5650
+#: main.py:5662
 msgid "Update Not Completed"
 msgstr "Güncelleme tamamlanmadı"
 
-#: main.py:5224
+#: main.py:5236
 msgid "Update available: v{latest} (current v{current})."
 msgstr "Güncelleme mevcut: v{latest} (geçerli v{current})."
 
@@ -5355,35 +5357,35 @@ msgstr "Güncelleme mevcut: v{latest} (geçerli v{current})."
 msgid "Update cancelled."
 msgstr "Güncelleme iptal edildi."
 
-#: main.py:5188
 #: main.py:5200
+#: main.py:5212
 msgid "Update check failed: {error}"
 msgstr "Güncelleme denetimi başarısız oldu: {error}"
 
-#: main.py:5140
+#: main.py:5152
 msgid "Update check is already running."
 msgstr "Güncelleme denetimi zaten çalışıyor."
 
-#: main.py:5490
-#: main.py:5534
+#: main.py:5502
+#: main.py:5546
 msgid "Update failed to start: {error}"
 msgstr "Güncelleme başlatılamadı: {error}"
 
-#: main.py:5431
-#: main.py:5447
+#: main.py:5443
+#: main.py:5459
 msgid "Update failed: {error}"
 msgstr "Güncelleme başarısız oldu: {error}"
 
-#: main.py:5351
-#: main.py:5405
+#: main.py:5363
+#: main.py:5417
 msgid "Update helper is missing from this build."
 msgstr "Bu derlemede güncelleme yardımcısı eksik."
 
-#: main.py:5371
+#: main.py:5383
 msgid "Update manifest contains an unsafe asset filename."
 msgstr "Güncelleme bildirimi güvenli olmayan bir varlık dosya adı içeriyor."
 
-#: main.py:5330
+#: main.py:5342
 msgid "Update manifest contains an unsafe installer filename."
 msgstr "Güncelleme bildirimi güvenli olmayan bir yükleyici dosya adı içeriyor."
 
@@ -5391,12 +5393,12 @@ msgstr "Güncelleme bildirimi güvenli olmayan bir yükleyici dosya adı içeriy
 msgid "Update manifest download URL is missing."
 msgstr "Güncelleme bildirimi indirme URL'si eksik."
 
-#: main.py:5326
+#: main.py:5338
 #: updater.py:774
 msgid "Update manifest is missing required fields."
 msgstr "Güncelleme bildiriminde gerekli alanlar eksik."
 
-#: main.py:5321
+#: main.py:5333
 msgid "Update manifest version is not newer than the current app."
 msgstr "Güncelleme bildirimi sürümü geçerli uygulamadan daha yeni değil."
 
@@ -5408,28 +5410,28 @@ msgstr "Güncelleme bildirimi en son sürümde bulunamadı."
 msgid "Update package contains an unsafe file path."
 msgstr "Güncelleme paketi güvenli olmayan bir dosya yolu içeriyor."
 
-#: main.py:5390
+#: main.py:5402
 msgid "Updated executable '{name}' not found in the package."
 msgstr "Güncellenmiş '{name}' yürütülebilir dosyası pakette bulunamadı."
 
-#: main.py:5135
-#: main.py:5140
-#: main.py:5174
-#: main.py:5189
+#: main.py:5147
+#: main.py:5152
+#: main.py:5186
 #: main.py:5201
+#: main.py:5213
 msgid "Updates"
 msgstr "Güncellemeler"
 
-#: main.py:5150
+#: main.py:5162
 msgid "Updates are only available in the packaged build."
 msgstr "Güncellemeler yalnızca paketlenmiş derlemede kullanılabilir."
 
-#: main.py:5148
+#: main.py:5160
 msgid "Updates are only supported on Windows builds."
 msgstr "Güncellemeler yalnızca Windows derlemelerinde desteklenir."
 
-#: main.py:5244
-#: main.py:5574
+#: main.py:5256
+#: main.py:5586
 msgid "Updating {app}"
 msgstr "{app} güncelleniyor"
 
@@ -5444,8 +5446,8 @@ msgstr "Bu hatırlatma için yeni saat kullanılsın mı?"
 #: client_ui.py:244
 #: client_ui.py:468
 #: main.py:315
-#: main.py:460
-#: main.py:516
+#: main.py:461
+#: main.py:517
 msgid "User Guide"
 msgstr "Kullanım Kılavuzu"
 
@@ -5465,21 +5467,22 @@ msgid "Validation"
 msgstr "Doğrulama"
 
 #: favorite_collections.py:75
+#: favorites.py:168
 msgid "Variant {number}"
 msgstr "Seçenek {number}"
 
-#: main.py:5338
-#: main.py:5379
+#: main.py:5350
+#: main.py:5391
 msgid "Verifying download..."
 msgstr "İndirme doğrulanıyor..."
 
-#: main.py:5342
-#: main.py:5392
+#: main.py:5354
+#: main.py:5404
 msgid "Verifying signature..."
 msgstr "İmza doğrulanıyor..."
 
-#: main.py:6987
-#: main.py:7006
+#: main.py:7036
+#: main.py:7071
 #: resume_dialogs.py:37
 msgid "Video on Demand"
 msgstr "İstek üzerine video"
@@ -5494,7 +5497,7 @@ msgstr "İstek üzerine video (filmler && diziler)"
 msgid "View"
 msgstr "Görünüm"
 
-#: main.py:2847
+#: main.py:2858
 msgid "View EPG..."
 msgstr "EPG'yi görüntüle..."
 
@@ -5525,7 +5528,7 @@ msgstr "Sesi Kısma"
 msgid "Volume Up"
 msgstr "Sesi Artırma"
 
-#: main.py:8205
+#: main.py:8250
 msgid "Volume:"
 msgstr "Ses düzeyi:"
 
@@ -5578,7 +5581,7 @@ msgstr "Windows kayıt için uyandırma zamanlayıcısını etkinleştiremedi."
 msgid "Windows did not get permission to install the update."
 msgstr "Windows güncellemeyi yüklemek için izin alamadı."
 
-#: full_backup.py:141
+#: full_backup.py:152
 #: settings_backup.py:66
 #: settings_backup.py:70
 #: settings_backup.py:77
@@ -5601,13 +5604,13 @@ msgstr "Xtream Codes parolası"
 msgid "Xtream Codes username"
 msgstr "Xtream Codes kullanıcı adı"
 
-#: main.py:1484
+#: main.py:1489
 #: playlist.py:3490
 msgid "Xtream Codes – {name}"
 msgstr "Xtream Codes – {name}"
 
 #: account_info.py:359
-#: main.py:1911
+#: main.py:1920
 msgid "Yes"
 msgstr "Evet"
 
@@ -5615,7 +5618,7 @@ msgstr "Evet"
 msgid "You can save up to 30 programme searches."
 msgstr "En fazla 30 program araması kaydedebilirsiniz."
 
-#: main.py:2006
+#: main.py:2015
 msgid "You have not added any favorites yet. Select a channel and press Ctrl+D to add it."
 msgstr "Henüz sık kullanılan eklemediniz. Bir kanal seçin ve eklemek için Ctrl+D tuşlarına basın."
 
@@ -5627,7 +5630,7 @@ msgstr "kullanılabilir"
 msgid "channel stream URL"
 msgstr "kanal yayın URL'si"
 
-#: main.py:9568
+#: main.py:9620
 msgid "ffmpeg exit code: {code}"
 msgstr "ffmpeg çıkış kodu: {code}"
 
@@ -5639,11 +5642,11 @@ msgstr "bu oynatıcı tarafından desteklenmiyor"
 msgid "not verified yet"
 msgstr "henüz doğrulanmadı"
 
-#: main.py:8051
+#: main.py:8096
 msgid "off"
 msgstr "kapalı"
 
-#: main.py:8051
+#: main.py:8096
 msgid "on"
 msgstr "açık"
 
@@ -5659,31 +5662,31 @@ msgstr "python-vlc (libVLC) kullanılamıyor."
 msgid "unknown source"
 msgstr "bilinmeyen kaynak"
 
-#: main.py:4574
+#: main.py:4586
 msgid "wxPython: {version}"
 msgstr "wxPython: {version}"
 
-#: main.py:3391
+#: main.py:3403
 msgid "x264 re-encode (MKV)"
 msgstr "x264 yeniden kodlama (MKV)"
 
-#: main.py:3392
+#: main.py:3404
 msgid "x264 re-encode (MP4)"
 msgstr "x264 yeniden kodlama (MP4)"
 
-#: main.py:10428
+#: main.py:10480
 msgid "{app} is already running, but it did not respond. Wait a moment and try again, or close it from the notification area."
 msgstr "{app} zaten çalışıyor ancak yanıt vermedi. Biraz bekleyip yeniden deneyin veya bildirim alanından kapatın."
 
-#: main.py:5172
+#: main.py:5184
 msgid "{app} is up to date (v{version})."
 msgstr "{app} güncel (v{version})."
 
-#: main.py:5659
+#: main.py:5671
 msgid "{app} was successfully updated to v{version}."
 msgstr "{app}, v{version} sürümüne başarıyla güncellendi."
 
-#: main.py:1909
+#: main.py:1918
 msgid "{channel}. Now: {current}. Next: {next}. Recording: {recording}."
 msgstr "{channel}. Şimdi: {current}. Sonraki: {next}. Kayıt: {recording}."
 
@@ -5693,7 +5696,7 @@ msgstr "{channel}. Şimdi: {current}. Sonraki: {next}. Kayıt: {recording}."
 msgid "{count} programs"
 msgstr "{count} program"
 
-#: main.py:6102
+#: main.py:6114
 msgid "{count} recording is scheduled but has not started yet.\n\n{names}\n\nThe app must stay open to start it. Exit anyway?"
 msgstr "{count} kayıt zamanlandı ama henüz başlamadı.\n\n{names}\n\nUygulamanın, kaydı başlatmak için açık kalması gerekiyor. Yine de çıkılsın mı?"
 
@@ -5721,11 +5724,11 @@ msgstr "{label} alanı"
 msgid "{label} label"
 msgstr "{label} etiketi"
 
-#: main.py:1598
+#: main.py:1607
 msgid "{name} (Favorite)"
 msgstr "{name} (sık kullanılan)"
 
-#: main.py:1948
+#: main.py:1957
 msgid "{name} was removed. Favorites is now empty."
 msgstr "{name} kaldırıldı. Sık kullanılanlar artık boş."
 
@@ -5741,11 +5744,11 @@ msgstr "{player} Linux için yapılandırılmamış."
 msgid "{position} of {count}: {title}"
 msgstr "{count} kayıt içinde {position}. sırada: {title}"
 
-#: main.py:9718
+#: main.py:9770
 msgid "{time} (estimated) – {message}"
 msgstr "{time} (tahmini) – {message}"
 
-#: planning_ui.py:337
+#: planning_ui.py:345
 msgid "{title}\n{channel}\nStarts: {time}"
 msgstr "{title}\n{channel}\nBaşlangıç: {time}"
 
@@ -5753,7 +5756,7 @@ msgstr "{title}\n{channel}\nBaşlangıç: {time}"
 msgid "{title} - Built-in Player"
 msgstr "{title} - Yerleşik oynatıcı"
 
-#: main.py:8909
+#: main.py:8961
 msgid "{title} - {channel}"
 msgstr "{title} - {channel}"
 
@@ -5765,7 +5768,7 @@ msgstr "{title} — {channel}. Önceki saat: {old}. Yeni saat: {new}. Ek kayıt 
 msgid "{title}, {channel}. Previous: {old}. New: {new}."
 msgstr "{title}, {channel}. Önceki saat: {old}. Yeni saat: {new}."
 
-#: main.py:1904
+#: main.py:1913
 msgid "{title}, {start} to {end}"
 msgstr "{title}, {start}'den {end}'ye"
 
@@ -5781,8 +5784,8 @@ msgstr "Toplam {warnings} uyarı, {errors} hata ve {fatals} ölümcül hata kayd
 msgid "~{value} Mbps"
 msgstr "~{value} Mbps"
 
-#: main.py:6993
-#: main.py:7019
+#: main.py:7042
+#: main.py:7077
 msgid "◄ Back"
 msgstr "◄ Geri"
 
