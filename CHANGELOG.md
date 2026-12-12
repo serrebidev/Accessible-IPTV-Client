@@ -1,6 +1,18 @@
 # Changelog
 
 Readable release history for Accessible IPTV Client. New entries are prepended automatically by `build.bat release`. Older entries were reconstructed from the [Forgejo mirror](https://git.serrebiradio.com/serrebi/Accessible-IPTV-Client).
+## v1.152.15 - 2026-12-12
+
+### Other changes
+
+- Navigate the macOS category tree with Left and Right
+- Present macOS category rows as read-only tree labels
+- Expose the macOS category tree to VoiceOver
+- Restore VoiceOver announcements and Dock reopen on macOS (#123)
+- Find external MPV installations on macOS (#124)
+- Keep macOS app settings outside the signed bundle (#122)
+- Use native macOS trust for HTTPS downloads (#121)
+
 ## v1.152.14 - 2026-12-04
 
 ### Bug fixes
