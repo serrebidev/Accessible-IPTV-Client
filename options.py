@@ -131,6 +131,17 @@ def get_app_dir():
         return os.path.dirname(sys.executable)
     return os.path.dirname(os.path.abspath(__file__))
 
+
+def _macos_bundle_config_path():
+    if sys.platform != "darwin" or not getattr(sys, "frozen", False):
+        return None
+    contents, macos = os.path.split(get_app_dir())
+    bundle, name = os.path.split(contents)
+    if macos != "MacOS" or name != "Contents" or not bundle.lower().endswith(".app"):
+        return None
+    return os.path.join(os.path.expanduser("~/Library/Application Support"), APP_DATA_DIR_NAME, CONFIG_FILE)
+
+
 def get_cwd_dir():
     try:
         return os.getcwd()
@@ -338,6 +349,9 @@ def get_config_read_candidates():
     if user_dir:
         candidates.append(os.path.join(user_dir, CONFIG_FILE))
 
+    if _macos_bundle_config_path():
+        candidates.append(os.path.join(_legacy_user_config_dir(), CONFIG_FILE))
+
     if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
         candidates.append(os.path.join(sys._MEIPASS, CONFIG_FILE))
 
@@ -376,6 +390,12 @@ def _config_write_target(create: bool = True):
             if _is_writable_dir(cwd):
                 return os.path.join(cwd, CONFIG_FILE)
         return os.path.join(get_user_config_dir(create=create), CONFIG_FILE)
+
+    # Writes inside a signed .app break the resource seal, and replacing the
+    # bundle during an upgrade would discard the settings.
+    macos_config = _macos_bundle_config_path()
+    if macos_config:
+        return macos_config
 
     # Prefer writing back to the file that was loaded, to avoid surprises.
     if _CONFIG_PATH:
@@ -557,6 +577,7 @@ def load_config() -> Dict:
         "channel_audio_track_indices": {},
     }
     resolve_internal_player_settings(default)
+    macos_config = _macos_bundle_config_path()
     for p in get_config_read_candidates():
         if os.path.exists(p):
             try:
@@ -586,9 +607,19 @@ def load_config() -> Dict:
                 normalize_announce_events(data)
                 resolve_internal_player_settings(data)
                 _CONFIG_PATH = p
+                if macos_config and p != macos_config and not os.path.lexists(macos_config):
+                    # Preserve the old file so a read-only home or interrupted
+                    # migration still lets the next launch recover settings.
+                    try:
+                        if _write_config(macos_config, data, replace=False):
+                            _CONFIG_PATH = macos_config
+                    except OSError as e:
+                        _log_error(f"Failed to migrate data from an older install: {e}")
                 return data
             except Exception as e:
                 _log_error(f"Failed to load config from {p}: {e}")
+                if macos_config and p != macos_config:
+                    continue  # The legacy file is read-only and won't be replaced.
                 # Keep the unreadable file: the first save would overwrite it,
                 # and the playlists and favourites in it would be gone for good.
                 try:
@@ -628,44 +659,42 @@ def _save_config_locked(cfg: Dict):
     resolve_internal_player_settings(cfg)
     path = get_config_write_target()
     try:
-        # Ensure the directory exists before writing; skip if writing to CWD
-        dir_path = os.path.dirname(path)
-        if dir_path:
-            os.makedirs(dir_path, exist_ok=True)
-        # A fixed temp name lets two writers collide: the GUI thread and the
-        # playlist worker both save, and the loser failed with "being used by
-        # another process" - the setting was then silently lost. The temp file
-        # gets a unique name in the same directory, so the replace stays atomic.
-        handle, tmp_path = tempfile.mkstemp(
-            dir=dir_path or ".", prefix=os.path.basename(path) + ".", suffix=".tmp")
-        try:
-            with os.fdopen(handle, "w", encoding="utf-8") as f:
-                json.dump(cfg, f, indent=2)
-                f.flush()
-                os.fsync(f.fileno())
-        except Exception:
-            # The write failed, so the temp file is junk: leaving it behind
-            # dropped one file per failed save.
-            try:
-                os.remove(tmp_path)
-            except OSError:
-                LOG.debug("save_config: ignored exception", exc_info=True)
-            raise
-        try:
-            os.replace(tmp_path, path)
-        except Exception:
-            # Never destroy the existing config: if the atomic replace fails,
-            # leave the old file intact and clean up the temp file.
-            try:
-                os.remove(tmp_path)
-            except Exception:
-                LOG.debug("save_config: ignored exception", exc_info=True)
-            raise
+        _write_config(path, cfg)
         _CONFIG_PATH = path
         return True
     except Exception as e:
         _log_error(f"Failed to save config to {path}: {e}")
         return False
+
+
+def _write_config(path, cfg, *, replace=True):
+    directory = os.path.dirname(path)
+    if directory:
+        os.makedirs(directory, exist_ok=True)
+    # Use a unique temporary file in the same directory for atomic publication.
+    handle, temporary = tempfile.mkstemp(
+        dir=directory or ".", prefix=os.path.basename(path) + ".", suffix=".tmp")
+    try:
+        with os.fdopen(handle, "w", encoding="utf-8") as f:
+            json.dump(cfg, f, indent=2)
+            f.flush()
+            os.fsync(f.fileno())
+        if replace:
+            os.replace(temporary, path)
+            temporary = None
+        else:
+            try:
+                os.link(temporary, path)  # Migration never replaces newer settings.
+            except FileExistsError:
+                return False
+        return True
+    finally:
+        if temporary is not None:
+            try:
+                os.remove(temporary)
+            except OSError:
+                LOG.debug("Could not clean up temporary settings file", exc_info=True)
+
 
 def get_loaded_config_path() -> str:
     """Return the config path most recently loaded or saved, if known."""
