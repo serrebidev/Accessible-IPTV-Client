@@ -12,6 +12,7 @@ export IPTV_VLC_APP="${IPTV_VLC_APP:-/Applications/VLC.app}"
 [ -d "$IPTV_VLC_APP" ] || brew install --cask vlc
 
 "$PYTHON" -m pip install pyinstaller -r requirements.txt
+"$PYTHON" -m pytest -q tests/test_macos_tls.py
 "$PYTHON" -m PyInstaller --noconfirm --clean main.spec
 
 app="dist/AccessibleIPTVClient.app"
