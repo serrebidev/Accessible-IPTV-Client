@@ -20,6 +20,7 @@ LOG = logging.getLogger(__name__)
 EVENT_OBJECT_LIVEREGIONCHANGED = 0x8019
 OBJID_CLIENT = -4
 _SYSTEM_FRAMEWORKS = "/System/Library/Frameworks"
+_SYSTEM_LIBRARIES = "/usr/lib"
 
 
 class _MacAccessibility:
@@ -28,8 +29,14 @@ class _MacAccessibility:
         # additional Python dependency. Load them only on the macOS path.
         appkit = ctypes.CDLL(f"{_SYSTEM_FRAMEWORKS}/AppKit.framework/AppKit")
         cf = ctypes.CDLL(f"{_SYSTEM_FRAMEWORKS}/CoreFoundation.framework/CoreFoundation")
+        objc = ctypes.CDLL(f"{_SYSTEM_LIBRARIES}/libobjc.A.dylib")
         pointer = ctypes.c_void_p
         self.app = pointer.in_dll(appkit, "NSApp")
+        objc.sel_registerName.argtypes = [ctypes.c_char_p]
+        objc.sel_registerName.restype = pointer
+        self._active_selector = objc.sel_registerName(b"isActive")
+        self._application_is_active = ctypes.CFUNCTYPE(ctypes.c_bool, pointer, pointer)(
+            ("objc_msgSend", objc))
         self.notification = pointer.in_dll(appkit, "NSAccessibilityAnnouncementRequestedNotification")
         self.announcement_key = pointer.in_dll(appkit, "NSAccessibilityAnnouncementKey")
         self.priority_key = pointer.in_dll(appkit, "NSAccessibilityPriorityKey")
@@ -52,6 +59,11 @@ class _MacAccessibility:
         self.release = cf.CFRelease
         self.release.argtypes = [pointer]
         self.release.restype = None
+
+    def is_active(self) -> bool:
+        # wx.GetActiveWindow() always returns None on Cocoa. AppKit can
+        # report activation even when a native dialog owns the key window.
+        return bool(self.app.value and self._application_is_active(self.app, self._active_selector))
 
     def announce(self, text: str) -> None:
         if not self.app.value:
@@ -81,27 +93,22 @@ def _mac_accessibility() -> _MacAccessibility:
     return _MacAccessibility()
 
 
-def _mac_active_window():
-    if wx.IsMainThread():
-        app = wx.GetApp()
-        if app is not None and app.IsActive():
-            return wx.GetActiveWindow()
-    return None
-
-
 def _announce_mac(text: str) -> None:
-    if text:
+    if text and wx.IsMainThread():
         try:
-            _mac_accessibility().announce(text)
+            accessibility = _mac_accessibility()
+            if accessibility.is_active():
+                accessibility.announce(text)
         except (OSError, ValueError, AttributeError):
             LOG.debug("Could not post a VoiceOver announcement", exc_info=True)
 
 
 def notify(ctrl: wx.Window) -> None:
     if sys.platform == "darwin":
-        active = _mac_active_window()
-        if active is not None and wx.GetTopLevelParent(ctrl) == active:
-            _announce_mac(ctrl.GetLabel())
+        if wx.IsMainThread():
+            window = wx.GetTopLevelParent(ctrl)
+            if window is not None and window.IsActive():
+                _announce_mac(ctrl.GetLabel())
         return
     try:
         wx.Accessible.NotifyEvent(wx.ACC_EVENT_SYSTEM_ALERT, ctrl, wx.OBJID_CLIENT, 0)
@@ -118,8 +125,7 @@ def notify(ctrl: wx.Window) -> None:
 def speak(text: str) -> None:
     """Read ``text`` from whichever window of this app is in front (a dialog too)."""
     if sys.platform == "darwin":
-        if text and _mac_active_window() is not None:
-            _announce_mac(text)
+        _announce_mac(text)
         return
     win = wx.GetActiveWindow()
     if win is None or not text:

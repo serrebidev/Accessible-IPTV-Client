@@ -63,37 +63,42 @@ def test_the_announcement_targets_a_real_control(window):
 
 @pytest.fixture
 def mac_announcements(monkeypatch):
-    window = object()
+    window = SimpleNamespace(IsActive=lambda: True)
     spoken = []
+    bridge = SimpleNamespace(is_active=lambda: True, announce=spoken.append)
     monkeypatch.setattr(live_announce, "sys", SimpleNamespace(platform="darwin"))
     monkeypatch.setattr(wx, "IsMainThread", lambda: True)
-    monkeypatch.setattr(wx, "GetApp", lambda: SimpleNamespace(IsActive=lambda: True))
-    monkeypatch.setattr(wx, "GetActiveWindow", lambda: window)
+    monkeypatch.setattr(wx, "GetActiveWindow", lambda: None)  # Actual behavior on Cocoa.
     monkeypatch.setattr(wx, "GetTopLevelParent", lambda control: control.window)
-    monkeypatch.setattr(live_announce, "_mac_accessibility",
-                        lambda: SimpleNamespace(announce=spoken.append))
-    return window, spoken
+    monkeypatch.setattr(live_announce, "_mac_accessibility", lambda: bridge)
+    return window, spoken, bridge
 
 
 def test_macos_speaks_text_and_status_from_the_active_window(mac_announcements):
-    window, spoken = mac_announcements
+    window, spoken, _bridge = mac_announcements
     live_announce.speak("Zażółć gęślą jaźń")
     live_announce.notify(SimpleNamespace(window=window, GetLabel=lambda: "Playing"))
-    live_announce.notify(SimpleNamespace(window=object(), GetLabel=lambda: "Other window"))
+    live_announce.notify(SimpleNamespace(window=SimpleNamespace(IsActive=lambda: False),
+                                         GetLabel=lambda: "Other window"))
     live_announce.speak("")
     assert spoken == ["Zażółć gęślą jaźń", "Playing"]
 
 
-@pytest.mark.parametrize("guard", ["main_thread", "foreground", "active_window"])
+@pytest.mark.parametrize("guard", ["main_thread", "foreground"])
 def test_macos_announces_only_in_the_foreground_on_the_gui_thread(
         mac_announcements, monkeypatch, guard):
-    window, spoken = mac_announcements
+    window, spoken, bridge = mac_announcements
     if guard == "main_thread":
         monkeypatch.setattr(wx, "IsMainThread", lambda: False)
-    elif guard == "foreground":
-        monkeypatch.setattr(wx, "GetApp", lambda: SimpleNamespace(IsActive=lambda: False))
     else:
-        monkeypatch.setattr(wx, "GetActiveWindow", lambda: None)
+        bridge.is_active = lambda: False
     live_announce.speak("Channel changed")
     live_announce.notify(SimpleNamespace(window=window, GetLabel=lambda: "Playing"))
     assert spoken == []
+
+
+def test_macos_app_can_announce_when_a_native_dialog_has_focus(mac_announcements):
+    _window, spoken, _bridge = mac_announcements
+    live_announce.speak("Dialog status")
+    live_announce.notify(SimpleNamespace(window=None, GetLabel=lambda: "Detached control"))
+    assert spoken == ["Dialog status"]

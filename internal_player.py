@@ -2225,9 +2225,11 @@ class InternalPlayerFrame(MediaNavigationMixin, wx.Frame):
         if getattr(self, "_resume_config", None) is not None:
             self._save_resume_checkpoint()
 
+        first_playing = False
         if self._last_state_name != state_key:
             self._last_state_name = state_key
             if state_key == "playing":
+                first_playing = not getattr(self, "_played_since_request", False)
                 self._has_seen_playing = True
                 self._played_since_request = True
                 self._stall_ticks = 0
@@ -2336,7 +2338,14 @@ class InternalPlayerFrame(MediaNavigationMixin, wx.Frame):
         elif self._gave_up:
             prefix = _("Stream lost")
 
-        self._update_status_label(prefix)
+        if (first_playing and platform.system() == "Darwin"
+                and not (self._pending_restart or self._gave_up or self._is_paused
+                         or getattr(self, "_manual_stop", False))):
+            # Confirm successful playback at the default announcement level.
+            # Subsequent buffered updates and recoveries stay detailed status.
+            self._update_status_label(prefix, priority=2)
+        else:
+            self._update_status_label(prefix)
 
     def _on_video_panel_resize(self, event: wx.Event) -> None:
         self._ensure_player_window()
