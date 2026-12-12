@@ -28,6 +28,16 @@ def outline():
     app.ProcessPendingEvents()
 
 
+def test_macos_outline_uses_one_read_only_expander_column(outline):
+    assert outline.GetColumnCount() == 1
+    column = outline.GetColumn(0)
+    assert outline.GetExpanderColumn() == column
+    renderer = column.GetRenderer()
+    assert isinstance(renderer, dv.DataViewIconTextRenderer)
+    assert renderer.GetMode() == dv.DATAVIEW_CELL_INERT
+    assert outline.GetIndent() == 16
+
+
 def test_macos_outline_keeps_separate_playlists_and_categories_that_are_also_parents(outline):
     assert isinstance(outline, dv.DataViewTreeCtrl)
     first = ("playlist", "first", "Provider")

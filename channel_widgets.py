@@ -42,8 +42,17 @@ class _AccessibleCategoryTree(_CategoryTreeControl):
     def __init__(self, parent):
         super().__init__(parent, style=_CATEGORY_TREE_STYLE)
         self.SetName(_("Categories"))
+        if _USE_MAC_OUTLINE:
+            # Use a read-only column for tree labels. DataViewTreeCtrl starts
+            # with editable text cells, which Cocoa exposes as text fields.
+            old_column = self.GetColumn(0)
+            column = self.AppendIconTextColumn("", 0, mode=dv.DATAVIEW_CELL_INERT,
+                                               width=old_column.GetWidth())
+            self.SetExpanderColumn(column)
+            self.DeleteColumn(old_column)
+            self.SetIndent(16)
         if hasattr(self, "SetAccessibleName"):
-            self.SetAccessibleName(_("Categories"))
+            self.SetAccessibleName(_("Category tree") if _USE_MAC_OUTLINE else _("Categories"))
         self._labels: List[str] = []
         # An optional display path keeps a category's identity separate from
         # its position. In particular, two playlists may both have a "News"
