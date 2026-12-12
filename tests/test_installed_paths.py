@@ -205,3 +205,92 @@ def test_config_read_candidates_do_not_create_the_user_config_dir(monkeypatch, t
 
     options.get_config_read_candidates()
     assert not user_dir.exists()
+
+
+def _configure_macos_bundle(monkeypatch, tmp_path):
+    home = tmp_path / "Home"
+    contents = tmp_path / "AccessibleIPTVClient.app" / "Contents"
+    app_dir = contents / "MacOS"
+    resources = contents / "Frameworks"
+    cwd_dir = tmp_path / "Working"
+    for path in (app_dir, resources, cwd_dir):
+        path.mkdir(parents=True, exist_ok=True)
+
+    monkeypatch.setenv("HOME", str(home))
+    monkeypatch.setenv("USERPROFILE", str(home))
+    monkeypatch.setattr(options, "_IS_WINDOWS", False)
+    monkeypatch.setattr(options, "_HAS_WX", False)
+    monkeypatch.setattr(options, "_CONFIG_PATH", None)
+    monkeypatch.setattr(options.sys, "platform", "darwin")
+    monkeypatch.setattr(options.sys, "frozen", True, raising=False)
+    monkeypatch.setattr(options.sys, "executable", str(app_dir / "IPTVClient"))
+    monkeypatch.setattr(options.sys, "_MEIPASS", str(resources), raising=False)
+    monkeypatch.setattr(options, "get_cwd_dir", lambda: str(cwd_dir))
+    return home / "Library" / "Application Support", app_dir, cwd_dir
+
+
+def test_macos_bundle_uses_application_support_for_new_settings(monkeypatch, tmp_path):
+    support, app_dir, cwd_dir = _configure_macos_bundle(monkeypatch, tmp_path)
+    target = support / options.APP_DATA_DIR_NAME / options.CONFIG_FILE
+
+    assert Path(options.get_config_read_candidates()[0]) == target
+    assert not support.exists()
+    assert options.save_config({"playlists": ["first"]})
+    assert json.loads(target.read_text(encoding="utf-8"))["playlists"] == ["first"]
+    assert not any(app_dir.iterdir())
+    assert not any(cwd_dir.iterdir())
+
+
+def test_macos_bundle_migrates_settings_before_bundle_replacement(monkeypatch, tmp_path):
+    support, app_dir, _ = _configure_macos_bundle(monkeypatch, tmp_path)
+    previous = app_dir / options.CONFIG_FILE
+    previous_text = '{"playlists": ["legacy"], "custom": {"retained": true}}'
+    previous.write_text(previous_text, encoding="utf-8")
+    target = support / options.APP_DATA_DIR_NAME / options.CONFIG_FILE
+
+    assert options.load_config()["playlists"] == ["legacy"]
+    assert json.loads(target.read_text(encoding="utf-8"))["custom"] == {"retained": True}
+    assert Path(options.get_loaded_config_path()) == target
+    assert previous.read_text(encoding="utf-8") == previous_text
+    assert options.save_config({"playlists": ["current"]})
+    assert options.load_config()["playlists"] == ["current"]
+    assert previous.read_text(encoding="utf-8") == previous_text
+    previous.unlink()  # Replacing the bundle removes the old embedded copy.
+    assert options.load_config()["playlists"] == ["current"]
+
+
+def test_macos_bundle_failed_migration_can_still_read_legacy_settings(monkeypatch, tmp_path):
+    support, app_dir, _ = _configure_macos_bundle(monkeypatch, tmp_path)
+    previous = app_dir / options.CONFIG_FILE
+    previous_text = '{"playlists": ["legacy"]}'
+    previous.write_text(previous_text, encoding="utf-8")
+    support.mkdir(parents=True)
+    (support / options.APP_DATA_DIR_NAME).touch()  # A non-directory blocks the write.
+
+    assert options.load_config()["playlists"] == ["legacy"]
+    assert Path(options.get_loaded_config_path()) == previous
+    assert not options.save_config({"playlists": ["updated"]})
+    assert previous.read_text(encoding="utf-8") == previous_text
+
+
+def test_macos_bundle_can_recover_settings_from_legacy_app_support(monkeypatch, tmp_path):
+    support, app_dir, _ = _configure_macos_bundle(monkeypatch, tmp_path)
+    corrupt = app_dir / options.CONFIG_FILE
+    corrupt.write_text("{", encoding="utf-8")
+    previous = support / options.LEGACY_APP_DATA_DIR_NAME / options.CONFIG_FILE
+    previous.parent.mkdir(parents=True)
+    previous.write_text('{"playlists": ["recovered"]}', encoding="utf-8")
+
+    assert options.load_config()["playlists"] == ["recovered"]
+    assert list(app_dir.iterdir()) == [corrupt]
+    assert Path(options.get_loaded_config_path()) == support / options.APP_DATA_DIR_NAME / options.CONFIG_FILE
+
+
+def test_macos_non_bundle_keeps_portable_settings(monkeypatch, tmp_path):
+    _, _, cwd_dir = _configure_macos_bundle(monkeypatch, tmp_path)
+    monkeypatch.setattr(options.sys, "executable", str(cwd_dir / "IPTVClient"))
+
+    target = cwd_dir / options.CONFIG_FILE
+    assert Path(options.get_config_write_target()) == target
+    assert options.save_config({"playlists": ["portable"]})
+    assert json.loads(target.read_text(encoding="utf-8"))["playlists"] == ["portable"]
