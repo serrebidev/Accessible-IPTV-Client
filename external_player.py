@@ -181,12 +181,15 @@ class ExternalPlayerLauncher:
                         if ok: break
                 if not ok: err = err or _("Could not locate {player} executable.").format(player=player_name)
             elif system == "Darwin":
-                choices = mac_paths.get(player_name, [])
+                if player_name == "MPV":
+                    exe = self._find_mpv_exe()
+                    choices = [exe] if exe else []
+                else:
+                    choices = [exe for exe in mac_paths.get(player_name, []) if os.path.exists(exe)]
                 for exe in choices:
-                    if os.path.exists(exe):
-                        argv = self._argv_for(player_name, exe, False, url)
-                        ok, err = self._spawn_posix(argv)
-                        if ok: break
+                    argv = self._argv_for(player_name, exe, False, url)
+                    ok, err = self._spawn_posix(argv)
+                    if ok: break
                 if not ok: err = err or _("Could not locate {player} app.").format(player=player_name)
             else:
                 cmd = linux_players.get(player_name)
@@ -261,7 +264,12 @@ class ExternalPlayerLauncher:
                     return exe
             return None
         if system == "Darwin":
-            return None  # no bundled macOS path known; keep honest
+            # Finder launches generally lack the Homebrew directories on PATH.
+            for exe in ("/opt/homebrew/bin/mpv", "/usr/local/bin/mpv",
+                        "/Applications/mpv.app/Contents/MacOS/mpv",
+                        os.path.expanduser("~/Applications/mpv.app/Contents/MacOS/mpv")):
+                if os.path.isfile(exe) and os.access(exe, os.X_OK):
+                    return exe
         return None
 
     def _launch_mpv_subtitled_async(self, url, manager, state_cb=None,

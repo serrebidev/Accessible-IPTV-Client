@@ -1,6 +1,9 @@
 import threading
 import time
 
+import pytest
+
+import external_player
 from external_player import ExternalPlayerLauncher
 
 
@@ -165,3 +168,53 @@ def test_failed_plain_launch_can_be_retried_without_debounce(monkeypatch):
     assert play() == (True, "")  # An actual successful launch remains debounced.
     assert spawn.call_count == 2
     playback_result.assert_called_once_with(True, "")
+
+
+def test_macos_plain_mpv_uses_path(monkeypatch):
+    launcher = ExternalPlayerLauncher()
+    launches = []
+    monkeypatch.setattr(external_player.platform, "system", lambda: "Darwin")
+    monkeypatch.setattr(launcher, "_mpv_try_send", lambda url: False)
+    monkeypatch.setattr(launcher, "_spawn_posix", lambda argv: launches.append(argv) or (True, ""))
+    monkeypatch.setattr(external_player.shutil, "which", lambda command: "/custom/bin/mpv")
+    url = "https://example.invalid/video.ts"
+
+    assert launcher.launch("MPV", url) == (True, "")
+    assert launches == [launcher._argv_for("MPV", "/custom/bin/mpv", False, url)]
+
+
+@pytest.mark.parametrize("installed", ["/opt/homebrew/bin/mpv", "/usr/local/bin/mpv",
+                                     "/Applications/mpv.app/Contents/MacOS/mpv"])
+def test_macos_mpv_install_locations_work_for_plain_and_subtitle_playback(monkeypatch, installed):
+    launcher = ExternalPlayerLauncher()
+    launches = []
+
+    class Adapter:
+        @classmethod
+        def launch(cls, exe, url, *_args):
+            launches.append((exe, url))
+            return cls()
+
+    monkeypatch.setattr(external_player, "MpvSubtitleAdapter", Adapter)
+    monkeypatch.setattr(external_player.platform, "system", lambda: "Darwin")
+    monkeypatch.setattr(external_player.shutil, "which", lambda command: None)
+    monkeypatch.setattr(external_player.os.path, "isfile", lambda path: path == installed)
+    monkeypatch.setattr(external_player.os, "access", lambda path, mode: path == installed)
+    monkeypatch.setattr(launcher, "_mpv_try_send", lambda url: False)
+    monkeypatch.setattr(launcher, "_spawn_posix", lambda argv: launches.append((argv[0], argv[-1])) or (True, ""))
+
+    assert launcher.launch("MPV", "plain") == (True, "")
+    assert launcher._launch_mpv_subtitled("subtitled", object())
+    assert launches == [(installed, "plain"), (installed, "subtitled")]
+
+
+def test_macos_explicit_custom_mpv_does_not_fall_back_to_another_install(monkeypatch, tmp_path):
+    launcher = ExternalPlayerLauncher()
+    custom = tmp_path / "mpv-custom"
+    custom.touch()
+    monkeypatch.setattr(external_player.platform, "system", lambda: "Darwin")
+    monkeypatch.setattr(external_player.shutil, "which", lambda command: "/opt/homebrew/bin/mpv")
+
+    assert launcher._find_mpv_exe(str(custom)) == str(custom)
+    custom.unlink()
+    assert launcher._find_mpv_exe(str(custom)) is None
