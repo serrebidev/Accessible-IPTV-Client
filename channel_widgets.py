@@ -13,24 +13,34 @@ from i18n import gettext as _
 
 LOG = logging.getLogger("EPG.ui")
 
+_USE_MAC_OUTLINE = wx.Platform == "__WXMAC__"
+if _USE_MAC_OUTLINE:
+    import wx.dataview as dv
 
-class _AccessibleCategoryTree(wx.TreeCtrl):
-    """Native, NVDA-friendly category tree with ListBox-compatible helpers.
+    _CategoryTreeControl = dv.DataViewTreeCtrl
+    _CATEGORY_TREE_STYLE = dv.DV_SINGLE | dv.DV_NO_HEADER
+    _CATEGORY_SELECTION_EVENT = dv.EVT_DATAVIEW_SELECTION_CHANGED
+    _CATEGORY_ACTIVATION_EVENT = dv.EVT_DATAVIEW_ITEM_ACTIVATED
+else:
+    _CategoryTreeControl = wx.TreeCtrl
+    _CATEGORY_TREE_STYLE = wx.TR_HIDE_ROOT | wx.TR_HAS_BUTTONS | wx.TR_LINES_AT_ROOT | wx.TR_SINGLE
+    _CATEGORY_SELECTION_EVENT = wx.EVT_TREE_SEL_CHANGED
+    _CATEGORY_ACTIVATION_EVENT = wx.EVT_TREE_ITEM_ACTIVATED
+
+
+class _AccessibleCategoryTree(_CategoryTreeControl):
+    """Screen-reader accessible tree with ListBox-compatible helpers.
 
     The surrounding application stores category selection as a stable integer
     into ``_group_keys``.  Keeping that small compatibility layer lets us use
-    the native tree's hierarchy, expansion state and MSAA/UIA role without
-    changing category identity to a display string.
+    the native tree's hierarchy and actions with MSAA/UIA on Windows and
+    the native AppKit outline on macOS.
     """
 
     _COUNT_SUFFIX = re.compile(r" \(\d+\)$")
 
     def __init__(self, parent):
-        super().__init__(
-            parent,
-            style=wx.TR_HIDE_ROOT | wx.TR_HAS_BUTTONS | wx.TR_LINES_AT_ROOT | wx.TR_SINGLE,
-            name="Categories",
-        )
+        super().__init__(parent, style=_CATEGORY_TREE_STYLE)
         self.SetName(_("Categories"))
         if hasattr(self, "SetAccessibleName"):
             self.SetAccessibleName(_("Categories"))
@@ -42,10 +52,15 @@ class _AccessibleCategoryTree(wx.TreeCtrl):
         self._selection = wx.NOT_FOUND
         self._batch_depth = 0
         self._rebuilding = False
-        self._item_indexes: Dict[int, int] = {}
         self._index_items: Dict[int, object] = {}
-        self.Bind(wx.EVT_TREE_SEL_CHANGED, self._on_tree_selection)
+        self.Bind(_CATEGORY_SELECTION_EVENT, self._on_tree_selection)
         self._rebuild()
+
+    def bind_activation(self, handler):
+        self.Bind(_CATEGORY_ACTIVATION_EVENT, handler)
+        if not _USE_MAC_OUTLINE:
+            # Cocoa handles disclosure clicks before sending item activation.
+            self.Bind(wx.EVT_LEFT_UP, handler)
 
     @classmethod
     def _path_parts(cls, label: str) -> List[str]:
@@ -139,25 +154,42 @@ class _AccessibleCategoryTree(wx.TreeCtrl):
             return
         item = self._index_items.get(index)
         if item is not None and item.IsOk():
-            self.SelectItem(item)
+            self._select_item(item)
             self.EnsureVisible(item)
 
-    def ToggleSelectedBranch(self):
+    def _select_item(self, item):
+        if _USE_MAC_OUTLINE:
+            self.Select(item)
+        else:
+            self.SelectItem(item)
+
+    def _has_children(self, item):
+        if _USE_MAC_OUTLINE:
+            return self.GetChildCount(item) > 0
+        return self.ItemHasChildren(item)
+
+    def _selected_branch(self):
         item = super().GetSelection()
-        if item is not None and item.IsOk() and self.ItemHasChildren(item):
+        if item is not None and item.IsOk() and self._has_children(item):
+            return item
+        return None
+
+    def ToggleSelectedBranch(self):
+        item = self._selected_branch()
+        if item is not None:
             if self.IsExpanded(item):
                 self.Collapse(item)
             else:
                 self.Expand(item)
 
     def ExpandSelectedBranch(self):
-        item = super().GetSelection()
-        if item is not None and item.IsOk() and self.ItemHasChildren(item):
+        item = self._selected_branch()
+        if item is not None:
             self.Expand(item)
 
     def CollapseSelectedBranch(self):
-        item = super().GetSelection()
-        if item is not None and item.IsOk() and self.ItemHasChildren(item):
+        item = self._selected_branch()
+        if item is not None:
             self.Collapse(item)
 
     @classmethod
@@ -183,18 +215,23 @@ class _AccessibleCategoryTree(wx.TreeCtrl):
         event.Skip()
 
     def _rebuild(self):
-        # Rebuild only when a batched category refresh is complete. TreeCtrl
-        # exposes the hierarchy to NVDA, unlike an owner-drawn replacement.
+        # Rebuild only when a batched category refresh is complete.
         self._rebuilding = True
         try:
             self.DeleteAllItems()
             self._index_items = {}
-            root = self.AddRoot(_("Categories"))
+            root = dv.DataViewItem() if _USE_MAC_OUTLINE else self.AddRoot(_("Categories"))
+            paths = [self._paths.get(index) or self._path_parts(label)
+                     for index, label in enumerate(self._labels)]
+            # DataViewTreeCtrl has an implicit root and needs to know which
+            # rows are containers before appending any children.
+            branches = set()
+            if _USE_MAC_OUTLINE:
+                branches = {tuple(parts[:depth]) for parts in paths for depth in range(1, len(parts))}
             path_items: Dict[Tuple[object, ...], object] = {}
-            for index, label in enumerate(self._labels):
+            for index, (label, parts) in enumerate(zip(self._labels, paths)):
                 parent = root
                 path: List[object] = []
-                parts = self._paths.get(index) or self._path_parts(label)
                 for part_index, part in enumerate(parts):
                     path.append(part)
                     path_key = tuple(path)
@@ -203,7 +240,8 @@ class _AccessibleCategoryTree(wx.TreeCtrl):
                         text = self._leaf_text(label, part) if part_index == len(parts) - 1 else (
                             str(part[-1]) if isinstance(part, tuple) else str(part)
                         )
-                        item = self.AppendItem(parent, text)
+                        append = self.AppendContainer if path_key in branches else self.AppendItem
+                        item = append(parent, text)
                         path_items[path_key] = item
                     elif part_index == len(parts) - 1:
                         # The category itself may also be a branch. Its own label
@@ -215,14 +253,14 @@ class _AccessibleCategoryTree(wx.TreeCtrl):
             # The user can still collapse any branch with Left; this only sets
             # the useful initial state after a playlist/category refresh.
             for item in path_items.values():
-                if item.IsOk() and self.ItemHasChildren(item):
+                if item.IsOk() and self._has_children(item):
                     self.Expand(item)
         finally:
             self._rebuilding = False
         if 0 <= self._selection < len(self._labels):
             item = self._index_items.get(self._selection)
             if item is not None and item.IsOk():
-                self.SelectItem(item)
+                self._select_item(item)
 
 
 class _VirtualChannelList(wx.ListCtrl):

@@ -53,7 +53,7 @@ class UiMixin:
         self.categories_label = wx.StaticText(p, label=_("Categories"))
         self.group_list = _AccessibleCategoryTree(p)
         self.group_list.Bind(wx.EVT_CHAR_HOOK, self.on_group_key)
-        self.group_list.Bind(wx.EVT_TREE_ITEM_ACTIVATED, self._on_group_activated)
+        self.group_list.bind_activation(self._on_group_activated)
         self.playlist_scope_combo.Bind(wx.EVT_CHOICE, self.on_playlist_scope_choice)
         self._fill_playlist_scope_combo()
         vs_l.Add(self.playlist_scope_combo, 0, wx.EXPAND | wx.ALL, 5)
@@ -537,7 +537,6 @@ class UiMixin:
             self.show_channel_url_item.Check(self.show_channel_url)
             self.auto_check_updates_item.Check(self.auto_check_updates)
 
-        self.group_list.Bind(wx.EVT_LEFT_UP, self._on_group_activated)
         self.filter_box.Bind(wx.EVT_TEXT_ENTER, lambda _: self.apply_filter())
         # Track re-focuses of the search box: stale async search results must
         # not yank focus back to the channel list while the user is editing a
