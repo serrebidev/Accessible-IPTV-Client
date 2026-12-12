@@ -487,7 +487,9 @@ Az „Ütemezett felvételek” ablakban nyissa meg egy még el nem indult felv�
 
 A Felvételek > A számítógép leállítása a felvételek befejezése után lehetőséggel beállíthatja, hogy a számítógép valamennyi folyamatban lévő és ütemezett rögzítés befejeződése után automatikusan kikapcsoljon. A funkció például késő éjszakára ütemezett felvétel esetén lehet hasznos.
 
-A számítógép nem áll le addig, amíg bármely felvétel folyamatban van vagy még indításra vár. Amikor minden feladat befejeződött, egy ablak 60 másodperces visszaszámlálást jelenít meg. A fókusz a Leállítás megszakítása gombra kerül, így az Enter vagy az Escape megnyomásával megszakíthatja a visszaszámlálást. A Leállítás most parancs azonnal kikapcsolja a számítógépet. A beállítás a leállítás végrehajtása vagy a visszaszámlálás megszakítása után automatikusan inaktívvá válik.
+Az automatikus leállítás feltétele, hogy ne legyen indításra váró vagy folyamatban lévő felvétel. A program a felvételek előkészítése, a felvételfájlok lezárása és az archív műsorok letöltése közben sem állítja le a számítógépet. Az archív műsorok letöltésének előkészítését is megvárja.
+
+Amikor minden feladat befejeződött, egy ablak 60 másodperces visszaszámlálást jelenít meg. A fókusz a Leállítás megszakítása gombra kerül, így az Enter vagy az Escape megnyomásával megszakíthatja a visszaszámlálást. A Leállítás most paranccsal kihagyhatja a visszaszámlálás hátralévő részét. A program a tényleges leállítás előtt ismét ellenőrzi a feltételeket; ha időközben újabb felvétel vagy letöltés miatt már nem teljesülnek, elhalasztja a leállítást. A beállítás a leállítás végrehajtása vagy a visszaszámlálás kézi megszakítása után automatikusan kikapcsol.
 
 ## Átküldés {#casting}
 
