@@ -1432,6 +1432,57 @@ def test_silent_server_times_out_while_still_opening(monkeypatch, state, waited,
     assert restarts == expected
 
 
+@pytest.mark.parametrize("system,first_priority", [("Darwin", 2), ("Windows", 3)])
+def test_playing_status_is_important_once_per_request_on_macos(monkeypatch, system, first_priority):
+    monkeypatch.setattr(internal_player, "platform", types.SimpleNamespace(system=lambda: system))
+    player_class = internal_player.InternalPlayerFrame
+    state = "Opening"
+    statuses = []
+    spoken = []
+    label = types.SimpleNamespace(
+        value="", GetLabel=lambda: label.value,
+        SetLabel=lambda value: setattr(label, "value", value),
+    )
+    frame = types.SimpleNamespace(
+        player=types.SimpleNamespace(get_state=lambda: state),
+        _last_state_name=None, _played_since_request=False, _has_seen_playing=False,
+        _play_start_monotonic=0.0, _buffer_start_ts=None,
+        _is_paused=False, _manual_stop=False, _pending_restart=False, _gave_up=False,
+        _last_bitrate_mbps=None, _last_buffer_seconds=2.0, _last_status_prefix="",
+        _volume_value=50, announcement_level=2, status_label=label,
+        _state_name=player_class._state_name, _localized_state=lambda name: name,
+        _refresh_audio_track_choice=lambda: None, _monitor_playback_progress=lambda *_: None,
+        _maybe_apply_preferred_audio_track=lambda: None, _maybe_reapply_audio_track=lambda: None,
+        _update_playback_controls=lambda: None, _speak=lambda control: spoken.append(control.GetLabel()),
+    )
+
+    def update_status(prefix, *, priority=3):
+        statuses.append((prefix, priority))
+        player_class._update_status_label(frame, prefix, priority=priority)
+
+    frame._update_status_label = update_status
+    player_class._on_timer(frame, None)
+    state = "Playing"
+    player_class._on_timer(frame, None)
+    player_class._on_timer(frame, None)
+    assert frame._played_since_request
+
+    # A transport reconnect starts a new polling cycle for the same request.
+    frame._last_state_name = None
+    frame._has_seen_playing = False
+    state = "Opening"
+    player_class._on_timer(frame, None)
+    state = "Playing"
+    player_class._on_timer(frame, None)
+
+    assert statuses == [
+        ("Opening", 3), ("Playing", first_priority), ("Playing", 3),
+        ("Opening", 3), ("Playing", 3),
+    ]
+    assert len(spoken) == (1 if first_priority == 2 else 0)
+    assert all(text.startswith("Playing ") for text in spoken)
+
+
 @pytest.mark.parametrize('played,expected_gave_up', [(False, True), (True, False)])
 def test_channel_that_never_played_is_reported_after_the_deadline(monkeypatch, played, expected_gave_up):
     later, boxes, stopped = [], [], []

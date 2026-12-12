@@ -10463,6 +10463,18 @@ def _install_exception_logging():
     threading.excepthook = thread_hook
 
 
+class _IPTVApp(wx.App):
+    def MacReopenApp(self):
+        # wx restores iconized windows when the Dock icon is activated. Tray
+        # minimization hides the main frame, so run our own restore path for it.
+        frame = self.GetTopWindow()
+        if (frame and getattr(frame, "tray_icon", None) is not None
+                and not frame.IsShown() and not getattr(frame, "_closing_application", False)):
+            frame.bring_to_front()
+        else:
+            super().MacReopenApp()
+
+
 if __name__ == "__main__":
     set_linux_env()
     # Best-effort early language activation from saved config (the frame re-applies it too).
@@ -10492,8 +10504,9 @@ if __name__ == "__main__":
             sys.exit(single_instance.HANDED_OVER_EXIT_CODE)
         _instance_guard = _handed  # the other copy was closing; run after all
     single_instance.clear_show_request(_instance_dir)
-    app = wx.App()
+    app = _IPTVApp()
     app.SetAppName(app_meta.APP_NAME)
     frame = IPTVClient()
+    app.SetTopWindow(frame)
     frame.watch_for_show_requests(_instance_dir)
     app.MainLoop()
