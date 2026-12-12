@@ -317,7 +317,7 @@ def test_active_reminder_limit_is_localized_and_preserves_existing_row(tmp_path,
     i18n.set_language("hu")
     try:
         store.add(original)
-        with pytest.raises(ValueError, match="Egyszerre legfeljebb 1 emlékeztető lehet aktív"):
+        with pytest.raises(ValueError, match="Egyszerre legfeljebb 1 műsorkezdési értesítés lehet aktív"):
             store.add(additional)
         assert store.list() == [original]
     finally:
