@@ -117,6 +117,7 @@ if sys.platform == 'win32':
     platform_datas += [('ffmpeg.exe', '.'), ('update_helper.ps1', '.')]
 elif sys.platform == 'darwin':
     import shutil
+    hidden_imports += ['truststore', 'truststore._api', 'truststore._macos']
     _ffmpeg = os.environ.get('IPTV_FFMPEG') or shutil.which('ffmpeg')
     _vlc = os.path.join(os.environ.get('IPTV_VLC_APP', '/Applications/VLC.app'), 'Contents', 'MacOS')
     _missing = [p for p in (_ffmpeg or 'ffmpeg', os.path.join(_vlc, 'lib', 'libvlc.dylib'),
@@ -154,7 +155,7 @@ a = Analysis(
     # app never runs, which bloated the bundle.
     excludes=['caster', 'pyaudiowpatch',
               'IPython', 'jedi', 'parso', 'black', 'mypy', 'matplotlib_inline']
-             + (['truststore'] if sys.platform != 'win32' else []),
+             + (['truststore'] if sys.platform not in ('win32', 'darwin') else []),
     win_no_prefer_redirects=False,
     win_private_assemblies=False,
     cipher=block_cipher,

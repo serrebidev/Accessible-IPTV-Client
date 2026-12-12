@@ -1,6 +1,14 @@
+import sys
+
+if __name__ == "__main__" and sys.platform == "darwin":
+    # The bundled OpenSSL's default CA paths point at the build machine.
+    # Use macOS system trust before the app or its libraries create HTTPS contexts.
+    import truststore
+
+    truststore.inject_into_ssl()
+
 import copy
 import os
-import sys
 import shutil
 import json
 import tempfile

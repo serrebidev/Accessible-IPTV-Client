@@ -1,5 +1,7 @@
 # EPG, playlists and channel matching
 
+- The macOS bundle can have an empty default OpenSSL certificate store because its paths point to the release runner. Initialize native macOS trust at application startup before importing libraries that create HTTPS contexts. The same setup covers M3U downloads, provider APIs and EPG fetches, with certificate and hostname verification enabled.
+
 ## Source identity and programme replacement, 2026-11-12
 
 - XMLTV ids remain indexed separately from internal channel ids. Equal ids from different sources share a channel only while their display names agree; conflicting names receive a stable source-qualified identity. Matchers in both directions require an unambiguous name for a collided id, preserve manual overrides, and do not pick an arbitrary feed. Source cleanup uses internal ids.
