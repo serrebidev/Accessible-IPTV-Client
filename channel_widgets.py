@@ -177,29 +177,43 @@ class _AccessibleCategoryTree(_CategoryTreeControl):
             return self.GetChildCount(item) > 0
         return self.ItemHasChildren(item)
 
-    def _selected_branch(self):
+    def _selected_item(self):
         item = super().GetSelection()
-        if item is not None and item.IsOk() and self._has_children(item):
-            return item
-        return None
+        return item if item is not None and item.IsOk() else None
 
     def ToggleSelectedBranch(self):
-        item = self._selected_branch()
-        if item is not None:
+        item = self._selected_item()
+        if item is not None and self._has_children(item):
             if self.IsExpanded(item):
                 self.Collapse(item)
             else:
                 self.Expand(item)
 
-    def ExpandSelectedBranch(self):
-        item = self._selected_branch()
-        if item is not None:
+    def navigate_right(self):
+        item = self._selected_item()
+        if item is None or not self._has_children(item):
+            return
+        if not _USE_MAC_OUTLINE or not self.IsExpanded(item):
             self.Expand(item)
+            return
+        # A second Right on an open branch moves into it without activating it.
+        child = self.GetNthChild(item, 0)
+        self._select_item(child)
+        self.EnsureVisible(child)
 
-    def CollapseSelectedBranch(self):
-        item = self._selected_branch()
-        if item is not None:
+    def navigate_left(self):
+        item = self._selected_item()
+        if item is None:
+            return
+        if self._has_children(item) and (not _USE_MAC_OUTLINE or self.IsExpanded(item)):
             self.Collapse(item)
+            return
+        if _USE_MAC_OUTLINE:
+            # Move out of a leaf or closed branch so its parent can be closed.
+            parent = self.GetItemParent(item)
+            if parent.IsOk():
+                self._select_item(parent)
+                self.EnsureVisible(parent)
 
     @classmethod
     def _leaf_text(cls, label: str, leaf: object) -> str:

@@ -61,15 +61,60 @@ def test_macos_outline_keeps_separate_playlists_and_categories_that_are_also_par
     assert dv.DataViewTreeCtrl.GetSelection(outline) == regional
 
     outline.SetSelection(0)
-    outline.CollapseSelectedBranch()
-    assert not outline.IsExpanded(branch)
-    outline.ExpandSelectedBranch()
-    assert outline.IsExpanded(branch)
-
     outline.Insert("Favorites (1)", 0)
     assert outline.GetSelection() == 1
     outline.Delete(0)
     assert outline.GetSelection() == 0
+
+
+def test_macos_outline_arrows_navigate_and_disclose_without_activating(outline):
+    outline.Freeze()
+    try:
+        outline.Append("News (1)", tree_path=["News"])
+        outline.Append("News/Regional (2)", tree_path=["News", "Regional"])
+        outline.Append("News/Local (3)", tree_path=["News", "Local"])
+    finally:
+        outline.Thaw()
+
+    activated = []
+    frame = SimpleNamespace(group_list=outline, _activate_selected_group=lambda: activated.append(True))
+    on_key = MethodType(main.IPTVClient.on_group_key, frame)
+    outline.Bind(wx.EVT_CHAR_HOOK, on_key)
+    outline.bind_activation(lambda _event: activated.append(True))
+    branch, first_child, second_child = (outline._index_items[i] for i in range(3))
+    outline.SetSelection(2)
+
+    def press(key):
+        event = wx.KeyEvent(wx.wxEVT_CHAR_HOOK)
+        event.SetKeyCode(key)
+        assert outline.ProcessEvent(event)
+
+    def check_modified_arrow_skips(key):
+        event = wx.KeyEvent(wx.wxEVT_CHAR_HOOK)
+        event.SetKeyCode(key)
+        event.SetControlDown(True)
+        event.SetAltDown(True)
+        on_key(event)
+        assert event.GetSkipped()
+
+    press(wx.WXK_RIGHT)
+    assert dv.DataViewTreeCtrl.GetSelection(outline) == second_child
+    press(wx.WXK_LEFT)
+    assert dv.DataViewTreeCtrl.GetSelection(outline) == branch
+    assert outline.GetSelection() == 0
+    check_modified_arrow_skips(wx.WXK_LEFT)
+    assert outline.IsExpanded(branch)
+    press(wx.WXK_LEFT)
+    assert not outline.IsExpanded(branch)
+    check_modified_arrow_skips(wx.WXK_RIGHT)
+    assert not outline.IsExpanded(branch)
+    press(wx.WXK_RIGHT)
+    assert outline.IsExpanded(branch)
+    assert dv.DataViewTreeCtrl.GetSelection(outline) == branch
+    press(wx.WXK_RIGHT)
+    assert dv.DataViewTreeCtrl.GetSelection(outline) == first_child
+    assert outline.GetSelection() == 1
+    assert activated == []
 
 
 def test_macos_outline_activation_and_tab_use_the_highlighted_category(outline):

@@ -6296,11 +6296,13 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             elif activated:
                 self.channel_list.SetFocus()
             return
-        if key == wx.WXK_LEFT:
-            self.group_list.CollapseSelectedBranch()
-            return
-        if key == wx.WXK_RIGHT:
-            self.group_list.ExpandSelectedBranch()
+        if key in (wx.WXK_LEFT, wx.WXK_RIGHT):
+            if wx.Platform == "__WXMAC__" and event.GetModifiers() != wx.MOD_NONE:
+                event.Skip()
+            elif key == wx.WXK_LEFT:
+                self.group_list.navigate_left()
+            else:
+                self.group_list.navigate_right()
             return
         event.Skip()
 
