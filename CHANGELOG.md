@@ -1,6 +1,12 @@
 # Changelog
 
 Readable release history for Accessible IPTV Client. New entries are prepended automatically by `build.bat release`. Older entries were reconstructed from the [Forgejo mirror](https://git.serrebiradio.com/serrebi/Accessible-IPTV-Client).
+## v1.152.16 - 2026-12-14
+
+### Other changes
+
+- Refine Hungarian menus, help and release notes
+
 ## v1.152.15 - 2026-12-12
 
 ### Other changes
