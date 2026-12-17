@@ -44,6 +44,38 @@ def _bind_report_list_context_menu(list_ctrl, handler) -> None:
     list_ctrl.Bind(wx.EVT_CONTEXT_MENU, on_context)
 
 
+def _row_at_point(list_ctrl, point, hint):
+    """The row whose rectangle holds ``point``, or None if none does.
+
+    wxOSX's report-list HitTest disagrees with GetItemRect by a row: the
+    point in one row reports the next, and the last row reports no hit at
+    all, so a right-click would act on the wrong programme. The item
+    rectangles are what the user sees, so when HitTest and the rectangles
+    disagree, the rectangles win. On ports where they agree, the hint is
+    returned unchanged.
+    """
+    try:
+        count = list_ctrl.GetItemCount()
+        if not count:
+            return None
+        first = list_ctrl.GetItemRect(0)
+        if first.height <= 0:
+            return None
+        guess = (point.y - first.y) // first.height
+        candidates = []
+        for idx in (hint, guess, guess - 1, guess + 1):
+            if idx is not None and 0 <= idx < count and idx not in candidates:
+                candidates.append(idx)
+        for idx in candidates:
+            rect = list_ctrl.GetItemRect(idx)
+            if rect.y <= point.y < rect.y + rect.height and point.x >= rect.x:
+                return idx
+        return None
+    except Exception:
+        LOG.debug("_row_at_point: ignored exception", exc_info=True)
+        return None
+
+
 def _context_row_index(list_ctrl, event, keep_multi_selection: bool = False) -> int:
     """The row the user right-clicked, selected so the action uses it.
 
@@ -72,6 +104,9 @@ def _context_row_index(list_ctrl, event, keep_multi_selection: bool = False) -> 
             local = list_ctrl.ScreenToClient(pos)
             hit = list_ctrl.HitTest(local)
             hit_idx = hit[0] if isinstance(hit, tuple) else hit
+            corrected = _row_at_point(list_ctrl, local, hit_idx)
+            if corrected is not None:
+                hit_idx = corrected
     except Exception:
         LOG.debug("_context_row_index: ignored exception", exc_info=True)
         return selected
