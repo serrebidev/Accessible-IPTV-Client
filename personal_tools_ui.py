@@ -922,10 +922,73 @@ class PersonalToolsMixin:
         except RuntimeError as error:
             done([], 0, str(error))
 
+    def _backup_password(self, *, confirm=False, purpose="export"):
+        """Ask for a backup password, naming the operation it belongs to.
+
+        Creating a password (export or the recovery copy made before an
+        import) and entering the existing password of a backup being
+        imported are different operations, so each gets its own prompt.
+        An empty entry or a mismatched confirmation is explained and the
+        prompt is shown again; cancelling any prompt stops the operation
+        with the settings unchanged.
+        """
+        prompts = {
+            "export": (
+                _("Create a new password for this settings backup. "
+                  "You will need this password to import the backup later:"),
+                _("Enter the new backup password again to confirm it:"),
+            ),
+            "recovery": (
+                _("Create a new password for the recovery copy of your current settings. "
+                  "You will need this password if you restore the recovery copy later:"),
+                _("Enter the new recovery-copy password again to confirm it:"),
+            ),
+            "import": (
+                _("Enter the existing password for the backup you are importing:"),
+                None,
+            ),
+        }
+        prompt, confirm_prompt = prompts[purpose]
+        while True:
+            dlg = wx.PasswordEntryDialog(self, prompt, _("Settings Backup"))
+            try:
+                if show_modal(dlg) != wx.ID_OK:
+                    return None
+                password = dlg.GetValue()
+            finally:
+                dlg.Destroy()
+            if not password:
+                message_box(
+                    _("A backup password is required.") + "\n\n"
+                    + _("Try again, or cancel to stop. Your settings have not been changed."),
+                    _("Settings Backup"), wx.OK | wx.ICON_WARNING, parent=self)
+                continue
+            if confirm and confirm_prompt is not None:
+                verify = wx.PasswordEntryDialog(self, confirm_prompt, _("Settings Backup"))
+                try:
+                    if show_modal(verify) != wx.ID_OK:
+                        return None
+                    matches = verify.GetValue() == password
+                finally:
+                    verify.Destroy()
+                if not matches:
+                    message_box(
+                        _("The passwords do not match.") + "\n\n"
+                        + _("Try again, or cancel to stop. Your settings have not been changed."),
+                        _("Settings Backup"), wx.OK | wx.ICON_WARNING, parent=self)
+                    continue
+            return password
+
+    def _current_backup_bundle(self, scheduler):
+        return {"config": options.load_config(),
+                "jobs": copy.deepcopy(scheduler.list_jobs()),
+                "reminders": self._ensure_reminders().list(),
+                "search_seen": saved_searches.read_seen(full_backup.paths()["search_seen"])}
+
     def _export_full_settings(self, event=None):
         if 'backup' in getattr(self, '_background_operations', ()):
             return
-        password = self._backup_password(confirm=True)
+        password = self._backup_password(confirm=True, purpose="export")
         if password is None:
             return
         with wx.FileDialog(self, _("Export Settings"), wildcard=_("Accessible IPTV backup (*.aiptv)") + "|*.aiptv",
@@ -935,10 +998,7 @@ class PersonalToolsMixin:
             path = dialog.GetPath()
         scheduler = self._ensure_dvr_scheduler()
         def work():
-            jobs = copy.deepcopy(scheduler.list_jobs())
-            bundle = {"config": options.load_config(), "jobs": jobs, "reminders": self._ensure_reminders().list(),
-                      "search_seen": saved_searches.read_seen(full_backup.paths()["search_seen"])}
-            full_backup.export_bundle(path, bundle, password)
+            full_backup.export_bundle(path, self._current_backup_bundle(scheduler), password)
         def done(_result, error):
             if error:
                 error_box(self, error)
@@ -950,18 +1010,60 @@ class PersonalToolsMixin:
     def _import_full_settings(self, event=None):
         if 'backup' in getattr(self, '_background_operations', ()):
             return
+        # Explain the recovery copy before asking for its password, so the
+        # first password prompt of an import is never a surprise. Cancelling
+        # here, or at any later prompt, leaves the settings unchanged.
+        explanation = _(
+            "Before importing, the app will save an encrypted recovery copy of your current "
+            "settings, recording schedules, reminders and saved searches. First create a new "
+            "password for that recovery copy, then choose where to save it. Only after the "
+            "recovery copy is saved and verified will you choose the backup to import and "
+            "enter its existing password. Cancel now to stop without changing your settings.")
+        if message_box(explanation, _("Settings Backup"),
+                       wx.OK | wx.CANCEL | wx.ICON_INFORMATION, parent=self) != wx.ID_OK:
+            return
+        recovery_password = self._backup_password(confirm=True, purpose="recovery")
+        if recovery_password is None:
+            return
+        stamp = dt.datetime.now().strftime("%Y-%m-%d %H-%M-%S")
+        with wx.FileDialog(self, _("Save a Recovery Copy of Your Current Settings First"),
+                           defaultFile=f"settings-recovery-{stamp}.aiptv",
+                           wildcard=_("Accessible IPTV backup (*.aiptv)") + "|*.aiptv",
+                           style=wx.FD_SAVE | wx.FD_OVERWRITE_PROMPT) as dialog:
+            if show_modal(dialog) != wx.ID_OK:
+                return
+            recovery_path = dialog.GetPath()
+        scheduler = self._ensure_dvr_scheduler()
+        def work():
+            return full_backup.export_verified_bundle(
+                recovery_path, self._current_backup_bundle(scheduler), recovery_password)
+        def done(_result, error):
+            if error:
+                message_box(
+                    str(error) if isinstance(error, full_backup.RecoveryVerificationError) else
+                    _("Import stopped: the recovery copy could not be created: {error} "
+                      "Your settings are unchanged.").format(error=error),
+                    _("Settings Backup"), wx.OK | wx.ICON_ERROR, parent=self)
+                return
+            self._choose_backup_to_import(recovery_path)
+        start_operation(self, 'backup', work, done, wx.CallAfter)
+
+    def _choose_backup_to_import(self, recovery_path):
+        message_box(_("Recovery copy saved and verified. Now choose the backup to import."),
+                    _("Settings Backup"), wx.OK | wx.ICON_INFORMATION, parent=self)
         with wx.FileDialog(self, _("Import Settings"), wildcard=_("Accessible IPTV backup (*.aiptv)") + "|*.aiptv",
                            style=wx.FD_OPEN | wx.FD_FILE_MUST_EXIST) as dialog:
             if show_modal(dialog) != wx.ID_OK:
                 return
             path = dialog.GetPath()
-        password = self._backup_password()
+        password = self._backup_password(purpose="import")
         if password is None:
             return
         start_operation(self, 'backup', lambda: full_backup.import_bundle(path, password),
-                        self._backup_import_ready, wx.CallAfter)
+                        lambda bundle, error: self._backup_import_ready(bundle, error, recovery_path),
+                        wx.CallAfter)
 
-    def _backup_import_ready(self, bundle, error):
+    def _backup_import_ready(self, bundle, error, recovery_path=None):
         if error:
             error_box(self, error)
             return
@@ -969,6 +1071,10 @@ class PersonalToolsMixin:
                 .format(jobs=len(bundle["jobs"]), reminders=len(bundle["reminders"])) if "jobs" in bundle else _(
                 "This older backup replaces settings only. Recording schedules and reminders will be kept."))
         text += "\n\n" + _("The app will close. Open it again to finish restoring the backup.")
+        if recovery_path:
+            text += "\n\n" + _(
+                "A verified recovery copy of your current settings, recordings and reminders "
+                "is saved at {path}.").format(path=recovery_path)
         if not confirm(self, text):
             return
         scheduler = self._ensure_dvr_scheduler()

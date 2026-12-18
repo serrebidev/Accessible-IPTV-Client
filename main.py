@@ -2137,33 +2137,6 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             for label, item in self._player_radio_items.items():
                 item.Check(label == defplayer)
 
-    def _backup_password(self, *, confirm: bool = False) -> Optional[str]:
-        dlg = wx.PasswordEntryDialog(self, _("Enter a password for the settings backup:"),
-                                     _("Settings Backup"))
-        try:
-            if dlg.ShowModal() != wx.ID_OK:
-                return None
-            password = dlg.GetValue()
-        finally:
-            dlg.Destroy()
-        if not password:
-            message_box(_("A backup password is required."), _("Settings Backup"),
-                        wx.OK | wx.ICON_WARNING)
-            return None
-        if confirm:
-            verify = wx.PasswordEntryDialog(self, _("Enter the password again:"),
-                                            _("Settings Backup"))
-            try:
-                if verify.ShowModal() != wx.ID_OK:
-                    return None
-                if verify.GetValue() != password:
-                    message_box(_("The passwords do not match."), _("Settings Backup"),
-                                wx.OK | wx.ICON_WARNING)
-                    return None
-            finally:
-                verify.Destroy()
-        return password
-
     def _set_announcement_level(self, level: int) -> None:
         self.config["announcement_level"] = level
         save_config(self.config)

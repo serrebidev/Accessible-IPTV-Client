@@ -276,6 +276,24 @@ def test_full_backup_encrypted_roundtrip_and_wrong_password(tmp_path, monkeypatc
         full_backup.import_bundle(path, "wrong")
 
 
+def test_verified_recovery_copy_roundtrips_and_blocks_unverifiable_copy(tmp_path, monkeypatch):
+    monkeypatch.setattr(time, "time", lambda: NOW)
+    path = str(tmp_path / "recovery.aiptv")
+    data = bundle()
+    assert full_backup.export_verified_bundle(path, data, "recovery secret") == path
+    assert full_backup.import_bundle(path, "recovery secret") == data
+    # A copy that cannot be decrypted back, or decrypts to other settings,
+    # must block the import instead of being trusted.
+    monkeypatch.setattr(full_backup, "import_bundle",
+                        lambda *_: (_ for _ in ()).throw(ValueError("damaged")))
+    with pytest.raises(ValueError, match="could not be verified"):
+        full_backup.export_verified_bundle(path, data, "recovery secret")
+    monkeypatch.setattr(full_backup, "import_bundle",
+                        lambda *_: {"config": {"playlists": ["other"], "epgs": []}})
+    with pytest.raises(ValueError, match="could not be verified"):
+        full_backup.export_verified_bundle(path, data, "recovery secret")
+
+
 def test_full_backup_round_trips_a_legacy_numeric_recording_id(tmp_path, monkeypatch):
     monkeypatch.setattr(time, "time", lambda: NOW)
     data = bundle()

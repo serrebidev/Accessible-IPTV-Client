@@ -137,6 +137,31 @@ def export_bundle(path, bundle, password):
     atomic_json(path, envelope)
 
 
+class RecoveryVerificationError(ValueError):
+    """The recovery copy on disk could not be verified; import must stop."""
+
+
+def export_verified_bundle(path, bundle, password):
+    """Write an encrypted backup and prove the file on disk decrypts back.
+
+    Used for the recovery copy made before an import: a copy that cannot
+    be read back and decrypted must block the import, with the current
+    settings untouched.
+    """
+    export_bundle(path, bundle, password)
+    try:
+        restored = import_bundle(path, password)
+    except Exception as exc:
+        raise RecoveryVerificationError(
+            _("Import stopped: the recovery copy could not be verified after writing. "
+              "Your settings are unchanged.")) from exc
+    if restored.get("config") != bundle.get("config"):
+        raise RecoveryVerificationError(
+            _("Import stopped: the recovery copy could not be verified after writing. "
+              "Your settings are unchanged."))
+    return path
+
+
 def import_bundle(path, password):
     envelope = read_json(path)
     if isinstance(envelope, dict) and envelope.get("format") == "accessible-iptv-settings-v1":

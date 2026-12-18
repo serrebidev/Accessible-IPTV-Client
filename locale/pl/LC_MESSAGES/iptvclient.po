@@ -16,7 +16,7 @@ msgstr ""
 msgid "&Playback"
 msgstr "&Odtwarzanie"
 
-#: main.py:4601
+#: main.py:4574
 msgid "(No EPG debug log has been written yet.)"
 msgstr "(Nie zapisano jeszcze żadnego dziennika debugowania EPG.)"
 
@@ -39,7 +39,7 @@ msgstr "(Bez tytułu)"
 msgid "(thumbprint {thumbprint})."
 msgstr "(odcisk {thumbprint})."
 
-#: main.py:2150
+#: personal_tools_ui.py:962
 #: settings_backup.py:20
 msgid "A backup password is required."
 msgstr "Wymagane jest hasło kopii zapasowej."
@@ -48,7 +48,7 @@ msgstr "Wymagane jest hasło kopii zapasowej."
 msgid "A bookmark with this name already exists for this item."
 msgstr "Dla tego materiału istnieje już zakładka o tej nazwie."
 
-#: main.py:6138
+#: main.py:6111
 msgid "A download is still in progress.\n\nIf you exit now it will stop, and only the part captured so far is kept.\n\nExit anyway?"
 msgstr "Pobieranie lub nagrywanie jest w toku.\n\nJeśli teraz wyjdziesz, zostanie zatrzymane, a zachowana zostanie tylko część już zapisana.\n\nMimo to wyjść?"
 
@@ -69,7 +69,7 @@ msgstr "W wybranym folderze istnieje już plik o tej nazwie."
 msgid "A list with this name already exists."
 msgstr "Lista o tej nazwie już istnieje."
 
-#: main.py:6115
+#: main.py:6088
 msgid "A recording is in progress and {count} recording is still scheduled.\n\n{names}\n\nThe app must stay open to start them. Exit anyway?"
 msgstr "Trwa nagranie, a {count} nagranie jest jeszcze zaplanowane.\n\n{names}\n\nAplikacja musi pozostać otwarta, aby je uruchomić. Mimo to zakończyć?"
 
@@ -85,6 +85,10 @@ msgstr "Zapisana kolejka o tej nazwie już istnieje."
 msgid "A screen reader accessible IPTV client for Windows and Linux.\n\nSupports M3U/M3U Plus playlists, Stalker Portal, Xtream Codes, built-in VLC playback, casting, and XMLTV EPG."
 msgstr "Dostępny dla czytników ekranu klient IPTV dla systemów Windows i Linux.\n\nObsługuje playlisty M3U/M3U Plus, Stalker Portal, Xtream Codes, wbudowane odtwarzanie VLC, przesyłanie na urządzenia oraz EPG w formacie XMLTV."
 
+#: personal_tools_ui.py:1075
+msgid "A verified recovery copy of your current settings, recordings and reminders is saved at {path}."
+msgstr "Zweryfikowana kopia odzyskiwania bieżących ustawień, nagrań i przypomnień jest zapisana w {path}."
+
 #: dialogs_misc.py:102
 msgid "About {name}"
 msgstr "O programie {name}"
@@ -98,8 +102,9 @@ msgstr "O programie..."
 msgid "Accessibility"
 msgstr "Dostępność"
 
-#: personal_tools_ui.py:931
-#: personal_tools_ui.py:953
+#: personal_tools_ui.py:994
+#: personal_tools_ui.py:1031
+#: personal_tools_ui.py:1054
 msgid "Accessible IPTV backup (*.aiptv)"
 msgstr "Kopia zapasowa Accessible IPTV (*.aiptv)"
 
@@ -142,7 +147,7 @@ msgstr "Konta"
 msgid "Active"
 msgstr "Aktywne"
 
-#: main.py:4596
+#: main.py:4569
 msgid "Active recordings: {count}"
 msgstr "Aktywne nagrania: {count}"
 
@@ -207,14 +212,14 @@ msgstr "Dodaj do ulubionych"
 msgid "Add to Playback Queue"
 msgstr "Dodaj do kolejki odtwarzania"
 
-#: main.py:9890
+#: main.py:9863
 msgid "All"
 msgstr "Wszystkie"
 
-#: main.py:6671
-#: main.py:6718
-#: main.py:6719
-#: main.py:7619
+#: main.py:6644
+#: main.py:6691
+#: main.py:6692
+#: main.py:7592
 #: personal_tools_ui.py:179
 #: personal_tools_ui.py:582
 #: personal_tools_ui.py:584
@@ -237,11 +242,11 @@ msgid "All files"
 msgstr "Wszystkie pliki"
 
 #: main.py:1512
-#: main.py:7417
+#: main.py:7390
 msgid "All playlists"
 msgstr "Wszystkie playlisty"
 
-#: main.py:7415
+#: main.py:7388
 msgid "All playlists refreshed."
 msgstr "Wszystkie listy odtwarzania odświeżone."
 
@@ -265,7 +270,7 @@ msgstr "Dozwolone formaty"
 msgid "Also use the guide each playlist links to"
 msgstr "Używaj też EPG wskazanego przez każdą playlistę"
 
-#: main.py:5154
+#: main.py:5127
 msgid "An update is already in progress."
 msgstr "Aktualizacja jest już w toku."
 
@@ -273,7 +278,7 @@ msgstr "Aktualizacja jest już w toku."
 msgid "Announce and save in history"
 msgstr "Odczytaj i zapisz w historii"
 
-#: main.py:8330
+#: main.py:8303
 msgid "Application voice output"
 msgstr "Wyjście głosu aplikacji"
 
@@ -281,11 +286,11 @@ msgstr "Wyjście głosu aplikacji"
 msgid "Application voice output..."
 msgstr "Wyjście głosu aplikacji..."
 
-#: main.py:8362
+#: main.py:8335
 msgid "Application voice output: {name}"
 msgstr "Wyjście głosu aplikacji: {name}"
 
-#: main.py:8286
+#: main.py:8259
 msgid "Application voice speed"
 msgstr "Tempo głosu aplikacji"
 
@@ -293,7 +298,7 @@ msgstr "Tempo głosu aplikacji"
 msgid "Application voice speed..."
 msgstr "Tempo głosu aplikacji…"
 
-#: main.py:8255
+#: main.py:8228
 msgid "Application voice volume"
 msgstr "Głośność głosu aplikacji"
 
@@ -345,23 +350,23 @@ msgstr "Ścieżka audio"
 msgid "Audio Track: {name}"
 msgstr "Ścieżka dźwiękowa: {name}"
 
-#: main.py:3416
+#: main.py:3389
 msgid "Audio only (AAC, M4A)"
 msgstr "Tylko dźwięk (AAC, M4A)"
 
-#: main.py:3414
+#: main.py:3387
 msgid "Audio only (FLAC)"
 msgstr "Tylko dźwięk (FLAC)"
 
-#: main.py:3413
+#: main.py:3386
 msgid "Audio only (MP3 V0)"
 msgstr "Tylko dźwięk (MP3 V0)"
 
-#: main.py:3417
+#: main.py:3390
 msgid "Audio only (Opus)"
 msgstr "Tylko dźwięk (Opus)"
 
-#: main.py:3415
+#: main.py:3388
 msgid "Audio only (WAV)"
 msgstr "Tylko dźwięk (WAV)"
 
@@ -374,7 +379,7 @@ msgstr "Urządzenia wyjścia audio"
 msgid "Audio track unavailable"
 msgstr "Ścieżka audio niedostępna"
 
-#: main.py:4049
+#: main.py:4022
 msgid "Audio-only stream detected. Recording started ({fmt}):\n{path}"
 msgstr "Wykryto strumień tylko dźwiękowy. Rozpoczęto nagrywanie ({fmt}):\n{path}"
 
@@ -480,6 +485,10 @@ msgstr "Podstawowy adres URL portalu Stalker/Ministra"
 msgid "Base URL of the Xtream Codes server"
 msgstr "Podstawowy adres URL serwera Xtream Codes"
 
+#: personal_tools_ui.py:1016
+msgid "Before importing, the app will save an encrypted recovery copy of your current settings, recording schedules, reminders and saved searches. First create a new password for that recovery copy, then choose where to save it. Only after the recovery copy is saved and verified will you choose the backup to import and enter its existing password. Cancel now to stop without changing your settings."
+msgstr "Przed importem aplikacja zapisze zaszyfrowaną kopię odzyskiwania bieżących ustawień, harmonogramów nagrywania, przypomnień i zapisanych wyszukiwań. Najpierw utwórz nowe hasło dla tej kopii odzyskiwania, a następnie wybierz, gdzie ją zapisać. Dopiero po zapisaniu i zweryfikowaniu kopii odzyskiwania wybierzesz kopię zapasową do zaimportowania i wprowadzisz jej istniejące hasło. Anuluj teraz, aby przerwać bez zmiany ustawień."
+
 #: session_tools_ui.py:30
 #: session_tools_ui.py:109
 msgid "Bookmark name:"
@@ -519,7 +528,7 @@ msgid "Built-in IPTV Player"
 msgstr "Wbudowany odtwarzacz IPTV"
 
 #: main.py:945
-#: main.py:8396
+#: main.py:8369
 msgid "Built-in Player"
 msgstr "Wbudowany odtwarzacz"
 
@@ -527,7 +536,7 @@ msgstr "Wbudowany odtwarzacz"
 msgid "Built-in player is unavailable."
 msgstr "Wbudowany odtwarzacz jest niedostępny."
 
-#: main.py:8536
+#: main.py:8509
 msgid "Built-in player unavailable:\n{detail}"
 msgstr "Wbudowany odtwarzacz niedostępny:\n{detail}"
 
@@ -548,10 +557,10 @@ msgstr "Plik kalendarza (*.ics)"
 #: dialogs_misc.py:811
 #: episode_continuation_ui.py:86
 #: internal_player.py:150
-#: main.py:8267
-#: main.py:8300
-#: main.py:9582
-#: main.py:10087
+#: main.py:8240
+#: main.py:8273
+#: main.py:9555
+#: main.py:10060
 #: options.py:1056
 #: personal_tools_ui.py:94
 #: playlist.py:3268
@@ -562,7 +571,7 @@ msgstr "Plik kalendarza (*.ics)"
 msgid "Cancel"
 msgstr "Anuluj"
 
-#: main.py:9703
+#: main.py:9676
 msgid "Cancel Download"
 msgstr "Anuluj pobieranie"
 
@@ -571,7 +580,7 @@ msgid "Cancel Shutdown"
 msgstr "Anuluj wyłączanie"
 
 #: buffer_clip.py:22
-#: main.py:10132
+#: main.py:10105
 msgid "Canceled"
 msgstr "Anulowano"
 
@@ -607,21 +616,21 @@ msgstr "Przesyłaj..."
 #: internal_player.py:2033
 #: internal_player.py:2037
 #: internal_player.py:2056
-#: main.py:8519
-#: main.py:8703
-#: main.py:8727
-#: main.py:9487
+#: main.py:8492
+#: main.py:8676
+#: main.py:8700
+#: main.py:9460
 msgid "Casting"
 msgstr "Przesyłanie"
 
 #: internal_player.py:2056
-#: main.py:8514
-#: main.py:8522
-#: main.py:8715
+#: main.py:8487
+#: main.py:8495
+#: main.py:8688
 msgid "Casting Error"
 msgstr "Błąd przesyłania"
 
-#: main.py:8511
+#: main.py:8484
 msgid "Casting failed: {error}"
 msgstr "Przesyłanie nie powiodło się: {error}"
 
@@ -629,31 +638,31 @@ msgstr "Przesyłanie nie powiodło się: {error}"
 msgid "Casting is unavailable because the caster is not initialised."
 msgstr "Przesyłanie jest niedostępne, ponieważ moduł przesyłania nie został zainicjowany."
 
-#: main.py:8519
-#: main.py:8726
+#: main.py:8492
+#: main.py:8699
 msgid "Casting to {device}..."
 msgstr "Przesyłanie do {device}..."
 
 #: dialogs_misc.py:559
-#: main.py:2869
-#: main.py:8837
-#: main.py:8860
-#: main.py:8890
+#: main.py:2842
+#: main.py:8810
+#: main.py:8833
+#: main.py:8863
 msgid "Catch-up"
 msgstr "Powtórki"
 
-#: main.py:8977
-#: main.py:8989
-#: main.py:9031
-#: main.py:9116
-#: main.py:9124
-#: main.py:9172
-#: main.py:9276
-#: main.py:9314
-#: main.py:9334
-#: main.py:9338
-#: main.py:9994
-#: main.py:10001
+#: main.py:8950
+#: main.py:8962
+#: main.py:9004
+#: main.py:9089
+#: main.py:9097
+#: main.py:9145
+#: main.py:9249
+#: main.py:9287
+#: main.py:9307
+#: main.py:9311
+#: main.py:9967
+#: main.py:9974
 msgid "Catch-up Download"
 msgstr "Pobieranie powtórki"
 
@@ -680,7 +689,7 @@ msgstr "Drzewo kategorii"
 msgid "Changes in each version of {app}, newest first. Notes for the latest versions appear in your language once they have been translated; older entries stay in English."
 msgstr "Zmiany w każdej wersji {app}, od najnowszej. Informacje o najnowszych wersjach pojawiają się w Twoim języku po ich przetłumaczeniu; starsze wpisy pozostają po angielsku."
 
-#: main.py:9876
+#: main.py:9849
 #: personal_tools_ui.py:719
 #: planning_tools.py:103
 #: planning_ui.py:94
@@ -690,9 +699,9 @@ msgstr "Kanał"
 
 #: favorite_collections.py:83
 #: favourite_transfer_ui.py:42
-#: main.py:3536
-#: main.py:7577
-#: main.py:9974
+#: main.py:3509
+#: main.py:7550
+#: main.py:9947
 #: personal_tools_ui.py:291
 #: personal_tools_ui.py:508
 #: personal_tools_ui.py:562
@@ -707,7 +716,7 @@ msgstr "Nie znaleziono kanału"
 msgid "Channel missing command reference"
 msgstr "Kanałowi brakuje odwołania do polecenia"
 
-#: main.py:3152
+#: main.py:3125
 msgid "Channel number {number} was not found."
 msgstr "Nie znaleziono numeru kanału {number}."
 
@@ -734,7 +743,7 @@ msgstr "Rozdział {number}"
 msgid "Check Availability"
 msgstr "Sprawdź dostępność"
 
-#: main.py:4951
+#: main.py:4924
 msgid "Check Recording Storage..."
 msgstr "Sprawdź miejsce na nagrania…"
 
@@ -750,7 +759,7 @@ msgstr "Sprawdź aktualizacje"
 msgid "Check for Updates..."
 msgstr "Sprawdź aktualizacje..."
 
-#: main.py:7382
+#: main.py:7355
 msgid "Check that the EPG sources in File > EPG Manager are reachable, then try again."
 msgstr "Sprawdź, czy źródła EPG w menu Plik > Menedżer EPG są dostępne, a następnie spróbuj ponownie."
 
@@ -758,7 +767,7 @@ msgstr "Sprawdź, czy źródła EPG w menu Plik > Menedżer EPG są dostępne, a
 msgid "Checking account, please wait..."
 msgstr "Sprawdzanie konta, proszę czekać..."
 
-#: main.py:5333
+#: main.py:5306
 msgid "Checking for update details..."
 msgstr "Sprawdzanie szczegółów aktualizacji..."
 
@@ -771,7 +780,7 @@ msgstr "Sprawdzanie konfliktów nagrań…"
 msgid "Checking saved content…"
 msgstr "Sprawdzanie zapisanego materiału…"
 
-#: main.py:4667
+#: main.py:4640
 msgid "Checking stream type…"
 msgstr "Sprawdzanie typu strumienia…"
 
@@ -800,12 +809,12 @@ msgstr "Wybierz plik XML EPG"
 msgid "Choose M3U file"
 msgstr "Wybierz plik M3U"
 
-#: main.py:7405
+#: main.py:7378
 msgid "Choose OK to save the new playlist, then refresh it."
 msgstr "Wybierz OK, aby zapisać nową listę odtwarzania, a następnie ją odśwież."
 
-#: main.py:3098
-#: main.py:3137
+#: main.py:3071
+#: main.py:3110
 msgid "Choose a channel to play:"
 msgstr "Wybierz kanał do odtworzenia:"
 
@@ -813,7 +822,7 @@ msgstr "Wybierz kanał do odtworzenia:"
 msgid "Choose a chapter:"
 msgstr "Wybierz rozdział:"
 
-#: main.py:2204
+#: main.py:2177
 msgid "Choose a command to change:"
 msgstr "Wybierz polecenie do zmiany:"
 
@@ -907,7 +916,7 @@ msgstr "Wyczyścić historię powiadomień z tej sesji?"
 #: dialogs_misc.py:421
 #: dialogs_misc.py:969
 #: main.py:347
-#: main.py:9805
+#: main.py:9778
 #: personal_tools_ui.py:94
 #: planning_tools_ui.py:195
 #: planning_ui.py:121
@@ -924,7 +933,7 @@ msgstr "Zamknij"
 msgid "Community and support"
 msgstr "Społeczność i wsparcie"
 
-#: main.py:10127
+#: main.py:10100
 #: planning_tools.py:104
 #: recording_library_ui.py:65
 #: recording_library_ui.py:345
@@ -939,7 +948,7 @@ msgstr "Skonfigurowane źródła EPG"
 msgid "Configured playlists and providers"
 msgstr "Skonfigurowane playlisty i dostawcy"
 
-#: main.py:4595
+#: main.py:4568
 msgid "Configured playlists: {count}"
 msgstr "Skonfigurowane playlisty: {count}"
 
@@ -951,15 +960,15 @@ msgstr "Potwierdź"
 msgid "Connect"
 msgstr "Połącz"
 
-#: main.py:9500
+#: main.py:9473
 msgid "Connected"
 msgstr "Połączono"
 
-#: main.py:9500
+#: main.py:9473
 msgid "Connected to {device}"
 msgstr "Połączono z {device}"
 
-#: main.py:3069
+#: main.py:3042
 msgid "Connecting to {channel}…"
 msgstr "Łączenie z kanałem {channel}…"
 
@@ -976,9 +985,9 @@ msgid "Connections needed: {count}. Account limit: {limit}."
 msgstr "Wymagana liczba połączeń: {count}. Limit konta: {limit}."
 
 #: internal_player.py:3433
-#: main.py:6834
-#: main.py:6844
-#: main.py:8558
+#: main.py:6807
+#: main.py:6817
+#: main.py:8531
 #: resume_dialogs.py:30
 #: resume_dialogs.py:242
 msgid "Continue Watching"
@@ -990,7 +999,7 @@ msgid "Continue Watching..."
 msgstr "Kontynuuj oglądanie…"
 
 #: dialogs_misc.py:420
-#: main.py:9802
+#: main.py:9775
 #: session_tools_ui.py:160
 msgid "Copy Details"
 msgstr "Kopiuj szczegóły"
@@ -1008,7 +1017,7 @@ msgstr "Kopiuj zgłoszenie"
 msgid "Copy URL"
 msgstr "Kopiuj adres URL"
 
-#: main.py:8311
+#: main.py:8284
 msgid "Could not change the application voice speed."
 msgstr "Nie udało się zmienić tempa głosu aplikacji."
 
@@ -1020,7 +1029,7 @@ msgstr "Nie udało się sprawdzić dostępności."
 msgid "Could not check this account.\n\n{error}"
 msgstr "Nie udało się sprawdzić tego konta.\n\n{error}"
 
-#: main.py:4611
+#: main.py:4584
 msgid "Could not copy diagnostic information:\n{error}"
 msgstr "Nie udało się skopiować informacji diagnostycznych:\n{error}"
 
@@ -1032,17 +1041,17 @@ msgstr "Nie udało się skopiować tekstu. Zgłoszenie jest nadal dostępne."
 msgid "Could not create libVLC media player object."
 msgstr "Nie można utworzyć obiektu odtwarzacza multimedialnego libVLC."
 
-#: main.py:3689
-#: main.py:3915
+#: main.py:3662
+#: main.py:3888
 msgid "Could not find a stream URL for this channel."
 msgstr "Nie można znaleźć adresu URL strumienia dla tego kanału."
 
-#: main.py:3534
-#: main.py:7577
+#: main.py:3507
+#: main.py:7550
 msgid "Could not find channel '{channel}' in your playlist."
 msgstr "Nie można znaleźć kanału „{channel}” na Twojej playliście."
 
-#: main.py:8488
+#: main.py:8461
 msgid "Could not find stream URL for this selection."
 msgstr "Nie można znaleźć adresu URL strumienia dla tego wyboru."
 
@@ -1050,18 +1059,18 @@ msgstr "Nie można znaleźć adresu URL strumienia dla tego wyboru."
 msgid "Could not finish restoring the backup. No background services were started.\n{error}"
 msgstr "Nie udało się zakończyć przywracania. Usługi w tle nie zostały uruchomione.\n{error}"
 
-#: main.py:3437
-#: main.py:7572
+#: main.py:3410
+#: main.py:7545
 msgid "Could not identify the channel."
 msgstr "Nie można zidentyfikować kanału."
 
-#: main.py:7044
+#: main.py:7017
 msgid "Could not load episodes for this series."
 msgstr "Nie można wczytać odcinków tego serialu."
 
 #: episode_continuation_ui.py:51
 #: episode_continuation_ui.py:139
-#: main.py:7079
+#: main.py:7052
 msgid "Could not load episodes:\n{error}"
 msgstr "Nie można wczytać odcinków:\n{error}"
 
@@ -1078,30 +1087,30 @@ msgstr "Nie można zlokalizować aplikacji {player}."
 msgid "Could not locate {player} executable."
 msgstr "Nie można zlokalizować pliku wykonywalnego {player}."
 
-#: main.py:7479
+#: main.py:7452
 msgid "Could not look for provider accounts: {error}"
 msgstr "Nie udało się wyszukać kont dostawców: {error}"
 
-#: main.py:7827
+#: main.py:7800
 msgid "Could not match this programme to a playlist channel."
 msgstr "Nie można dopasować tego programu do kanału na playliście."
 
-#: main.py:4553
-#: main.py:4568
+#: main.py:4526
+#: main.py:4541
 msgid "Could not open folder:\n{error}"
 msgstr "Nie można otworzyć folderu:\n{error}"
 
-#: main.py:5069
+#: main.py:5042
 msgid "Could not open the EPG window: {error}"
 msgstr "Nie można otworzyć okna EPG: {error}"
 
 #: dialogs_misc.py:525
-#: main.py:9838
+#: main.py:9811
 #: playlist.py:3170
 msgid "Could not open the clipboard."
 msgstr "Nie udało się otworzyć schowka."
 
-#: main.py:8557
+#: main.py:8530
 msgid "Could not prepare saved playback:\n{error}"
 msgstr "Nie udało się przygotować wznowienia odtwarzania:\n{error}"
 
@@ -1122,8 +1131,8 @@ msgstr "Nie udało się odczytać informacji o ścieżkach nagrania."
 msgid "Could not read this subtitle track."
 msgstr "Nie udało się odczytać tej ścieżki napisów."
 
-#: main.py:3039
-#: main.py:3913
+#: main.py:3012
+#: main.py:3886
 msgid "Could not resolve stream URL:\n{error}"
 msgstr "Nie można rozpoznać adresu URL strumienia:\n{error}"
 
@@ -1133,7 +1142,7 @@ msgstr "Nie można uruchomić weryfikacji Authenticode: {detail}"
 
 #: internal_player.py:3371
 #: internal_player.py:3425
-#: main.py:6799
+#: main.py:6772
 #: resume_dialogs.py:193
 #: resume_dialogs.py:219
 msgid "Could not save playback history changes."
@@ -1147,20 +1156,20 @@ msgstr "Nie udało się zapisać ustawień widoku biblioteki nagrań."
 msgid "Could not save the recording excerpt."
 msgstr "Nie można zapisać fragmentu nagrania."
 
-#: main.py:3452
-#: main.py:3474
+#: main.py:3425
+#: main.py:3447
 msgid "Could not schedule recording:\n{error}"
 msgstr "Nie można zaplanować nagrania:\n{error}"
 
-#: main.py:8347
+#: main.py:8320
 msgid "Could not select that output device."
 msgstr "Nie można wybrać tego urządzenia wyjściowego."
 
-#: main.py:4384
+#: main.py:4357
 msgid "Could not shut down the computer:\n{error}"
 msgstr "Nie udało się wyłączyć komputera:\n{error}"
 
-#: main.py:9171
+#: main.py:9144
 msgid "Could not start catch-up download:\n{error}"
 msgstr "Nie udało się rozpocząć pobierania powtórki:\n{error}"
 
@@ -1168,13 +1177,21 @@ msgstr "Nie udało się rozpocząć pobierania powtórki:\n{error}"
 msgid "Could not start playback: {error}"
 msgstr "Nie można rozpocząć odtwarzania: {error}"
 
-#: main.py:3920
-#: main.py:3956
+#: main.py:3893
+#: main.py:3929
+#: main.py:3961
+#: main.py:3983
 #: main.py:3988
-#: main.py:4010
-#: main.py:4015
 msgid "Could not start recording:\n{error}"
 msgstr "Nie można rozpocząć nagrywania:\n{error}"
+
+#: personal_tools_ui.py:942
+msgid "Create a new password for the recovery copy of your current settings. You will need this password if you restore the recovery copy later:"
+msgstr "Utwórz nowe hasło dla kopii odzyskiwania bieżących ustawień. To hasło będzie potrzebne, jeśli później przywrócisz kopię odzyskiwania:"
+
+#: personal_tools_ui.py:937
+msgid "Create a new password for this settings backup. You will need this password to import the backup later:"
+msgstr "Utwórz nowe hasło dla tej kopii zapasowej ustawień. To hasło będzie potrzebne do późniejszego zaimportowania kopii zapasowej:"
 
 #: account_info.py:573
 msgid "Created"
@@ -1184,7 +1201,7 @@ msgstr "Utworzono"
 msgid "Currently airing programs"
 msgstr "Programy aktualnie nadawane"
 
-#: main.py:9485
+#: main.py:9458
 msgid "Currently connected to: {device}\n\nDisconnect?"
 msgstr "Aktualnie połączono z: {device}\n\nRozłączyć?"
 
@@ -1207,7 +1224,7 @@ msgstr "Pozostałe dni"
 msgid "Days since expiry"
 msgstr "Dni od wygaśnięcia"
 
-#: main.py:10089
+#: main.py:10062
 #: personal_tools_ui.py:623
 #: planning_ui.py:102
 #: playlist.py:3206
@@ -1268,7 +1285,7 @@ msgid "Describe what you did, what happened, and what you expected.\nYour browse
 msgstr "Opisz, co zrobiłeś, co się stało i czego oczekiwałeś.\nPotem przeglądarka otworzy GitHuba z wypełnionymi polami. Zaloguj się i naciśnij „Create”."
 
 #: dialogs_misc.py:579
-#: main.py:10294
+#: main.py:10267
 #: personal_tools_ui.py:619
 msgid "Description"
 msgstr "Opis"
@@ -1289,12 +1306,12 @@ msgstr "Szczegóły"
 msgid "Detected from"
 msgstr "Wykryto z"
 
-#: main.py:4612
-#: main.py:4615
+#: main.py:4585
+#: main.py:4588
 msgid "Diagnostic Information"
 msgstr "Informacje diagnostyczne"
 
-#: main.py:4614
+#: main.py:4587
 msgid "Diagnostic information was copied to the clipboard. You can paste it into a message to the developer."
 msgstr "Informacje diagnostyczne zostały skopiowane do schowka. Możesz je wkleić do wiadomości do dewelopera."
 
@@ -1304,7 +1321,7 @@ msgstr "Informacje diagnostyczne zostały skopiowane do schowka. Możesz je wkle
 msgid "Disabled"
 msgstr "Wyłączone"
 
-#: main.py:8512
+#: main.py:8485
 msgid "Disconnected from the cast device. Open the cast menu to pick another device."
 msgstr "Rozłączono z urządzeniem przesyłania. Otwórz menu przesyłania, aby wybrać inne urządzenie."
 
@@ -1313,7 +1330,7 @@ msgstr "Rozłączono z urządzeniem przesyłania. Otwórz menu przesyłania, aby
 msgid "Display name"
 msgstr "Nazwa wyświetlana"
 
-#: main.py:9701
+#: main.py:9674
 msgid "Do you really want to cancel this download? It cannot be resumed afterwards."
 msgstr "Czy naprawdę chcesz anulować to pobieranie? Nie będzie można go wznowić."
 
@@ -1325,72 +1342,72 @@ msgstr "Dokumentacja"
 msgid "Download"
 msgstr "Pobierz"
 
-#: main.py:5246
+#: main.py:5219
 msgid "Download and install now? The app will restart after the update."
 msgstr "Pobrać i zainstalować teraz? Aplikacja zostanie ponownie uruchomiona po aktualizacji."
 
-#: main.py:9313
+#: main.py:9286
 msgid "Download canceled. The incomplete file was discarded."
 msgstr "Pobieranie anulowane. Niekompletny plik został usunięty."
 
-#: main.py:9337
+#: main.py:9310
 msgid "Download complete:\n{path}"
 msgstr "Pobieranie ukończone:\n{path}"
 
-#: main.py:9590
+#: main.py:9563
 msgid "Download details"
 msgstr "Szczegóły pobierania"
 
-#: main.py:9327
+#: main.py:9300
 msgid "Download ended early:\n{path}\n\nOnly {written} of {expected} arrived before the provider closed the connection. The incomplete file was kept."
 msgstr "Pobieranie zakończyło się przedwcześnie:\n{path}\n\nOdebrano tylko {written} z {expected}, zanim dostawca zamknął połączenie. Niekompletny plik został zachowany."
 
-#: main.py:9628
+#: main.py:9601
 msgid "Download failed (code {code})."
 msgstr "Pobieranie nie powiodło się (kod {code})."
 
-#: main.py:9375
+#: main.py:9348
 msgid "Download failed (code {code}):\n{path}\n\n{detail}"
 msgstr "Pobieranie nie powiodło się (kod {code}):\n{path}\n\n{detail}"
 
-#: main.py:9645
+#: main.py:9618
 msgid "Download failed - retrying (attempt {attempt} of {total}) in {seconds} seconds..."
 msgstr "Pobieranie nie powiodło się - ponawianie (próba {attempt} z {total}) za {seconds} s..."
 
-#: main.py:9372
+#: main.py:9345
 msgid "Download failed:\n{path}\n\n{reason}\n\n{detail}"
 msgstr "Pobieranie nie powiodło się:\n{path}\n\n{reason}\n\n{detail}"
 
-#: main.py:6141
+#: main.py:6114
 msgid "Download in progress"
 msgstr "Pobieranie w toku"
 
-#: main.py:9589
+#: main.py:9562
 msgid "Download progress"
 msgstr "Postęp pobierania"
 
-#: main.py:9588
+#: main.py:9561
 msgid "Download status"
 msgstr "Stan pobierania"
 
-#: main.py:5359
-#: main.py:5400
+#: main.py:5332
+#: main.py:5373
 msgid "Downloaded update failed SHA-256 verification."
 msgstr "Pobrana aktualizacja nie przeszła weryfikacji SHA-256."
 
-#: main.py:9696
+#: main.py:9669
 msgid "Downloaded: {size}"
 msgstr "Pobrano: {size}"
 
-#: main.py:5351
-#: main.py:5355
-#: main.py:5392
-#: main.py:5396
+#: main.py:5324
+#: main.py:5328
+#: main.py:5365
+#: main.py:5369
 msgid "Downloading update..."
 msgstr "Pobieranie aktualizacji..."
 
-#: main.py:9544
-#: main.py:9676
+#: main.py:9517
+#: main.py:9649
 msgid "Downloading {name}"
 msgstr "Pobieranie: {name}"
 
@@ -1404,13 +1421,13 @@ msgstr "Czas trwania"
 msgid "Duration (seconds)"
 msgstr "Czas trwania (sekundy)"
 
-#: main.py:5058
-#: main.py:10278
-#: main.py:10280
+#: main.py:5031
+#: main.py:10251
+#: main.py:10253
 msgid "EPG"
 msgstr "EPG"
 
-#: main.py:2908
+#: main.py:2881
 msgid "EPG Database Update Needed"
 msgstr "Wymagana aktualizacja bazy danych EPG"
 
@@ -1421,40 +1438,40 @@ msgstr "Wymagana aktualizacja bazy danych EPG"
 msgid "EPG Manager"
 msgstr "Menedżer EPG"
 
-#: main.py:7504
-#: main.py:7522
-#: main.py:8837
+#: main.py:7477
+#: main.py:7495
+#: main.py:8810
 #: personal_tools_ui.py:737
 msgid "EPG Not Available"
 msgstr "EPG niedostępny"
 
-#: main.py:4598
+#: main.py:4571
 msgid "EPG debug log (latest 128 KiB):"
 msgstr "Dziennik debugowania EPG (ostatnie 128 KiB):"
 
-#: main.py:4594
+#: main.py:4567
 msgid "EPG enabled: {enabled}"
 msgstr "EPG włączone: {enabled}"
 
-#: main.py:7496
+#: main.py:7469
 msgid "EPG import is already in progress."
 msgstr "Import EPG jest już w toku."
 
-#: main.py:7515
+#: main.py:7488
 msgid "EPG import will start in the background. You can keep using the app; a message will tell you when the import has finished."
 msgstr "Import EPG rozpocznie się w tle. Możesz dalej korzystać z aplikacji; po zakończeniu importu pojawi się komunikat."
 
-#: main.py:7504
-#: main.py:7522
+#: main.py:7477
+#: main.py:7495
 #: personal_tools_ui.py:737
 msgid "EPG is not enabled."
 msgstr "EPG nie jest włączony."
 
-#: main.py:10269
+#: main.py:10242
 msgid "EPG: {channel}"
 msgstr "EPG: {channel}"
 
-#: main.py:9902
+#: main.py:9875
 #: recording_conflicts_ui.py:94
 msgid "Edit Times..."
 msgstr "Edytuj godziny..."
@@ -1467,7 +1484,7 @@ msgstr "Edytuj..."
 msgid "Elapsed: {elapsed}. Total: {total}. Remaining: {remaining}."
 msgstr "Upłynęło: {elapsed}. Całość: {total}. Pozostało: {remaining}."
 
-#: main.py:9694
+#: main.py:9667
 msgid "Elapsed: {time}"
 msgstr "Upłynęło: {time}"
 
@@ -1475,7 +1492,7 @@ msgstr "Upłynęło: {time}"
 msgid "Enabled"
 msgstr "Włączone"
 
-#: personal_tools_ui.py:946
+#: personal_tools_ui.py:1006
 msgid "Encrypted backup saved, including recording schedules, reminders and saved searches."
 msgstr "Zapisano zaszyfrowaną kopię z harmonogramami nagrań, przypomnieniami i zapisanymi wyszukiwaniami."
 
@@ -1507,7 +1524,7 @@ msgstr "Wprowadź adres URL M3U"
 msgid "Enter a bookmark name of 1 to 120 characters."
 msgstr "Wpisz nazwę zakładki o długości od 1 do 120 znaków."
 
-#: main.py:3113
+#: main.py:3086
 msgid "Enter a channel number:"
 msgstr "Wprowadź numer kanału:"
 
@@ -1519,11 +1536,7 @@ msgstr "Podaj lokalną datę i godzinę w formacie RRRR-MM-DD GG:MM."
 msgid "Enter a name of 1 to 80 characters."
 msgstr "Podaj nazwę o długości od 1 do 80 znaków."
 
-#: main.py:2141
-msgid "Enter a password for the settings backup:"
-msgstr "Wprowadź hasło do kopii zapasowej ustawień:"
-
-#: main.py:3123
+#: main.py:3096
 msgid "Enter a positive channel number."
 msgstr "Wprowadź dodatni numer kanału."
 
@@ -1539,7 +1552,7 @@ msgstr "Wpisz tytuł nagrania o długości od 1 do 240 znaków."
 msgid "Enter a search of 2 to 100 characters and choose at most 2000 channels."
 msgstr "Podaj zapytanie o długości od 2 do 100 znaków i wybierz najwyżej 2000 kanałów."
 
-#: main.py:2214
+#: main.py:2187
 msgid "Enter a shortcut (leave blank to restore the default):"
 msgstr "Wprowadź skrót (pozostaw puste, aby przywrócić domyślny):"
 
@@ -1560,14 +1573,22 @@ msgstr "Wprowadź plik wykonywalny lub ścieżkę odtwarzacza:"
 msgid "Enter seconds, MM:SS or HH:MM:SS."
 msgstr "Podaj sekundy, MM:SS lub GG:MM:SS."
 
-#: main.py:2154
-msgid "Enter the password again:"
-msgstr "Wprowadź hasło ponownie:"
+#: personal_tools_ui.py:947
+msgid "Enter the existing password for the backup you are importing:"
+msgstr "Wprowadź istniejące hasło kopii zapasowej, którą importujesz:"
+
+#: personal_tools_ui.py:939
+msgid "Enter the new backup password again to confirm it:"
+msgstr "Wprowadź ponownie nowe hasło kopii zapasowej, aby je potwierdzić:"
+
+#: personal_tools_ui.py:944
+msgid "Enter the new recovery-copy password again to confirm it:"
+msgstr "Wprowadź ponownie nowe hasło kopii odzyskiwania, aby je potwierdzić:"
 
 #: client_ui.py:90
 #: client_ui.py:92
 #: dialogs_misc.py:582
-#: main.py:10297
+#: main.py:10270
 msgid "Episode description"
 msgstr "Opis odcinka"
 
@@ -1581,21 +1602,21 @@ msgstr "Odcinek: {episode}"
 
 #: accessible_tools_ui.py:15
 #: internal_player.py:2070
-#: main.py:2893
-#: main.py:2947
-#: main.py:5070
-#: main.py:7480
-#: main.py:7550
-#: main.py:7572
-#: main.py:9503
+#: main.py:2866
+#: main.py:2920
+#: main.py:5043
+#: main.py:7453
+#: main.py:7523
+#: main.py:7545
+#: main.py:9476
 #: personal_tools_ui.py:28
 #: recording_limits_ui.py:90
 #: session_tools_ui.py:14
 msgid "Error"
 msgstr "Błąd"
 
-#: main.py:2893
-#: main.py:2946
+#: main.py:2866
+#: main.py:2919
 msgid "Error fetching EPG: {error}"
 msgstr "Błąd podczas pobierania EPG: {error}"
 
@@ -1629,7 +1650,7 @@ msgstr "Wyjdź z trybu pełnoekranowego"
 msgid "Exit Player"
 msgstr "Zamknij odtwarzacz"
 
-#: main.py:6098
+#: main.py:6071
 msgid "Exiting will stop these recordings:\n{titles}\n\nExit anyway?"
 msgstr "Zamknięcie programu zatrzyma te nagrania:\n{titles}\n\nCzy mimo to zakończyć?"
 
@@ -1661,12 +1682,12 @@ msgstr "Eksportuj listę ulubionych…"
 msgid "Export List to CSV..."
 msgstr "Eksportuj listę do CSV…"
 
-#: main.py:10094
+#: main.py:10067
 #: planning_tools_ui.py:55
 msgid "Export Selected Recordings to Calendar..."
 msgstr "Eksportuj wybrane nagrania do kalendarza…"
 
-#: personal_tools_ui.py:931
+#: personal_tools_ui.py:994
 msgid "Export Settings"
 msgstr "Ustawienia eksportu"
 
@@ -1681,7 +1702,7 @@ msgid "Export saved."
 msgstr "Eksport został zapisany."
 
 #: dialogs_misc.py:1180
-#: main.py:10377
+#: main.py:10350
 #: planning_tools_ui.py:170
 #: planning_tools_ui.py:173
 #: planning_ui.py:104
@@ -1693,7 +1714,7 @@ msgstr "Eksportuj do kalendarza…"
 msgid "External subtitle files are not synchronized with the local live buffer. Use the stream's embedded subtitles."
 msgstr "Zewnętrzne pliki napisów nie są zsynchronizowane z lokalnym buforem transmisji. Użyj napisów osadzonych w strumieniu."
 
-#: main.py:5402
+#: main.py:5375
 msgid "Extracting update..."
 msgstr "Wyodrębnianie aktualizacji..."
 
@@ -1705,24 +1726,24 @@ msgstr "F1 jest zarezerwowany dla Pomocy."
 msgid "Fade-out duration before stopping (seconds); 0 disables fading."
 msgstr "Czas stopniowego wyciszania przed zatrzymaniem (sekundy); 0 wyłącza wyciszanie."
 
-#: main.py:3640
-#: main.py:10130
+#: main.py:3613
+#: main.py:10103
 #: planning_tools.py:105
 #: recording_library_ui.py:65
 #: recording_library_ui.py:346
 msgid "Failed"
 msgstr "Niepowodzenie"
 
-#: main.py:9891
+#: main.py:9864
 msgid "Failed and Partial"
 msgstr "Nieudane i częściowe"
 
-#: main.py:8522
-#: main.py:8715
+#: main.py:8495
+#: main.py:8688
 msgid "Failed to cast: {error}"
 msgstr "Przesyłanie nie powiodło się: {error}"
 
-#: main.py:9503
+#: main.py:9476
 msgid "Failed to connect: {error}"
 msgstr "Połączenie nie powiodło się: {error}"
 
@@ -1734,7 +1755,7 @@ msgstr "Nie udało się pobrać manifestu ({code})."
 msgid "Failed to download update ({code})."
 msgstr "Nie udało się pobrać aktualizacji ({code})."
 
-#: main.py:7550
+#: main.py:7523
 msgid "Failed to fetch EPG data: {error}"
 msgstr "Nie udało się pobrać danych EPG: {error}"
 
@@ -1750,11 +1771,11 @@ msgstr "Nie udało się zainicjować instancji libVLC."
 msgid "Failed to initialise media player: {error}"
 msgstr "Nie udało się zainicjować odtwarzacza multimedialnego: {error}"
 
-#: main.py:8643
+#: main.py:8616
 msgid "Failed to launch {player}:\n{error}"
 msgstr "Nie udało się uruchomić {player}:\n{error}"
 
-#: main.py:8635
+#: main.py:8608
 msgid "Failed to start built-in player:\n{error}"
 msgstr "Nie udało się uruchomić wbudowanego odtwarzacza:\n{error}"
 
@@ -1763,7 +1784,7 @@ msgstr "Nie udało się uruchomić wbudowanego odtwarzacza:\n{error}"
 #: main.py:1850
 #: main.py:1966
 #: main.py:2025
-#: main.py:6673
+#: main.py:6646
 #: personal_tools_ui.py:179
 msgid "Favorites"
 msgstr "Ulubione"
@@ -1800,7 +1821,7 @@ msgstr "Rozmiar pliku"
 msgid "Filter (Tab):"
 msgstr "Filtr (Tab):"
 
-#: main.py:9885
+#: main.py:9858
 msgid "Filter by title or channel"
 msgstr "Filtruj według tytułu lub kanału"
 
@@ -1810,11 +1831,11 @@ msgstr "Filtruj programy"
 
 #: main.py:343
 #: main.py:345
-#: main.py:2190
+#: main.py:2163
 msgid "Find"
 msgstr "Znajdź"
 
-#: main.py:10103
+#: main.py:10076
 #: recording_conflicts_ui.py:97
 #: recording_edits_ui.py:183
 #: recording_edits_ui.py:217
@@ -1830,11 +1851,11 @@ msgstr "Znajdź następny"
 msgid "Find Text in Recording Subtitles..."
 msgstr "Znajdź tekst w napisach nagrania…"
 
-#: personal_tools_ui.py:986
+#: personal_tools_ui.py:1092
 msgid "Finish recordings and downloads before restoring a backup."
 msgstr "Zakończ nagrywanie i pobieranie przed przywróceniem kopii."
 
-#: main.py:4406
+#: main.py:4379
 msgid "Finishing recordings before exit…"
 msgstr "Kończenie zapisu nagrań przed zamknięciem…"
 
@@ -1854,7 +1875,7 @@ msgstr "Obserwuj Serrebi na Forgejo"
 msgid "Forgejo API rate limit exceeded. Please try again later."
 msgstr "Przekroczono limit żądań API Forgejo. Spróbuj ponownie później."
 
-#: main.py:9878
+#: main.py:9851
 msgid "Format"
 msgstr "Format"
 
@@ -1901,10 +1922,10 @@ msgstr "GZip XML"
 msgid "Go to Bookmark"
 msgstr "Przejdź do zakładki"
 
-#: main.py:3114
-#: main.py:3124
-#: main.py:3138
-#: main.py:3153
+#: main.py:3087
+#: main.py:3097
+#: main.py:3111
+#: main.py:3126
 msgid "Go to Channel Number"
 msgstr "Przejdź do numeru kanału"
 
@@ -1960,10 +1981,10 @@ msgid "Hide older releases"
 msgstr "Ukryj starsze wersje"
 
 #: favorites.py:146
-#: main.py:2990
-#: main.py:7855
-#: main.py:8516
-#: main.py:8538
+#: main.py:2963
+#: main.py:7828
+#: main.py:8489
+#: main.py:8511
 msgid "IPTV Stream"
 msgstr "Strumień IPTV"
 
@@ -1973,15 +1994,15 @@ msgstr "Strumień IPTV"
 msgid "Idle"
 msgstr "Bezczynny"
 
-#: main.py:8382
+#: main.py:8355
 msgid "If the output device disappears, subtitle speech pauses until it returns."
 msgstr "Jeśli urządzenie wyjściowe zniknie, odczytywanie napisów zostanie wstrzymane do jego powrotu."
 
-#: main.py:8386
+#: main.py:8359
 msgid "If the output device disappears, the application voice falls back to the system default."
 msgstr "Jeśli urządzenie wyjściowe zniknie, głos aplikacji przełączy się na urządzenie domyślne systemu."
 
-#: main.py:7373
+#: main.py:7346
 msgid "Import Complete"
 msgstr "Import zakończony"
 
@@ -1991,9 +2012,9 @@ msgstr "Import zakończony"
 msgid "Import EPG to DB"
 msgstr "Importuj EPG do bazy danych"
 
-#: main.py:2915
-#: main.py:7380
-#: main.py:7510
+#: main.py:2888
+#: main.py:7353
+#: main.py:7483
 msgid "Import Failed"
 msgstr "Import nie powiódł się"
 
@@ -2003,7 +2024,7 @@ msgstr "Import nie powiódł się"
 msgid "Import Favourite List..."
 msgstr "Importuj listę ulubionych…"
 
-#: personal_tools_ui.py:953
+#: personal_tools_ui.py:1054
 msgid "Import Settings"
 msgstr "Importuj ustawienia"
 
@@ -2012,9 +2033,18 @@ msgstr "Importuj ustawienia"
 msgid "Import Settings..."
 msgstr "Importuj ustawienia..."
 
-#: main.py:7517
+#: main.py:7490
 msgid "Import Started"
 msgstr "Rozpoczęto import"
+
+#: personal_tools_ui.py:1044
+msgid "Import stopped: the recovery copy could not be created: {error} Your settings are unchanged."
+msgstr "Import wstrzymany: nie można utworzyć kopii odzyskiwania: {error} Twoje ustawienia pozostały bez zmian."
+
+#: full_backup.py:156
+#: full_backup.py:160
+msgid "Import stopped: the recovery copy could not be verified after writing. Your settings are unchanged."
+msgstr "Import wstrzymany: nie można zweryfikować kopii odzyskiwania po zapisaniu. Twoje ustawienia pozostały bez zmian."
 
 #: client_ui.py:224
 #: client_ui.py:374
@@ -2029,7 +2059,7 @@ msgstr "Importowanie EPG"
 msgid "Importing EPG data…"
 msgstr "Importowanie danych EPG…"
 
-#: main.py:7496
+#: main.py:7469
 #: media_navigation_ui.py:218
 #: planning_ui.py:237
 msgid "In Progress"
@@ -2043,7 +2073,7 @@ msgstr "Automatycznie dołączaj przewodnik XMLTV dostawcy"
 msgid "Installer message: {message}"
 msgstr "Komunikat instalatora: {message}"
 
-#: main.py:5585
+#: main.py:5558
 msgid "Installing the update. {app} will close and start again by itself - please do not open it yourself in the meantime."
 msgstr "Trwa instalowanie aktualizacji. {app} zamknie się i uruchomi ponownie samoczynnie — w tym czasie nie otwieraj go samodzielnie."
 
@@ -2060,7 +2090,7 @@ msgid "Invalid keyboard shortcut."
 msgstr "Nieprawidłowy skrót klawiszowy."
 
 #: dvr.py:272
-#: main.py:8918
+#: main.py:8891
 #: planning_tools.py:195
 #: planning_tools_ui.py:168
 msgid "Invalid programme times."
@@ -2112,7 +2142,7 @@ msgstr "Zachowaj wybrane kanały"
 msgid "Keep the postponement relative to the new start time? Choose No to use the usual lead time."
 msgstr "Zachować odroczenie względem nowej godziny rozpoczęcia? Wybierz Nie, aby przywrócić zwykłe wyprzedzenie."
 
-#: main.py:8355
+#: main.py:8328
 msgid "Keep this output device?\n{name}"
 msgstr "Zachować to urządzenie wyjściowe?\n{name}"
 
@@ -2120,12 +2150,12 @@ msgstr "Zachować to urządzenie wyjściowe?\n{name}"
 msgid "Keep up to this many minutes of live TV (1–30); 0 disables the local buffer."
 msgstr "Przechowuj od 1 do 30 minut transmisji na żywo; 0 wyłącza lokalny bufor."
 
-#: main.py:2190
-#: main.py:2200
-#: main.py:2205
-#: main.py:2215
-#: main.py:2225
-#: main.py:2229
+#: main.py:2163
+#: main.py:2173
+#: main.py:2178
+#: main.py:2188
+#: main.py:2198
+#: main.py:2202
 msgid "Keyboard Shortcuts"
 msgstr "Skróty klawiaturowe"
 
@@ -2136,7 +2166,7 @@ msgstr "Skróty klawiaturowe..."
 
 #: client_ui.py:198
 #: client_ui.py:362
-#: main.py:5132
+#: main.py:5105
 msgid "Language"
 msgstr "Język"
 
@@ -2156,14 +2186,14 @@ msgstr "Ostatni błąd: {reason}"
 msgid "Last subtitle: {text}"
 msgstr "Ostatni napis: {text}"
 
-#: main.py:5184
+#: main.py:5157
 msgid "Latest release tag is missing or invalid."
 msgstr "Tag najnowszej wersji jest brakujący lub nieprawidłowy."
 
-#: main.py:8497
-#: main.py:8536
-#: main.py:8635
-#: main.py:8644
+#: main.py:8470
+#: main.py:8509
+#: main.py:8608
+#: main.py:8617
 msgid "Launch Error"
 msgstr "Błąd uruchamiania"
 
@@ -2205,7 +2235,7 @@ msgstr "Załaduj plik z napisami..."
 msgid "Load a text subtitle file or select an embedded text track first."
 msgstr "Najpierw wczytaj plik napisów tekstowych lub wybierz osadzoną ścieżkę tekstową."
 
-#: main.py:6905
+#: main.py:6878
 msgid "Loading Video on Demand…"
 msgstr "Wczytywanie wideo na żądanie…"
 
@@ -2213,7 +2243,7 @@ msgstr "Wczytywanie wideo na żądanie…"
 msgid "Loading accounts..."
 msgstr "Wczytywanie kont..."
 
-#: main.py:7052
+#: main.py:7025
 msgid "Loading episodes…"
 msgstr "Wczytywanie odcinków…"
 
@@ -2223,7 +2253,7 @@ msgid "Loading guide channels..."
 msgstr "Wczytywanie kanałów przewodnika..."
 
 #: main.py:1225
-#: main.py:6665
+#: main.py:6638
 msgid "Loading playlists..."
 msgstr "Wczytywanie playlist..."
 
@@ -2249,7 +2279,7 @@ msgstr "Lokalny bufor transmisji…"
 msgid "Local date and time (YYYY-MM-DD HH:MM)"
 msgstr "Lokalna data i godzina (RRRR-MM-DD GG:MM)"
 
-#: main.py:4569
+#: main.py:4542
 msgid "Logs"
 msgstr "Dzienniki"
 
@@ -2270,19 +2300,19 @@ msgstr "Adres MAC musi zawierać sześć oktetów (np. 00:1A:79:12:34:56)."
 msgid "MAC address presented to the portal"
 msgstr "Adres MAC przedstawiany portalowi"
 
-#: main.py:3412
+#: main.py:3385
 msgid "MKA (all audio tracks, original encoding)"
 msgstr "MKA (wszystkie ścieżki audio z oryginalnym kodowaniem)"
 
-#: main.py:3409
+#: main.py:3382
 msgid "MP4 (original video, AAC audio)"
 msgstr "MP4 (oryginalny obraz, dźwięk AAC)"
 
-#: main.py:8421
+#: main.py:8394
 msgid "MPV subtitle speech on."
 msgstr "Czytanie napisów MPV włączone."
 
-#: main.py:8424
+#: main.py:8397
 msgid "MPV subtitle speech unavailable."
 msgstr "Czytanie napisów MPV niedostępne."
 
@@ -2326,7 +2356,7 @@ msgstr "MiB:"
 msgid "Minimize to System Tray"
 msgstr "Minimalizuj do zasobnika systemowego"
 
-#: main.py:4962
+#: main.py:4935
 msgid "Minimum Free Space..."
 msgstr "Minimalne wolne miejsce…"
 
@@ -2354,8 +2384,8 @@ msgstr "Minut przed programem:"
 msgid "Minutes:"
 msgstr "Minuty:"
 
-#: main.py:3640
-#: main.py:10131
+#: main.py:3613
+#: main.py:10104
 msgid "Missed"
 msgstr "Pominięto"
 
@@ -2434,7 +2464,7 @@ msgstr "Nowe pasujące audycje: {count}."
 msgid "New..."
 msgstr "Nowe..."
 
-#: main.py:9890
+#: main.py:9863
 msgid "Next 7 Days"
 msgstr "Następne 7 dni"
 
@@ -2455,7 +2485,7 @@ msgstr "Następny napis"
 msgid "Next recording after the pause: {time}"
 msgstr "Pierwsze nagranie po przerwie: {time}"
 
-#: main.py:9952
+#: main.py:9925
 msgid "Next recording: {time}"
 msgstr "Następne nagranie: {time}"
 
@@ -2472,33 +2502,33 @@ msgstr "Następny: {title} ({start} – {end})"
 msgid "No"
 msgstr "Nie"
 
-#: main.py:7488
+#: main.py:7461
 msgid "No Accounts"
 msgstr "Brak kont"
 
-#: main.py:7553
+#: main.py:7526
 msgid "No Data"
 msgstr "Brak danych"
 
-#: main.py:7500
+#: main.py:7473
 msgid "No EPG sources configured. Please add one in File > EPG Manager."
 msgstr "Nie skonfigurowano źródeł EPG. Dodaj je w Plik > Menedżer EPG."
 
-#: main.py:7500
+#: main.py:7473
 msgid "No Sources"
 msgstr "Brak źródeł"
 
-#: main.py:6979
-#: main.py:6983
+#: main.py:6952
+#: main.py:6956
 msgid "No Video on Demand content found."
 msgstr "Nie znaleziono zawartości wideo na żądanie."
 
 #: internal_player.py:2037
-#: main.py:8703
+#: main.py:8676
 msgid "No active stream to cast."
 msgstr "Brak aktywnego strumienia do przesłania."
 
-#: main.py:8120
+#: main.py:8093
 msgid "No active subtitle session."
 msgstr "Brak aktywnej sesji napisów."
 
@@ -2526,7 +2556,7 @@ msgstr "Brak dostępnych ścieżek audio"
 msgid "No buffered audio or video is available."
 msgstr "W buforze nie ma nagrania audio ani wideo."
 
-#: main.py:8859
+#: main.py:8832
 msgid "No catch-up programmes are available for this channel."
 msgstr "Dla tego kanału nie ma dostępnych powtórek."
 
@@ -2547,13 +2577,13 @@ msgstr "Nie wybrano kanału."
 msgid "No channel selected."
 msgstr "Nie wybrano kanału."
 
-#: main.py:6666
+#: main.py:6639
 msgid "No channels found."
 msgstr "Nie znaleziono kanałów."
 
 #: dialogs_misc.py:648
-#: main.py:2802
-#: main.py:10423
+#: main.py:2775
+#: main.py:10396
 #: personal_tools_ui.py:322
 msgid "No description available for this programme."
 msgstr "Brak opisu dla tego programu."
@@ -2574,13 +2604,13 @@ msgstr "Nie znaleziono osadzonych ścieżek napisów."
 msgid "No enabled saved searches."
 msgstr "Brak włączonych zapisanych wyszukiwań."
 
-#: main.py:7093
+#: main.py:7066
 msgid "No episodes found for this series."
 msgstr "Nie znaleziono odcinków dla tego serialu."
 
 #: external_player.py:310
 #: external_player.py:361
-#: main.py:9638
+#: main.py:9611
 msgid "No error details were reported."
 msgstr "Nie zgłoszono szczegółów błędu."
 
@@ -2613,11 +2643,11 @@ msgstr "Brak pasujących napisów."
 msgid "No notable changes."
 msgstr "Brak istotnych zmian."
 
-#: main.py:3087
+#: main.py:3060
 msgid "No previous channel is available."
 msgstr "Żaden poprzedni kanał nie jest dostępny."
 
-#: main.py:8131
+#: main.py:8104
 msgid "No previous subtitle."
 msgstr "Brak poprzedniego napisu."
 
@@ -2625,7 +2655,7 @@ msgstr "Brak poprzedniego napisu."
 msgid "No program currently airing."
 msgstr "Obecnie nie jest nadawany żaden program."
 
-#: main.py:2927
+#: main.py:2900
 msgid "No programme guide has been imported yet, so there is nothing to schedule from.\n\nImport a guide first (File > EPG Manager, then File > Import EPG to DB), then try scheduling again."
 msgstr "Nie zaimportowano jeszcze żadnego przewodnika po programach, więc nie ma czego planować.\n\nNajpierw zaimportuj przewodnik (Plik > Menedżer EPG, a następnie Plik > Importuj EPG do bazy danych), po czym spróbuj ponownie."
 
@@ -2633,7 +2663,7 @@ msgstr "Nie zaimportowano jeszcze żadnego przewodnika po programach, więc nie 
 msgid "No programmes were found for this time and channel selection."
 msgstr "Nie znaleziono audycji dla wybranej godziny i kanałów."
 
-#: main.py:7553
+#: main.py:7526
 msgid "No programs are currently airing, or EPG data has not been imported yet."
 msgstr "Obecnie nie są nadawane żadne programy lub dane EPG nie zostały jeszcze zaimportowane."
 
@@ -2641,20 +2671,20 @@ msgstr "Obecnie nie są nadawane żadne programy lub dane EPG nie zostały jeszc
 msgid "No provider accounts found."
 msgstr "Nie znaleziono kont dostawców."
 
-#: main.py:7484
+#: main.py:7457
 msgid "No provider accounts were found.\n\nXtream Codes and Stalker Portal accounts added in the Playlist Manager are listed here, along with any account detected from a playlist or stream URL."
 msgstr "Nie znaleziono żadnych kont dostawców.\n\nWyświetlane są tutaj konta Xtream Codes i Stalker Portal dodane w Menedżerze playlist, a także każde konto wykryte na podstawie adresu URL playlisty lub strumienia."
 
-#: main.py:8142
+#: main.py:8115
 msgid "No recent subtitles."
 msgstr "Brak ostatnich napisów."
 
-#: main.py:3095
+#: main.py:3068
 msgid "No recently watched channels are available."
 msgstr "Niedostępne są ostatnio oglądane kanały."
 
-#: main.py:4207
-#: main.py:4228
+#: main.py:4180
+#: main.py:4201
 msgid "No recordings are currently active."
 msgstr "Obecnie nie ma aktywnych nagrań."
 
@@ -2683,7 +2713,7 @@ msgstr "Nie podano adresu URL strumienia."
 msgid "No subtitle has been shown yet."
 msgstr "Nie wyświetlono jeszcze żadnego napisu."
 
-#: main.py:8122
+#: main.py:8095
 msgid "No subtitle text available yet."
 msgstr "Nie ma jeszcze dostępnego tekstu napisów."
 
@@ -2696,19 +2726,19 @@ msgstr "Nie znaleziono tekstu napisów w tym pliku."
 msgid "No subtitle text to read. Load a supported subtitle file."
 msgstr "Brak tekstu napisów do odczytania. Wczytaj plik w obsługiwanym formacie."
 
-#: main.py:9788
+#: main.py:9761
 msgid "No timed problems were found for this recording."
 msgstr "Dziennik tego nagrania nie zawiera problemów z oznaczeniem czasu."
 
-#: main.py:9789
+#: main.py:9762
 msgid "No timed problems were found in the newest recording log."
 msgstr "W najnowszym dzienniku nagrania nie znaleziono problemów z oznaczeniem czasu."
 
-#: main.py:5058
+#: main.py:5031
 msgid "No upcoming schedule found for this channel."
 msgstr "Nie znaleziono nadchodzącego harmonogramu dla tego kanału."
 
-#: main.py:9321
+#: main.py:9294
 msgid "No usable download file was created.\n{path}"
 msgstr "W wyniku pobierania nie powstał plik nadający się do użycia.\n{path}"
 
@@ -2727,13 +2757,13 @@ msgstr "Brak"
 msgid "Normal speed"
 msgstr "Normalna prędkość"
 
-#: main.py:2200
-#: main.py:7828
-#: main.py:8488
+#: main.py:2173
+#: main.py:7801
+#: main.py:8461
 msgid "Not Found"
 msgstr "Nie znaleziono"
 
-#: full_backup.py:145
+#: full_backup.py:170
 #: settings_backup.py:61
 #: settings_backup.py:63
 msgid "Not an Accessible IPTV settings backup."
@@ -2753,7 +2783,7 @@ msgstr "Za mało miejsca na rozpoczęcie nagrywania: dostępne {free} MiB; wymag
 msgid "Not reported by the server"
 msgstr "Nie zgłoszono przez serwer"
 
-#: main.py:8672
+#: main.py:8645
 msgid "Nothing is playing in the built-in player."
 msgstr "We wbudowanym odtwarzaczu nic nie jest odtwarzane."
 
@@ -2784,7 +2814,7 @@ msgstr "Powiadomiono"
 msgid "Notify before the programme starts (minutes):"
 msgstr "Powiadom przed rozpoczęciem programu (minuty):"
 
-#: main.py:9912
+#: main.py:9885
 msgid "Notify me of recording time changes after guide updates"
 msgstr "Powiadamiaj o zmianie godzin nagrań po aktualizacji przewodnika"
 
@@ -2801,8 +2831,8 @@ msgstr "Teraz: {title} ({start} – {end})"
 #: dialogs_misc.py:744
 #: dialogs_misc.py:810
 #: internal_player.py:149
-#: main.py:8266
-#: main.py:8299
+#: main.py:8239
+#: main.py:8272
 #: options.py:1056
 #: personal_tools_ui.py:91
 #: playlist.py:3267
@@ -2832,7 +2862,7 @@ msgstr "W razie utraty urządzenia: użyj urządzenia domyślnego systemu"
 msgid "Only part of the programme was recorded. The available file has been kept:\n{path}"
 msgstr "Nagrano tylko część programu. Dostępny plik został zachowany:\n{path}"
 
-#: main.py:8399
+#: main.py:8372
 msgid "Only players with a documented timed-text API can provide subtitle words. The built-in player reads SRT, ASS, SSA and WebVTT files; MPV works through the application's own session."
 msgstr "Tylko odtwarzacze z udokumentowanym API tekstu czasowego mogą dostarczać słowa napisów. Wbudowany odtwarzacz odczytuje pliki SRT, ASS, SSA i WebVTT; MPV działa poprzez własną sesję aplikacji."
 
@@ -2857,7 +2887,7 @@ msgstr "Otwórz kanał"
 msgid "Open Logs Folder"
 msgstr "Otwórz folder dzienników"
 
-#: main.py:4982
+#: main.py:4955
 msgid "Open Recordings Folder"
 msgstr "Otwórz folder nagrań"
 
@@ -2889,7 +2919,7 @@ msgstr "Otwórz projekt Accessible IPTV Client na Forgejo"
 msgid "Open the Accessible IPTV Client project on GitHub"
 msgstr "Otwórz projekt Accessible IPTV Client w serwisie GitHub"
 
-#: main.py:9793
+#: main.py:9766
 msgid "Open the recorded file in VLC, press Ctrl+T, and enter a listed time. Times use the file's media clock when FFmpeg reported it; otherwise they are elapsed recording time and may be slightly later after an interruption."
 msgstr "Otwórz nagrany plik w VLC, naciśnij Ctrl+T i wpisz jeden z podanych czasów. Jeśli FFmpeg podał czas multimediów pliku, zostanie użyty ten czas; w przeciwnym razie jest to czas od rozpoczęcia nagrywania, który po przerwie może być nieco późniejszy."
 
@@ -2926,11 +2956,11 @@ msgstr "Inne zmiany"
 msgid "Other details reported by the server"
 msgstr "Inne szczegóły zgłoszone przez serwer"
 
-#: main.py:6712
+#: main.py:6685
 msgid "Other playlists"
 msgstr "Inne playlisty"
 
-#: main.py:8329
+#: main.py:8302
 msgid "Output device for the application voice:"
 msgstr "Urządzenie wyjściowe dla głosu aplikacji:"
 
@@ -2952,18 +2982,18 @@ msgid "Package"
 msgstr "Pakiet"
 
 #: dialogs_misc.py:774
-#: main.py:10101
+#: main.py:10074
 msgid "Padding for This Recording..."
 msgstr "Marginesy tego nagrania…"
 
-#: main.py:10128
+#: main.py:10101
 #: planning_tools.py:104
 #: recording_library_ui.py:65
 #: recording_library_ui.py:345
 msgid "Partial"
 msgstr "Częściowe"
 
-#: main.py:7376
+#: main.py:7349
 msgid "Partial EPG Import"
 msgstr "Częściowy import przewodnika po programach"
 
@@ -2980,7 +3010,7 @@ msgstr "Hasło"
 msgid "Pause"
 msgstr "Wstrzymaj"
 
-#: main.py:10109
+#: main.py:10082
 #: planning_tools_ui.py:65
 msgid "Pause Recording Rule..."
 msgstr "Wstrzymaj regułę nagrywania…"
@@ -2991,11 +3021,11 @@ msgstr "Wstrzymać nagrywanie od {first} do {last} włącznie?"
 
 #: internal_player.py:2067
 #: internal_player.py:2287
-#: main.py:10165
+#: main.py:10138
 msgid "Paused"
 msgstr "Wstrzymano"
 
-#: main.py:9891
+#: main.py:9864
 msgid "Paused Recording Rules"
 msgstr "Wstrzymane reguły nagrywania"
 
@@ -3016,7 +3046,7 @@ msgstr "Trwale usunąć zaznaczone pliki nagrań ({count})? Tej czynności nie m
 msgid "Phone"
 msgstr "Telefon"
 
-#: main.py:4591
+#: main.py:4564
 msgid "Platform: {platform}"
 msgstr "Platforma: {platform}"
 
@@ -3024,7 +3054,7 @@ msgstr "Platforma: {platform}"
 #: dialogs_misc.py:1175
 #: internal_player.py:964
 #: internal_player.py:2083
-#: main.py:2836
+#: main.py:2809
 #: personal_tools_ui.py:362
 msgid "Play"
 msgstr "Odtwórz"
@@ -3045,7 +3075,7 @@ msgstr "Odtwórz kolejkę"
 msgid "Play from Beginning"
 msgstr "Odtwórz od początku"
 
-#: main.py:9808
+#: main.py:9781
 msgid "Play from This Time"
 msgstr "Odtwórz od tego miejsca"
 
@@ -3069,7 +3099,7 @@ msgstr "Odtwarzanie"
 
 #: internal_player.py:908
 #: internal_player.py:2293
-#: main.py:3040
+#: main.py:3013
 msgid "Playback Error"
 msgstr "Błąd odtwarzania"
 
@@ -3109,7 +3139,7 @@ msgid "Playing"
 msgstr "Odtwarzanie"
 
 #: main.py:1492
-#: main.py:6679
+#: main.py:6652
 msgid "Playlist"
 msgstr "Playlista"
 
@@ -3120,12 +3150,12 @@ msgstr "Playlista"
 msgid "Playlist Manager"
 msgstr "Menedżer playlist"
 
-#: main.py:7416
-#: main.py:7422
+#: main.py:7389
+#: main.py:7395
 msgid "Playlist refresh failed: {name}"
 msgstr "Nie udało się odświeżyć listy odtwarzania: {name}"
 
-#: main.py:7421
+#: main.py:7394
 msgid "Playlist refreshed: {name}"
 msgstr "Odświeżono listę odtwarzania: {name}"
 
@@ -3204,20 +3234,20 @@ msgstr "Preferowany format kontenera strumienia"
 msgid "Preferred track names or languages, most wanted first:"
 msgstr "Preferowane nazwy ścieżek lub języki, najważniejsze na początku:"
 
-#: main.py:9559
+#: main.py:9532
 msgid "Preparing download..."
 msgstr "Przygotowywanie pobierania..."
 
-#: main.py:5377
-#: main.py:5431
+#: main.py:5350
+#: main.py:5404
 msgid "Preparing to restart..."
 msgstr "Przygotowywanie do ponownego uruchomienia..."
 
-#: main.py:9793
+#: main.py:9766
 msgid "Press Enter to play the recording from the selected time."
 msgstr "Naciśnij Enter, aby odtworzyć nagranie od wybranego miejsca."
 
-#: main.py:9573
+#: main.py:9546
 msgid "Press Escape to hide this window; the download continues. View > Show Downloads (Ctrl+Shift+D) brings it back."
 msgstr "Naciśnij Escape, aby ukryć to okno; pobieranie będzie kontynuowane. Widok > Pokaż pobierane (Ctrl+Shift+D) przywraca je."
 
@@ -3227,7 +3257,7 @@ msgstr "Zapobiegaj automatycznemu uśpieniu podczas nagrywania"
 
 #: client_ui.py:156
 #: client_ui.py:322
-#: main.py:3087
+#: main.py:3060
 #: shortcuts.py:96
 msgid "Previous Channel"
 msgstr "Poprzedni kanał"
@@ -3297,7 +3327,7 @@ msgstr "Przypomnienie o programie"
 msgid "Programme Reminders"
 msgstr "Przypomnienia o programach"
 
-#: main.py:4949
+#: main.py:4922
 msgid "Programme Reminders..."
 msgstr "Przypomnienia o programach…"
 
@@ -3309,7 +3339,7 @@ msgstr "Kanały przewodnika po programach"
 msgid "Programmes"
 msgstr "Audycje"
 
-#: main.py:9693
+#: main.py:9666
 msgid "Progress: {percent}%"
 msgstr "Postęp: {percent}%"
 
@@ -3323,13 +3353,13 @@ msgstr "Dostawca"
 msgid "Provider accounts"
 msgstr "Konta dostawców"
 
-#: main.py:3911
-#: main.py:8888
-#: main.py:9028
+#: main.py:3884
+#: main.py:8861
+#: main.py:9001
 msgid "Provider error: {error}"
 msgstr "Błąd dostawcy: {error}"
 
-#: main.py:3408
+#: main.py:3381
 msgid "Provider quality (copy, MKV)"
 msgstr "Jakość dostawcy (kopia, MKV)"
 
@@ -3338,7 +3368,7 @@ msgstr "Jakość dostawcy (kopia, MKV)"
 msgid "Provider – {name}"
 msgstr "Dostawca – {name}"
 
-#: main.py:4592
+#: main.py:4565
 msgid "Python: {version}"
 msgstr "Python: {version}"
 
@@ -3376,12 +3406,12 @@ msgstr "Przekroczono limit czasu odczytu osadzonych napisów."
 msgid "Ready."
 msgstr "Gotowe."
 
-#: main.py:8150
+#: main.py:8123
 msgid "Recent Subtitles"
 msgstr "Ostatnie napisy"
 
-#: main.py:3096
-#: main.py:3099
+#: main.py:3069
+#: main.py:3072
 msgid "Recently Watched"
 msgstr "Ostatnio oglądane"
 
@@ -3404,26 +3434,26 @@ msgstr "Ponowne łączenie..."
 #: internal_player.py:574
 #: internal_player.py:2004
 #: internal_player.py:2020
-#: main.py:2845
-#: main.py:3805
-#: main.py:8673
-#: main.py:8681
+#: main.py:2818
+#: main.py:3778
+#: main.py:8646
+#: main.py:8654
 #: shortcuts.py:115
 msgid "Record"
 msgstr "Nagraj"
 
 #: dialogs_misc.py:1193
-#: main.py:10387
+#: main.py:10360
 msgid "Record Daily"
 msgstr "Nagrywaj codziennie"
 
 #: dialogs_misc.py:1195
-#: main.py:10389
+#: main.py:10362
 msgid "Record Series"
 msgstr "Nagrywaj serię"
 
 #: dialogs_misc.py:1194
-#: main.py:10388
+#: main.py:10361
 msgid "Record Weekly"
 msgstr "Nagrywaj co tydzień"
 
@@ -3432,16 +3462,16 @@ msgid "Record this airing instead?"
 msgstr "Czy nagrać tę emisję zamiast pierwotnie wybranej?"
 
 #: accessible_tools_ui.py:184
-#: main.py:4054
-#: main.py:4055
-#: main.py:4057
-#: main.py:4189
-#: main.py:4192
-#: main.py:4205
-#: main.py:4208
-#: main.py:4226
-#: main.py:4229
-#: main.py:10125
+#: main.py:4027
+#: main.py:4028
+#: main.py:4030
+#: main.py:4162
+#: main.py:4165
+#: main.py:4178
+#: main.py:4181
+#: main.py:4199
+#: main.py:4202
+#: main.py:10098
 msgid "Recording"
 msgstr "Nagrywanie"
 
@@ -3454,14 +3484,14 @@ msgstr "Rozdziały nagrania…"
 msgid "Recording Complete"
 msgstr "Nagrywanie ukończone"
 
-#: main.py:10031
+#: main.py:10004
 #: recording_conflicts_ui.py:73
 #: recording_edits_ui.py:165
 #: recording_edits_ui.py:171
 msgid "Recording Conflicts"
 msgstr "Konflikty nagrań"
 
-#: main.py:9905
+#: main.py:9878
 msgid "Recording Conflicts..."
 msgstr "Konflikty nagrań…"
 
@@ -3469,16 +3499,16 @@ msgstr "Konflikty nagrań…"
 msgid "Recording Connection Limits"
 msgstr "Limity połączeń dla nagrań"
 
-#: main.py:4960
+#: main.py:4933
 msgid "Recording Connection Limits..."
 msgstr "Limity połączeń dla nagrań..."
 
 #: client_recording.py:108
-#: main.py:3898
+#: main.py:3871
 msgid "Recording Error"
 msgstr "Błąd nagrywania"
 
-#: main.py:4970
+#: main.py:4943
 msgid "Recording Format"
 msgstr "Format nagrywania"
 
@@ -3487,12 +3517,12 @@ msgstr "Format nagrywania"
 msgid "Recording Library"
 msgstr "Biblioteka nagrań"
 
-#: main.py:4957
+#: main.py:4930
 msgid "Recording Library..."
 msgstr "Biblioteka nagrań..."
 
 #: client_recording.py:48
-#: main.py:4955
+#: main.py:4928
 msgid "Recording Notifications..."
 msgstr "Powiadomienia o nagraniach…"
 
@@ -3510,11 +3540,11 @@ msgstr "Kolejka odtwarzania nagrań…"
 msgid "Recording Playback Speed..."
 msgstr "Prędkość odtwarzania nagrania…"
 
-#: main.py:4916
-#: main.py:4980
-#: main.py:9767
-#: main.py:9773
-#: main.py:9839
+#: main.py:4889
+#: main.py:4953
+#: main.py:9740
+#: main.py:9746
+#: main.py:9812
 #: recording_library_ui.py:96
 msgid "Recording Problem Times"
 msgstr "Czasy problemów w nagraniu"
@@ -3523,7 +3553,7 @@ msgstr "Czasy problemów w nagraniu"
 msgid "Recording Space Monitor"
 msgstr "Monitorowanie miejsca na nagrania"
 
-#: main.py:4953
+#: main.py:4926
 msgid "Recording Space Monitor..."
 msgstr "Monitorowanie miejsca na nagrania..."
 
@@ -3584,7 +3614,7 @@ msgstr "Zapisano nagranie: {title}"
 msgid "Recording schedule saved."
 msgstr "Zapisano harmonogram nagrania."
 
-#: main.py:3516
+#: main.py:3489
 msgid "Recording scheduled.\n\nThe programme guide has not been imported yet, so the Scheduled Recordings window may not list anything, and this may be the only episode you can schedule. Import the guide from File > Import EPG to DB to see and schedule upcoming programmes."
 msgstr "Nagranie zaplanowane.\n\nPrzewodnik po programach nie został jeszcze zaimportowany, więc okno zaplanowanych nagrań może nic nie zawierać, a to może być jedyny odcinek, który da się zaplanować. Zaimportuj przewodnik przez Plik > Importuj EPG do bazy danych, aby widzieć i planować nadchodzące programy."
 
@@ -3596,7 +3626,7 @@ msgstr "Ilość wolnego miejsca jest krytycznie mała ({free} MiB). Trwa bezpiec
 msgid "Recording space is running low: {free} MiB remains.\n{path}"
 msgstr "Kończy się miejsce na nagrania: pozostało {free} MiB.\n{path}"
 
-#: main.py:4051
+#: main.py:4024
 msgid "Recording started ({fmt}):\n{path}"
 msgstr "Rozpoczęto nagrywanie ({fmt}):\n{path}"
 
@@ -3608,20 +3638,20 @@ msgstr "Nagrywanie zatrzymane, ale ffmpeg zgłosił kod {code}.\n\n{detail}\n\nP
 msgid "Recording title:"
 msgstr "Tytuł nagrania:"
 
-#: main.py:3502
+#: main.py:3475
 msgid "Recording updated to repeat."
 msgstr "Nagranie zaktualizowane do powtórzenia."
 
 #: client_ui.py:187
 #: client_ui.py:462
-#: main.py:4554
-#: main.py:4932
+#: main.py:4527
+#: main.py:4905
 #: recording_library_ui.py:83
 #: resume_dialogs.py:37
 msgid "Recordings"
 msgstr "Nagrania"
 
-#: main.py:6099
+#: main.py:6072
 msgid "Recordings in progress"
 msgstr "Nagrywanie w toku"
 
@@ -3629,13 +3659,17 @@ msgstr "Nagrywanie w toku"
 msgid "Recordings in the playback queue: {count}."
 msgstr "Liczba nagrań w kolejce odtwarzania: {count}."
 
-#: main.py:10115
+#: main.py:10088
 msgid "Recover from Channel Archive..."
 msgstr "Odzyskaj z archiwum kanału..."
 
+#: personal_tools_ui.py:1052
+msgid "Recovery copy saved and verified. Now choose the backup to import."
+msgstr "Kopia odzyskiwania została zapisana i zweryfikowana. Teraz wybierz kopię zapasową do zaimportowania."
+
 #: dialogs_misc.py:419
-#: main.py:9881
-#: main.py:10083
+#: main.py:9854
+#: main.py:10056
 #: personal_tools_ui.py:623
 #: planning_ui.py:120
 #: playlist.py:3201
@@ -3648,11 +3682,11 @@ msgstr "Odśwież"
 msgid "Refresh All Playlists"
 msgstr "Odśwież wszystkie listy odtwarzania"
 
-#: main.py:7418
+#: main.py:7391
 msgid "Refreshing all playlists..."
 msgstr "Odświeżanie wszystkich list odtwarzania..."
 
-#: main.py:7423
+#: main.py:7396
 msgid "Refreshing playlist: {name}"
 msgstr "Odświeżanie listy odtwarzania: {name}"
 
@@ -3716,7 +3750,7 @@ msgstr "Usunąć wszystkie przypomnienia?"
 msgid "Remove all saved playback positions?"
 msgstr "Usunąć wszystkie zapisane pozycje odtwarzania?"
 
-#: main.py:10235
+#: main.py:10208
 msgid "Remove all scheduled recordings from the list?"
 msgstr "Usunąć z listy wszystkie zaplanowane nagrania?"
 
@@ -3728,7 +3762,7 @@ msgstr "Usuń z ulubionych"
 msgid "Remove from Queue"
 msgstr "Usuń z kolejki"
 
-#: main.py:10240
+#: main.py:10213
 msgid "Remove scheduled recording '{title}' from the list?"
 msgstr "Usunąć z listy zaplanowane nagranie '{title}'?"
 
@@ -3736,7 +3770,7 @@ msgstr "Usunąć z listy zaplanowane nagranie '{title}'?"
 msgid "Remove the pause"
 msgstr "Usuń przerwę"
 
-#: main.py:10237
+#: main.py:10210
 msgid "Remove the {count} selected scheduled recordings from the list? Recording files will be kept."
 msgstr "Usunąć z listy zaznaczone zaplanowane nagrania ({count})? Pliki nagrań zostaną zachowane."
 
@@ -3764,7 +3798,7 @@ msgstr "Zmień tytuł..."
 msgid "Rename..."
 msgstr "Zmień nazwę..."
 
-#: main.py:9924
+#: main.py:9897
 #: planning_tools_ui.py:13
 msgid "Repeat on Weekdays..."
 msgstr "Powtarzaj w wybrane dni tygodnia…"
@@ -3774,7 +3808,7 @@ msgstr "Powtarzaj w wybrane dni tygodnia…"
 msgid "Repeat on selected weekdays (none: once):"
 msgstr "Powtarzaj w wybrane dni (brak: jednorazowo):"
 
-#: personal_tools_ui.py:968
+#: personal_tools_ui.py:1070
 msgid "Replace settings, {jobs} recording entries and {reminders} reminders? Started recordings will not restart."
 msgstr "Zastąpić ustawienia, wpisy nagrań ({jobs}) i przypomnienia ({reminders})? Rozpoczęte nagrania nie zostaną uruchomione ponownie."
 
@@ -3827,7 +3861,7 @@ msgstr "Wznowić odtwarzanie od {time}?"
 msgid "Return to Live"
 msgstr "Wróć do transmisji na żywo"
 
-#: main.py:9909
+#: main.py:9882
 #: planning_tools_ui.py:128
 #: planning_ui.py:106
 #: recording_edits_ui.py:106
@@ -3891,6 +3925,10 @@ msgstr "Zapisz wybrane napisy…"
 msgid "Save Subtitle Transcript..."
 msgstr "Zapisz transkrypcję napisów…"
 
+#: personal_tools_ui.py:1029
+msgid "Save a Recovery Copy of Your Current Settings First"
+msgstr "Najpierw zapisz kopię odzyskiwania bieżących ustawień"
+
 #: client_recording.py:50
 msgid "Save in history only"
 msgstr "Zapisz tylko w historii"
@@ -3916,7 +3954,7 @@ msgstr "Zapisane wyszukiwania audycji..."
 msgid "Saved playback positions"
 msgstr "Zapisane pozycje odtwarzania"
 
-#: main.py:6842
+#: main.py:6815
 msgid "Saved positions can only be restored in the built-in player. Select it and disconnect casting before continuing."
 msgstr "Zapisane pozycje można przywrócić tylko we wbudowanym odtwarzaczu. Wybierz go i odłącz przesyłanie do innego urządzenia."
 
@@ -3945,29 +3983,29 @@ msgstr "Zaplanuj mimo to"
 msgid "Schedule Padding"
 msgstr "Margines nagrywania"
 
-#: main.py:4976
+#: main.py:4949
 msgid "Schedule Padding..."
 msgstr "Margines nagrywania..."
 
 #: dialogs_misc.py:968
 #: dialogs_misc.py:1190
-#: main.py:2852
-#: main.py:2931
-#: main.py:3437
-#: main.py:3453
+#: main.py:2825
+#: main.py:2904
+#: main.py:3410
+#: main.py:3426
+#: main.py:3430
+#: main.py:3448
 #: main.py:3457
 #: main.py:3475
-#: main.py:3484
-#: main.py:3502
-#: main.py:3521
-#: main.py:3528
-#: main.py:10384
-#: main.py:10432
+#: main.py:3494
+#: main.py:3501
+#: main.py:10357
+#: main.py:10405
 #: personal_tools_ui.py:191
 msgid "Schedule Recording"
 msgstr "Zaplanuj nagrywanie"
 
-#: main.py:2861
+#: main.py:2834
 #: personal_tools_ui.py:625
 msgid "Schedule Recording..."
 msgstr "Zaplanuj nagrywanie..."
@@ -3976,60 +4014,60 @@ msgstr "Zaplanuj nagrywanie..."
 msgid "Schedule by Time"
 msgstr "Zaplanuj według godziny"
 
-#: main.py:4964
+#: main.py:4937
 msgid "Schedule by Time..."
 msgstr "Zaplanuj według godziny..."
 
-#: main.py:9892
+#: main.py:9865
 msgid "Schedule view"
 msgstr "Widok harmonogramu"
 
-#: main.py:10124
+#: main.py:10097
 #: planning_ui.py:160
 msgid "Scheduled"
 msgstr "Zaplanowano"
 
-#: main.py:3645
-#: main.py:3748
+#: main.py:3618
+#: main.py:3721
 #: planning_tools.py:176
 msgid "Scheduled Recording"
 msgstr "Zaplanowane nagranie"
 
 #: main.py:1283
 #: main.py:1289
-#: main.py:9861
-#: main.py:9950
-#: main.py:9953
-#: main.py:10010
-#: main.py:10021
-#: main.py:10041
-#: main.py:10215
-#: main.py:10222
-#: main.py:10228
-#: main.py:10241
-#: main.py:10251
+#: main.py:9834
+#: main.py:9923
+#: main.py:9926
+#: main.py:9983
+#: main.py:9994
+#: main.py:10014
+#: main.py:10188
+#: main.py:10195
+#: main.py:10201
+#: main.py:10214
+#: main.py:10224
 #: recording_edits_ui.py:100
 msgid "Scheduled Recordings"
 msgstr "Zaplanowane nagrania"
 
-#: main.py:4966
+#: main.py:4939
 msgid "Scheduled Recordings..."
 msgstr "Zaplanowane nagrania..."
 
-#: main.py:3686
+#: main.py:3659
 msgid "Scheduled recording is missing channel data."
 msgstr "Zaplanowanemu nagraniu brakuje danych kanału."
 
-#: main.py:3745
+#: main.py:3718
 msgid "Scheduled recording started:\n{title}"
 msgstr "Rozpoczęto zaplanowane nagranie:\n{title}"
 
-#: main.py:3524
+#: main.py:3497
 msgid "Scheduled recording:\n{title}\n{time}"
 msgstr "Zaplanowane nagranie:\n{title}\n{time}"
 
-#: main.py:6128
-#: main.py:9873
+#: main.py:6101
+#: main.py:9846
 msgid "Scheduled recordings"
 msgstr "Zaplanowane nagrania"
 
@@ -4095,7 +4133,7 @@ msgstr "Wybierz plik wykonywalny odtwarzacza"
 msgid "Select a channel first."
 msgstr "Najpierw wybierz kanał."
 
-#: main.py:3805
+#: main.py:3778
 msgid "Select a channel to record first."
 msgstr "Najpierw wybierz kanał do nagrania."
 
@@ -4103,11 +4141,11 @@ msgstr "Najpierw wybierz kanał do nagrania."
 msgid "Select a live channel first."
 msgstr "Najpierw wybierz kanał na żywo."
 
-#: main.py:9970
+#: main.py:9943
 msgid "Select a missed, failed or partial recording."
 msgstr "Wybierz nagranie pominięte, nieudane lub częściowe."
 
-#: main.py:10432
+#: main.py:10405
 msgid "Select a programme first."
 msgstr "Najpierw wybierz program."
 
@@ -4119,9 +4157,9 @@ msgstr "Wybierz kanał przewodnika lub dopasowanie automatyczne."
 msgid "Select a programme, then press Enter to open it, or use the context menu to download it. Press Escape to close."
 msgstr "Wybierz program, a następnie naciśnij Enter, aby go otworzyć, albo użyj menu kontekstowego, aby go pobrać. Naciśnij Escape, aby zamknąć."
 
-#: main.py:10031
-#: main.py:10215
-#: main.py:10228
+#: main.py:10004
+#: main.py:10188
+#: main.py:10201
 msgid "Select a scheduled recording first."
 msgstr "Najpierw wybierz zaplanowane nagranie."
 
@@ -4129,13 +4167,13 @@ msgstr "Najpierw wybierz zaplanowane nagranie."
 msgid "Select an account to check its status:"
 msgstr "Wybierz konto, aby sprawdzić jego stan:"
 
-#: main.py:10040
+#: main.py:10013
 msgid "Select one pending or running recording to edit its times."
 msgstr "Wybierz jedno oczekujące lub trwające nagranie, aby zmienić jego godziny."
 
 #: dvr.py:697
 #: dvr.py:777
-#: main.py:10009
+#: main.py:9982
 msgid "Select one pending recording that is not a series rule."
 msgstr "Wybierz jedno oczekujące nagranie, które nie jest regułą serialu."
 
@@ -4195,29 +4233,32 @@ msgstr "Czas serwera"
 msgid "Server time zone"
 msgstr "Strefa czasowa serwera"
 
-#: main.py:4984
+#: main.py:4957
 msgid "Set Download Folder..."
 msgstr "Ustaw folder pobierania..."
 
 #: dialogs_misc.py:1178
-#: main.py:2849
-#: main.py:10374
+#: main.py:2822
+#: main.py:10347
 #: personal_tools_ui.py:192
 #: personal_tools_ui.py:624
 #: planning_ui.py:101
 msgid "Set Reminder..."
 msgstr "Ustaw przypomnienie…"
 
-#: main.py:4620
+#: main.py:4593
 msgid "Set download folder"
 msgstr "Ustaw folder pobierania"
 
 #: main.py:1002
-#: main.py:2142
-#: main.py:2150
-#: main.py:2155
-#: main.py:2160
-#: personal_tools_ui.py:947
+#: personal_tools_ui.py:953
+#: personal_tools_ui.py:964
+#: personal_tools_ui.py:967
+#: personal_tools_ui.py:978
+#: personal_tools_ui.py:1007
+#: personal_tools_ui.py:1022
+#: personal_tools_ui.py:1046
+#: personal_tools_ui.py:1053
 msgid "Settings Backup"
 msgstr "Kopia zapasowa ustawień"
 
@@ -4231,7 +4272,7 @@ msgstr "Ustawienia są za duże, aby utworzyć kopię zapasową."
 msgid "Shortcut conflicts with {command}."
 msgstr "Skrót koliduje z poleceniem {command}."
 
-#: main.py:2228
+#: main.py:2201
 msgid "Shortcut saved. Restart the app to use it."
 msgstr "Zapisano skrót. Uruchom ponownie aplikację, aby go użyć."
 
@@ -4282,10 +4323,10 @@ msgid "Showing {count} of {total} matching channels. Refine the search if needed
 msgstr "Wyświetlono {count} z {total} pasujących kanałów. W razie potrzeby zawęź wyszukiwanie."
 
 #: dialogs_misc.py:856
-#: main.py:4261
-#: main.py:4284
-#: main.py:4364
-#: main.py:4385
+#: main.py:4234
+#: main.py:4257
+#: main.py:4337
+#: main.py:4358
 msgid "Shut Down After Recordings"
 msgstr "Wyłącz po nagraniach"
 
@@ -4293,11 +4334,11 @@ msgstr "Wyłącz po nagraniach"
 msgid "Shut Down Now"
 msgstr "Wyłącz teraz"
 
-#: main.py:4988
+#: main.py:4961
 msgid "Shut Down the Computer When Recordings Finish"
 msgstr "Wyłącz komputer po zakończeniu nagrań"
 
-#: main.py:4363
+#: main.py:4336
 msgid "Shutdown canceled. Automatic shutdown after recordings is now off."
 msgstr "Wyłączanie anulowane. Automatyczne wyłączanie po nagraniach jest teraz wyłączone."
 
@@ -4305,16 +4346,16 @@ msgstr "Wyłączanie anulowane. Automatyczne wyłączanie po nagraniach jest ter
 msgid "Size (bytes)"
 msgstr "Rozmiar (bajty)"
 
-#: main.py:9945
-#: main.py:10112
+#: main.py:9918
+#: main.py:10085
 msgid "Skip This Occurrence"
 msgstr "Pomiń tylko ten termin"
 
-#: main.py:9944
+#: main.py:9917
 msgid "Skip this occurrence of {title}?"
 msgstr "Pominąć to nagranie audycji „{title}”?"
 
-#: main.py:10133
+#: main.py:10106
 msgid "Skipped"
 msgstr "Pominięto"
 
@@ -4361,7 +4402,7 @@ msgstr "Czytaj głosem aplikacji"
 msgid "Speak through screen reader"
 msgstr "Czytaj czytnikiem ekranu"
 
-#: main.py:8291
+#: main.py:8264
 msgid "Speech speed (-10 to 10; 0 is normal):"
 msgstr "Tempo mowy (od -10 do 10; 0 oznacza zwykłe tempo):"
 
@@ -4388,7 +4429,7 @@ msgstr "We wpisie portalu Stalker brakuje identyfikatora dostawcy."
 msgid "Start (local time, YYYY-MM-DD HH:MM)"
 msgstr "Początek (czas lokalny, RRRR-MM-DD GG:MM)"
 
-#: main.py:4942
+#: main.py:4915
 #: shortcuts.py:91
 msgid "Start Recording"
 msgstr "Rozpocznij nagrywanie"
@@ -4405,7 +4446,7 @@ msgstr "Najpierw rozpocznij odtwarzanie we wbudowanym odtwarzaczu."
 msgid "Start scheduled recordings early or keep recording after the programme ends. Manual recordings are not changed."
 msgstr "Rozpoczynaj zaplanowane nagrania wcześniej lub nagrywaj dalej po zakończeniu programu. Nagrania ręczne pozostają bez zmian."
 
-#: main.py:5264
+#: main.py:5237
 msgid "Starting update..."
 msgstr "Uruchamianie aktualizacji..."
 
@@ -4417,7 +4458,7 @@ msgstr "Rozpoczyna się o {start}: {title}"
 #: account_info.py:552
 #: account_info.py:554
 #: account_info.py:604
-#: main.py:9877
+#: main.py:9850
 #: planning_tools.py:103
 #: planning_ui.py:94
 #: recording_library_ui.py:64
@@ -4435,7 +4476,7 @@ msgstr "Status"
 msgid "Stop"
 msgstr "Zatrzymaj"
 
-#: main.py:4946
+#: main.py:4919
 msgid "Stop All Recordings"
 msgstr "Zatrzymaj wszystkie nagrania"
 
@@ -4444,8 +4485,8 @@ msgid "Stop Playback"
 msgstr "Zatrzymaj odtwarzanie"
 
 #: internal_player.py:2020
-#: main.py:2843
-#: main.py:4944
+#: main.py:2816
+#: main.py:4917
 msgid "Stop Recording"
 msgstr "Zatrzymaj nagrywanie"
 
@@ -4482,26 +4523,26 @@ msgstr "Zatrzymano"
 msgid "Stopped because the app exited."
 msgstr "Nagrywanie przerwano po zamknięciu aplikacji."
 
-#: main.py:10129
+#: main.py:10102
 #: planning_tools.py:104
 #: recording_library_ui.py:65
 #: recording_library_ui.py:345
 msgid "Stopped by user"
 msgstr "Zatrzymane przez użytkownika"
 
-#: main.py:10126
+#: main.py:10099
 msgid "Stopping"
 msgstr "Zatrzymywanie"
 
-#: main.py:4187
+#: main.py:4160
 msgid "Stopping recording for {name}..."
 msgstr "Zatrzymywanie nagrywania {name}..."
 
-#: main.py:4205
+#: main.py:4178
 msgid "Stopping recording..."
 msgstr "Zatrzymywanie nagrywania..."
 
-#: main.py:4225
+#: main.py:4198
 msgid "Stopping {count} recording(s)..."
 msgstr "Zatrzymywanie {count} nagrań..."
 
@@ -4538,16 +4579,16 @@ msgstr "Wyjście strumienia"
 msgid "Subscription"
 msgstr "Subskrypcja"
 
-#: main.py:8402
+#: main.py:8375
 msgid "Subtitle Capabilities"
 msgstr "Możliwości napisów"
 
 #: client_ui.py:453
-#: main.py:8241
-#: main.py:8312
-#: main.py:8348
-#: main.py:8352
-#: main.py:8356
+#: main.py:8214
+#: main.py:8285
+#: main.py:8321
+#: main.py:8325
+#: main.py:8329
 msgid "Subtitle Speech"
 msgstr "Czytanie napisów"
 
@@ -4581,13 +4622,13 @@ msgstr "Pliki napisów (*.srt;*.ass;*.ssa;*.vtt)"
 msgid "Subtitle matches"
 msgstr "Wyniki wyszukiwania w napisach"
 
-#: main.py:8106
+#: main.py:8079
 msgid "Subtitle speech %s."
 msgstr "Mowa napisów %s."
 
-#: main.py:8202
-#: main.py:8211
-#: main.py:8351
+#: main.py:8175
+#: main.py:8184
+#: main.py:8324
 msgid "Subtitle speech failed."
 msgstr "Odczytywanie napisów nie powiodło się."
 
@@ -4607,15 +4648,15 @@ msgstr "Odczytywanie napisów włączone"
 msgid "Subtitle speech on. Load a subtitle file to hear subtitles."
 msgstr "Odczytywanie napisów włączone. Wczytaj plik napisów, aby usłyszeć tekst."
 
-#: main.py:8205
+#: main.py:8178
 msgid "Subtitle speech paused: the selected audio output is unavailable."
 msgstr "Mowa napisów wstrzymana: wybrane wyjście audio jest niedostępne."
 
-#: main.py:8248
+#: main.py:8221
 msgid "Subtitle speech will use the application voice."
 msgstr "Czytanie napisów będzie używać głosu aplikacji."
 
-#: main.py:8250
+#: main.py:8223
 msgid "Subtitle speech will use your screen reader."
 msgstr "Czytanie napisów będzie używać twojego czytnika ekranu."
 
@@ -4645,7 +4686,7 @@ msgid "Sunday"
 msgstr "Niedziela"
 
 #: internal_player.py:121
-#: main.py:8322
+#: main.py:8295
 msgid "System default"
 msgstr "Domyślne systemu"
 
@@ -4657,28 +4698,28 @@ msgstr "Plik tekstowy (*.txt)"
 msgid "Text to find:"
 msgstr "Szukany tekst:"
 
-#: main.py:2905
+#: main.py:2878
 msgid "The EPG database was created by an older version and is missing newer fields. Import the guide again to update it?\n\n(Without this, the EPG views cannot show programme descriptions.)"
 msgstr "Baza danych EPG została utworzona przez starszą wersję i brakuje w niej nowszych pól. Zaimportować przewodnik ponownie, aby ją zaktualizować?\n\n(Bez tego widoki EPG nie mogą wyświetlać opisów programów.)"
 
-#: main.py:2915
-#: main.py:7510
+#: main.py:2888
+#: main.py:7483
 msgid "The EPG import could not be started."
 msgstr "Nie udało się rozpocząć importu EPG."
 
-#: main.py:7381
+#: main.py:7354
 msgid "The EPG import did not finish. The programme guide may be incomplete or unchanged."
 msgstr "Import EPG nie został ukończony. Program telewizyjny może być niekompletny lub niezmieniony."
 
-#: main.py:7372
+#: main.py:7345
 msgid "The EPG import has finished. The programme guide is up to date."
 msgstr "Import EPG został zakończony. Program telewizyjny jest aktualny."
 
-#: main.py:7377
+#: main.py:7350
 msgid "The EPG import loaded {loaded} of {total} sources. The programme guide may be incomplete."
 msgstr "Zaimportowano {loaded} z {total} źródeł. Przewodnik po programach może być niekompletny."
 
-#: personal_tools_ui.py:971
+#: personal_tools_ui.py:1073
 msgid "The app will close. Open it again to finish restoring the backup."
 msgstr "Aplikacja zostanie zamknięta. Otwórz ją ponownie, aby zakończyć przywracanie."
 
@@ -4687,7 +4728,7 @@ msgstr "Aplikacja zostanie zamknięta. Otwórz ją ponownie, aby zakończyć prz
 msgid "The application is closing."
 msgstr "Zamykanie aplikacji."
 
-#: main.py:8240
+#: main.py:8213
 msgid "The application voice is only available on Windows with SAPI."
 msgstr "Głos aplikacji jest dostępny tylko w systemie Windows z SAPI."
 
@@ -4720,7 +4761,7 @@ msgstr "Nie można jednoznacznie zidentyfikować kanału."
 #: favorite_collections.py:143
 #: favourite_transfer_ui.py:107
 #: favourite_transfer_ui.py:120
-#: main.py:9992
+#: main.py:9965
 #: personal_tools_ui.py:264
 #: personal_tools_ui.py:286
 #: personal_tools_ui.py:312
@@ -4737,11 +4778,11 @@ msgstr "Lista kanałów zmieniła się. Spróbuj ponownie."
 msgid "The channel volume could not be saved:\n{error}"
 msgstr "Nie udało się zapisać głośności kanału:\n{error}"
 
-#: main.py:4605
+#: main.py:4578
 msgid "The clipboard is unavailable."
 msgstr "Schowek jest niedostępny."
 
-#: main.py:4279
+#: main.py:4252
 msgid "The computer will shut down once every recording that is running or still scheduled has finished.\n\nYou get a countdown you can cancel first, and this setting turns itself off again as soon as it has been used.\n\nShut down the computer when recordings finish?"
 msgstr "Komputer wyłączy się, gdy zakończy się każde trwające lub zaplanowane nagranie.\n\nNajpierw pojawi się odliczanie, które możesz anulować, a to ustawienie wyłącza się samo po użyciu.\n\nWyłączyć komputer po zakończeniu nagrań?"
 
@@ -4773,7 +4814,7 @@ msgstr "Instalator zakończył działanie z kodem wyjścia {code}."
 msgid "The installer was still running after 15 minutes."
 msgstr "Instalator nadal działał po 15 minutach."
 
-#: main.py:5130
+#: main.py:5103
 msgid "The language has been changed. Please restart Accessible IPTV Client for the change to take full effect."
 msgstr "Język został zmieniony. Uruchom ponownie Accessible IPTV Client, aby zmiana w pełni zadziałała."
 
@@ -4781,7 +4822,7 @@ msgstr "Język został zmieniony. Uruchom ponownie Accessible IPTV Client, aby z
 msgid "The library can contain up to 20 folders."
 msgstr "Biblioteka może zawierać maksymalnie 20 folderów."
 
-#: main.py:3693
+#: main.py:3666
 msgid "The live buffer is switching sources. The scheduled recording could not start."
 msgstr "Bufor transmisji zmienia źródło. Nie udało się rozpocząć zaplanowanego nagrywania."
 
@@ -4820,8 +4861,8 @@ msgstr "Nie udało się zakończyć operacji. Odśwież i spróbuj ponownie."
 
 #: accessible_tools_ui.py:15
 #: internal_player.py:3432
-#: main.py:10221
-#: main.py:10250
+#: main.py:10194
+#: main.py:10223
 #: personal_tools_ui.py:28
 #: personal_tools_ui.py:906
 #: planning_tools_ui.py:44
@@ -4829,7 +4870,7 @@ msgstr "Nie udało się zakończyć operacji. Odśwież i spróbuj ponownie."
 msgid "The operation failed:\n{error}"
 msgstr "Operacja nie powiodła się:\n{error}"
 
-#: main.py:2160
+#: personal_tools_ui.py:976
 msgid "The passwords do not match."
 msgstr "Hasła się nie zgadzają."
 
@@ -4857,7 +4898,7 @@ msgid "The player could not seek to the requested position."
 msgstr "Odtwarzacz nie przeszedł do żądanej pozycji."
 
 #: internal_player.py:3357
-#: main.py:6832
+#: main.py:6805
 msgid "The playlists changed while checking this content. Reopen Continue Watching and try again."
 msgstr "Listy odtwarzania zmieniły się podczas sprawdzania. Otwórz ponownie Kontynuuj oglądanie i spróbuj jeszcze raz."
 
@@ -4915,7 +4956,7 @@ msgid "The queue could not be saved."
 msgstr "Nie można zapisać kolejki."
 
 #: dvr.py:763
-#: main.py:3494
+#: main.py:3467
 msgid "The recording changed. Reopen its timing dialog."
 msgstr "Nagranie zmieniło się. Otwórz ponownie okno jego godzin."
 
@@ -4941,7 +4982,7 @@ msgstr "Nagranie nie objęło całego zaplanowanego czasu."
 msgid "The recording file changed. Refresh the library."
 msgstr "Plik nagrania zmienił się. Odśwież bibliotekę."
 
-#: main.py:8548
+#: main.py:8521
 #: recording_library.py:174
 #: recording_library.py:341
 #: recording_library.py:344
@@ -5030,7 +5071,7 @@ msgstr "Osiągnięto limit zapisanych kolejek."
 msgid "The saved search history is damaged."
 msgstr "Historia zapisanych wyszukiwań jest uszkodzona."
 
-#: main.py:8222
+#: main.py:8195
 msgid "The selected audio output is unavailable. Subtitle speech is paused."
 msgstr "Wybrane wyjście audio jest niedostępne. Mowa napisów jest wstrzymana."
 
@@ -5055,7 +5096,7 @@ msgstr "Serwer nie zgłosił żadnych szczegółów konta."
 
 #: accessible_tools_ui.py:252
 #: accessible_tools_ui.py:267
-#: main.py:4260
+#: main.py:4233
 #: personal_tools_ui.py:757
 msgid "The settings could not be saved. Check the free space and write permissions, then try again."
 msgstr "Nie udało się zapisać ustawień. Sprawdź wolne miejsce i uprawnienia do zapisu, a następnie spróbuj ponownie."
@@ -5068,7 +5109,7 @@ msgstr "Strumień przesłał dane, których nie można odczytać."
 msgid "The subtitle data is too large to read."
 msgstr "Dane napisów są zbyt duże, aby je odczytać."
 
-#: main.py:5665
+#: main.py:5638
 msgid "The update to v{version} did not finish, so {app} is still v{current}. You can try again from Help > Check for Updates..."
 msgstr "Aktualizacja do wersji v{version} nie została ukończona, więc {app} ma nadal wersję v{current}. Możesz spróbować ponownie w Pomoc > Sprawdź aktualizacje..."
 
@@ -5088,8 +5129,8 @@ msgstr "Istnieje już przypomnienie na nową godzinę."
 msgid "There is not enough free space to save the buffered programme."
 msgstr "Za mało wolnego miejsca na zapisanie fragmentu z bufora."
 
-#: main.py:8976
-#: main.py:9115
+#: main.py:8949
+#: main.py:9088
 msgid "This catch-up programme is already downloading."
 msgstr "Ta powtórka jest już pobierana."
 
@@ -5097,7 +5138,7 @@ msgstr "Ta powtórka jest już pobierana."
 msgid "This channel does not provide catch-up streaming."
 msgstr "Ten kanał nie udostępnia archiwalnych audycji."
 
-#: main.py:4191
+#: main.py:4164
 msgid "This channel is not currently recording."
 msgstr "Ten kanał nie jest obecnie nagrywany."
 
@@ -5114,11 +5155,11 @@ msgstr "Tej pozycji nie można dodać do ulubionych."
 msgid "This favourite is already available."
 msgstr "Ten ulubiony kanał jest już dostępny."
 
-#: main.py:8679
+#: main.py:8652
 msgid "This is a catch-up stream. Use Download in the catch-up list to save it."
 msgstr "To jest strumień catch-up. Aby go zapisać, użyj polecenia Pobierz na liście catch-up."
 
-#: main.py:8350
+#: main.py:8323
 msgid "This is the application voice."
 msgstr "To jest głos aplikacji."
 
@@ -5130,7 +5171,7 @@ msgstr "Ten czas lokalny nie istnieje. Sprawdź datę zmiany czasu."
 msgid "This local time occurs twice when the clocks change."
 msgstr "Ten czas lokalny występuje dwukrotnie podczas zmiany czasu."
 
-#: personal_tools_ui.py:969
+#: personal_tools_ui.py:1071
 msgid "This older backup replaces settings only. Recording schedules and reminders will be kept."
 msgstr "Ta starsza kopia zastępuje tylko ustawienia. Harmonogramy nagrań i przypomnienia zostaną zachowane."
 
@@ -5139,16 +5180,16 @@ msgid "This overlaps {count} recording(s). Continue?"
 msgstr "Występuje nakładanie się nagrań: {count}. Kontynuować?"
 
 #: dvr.py:623
-#: main.py:3457
+#: main.py:3430
 #: recording_edits.py:62
 msgid "This programme has already ended."
 msgstr "Ten program już się zakończył."
 
-#: main.py:3483
+#: main.py:3456
 msgid "This programme is already scheduled to record."
 msgstr "Ten program jest już zaplanowany do nagrania."
 
-#: main.py:8931
+#: main.py:8904
 msgid "This programme is not available as catch-up content yet."
 msgstr "Ten program nie jest jeszcze dostępny jako powtórka."
 
@@ -5156,7 +5197,7 @@ msgstr "Ten program nie jest jeszcze dostępny jako powtórka."
 msgid "This programme is older than the catch-up window allows."
 msgstr "Audycja wykracza poza okres dostępny w archiwum kanału."
 
-#: main.py:9981
+#: main.py:9954
 msgid "This programme is unavailable in the channel archive."
 msgstr "Ta audycja nie jest dostępna w archiwum kanału."
 
@@ -5195,19 +5236,19 @@ msgstr "Tej ścieżki napisów nie można odczytać na głos."
 msgid "Thursday"
 msgstr "Czwartek"
 
-#: main.py:9874
-#: main.py:10281
+#: main.py:9847
+#: main.py:10254
 #: media_navigation_ui.py:24
 #: planning_ui.py:93
 msgid "Time"
 msgstr "Czas"
 
-#: main.py:9695
+#: main.py:9668
 msgid "Time remaining: {time}"
 msgstr "Pozostały czas: {time}"
 
-#: main.py:9875
-#: main.py:10282
+#: main.py:9848
+#: main.py:10255
 #: personal_tools_ui.py:119
 #: planning_tools.py:103
 #: planning_ui.py:93
@@ -5249,6 +5290,11 @@ msgstr "Konto próbne"
 msgid "Try Again"
 msgstr "Spróbuj ponownie"
 
+#: personal_tools_ui.py:963
+#: personal_tools_ui.py:977
+msgid "Try again, or cancel to stop. Your settings have not been changed."
+msgstr "Spróbuj ponownie lub anuluj, aby przerwać. Twoje ustawienia nie zostały zmienione."
+
 #: playlist.py:3672
 msgid "Try to add the portal's XMLTV guide automatically"
 msgstr "Spróbuj automatycznie dodać przewodnik XMLTV portalu"
@@ -5279,11 +5325,11 @@ msgstr "Nie można pobrać manifestu. Sprawdź swoje połączenie."
 msgid "Unable to download update. Please check your connection."
 msgstr "Nie można pobrać aktualizacji. Sprawdź swoje połączenie."
 
-#: main.py:9030
+#: main.py:9003
 msgid "Unable to prepare catch-up download:\n{error}"
 msgstr "Nie udało się przygotować pobierania powtórki:\n{error}"
 
-#: main.py:8889
+#: main.py:8862
 msgid "Unable to prepare catch-up stream:\n{error}"
 msgstr "Nie można przygotować strumienia powtórki:\n{error}"
 
@@ -5323,7 +5369,7 @@ msgstr "Nieznany"
 msgid "Unknown command."
 msgstr "Nieznane polecenie."
 
-#: main.py:3432
+#: main.py:3405
 #: planning_ui.py:166
 #: recording_conflicts_ui.py:21
 #: resume_dialogs.py:88
@@ -5334,26 +5380,26 @@ msgstr "Nieznany czas"
 msgid "Upcoming recordings"
 msgstr "Nagrania oczekujące na odtworzenie"
 
-#: main.py:5248
+#: main.py:5221
 msgid "Update Available"
 msgstr "Dostępna aktualizacja"
 
-#: main.py:5680
+#: main.py:5653
 msgid "Update Complete"
 msgstr "Aktualizacja zakończona"
 
-#: main.py:5451
-#: main.py:5467
-#: main.py:5510
-#: main.py:5554
+#: main.py:5424
+#: main.py:5440
+#: main.py:5483
+#: main.py:5527
 msgid "Update Error"
 msgstr "Błąd aktualizacji"
 
-#: main.py:5669
+#: main.py:5642
 msgid "Update Not Completed"
 msgstr "Aktualizacja nieukończona"
 
-#: main.py:5243
+#: main.py:5216
 msgid "Update available: v{latest} (current v{current})."
 msgstr "Dostępna aktualizacja: v{latest} (bieżąca v{current})."
 
@@ -5361,35 +5407,35 @@ msgstr "Dostępna aktualizacja: v{latest} (bieżąca v{current})."
 msgid "Update cancelled."
 msgstr "Aktualizacja anulowana."
 
-#: main.py:5207
-#: main.py:5219
+#: main.py:5180
+#: main.py:5192
 msgid "Update check failed: {error}"
 msgstr "Sprawdzanie aktualizacji nie powiodło się: {error}"
 
-#: main.py:5159
+#: main.py:5132
 msgid "Update check is already running."
 msgstr "Sprawdzanie aktualizacji już trwa."
 
-#: main.py:5509
-#: main.py:5553
+#: main.py:5482
+#: main.py:5526
 msgid "Update failed to start: {error}"
 msgstr "Nie udało się uruchomić aktualizacji: {error}"
 
-#: main.py:5450
-#: main.py:5466
+#: main.py:5423
+#: main.py:5439
 msgid "Update failed: {error}"
 msgstr "Aktualizacja nie powiodła się: {error}"
 
-#: main.py:5370
-#: main.py:5424
+#: main.py:5343
+#: main.py:5397
 msgid "Update helper is missing from this build."
 msgstr "W tej kompilacji brakuje pomocnika aktualizacji."
 
-#: main.py:5390
+#: main.py:5363
 msgid "Update manifest contains an unsafe asset filename."
 msgstr "Manifest aktualizacji zawiera niebezpieczną nazwę pliku zasobu."
 
-#: main.py:5349
+#: main.py:5322
 msgid "Update manifest contains an unsafe installer filename."
 msgstr "Manifest aktualizacji zawiera niebezpieczną nazwę pliku instalatora."
 
@@ -5397,12 +5443,12 @@ msgstr "Manifest aktualizacji zawiera niebezpieczną nazwę pliku instalatora."
 msgid "Update manifest download URL is missing."
 msgstr "Brakuje adresu URL pobierania manifestu aktualizacji."
 
-#: main.py:5345
+#: main.py:5318
 #: updater.py:774
 msgid "Update manifest is missing required fields."
 msgstr "W manifeście aktualizacji brakuje wymaganych pól."
 
-#: main.py:5340
+#: main.py:5313
 msgid "Update manifest version is not newer than the current app."
 msgstr "Wersja manifestu aktualizacji nie jest nowsza niż bieżąca aplikacja."
 
@@ -5414,28 +5460,28 @@ msgstr "Nie znaleziono manifestu aktualizacji w najnowszej wersji."
 msgid "Update package contains an unsafe file path."
 msgstr "Pakiet aktualizacji zawiera niebezpieczną ścieżkę pliku."
 
-#: main.py:5409
+#: main.py:5382
 msgid "Updated executable '{name}' not found in the package."
 msgstr "Zaktualizowanego pliku wykonywalnego „{name}” nie znaleziono w pakiecie."
 
-#: main.py:5154
-#: main.py:5159
+#: main.py:5127
+#: main.py:5132
+#: main.py:5166
+#: main.py:5181
 #: main.py:5193
-#: main.py:5208
-#: main.py:5220
 msgid "Updates"
 msgstr "Aktualizacje"
 
-#: main.py:5169
+#: main.py:5142
 msgid "Updates are only available in the packaged build."
 msgstr "Aktualizacje są dostępne tylko w kompilacji spakowanej."
 
-#: main.py:5167
+#: main.py:5140
 msgid "Updates are only supported on Windows builds."
 msgstr "Aktualizacje są obsługiwane tylko w kompilacjach dla systemu Windows."
 
-#: main.py:5263
-#: main.py:5593
+#: main.py:5236
+#: main.py:5566
 msgid "Updating {app}"
 msgstr "Aktualizowanie {app}"
 
@@ -5475,18 +5521,18 @@ msgstr "Walidacja"
 msgid "Variant {number}"
 msgstr "Wariant {number}"
 
-#: main.py:5357
-#: main.py:5398
+#: main.py:5330
+#: main.py:5371
 msgid "Verifying download..."
 msgstr "Weryfikowanie pobierania..."
 
-#: main.py:5361
-#: main.py:5411
+#: main.py:5334
+#: main.py:5384
 msgid "Verifying signature..."
 msgstr "Weryfikowanie podpisu..."
 
-#: main.py:7045
-#: main.py:7080
+#: main.py:7018
+#: main.py:7053
 #: resume_dialogs.py:37
 msgid "Video on Demand"
 msgstr "Wideo na żądanie"
@@ -5501,7 +5547,7 @@ msgstr "Wideo na żądanie (filmy && seriale)"
 msgid "View"
 msgstr "Widok"
 
-#: main.py:2865
+#: main.py:2838
 msgid "View EPG..."
 msgstr "Pokaż EPG..."
 
@@ -5532,7 +5578,7 @@ msgstr "Zmniejsz głośność"
 msgid "Volume Up"
 msgstr "Zwiększ głośność"
 
-#: main.py:8259
+#: main.py:8232
 msgid "Volume:"
 msgstr "Głośność:"
 
@@ -5585,7 +5631,7 @@ msgstr "System Windows nie mógł włączyć czasomierza wybudzania dla nagrania
 msgid "Windows did not get permission to install the update."
 msgstr "System Windows nie uzyskał zgody na zainstalowanie aktualizacji."
 
-#: full_backup.py:152
+#: full_backup.py:177
 #: settings_backup.py:66
 #: settings_backup.py:70
 #: settings_backup.py:77
@@ -5634,7 +5680,7 @@ msgstr "dostępne"
 msgid "channel stream URL"
 msgstr "adres URL strumienia kanału"
 
-#: main.py:9629
+#: main.py:9602
 msgid "ffmpeg exit code: {code}"
 msgstr "Kod zakończenia ffmpeg: {code}"
 
@@ -5646,11 +5692,11 @@ msgstr "nieobsługiwane przez ten odtwarzacz"
 msgid "not verified yet"
 msgstr "jeszcze niezweryfikowane"
 
-#: main.py:8105
+#: main.py:8078
 msgid "off"
 msgstr "wyłączona"
 
-#: main.py:8105
+#: main.py:8078
 msgid "on"
 msgstr "włączona"
 
@@ -5666,27 +5712,27 @@ msgstr "python-vlc (libVLC) jest niedostępny."
 msgid "unknown source"
 msgstr "nieznane źródło"
 
-#: main.py:4593
+#: main.py:4566
 msgid "wxPython: {version}"
 msgstr "wxPython: {version}"
 
-#: main.py:3410
+#: main.py:3383
 msgid "x264 re-encode (MKV)"
 msgstr "Ponowne kodowanie x264 (MKV)"
 
-#: main.py:3411
+#: main.py:3384
 msgid "x264 re-encode (MP4)"
 msgstr "Ponowne kodowanie x264 (MP4)"
 
-#: main.py:10501
+#: main.py:10474
 msgid "{app} is already running, but it did not respond. Wait a moment and try again, or close it from the notification area."
 msgstr "{app} jest już uruchomiony, ale nie odpowiada. Poczekaj chwilę i spróbuj ponownie albo zamknij go z obszaru powiadomień."
 
-#: main.py:5191
+#: main.py:5164
 msgid "{app} is up to date (v{version})."
 msgstr "{app} jest aktualny (v{version})."
 
-#: main.py:5678
+#: main.py:5651
 msgid "{app} was successfully updated to v{version}."
 msgstr "Aplikacja {app} została pomyślnie zaktualizowana do wersji v{version}."
 
@@ -5700,7 +5746,7 @@ msgstr "{channel}. Teraz: {current}. Dalej: {next}. Nagranie: {recording}."
 msgid "{count} programs"
 msgstr "{count} programów"
 
-#: main.py:6121
+#: main.py:6094
 msgid "{count} recording is scheduled but has not started yet.\n\n{names}\n\nThe app must stay open to start it. Exit anyway?"
 msgstr "{count} nagranie jest zaplanowane, ale jeszcze się nie rozpoczęło.\n\n{names}\n\nAplikacja musi pozostać otwarta, aby je uruchomić. Mimo to zakończyć?"
 
@@ -5748,7 +5794,7 @@ msgstr "{player} nie jest skonfigurowany dla systemu Linux."
 msgid "{position} of {count}: {title}"
 msgstr "{position} z {count}: {title}"
 
-#: main.py:9779
+#: main.py:9752
 msgid "{time} (estimated) – {message}"
 msgstr "{time} (w przybliżeniu) – {message}"
 
@@ -5760,7 +5806,7 @@ msgstr "{title}\n{channel}\nPoczątek: {time}"
 msgid "{title} - Built-in Player"
 msgstr "{title} - Wbudowany odtwarzacz"
 
-#: main.py:8970
+#: main.py:8943
 msgid "{title} - {channel}"
 msgstr "{title} - {channel}"
 
@@ -5788,8 +5834,8 @@ msgstr "Łącznie zapisano {warnings} ostrzeżeń, {errors} błędów i {fatals}
 msgid "~{value} Mbps"
 msgstr "~{value} Mb/s"
 
-#: main.py:7051
-#: main.py:7086
+#: main.py:7024
+#: main.py:7059
 msgid "◄ Back"
 msgstr "◄ Wstecz"
 

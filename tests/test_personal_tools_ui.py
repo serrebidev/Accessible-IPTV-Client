@@ -483,3 +483,75 @@ def test_refused_restore_restarts_a_scheduler_whose_old_poll_is_still_running(ow
     finally:
         release.set()
         real_stop(wait=True, timeout=None)
+
+
+def _password_dialogs(monkeypatch, answers):
+    """Queue (result, value) answers for wx.PasswordEntryDialog."""
+    prompts, queue = [], list(answers)
+
+    class FakePasswordDialog:
+        def __init__(self, parent, prompt, caption):
+            prompts.append(prompt)
+            self.result, self.value = queue.pop(0)
+
+        def GetValue(self):
+            return self.value
+
+        def Destroy(self):
+            pass
+
+    monkeypatch.setattr(wx, "PasswordEntryDialog", FakePasswordDialog)
+    monkeypatch.setattr(ui, "show_modal", lambda dialog: dialog.result)
+    boxes = []
+    monkeypatch.setattr(ui, "message_box",
+                        lambda text, *a, **k: boxes.append(text) or wx.ID_OK)
+    return prompts, boxes
+
+
+def test_backup_password_prompts_name_the_operation_and_retry(owner, monkeypatch):
+    # Export: empty entry and mismatched confirmation both retry instead
+    # of abandoning the operation; the prompt says a new password is
+    # being created for a backup that will be imported later.
+    prompts, boxes = _password_dialogs(monkeypatch, [
+        (wx.ID_OK, ""), (wx.ID_OK, "first"), (wx.ID_OK, "different"),
+        (wx.ID_OK, "second"), (wx.ID_OK, "second")])
+    assert owner._backup_password(confirm=True, purpose="export") == "second"
+    assert prompts[0].startswith("Create a new password for this settings backup.")
+    assert prompts[2] == "Enter the new backup password again to confirm it:"
+    assert prompts[3] == prompts[0]
+    assert any("A backup password is required." in box for box in boxes)
+    assert any("The passwords do not match." in box for box in boxes)
+    assert all("cancel to stop" in box for box in boxes)
+
+    # Import: the prompt asks for the existing password, and an empty
+    # entry retries rather than exiting.
+    prompts, boxes = _password_dialogs(monkeypatch, [(wx.ID_OK, ""), (wx.ID_OK, "old")])
+    assert owner._backup_password(purpose="import") == "old"
+    assert prompts == ["Enter the existing password for the backup you are importing:"] * 2
+
+    # Recovery copy: its own new-password prompt, and cancelling stops.
+    prompts, boxes = _password_dialogs(monkeypatch, [(wx.ID_CANCEL, "")])
+    assert owner._backup_password(confirm=True, purpose="recovery") is None
+    assert prompts[0].startswith(
+        "Create a new password for the recovery copy of your current settings.")
+
+
+def test_import_explains_recovery_copy_before_asking_its_password(owner, monkeypatch):
+    order = []
+    monkeypatch.setattr(ui, "message_box",
+                        lambda text, *a, **k: order.append(("explain", text)) or wx.ID_CANCEL)
+    owner._backup_password = lambda **kwargs: order.append(("password", kwargs)) or "secret"
+    owner._import_full_settings()
+    # Cancelling the explanation stops the import before any password
+    # prompt, leaving the settings unchanged.
+    assert [kind for kind, _ in order] == ["explain"]
+    assert "recovery copy of your current settings" in order[0][1]
+    assert "existing password" in order[0][1]
+
+    order.clear()
+    monkeypatch.setattr(ui, "message_box",
+                        lambda text, *a, **k: order.append(("explain", text)) or wx.ID_OK)
+    owner._backup_password = lambda **kwargs: order.append(("password", kwargs)) or None
+    owner._import_full_settings()
+    assert [kind for kind, _ in order] == ["explain", "password"]
+    assert order[1][1] == {"confirm": True, "purpose": "recovery"}
