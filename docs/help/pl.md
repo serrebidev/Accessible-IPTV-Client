@@ -277,6 +277,11 @@ W menu Odtwarzanie polecenie **Zapisz transkrypcję napisów** eksportuje ście�
 
 Odtwarzanie > Urządzenie wyjścia audio... (D) wybiera głośniki albo słuchawki, których używa odtwarzacz, na przykład aby odsunąć dźwięk telewizji od czytnika ekranu. Domyślne systemu podąża za domyślnym urządzeniem Windows. Wybór jest zapamiętywany.
 
+
+### Korektor {#equalizer}
+
+W oknie odtwarzacza otwórz Odtwarzanie > Korektor, aby kształtować dźwięk wbudowanego odtwarzacza. Przechodź przez kontrolki klawiszem Tab: przełącznik Włącz korektor, wybór Ustawienia wstępnego (Płaski, Wzmocnienie basów, Wzmocnienie sopranów, Wyrazistość głosu, Klasyczna, Rock, Pop, Dance, Łagodny i Słuchawki), suwak Przedwzmacniacza i dziesięć suwaków pasm od 60 Hz do 16 kHz. Klawisze strzałek zmieniają aktywny suwak o jeden decybel, od -20 do +20, a każdy suwak ogłasza swoje pasmo i wartość. Zmiany słychać od razu; wybór ustawienia wstępnego włącza korektor, a przesunięcie suwaka zmienia ustawienie na Niestandardowe. Resetuj zwraca każdy suwak do zera. OK zapisuje ustawienia; Anuluj albo Escape przywraca ustawienia, z którymi okno zostało otwarte. Ustawienia są pamiętane między sesjami i obowiązują dla każdego kanału odtwarzanego przez wbudowany odtwarzacz. Zewnętrzne odtwarzacze zachowują własne ustawienia dźwięku, więc korektor nie zmienia tego, co odtwarzają.
+
 ### Sterowanie odtwarzaczem z okna głównego {#player-from-main-window}
 
 Menu Odtwarzacz w oknie głównym działa na wbudowanym odtwarzaczu bez przechodzenia do niego:

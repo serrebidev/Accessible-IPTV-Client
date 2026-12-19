@@ -26,6 +26,7 @@ import playback_resume
 from media_navigation_ui import MediaNavigationMixin, SEEK_ACTIONS
 from resume_dialogs import choose_resume
 import subtitle_cues
+import equalizer
 import live_announce
 
 
@@ -163,6 +164,173 @@ class AudioDeviceDialog(wx.Dialog):
         return self.devices[idx][0]
 
 
+class EqualizerDialog(wx.Dialog):
+    """Accessible multi-band equalizer: native controls only.
+
+    An enable switch, a preset choice, a preamp slider and ten
+    band sliders, every one keyboard-operable with a spoken
+    name carrying its value ("60 Hz band, 6 decibels"). Arrow
+    keys step one decibel. Changes preview live through the
+    ``on_preview`` callback; the caller restores the opening
+    settings when the dialog is cancelled.
+    """
+
+    help_topic = "equalizer"
+
+    def __init__(self, parent, settings, on_preview=None):
+        super().__init__(parent, title=_("Equalizer"), size=(520, 680))
+        self._settings = equalizer.normalize(settings)
+        self._on_preview = on_preview
+        panel = wx.Panel(self)
+        sizer = wx.BoxSizer(wx.VERTICAL)
+
+        self.enabled_box = wx.CheckBox(panel, label=_("Enable equalizer"))
+        self.enabled_box.SetName(_("Enable equalizer"))
+        self.enabled_box.SetValue(bool(self._settings["enabled"]))
+        sizer.Add(self.enabled_box, 0, wx.ALL, 8)
+
+        preset_label = wx.StaticText(panel, label=_("Preset"))
+        sizer.Add(preset_label, 0, wx.LEFT | wx.RIGHT, 8)
+        self.preset_choice = wx.Choice(panel)
+        for name, _preamp, _bands in equalizer.PRESETS:
+            self.preset_choice.Append(_(name))
+        self.preset_choice.Append(_(equalizer.CUSTOM_PRESET))
+        self.preset_choice.SetName(_("Preset"))
+        sizer.Add(self.preset_choice, 0, wx.EXPAND | wx.ALL, 8)
+
+        def make_slider(name, gain):
+            # The caption immediately before a slider carries its
+            # spoken name on Windows (the slider's own accessible
+            # ignores SetName, as with the volume slider), so the
+            # caption holds name and value and _sync rewrites it.
+            caption = wx.StaticText(
+                panel, label=self._slider_name(name, int(gain)))
+            sizer.Add(caption, 0, wx.LEFT | wx.RIGHT, 8)
+            slider = wx.Slider(panel, value=int(gain), minValue=-20,
+                               maxValue=20,
+                               style=wx.SL_HORIZONTAL | wx.SL_LABELS)
+            slider.SetName(self._slider_name(name, int(gain)))
+            sizer.Add(slider, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, 8)
+            return caption, slider
+
+        self._preamp_name = _("Preamp")
+        self.preamp_caption, self.preamp_slider = make_slider(
+            self._preamp_name, self._settings["preamp_db"])
+        self._band_names = [
+            _("{band} band").format(band=equalizer.band_label(frequency))
+            for frequency in equalizer.BAND_FREQUENCIES_HZ
+        ]
+        band_controls = [
+            make_slider(name, gain)
+            for name, gain in zip(self._band_names, self._settings["bands_db"])
+        ]
+        self.band_captions = [caption for caption, _s in band_controls]
+        self.band_sliders = [slider for _c, slider in band_controls]
+        self._preview_failed = False
+
+        self.status_label = wx.StaticText(panel, label=_(
+            "Arrow keys adjust the focused slider by one decibel. "
+            "Changes preview while you listen."))
+        self.status_label.SetName(_("Equalizer status"))
+        sizer.Add(self.status_label, 0, wx.ALL, 8)
+
+        btns = wx.BoxSizer(wx.HORIZONTAL)
+        self.reset_btn = wx.Button(panel, label=_("Reset"))
+        self.reset_btn.SetName(_("Reset"))
+        ok_btn = wx.Button(panel, id=wx.ID_OK, label=_("OK"))
+        cancel_btn = wx.Button(panel, id=wx.ID_CANCEL, label=_("Cancel"))
+        btns.Add(self.reset_btn, 0, wx.ALL, 5)
+        btns.Add(ok_btn, 0, wx.ALL, 5)
+        btns.Add(cancel_btn, 0, wx.ALL, 5)
+        sizer.Add(btns, 0, wx.ALIGN_RIGHT | wx.ALL, 8)
+        panel.SetSizer(sizer)
+
+        self.enabled_box.Bind(wx.EVT_CHECKBOX, self._on_enabled)
+        self.preset_choice.Bind(wx.EVT_CHOICE, self._on_preset)
+        self.preamp_slider.Bind(wx.EVT_SLIDER, self._on_preamp)
+        for index, slider in enumerate(self.band_sliders):
+            slider.Bind(wx.EVT_SLIDER,
+                        lambda _evt, i=index: self._on_band(i))
+        self.reset_btn.Bind(wx.EVT_BUTTON, self._on_reset)
+        self._sync(preview=False)
+        self.CenterOnParent()
+
+    @staticmethod
+    def _slider_name(name, gain):
+        return _("{name}, {gain} decibels").format(name=name, gain=gain)
+
+    def get_settings(self):
+        return equalizer.normalize(self._settings)
+
+    def _sync(self, preview=True):
+        settings = self._settings
+        self.enabled_box.SetValue(bool(settings["enabled"]))
+        names = [name for name, _p, _b in equalizer.PRESETS]
+        index = names.index(settings["preset"]) \
+            if settings["preset"] in names else len(names)
+        self.preset_choice.SetSelection(index)
+        self.preamp_slider.SetValue(int(settings["preamp_db"]))
+        preamp_name = self._slider_name(
+            self._preamp_name, int(settings["preamp_db"]))
+        self.preamp_slider.SetName(preamp_name)
+        self.preamp_caption.SetLabel(preamp_name)
+        for caption, slider, name, gain in zip(
+                self.band_captions, self.band_sliders,
+                self._band_names, settings["bands_db"]):
+            slider.SetValue(int(gain))
+            slider_name = self._slider_name(name, int(gain))
+            slider.SetName(slider_name)
+            caption.SetLabel(slider_name)
+        if preview and self._on_preview is not None:
+            applied = self._on_preview(self.get_settings())
+            if not applied:
+                self.status_label.SetLabel(_(
+                    "The player could not apply the equalizer settings; "
+                    "they will be saved but not applied."))
+                if not self._preview_failed:
+                    # Announce the refusal once, not on every step.
+                    live_announce.notify(self.status_label)
+            else:
+                self.status_label.SetLabel(_(
+                    "Arrow keys adjust the focused slider by one decibel. "
+                    "Changes preview while you listen."))
+            self._preview_failed = not applied
+
+    def _on_enabled(self, _event=None):
+        self._settings["enabled"] = self.enabled_box.GetValue()
+        self._sync()
+
+    def _on_preset(self, _event=None):
+        index = self.preset_choice.GetSelection()
+        if index >= len(equalizer.PRESETS):
+            # Custom is a label, not a curve: put the choice back
+            # on the preset the sliders actually show.
+            self._sync(preview=False)
+        elif 0 <= index < len(equalizer.PRESETS):
+            self._settings = equalizer.from_preset(self._settings, index)
+            # Choosing a preset means wanting to hear it.
+            self._settings["enabled"] = True
+            self._sync()
+
+    def _on_preamp(self, _event=None):
+        self._settings["preamp_db"] = float(self.preamp_slider.GetValue())
+        self._settings["preset"] = equalizer.preset_name(self._settings)
+        self._sync()
+
+    def _on_band(self, index):
+        bands = list(self._settings["bands_db"])
+        bands[index] = float(self.band_sliders[index].GetValue())
+        self._settings["bands_db"] = bands
+        self._settings["preset"] = equalizer.preset_name(self._settings)
+        self._sync()
+
+    def _on_reset(self, _event=None):
+        enabled = bool(self._settings["enabled"])
+        self._settings = equalizer.default_settings()
+        self._settings["enabled"] = enabled
+        self._sync()
+
+
 # Quick start (2026-10-13): a live channel starts once QUICK_START_SECONDS are cached, then
 # plays the rest of the buffer as it arrives. Filling must never slow playback down
 # (2026-10-17): live TV arrives at real time, so a rate under 1.0 was the only way to grow
@@ -202,6 +370,8 @@ class InternalPlayerFrame(MediaNavigationMixin, wx.Frame):
         channel_audio_track: str = "",
         audio_output_device: str = "",
         on_audio_device: Optional[Callable[[str], None]] = None,
+        equalizer_settings=None,
+        on_equalizer: Optional[Callable[[dict], None]] = None,
         announcement_level: int = 2,
         announce_events: Optional[dict] = None,
         shortcut_config: Optional[dict] = None,
@@ -402,6 +572,12 @@ class InternalPlayerFrame(MediaNavigationMixin, wx.Frame):
         # Persisted audio output device (libVLC device id; "" = system default).
         self._audio_output_device = (audio_output_device or "").strip()
         self._on_audio_device_cb = on_audio_device
+        # Persisted equalizer settings (equalizer.py); applied to
+        # libVLC now and kept across loads, previewed live from
+        # the dialog, saved through the callback on OK.
+        self._equalizer_settings = equalizer.normalize(equalizer_settings)
+        self._on_equalizer_cb = on_equalizer
+        self._equalizer_obj = None
 
         instance_opts = [
             "--quiet",
@@ -424,6 +600,8 @@ class InternalPlayerFrame(MediaNavigationMixin, wx.Frame):
             self.instance.release()
             raise InternalPlayerUnavailableError(_("Could not create libVLC media player object."))
         self._apply_audio_output_device()
+        self._equalizer_applied = self._apply_equalizer(
+            self._equalizer_settings)
 
         panel = wx.Panel(self)
         panel.SetBackgroundColour(wx.BLACK)
@@ -549,6 +727,15 @@ class InternalPlayerFrame(MediaNavigationMixin, wx.Frame):
         wx.CallAfter(self._ensure_player_window)
         wx.CallAfter(self._focus_control_step, True)
         self._update_status_label(_("Idle"))
+        if not self._equalizer_applied and \
+                equalizer.is_active(self._equalizer_settings):
+            # A saved curve libVLC refused at startup is announced,
+            # never silently dropped.
+            wx.CallAfter(
+                lambda: self._update_status_label(
+                    self._equalizer_announcement(
+                        self._equalizer_settings, applied=False),
+                    priority=2))
 
     def _build_menu_bar(self) -> None:
         menu_bar = wx.MenuBar()
@@ -594,6 +781,7 @@ class InternalPlayerFrame(MediaNavigationMixin, wx.Frame):
         m_next_subtitle = playback_menu.Append(
             wx.ID_ANY, self._shortcut_label(_("Next Subtitle"), "next_subtitle"))
         m_audio_device = playback_menu.Append(wx.ID_ANY, _("Audio Output Device...") + "\tD")
+        m_equalizer = playback_menu.Append(wx.ID_ANY, _("Equalizer..."))
         playback_menu.AppendSeparator()
         m_cast = playback_menu.Append(wx.ID_ANY, self._shortcut_label(_("Cast..."), "cast"))
         m_full = playback_menu.Append(wx.ID_ANY, self._shortcut_label(_("Toggle Full Screen"), "fullscreen"))
@@ -611,6 +799,7 @@ class InternalPlayerFrame(MediaNavigationMixin, wx.Frame):
         self.Bind(wx.EVT_MENU, lambda evt: self.GetParent()._return_live_buffer(), m_live)
         self.Bind(wx.EVT_MENU, self._on_record, self.record_menu_item)
         self.Bind(wx.EVT_MENU, self._on_audio_device_menu, m_audio_device)
+        self.Bind(wx.EVT_MENU, self._on_equalizer_menu, m_equalizer)
         self.Bind(wx.EVT_MENU, self._on_subtitle_menu_select)
         self.Bind(wx.EVT_MENU, self._load_subtitle_file, m_load_subtitle)
         self.Bind(wx.EVT_MENU, lambda _evt: self._toggle_speak_subtitles(), self.speak_subtitles_item)
@@ -635,6 +824,7 @@ class InternalPlayerFrame(MediaNavigationMixin, wx.Frame):
                      m_read_subtitle, m_previous_subtitle, m_next_subtitle):
             user_guide.set_menu_help(self, item, "subtitle-speech")
         user_guide.set_menu_help(self, m_audio_device, "audio-output-device")
+        user_guide.set_menu_help(self, m_equalizer, "equalizer")
         user_guide.set_menu_help(self, m_sleep, "built-in-player")
         for item in (m_buffer, m_rewind, m_live, m_save_clip):
             user_guide.set_menu_help(self, item, "built-in-player")
@@ -718,6 +908,89 @@ class InternalPlayerFrame(MediaNavigationMixin, wx.Frame):
                             self._on_audio_device_cb(device_id)
                         except Exception:
                             LOG.debug("InternalPlayerFrame._on_audio_device_menu: callback ignored", exc_info=True)
+        finally:
+            dlg.Destroy()
+
+    # ------------------------------------------------------------------ equalizer
+    def _apply_equalizer(self, settings) -> bool:
+        """Set the equalizer on libVLC; False when it cannot.
+
+        Disabled or flat settings detach the equalizer, so a
+        flat curve inserts no filter. libVLC keeps the settings
+        across loads and applies them live, playing or not, so
+        dialog preview and next-channel playback are the same
+        call. A python-vlc/libVLC without the equalizer entry
+        points returns False and the caller announces it instead
+        of claiming success.
+        """
+        settings = equalizer.normalize(settings)
+        try:
+            if not equalizer.is_active(settings):
+                if self.player.set_equalizer(None) not in (0, None):
+                    return False
+                self._equalizer_obj = None
+                return True
+            audio_equalizer = vlc.AudioEqualizer()
+            if audio_equalizer.set_preamp(float(settings["preamp_db"])) != 0:
+                return False
+            for index, gain in enumerate(settings["bands_db"]):
+                if audio_equalizer.set_amp_at_index(float(gain), index) != 0:
+                    return False
+            if self.player.set_equalizer(audio_equalizer) not in (0, None):
+                return False
+            # Keep the handle alive while it is set on the player.
+            self._equalizer_obj = audio_equalizer
+            return True
+        except Exception:
+            LOG.debug("InternalPlayerFrame._apply_equalizer: failed",
+                      exc_info=True)
+            return False
+
+    def _equalizer_announcement(self, settings, applied: bool,
+                                saved: bool = True) -> str:
+        if settings["enabled"]:
+            text = _("Equalizer on. Preset: {preset}. "
+                     "Preamp {preamp} decibels.").format(
+                         preset=_(str(settings["preset"])),
+                         preamp=int(settings["preamp_db"]))
+        else:
+            text = _("Equalizer off.")
+        if not applied:
+            text += " " + _(
+                "The player could not apply the equalizer settings.")
+        if not saved:
+            text += " " + _(
+                "The equalizer settings could not be saved.")
+        return text
+
+    def _on_equalizer_menu(self, _event=None) -> None:
+        original = equalizer.normalize(self._equalizer_settings)
+        dlg = EqualizerDialog(self, original,
+                              on_preview=self._apply_equalizer)
+        try:
+            if dlg.ShowModal() == wx.ID_OK:
+                settings = dlg.get_settings()
+                self._equalizer_settings = settings
+                applied = self._apply_equalizer(settings)
+                saved = True
+                if self._on_equalizer_cb:
+                    try:
+                        self._on_equalizer_cb(settings)
+                    except Exception:
+                        saved = False
+                        LOG.debug("InternalPlayerFrame._on_equalizer_menu: "
+                                  "save failed", exc_info=True)
+                self._update_status_label(
+                    self._equalizer_announcement(settings, applied,
+                                                 saved=saved),
+                    priority=2)
+            else:
+                # Cancel restores the opening settings live;
+                # nothing was saved.
+                if not self._apply_equalizer(original):
+                    self._update_status_label(
+                        _("The equalizer settings could not be restored."),
+                        priority=2)
         finally:
             dlg.Destroy()
 

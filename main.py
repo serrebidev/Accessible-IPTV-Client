@@ -7917,6 +7917,8 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
                 getattr(self, "_internal_player_audio_key", "")),
             audio_output_device=str(self.config.get("audio_output_device") or ""),
             on_audio_device=self._on_player_audio_device,
+            equalizer_settings=self.config.get("equalizer"),
+            on_equalizer=self._on_player_equalizer,
             announcement_level=self.config.get("announcement_level", 2),
             announce_events=self.config.get("announce_events"),
             shortcut_config=self.config,
@@ -8404,6 +8406,17 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
         self.config["audio_output_device"] = device_id
         save_config(self.config)
         LOG.info("Audio output device set to %s", device_id or "system default")
+
+    def _on_player_equalizer(self, settings) -> None:
+        """Persist the equalizer chosen in the built-in player."""
+        import equalizer as _equalizer
+        settings = _equalizer.normalize(settings)
+        if self.config.get("equalizer") == settings:
+            return
+        self.config["equalizer"] = settings
+        save_config(self.config)
+        LOG.info("Equalizer set to %s (enabled=%s)",
+                 settings["preset"], settings["enabled"])
 
     def _show_audio_preference_dialog(self, _event=None):
         dlg = AudioTrackPreferenceDialog(

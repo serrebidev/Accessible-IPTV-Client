@@ -286,6 +286,10 @@ In Playback, **Save Subtitle Transcript** exports the loaded text track with tim
 
 Playback > Audio Output Device (D) chooses the speakers or headphones the player uses, for example to keep TV sound away from your screen reader. System default follows the Windows default device. The choice is remembered.
 
+### Equalizer {#equalizer}
+
+In the player window, open Playback > Equalizer to shape the built-in player's sound. Tab through the controls: an Enable equalizer switch, a Preset choice (Flat, Bass boost, Treble boost, Vocal clarity, Classical, Rock, Pop, Dance, Soft and Headphones), a Preamp slider, and ten band sliders from 60 Hz to 16 kHz. Arrow keys adjust the focused slider by one decibel, from -20 to +20, and each slider announces its band and value. Changes preview live while you listen; choosing a preset switches the equalizer on, and moving a slider turns the preset into Custom. Reset returns every slider to zero. OK saves your settings; Cancel, or Escape, restores the settings the dialog opened with. Your settings are remembered between sessions and apply to every channel the built-in player plays. External players keep their own sound settings, so the equalizer does not change what they play.
+
 ### Controlling the player from the main window {#player-from-main-window}
 
 The Player menu in the main window works on the built-in player without switching to it:

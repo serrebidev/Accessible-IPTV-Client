@@ -277,6 +277,11 @@ Im Menü Wiedergabe exportiert **Untertiteltranskript speichern** die geladene T
 
 Wiedergabe > Audioausgabegerät… (D) wählt die Lautsprecher oder Kopfhörer, die der Player benutzt, etwa um TV-Ton von Ihrem Screenreader fernzuhalten. Systemstandard folgt dem Windows-Standardgerät. Die Wahl wird gemerkt.
 
+
+### Equalizer {#equalizer}
+
+Im Player-Fenster öffnen Sie Wiedergabe > Equalizer, um den Klang des eingebauten Players zu formen. Tabben Sie durch die Steuerelemente: einen Schalter Equalizer aktivieren, eine Voreinstellung (Flach, Bassverstärkung, Höhenverstärkung, Stimmklarheit, Klassik, Rock, Pop, Dance, Sanft und Kopfhörer), einen Vorverstärkungsregler und zehn Bandregler von 60 Hz bis 16 kHz. Die Pfeiltasten verstellen den fokussierten Regler um ein Dezibel, von -20 bis +20, und jeder Regler sagt sein Band und seinen Wert an. Änderungen sind sofort zu hören; die Wahl einer Voreinstellung schaltet den Equalizer ein, und das Verstellen eines Reglers macht die Voreinstellung zu Benutzerdefiniert. Zurücksetzen stellt jeden Regler auf null. OK speichert Ihre Einstellungen; Abbrechen oder Escape stellt die Einstellungen wieder her, mit denen der Dialog geöffnet wurde. Ihre Einstellungen werden zwischen Sitzungen gemerkt und gelten für jeden Kanal, den der eingebaute Player spielt. Externe Player behalten ihre eigenen Klangeinstellungen, der Equalizer verändert also nicht, was sie spielen.
+
 ### Den Player aus dem Hauptfenster steuern {#player-from-main-window}
 
 Das Player-Menü im Hauptfenster steuert den integrierten Player, ohne zu ihm zu wechseln:

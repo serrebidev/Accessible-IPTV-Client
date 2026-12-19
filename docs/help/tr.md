@@ -276,6 +276,11 @@ Oynatma menüsünde **Altyazı dökümünü kaydet**, yüklenen metin parçasın
 
 Oynatma > Ses çıkış cihazı... (D), oynatıcının hangi hoparlörleri ya da kulaklıkları kullanacağını seçer; örneğin TV sesini ekran okuyucunuzdan uzak tutmak için. Sistem varsayılanı, Windows'un varsayılan cihazını izler. Seçim hatırlanır.
 
+
+### Ekolayzer {#equalizer}
+
+Oynatıcı penceresinde, yerleşik oynatıcının sesini şekillendirmek için Oynatma > Ekolayzer komutunu açın. Kontroller arasında Tab ile gezinin: bir Ekolayzeri etkinleştir anahtarı, bir Ön ayar seçimi (Düz, Bas artırma, Tiz artırma, Ses netliği, Klasik, Rock, Pop, Dans, Yumuşak ve Kulaklık), bir Ön yükselteç kaydırıcısı ve 60 Hz ile 16 kHz arasında on bant kaydırıcısı. Ok tuşları odaklanan kaydırıcıyı -20 ile +20 arasında bir desibel ayarlar ve her kaydırıcı bandını ve değerini duyurur. Değişiklikler hemen duyulur; bir ön ayar seçmek ekolayzeri açar, bir kaydırıcıyı taşımak ön ayarı Özel yapar. Sıfırla her kaydırıcıyı sıfıra döndürür. Tamam ayarlarınızı kaydeder; İptal ya da Escape, iletişim kutusunun açıldığı ayarları geri yükler. Ayarlarınız oturumlar arasında hatırlanır ve yerleşik oynatıcının çaldığı her kanala uygulanır. Harici oynatıcılar kendi ses ayarlarını korur, bu yüzden ekolayzer onların çaldığını değiştirmez.
+
 ### Oynatıcıyı ana pencereden yönetme {#player-from-main-window}
 
 Ana penceredeki Oynatıcı menüsü, ona geçmeden yerleşik oynatıcıya etki eder:

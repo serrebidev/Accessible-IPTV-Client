@@ -277,6 +277,11 @@ Em Reprodução, **Guardar transcrição das legendas** exporta a faixa de texto
 
 Reprodução > Dispositivo de saída de áudio… (D) escolhe os alto-falantes ou fones que o reprodutor usa, por exemplo para manter o som da TV longe do seu leitor de tela. Predefinido do sistema segue o dispositivo predefinido do Windows. A escolha é lembrada.
 
+
+### Equalizador {#equalizer}
+
+Na janela do reprodutor, abra Reprodução > Equalizador para moldar o som do reprodutor incorporado. Percorra os controles com Tab: um interruptor Ativar equalizador, uma escolha de Predefinição (Plano, Reforço de graves, Reforço de agudos, Clareza vocal, Clássica, Rock, Pop, Dança, Suave e Fones de ouvido), um controle de Pré-amplificador e dez controles de banda de 60 Hz a 16 kHz. As teclas de seta ajustam o controle em foco em um decibel, de -20 a +20, e cada controle anuncia a sua banda e o seu valor. As alterações são ouvidas na hora; escolher uma predefinição liga o equalizador, e mover um controle transforma a predefinição em Personalizado. Repor devolve cada controle a zero. OK guarda as suas definições; Cancelar, ou Escape, restaura as definições com que a caixa de diálogo abriu. As suas definições são lembradas entre sessões e aplicam-se a cada canal que o reprodutor incorporado reproduz. Os reprodutores externos mantêm as suas próprias definições de som, por isso o equalizador não altera o que reproduzem.
+
 ### Controlar o reprodutor pela janela principal {#player-from-main-window}
 
 O menu Reprodutor da janela principal atua no reprodutor integrado sem trocar para ele:

@@ -277,6 +277,11 @@ Dans Lecture, **Enregistrer la transcription des sous-titres** exporte la piste 
 
 Lecture > Périphérique de sortie audio… (D) choisit les haut-parleurs ou le casque que le lecteur utilise, par exemple pour éloigner le son du téléviseur de votre lecteur d'écran. Par défaut du système suit le périphérique par défaut de Windows. Le choix est mémorisé.
 
+
+### Égaliseur {#equalizer}
+
+Dans la fenêtre du lecteur, ouvrez Lecture > Égaliseur pour façonner le son du lecteur intégré. Parcourez les contrôles avec Tab : un interrupteur Activer l'égaliseur, un choix de Préréglage (Plat, Renforcement des graves, Renforcement des aigus, Clarté vocale, Classique, Rock, Pop, Dance, Doux et Casque), un curseur Préamplificateur et dix curseurs de bande de 60 Hz à 16 kHz. Les touches fléchées règlent le curseur focalisé d'un décibel, de -20 à +20, et chaque curseur annonce sa bande et sa valeur. Les changements s'entendent immédiatement ; choisir un préréglage active l'égaliseur, et déplacer un curseur transforme le préréglage en Personnalisé. Réinitialiser remet chaque curseur à zéro. OK enregistre vos réglages ; Annuler, ou Échap, restaure les réglages avec lesquels la boîte de dialogue s'est ouverte. Vos réglages sont mémorisés entre les sessions et s'appliquent à chaque chaîne que le lecteur intégré joue. Les lecteurs externes gardent leurs propres réglages de son, l'égaliseur ne change donc pas ce qu'ils jouent.
+
 ### Piloter le lecteur depuis la fenêtre principale {#player-from-main-window}
 
 Le menu Lecteur de la fenêtre principale agit sur le lecteur intégré sans basculer vers lui :

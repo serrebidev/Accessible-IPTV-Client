@@ -340,6 +340,10 @@ Helyi felvétel lejátszásakor a **Lejátszás** menü **Felirat mentése szöv
 
 A Lejátszás > Hangkimeneti eszköz (D) paranccsal kiválaszthatja, melyik hangszórón vagy fejhallgatón szóljon a beépített lejátszó hangja. Így például a műsor és a képernyőolvasó hangját eltérő kimenetre irányíthatja. Az „A rendszer alapértelmezett eszköze” beállítás a Windowsban kijelölt kimenetet követi. A program megjegyzi a választását.
 
+### Hangszínszabályzó {#equalizer}
+
+A lejátszó ablakában a Lejátszás > Hangszínszabályzó paranccsal alakíthatja a beépített lejátszó hangzását. A Tab billentyűvel lépkedhet a vezérlők között: a Hangszínszabályzó engedélyezése kapcsoló, az Előbeállítás választó (Sík, Mélyhangkiemelés, Magashangkiemelés, Beszédérthetőség, Klasszikus, Rock, Pop, Dance, Lágy és Fejhallgató), az Előerősítés csúszka és tíz sávcsúszka 60 Hz-től 16 kHz-ig. A nyílbillentyűk egy decibellel állítják a fókuszban lévő csúszkát, -20 és +20 között, és minden csúszka bemondja a sávját és az értékét. A módosítások azonnal hallhatók; előbeállítás választásakor a hangszínszabályzó bekapcsol, csúszka mozgatásakor az előbeállítás Egyéni lesz. A Visszaállítás minden csúszkát nullára állít. Az OK menti a beállításokat; a Mégse, illetve az Escape visszaállítja a párbeszédablak megnyitásakor érvényes beállításokat. A beállításokat a program megőrzi, és a beépített lejátszó minden csatornájára érvényesek. A külső lejátszók a saját hangbeállításaikat használják, így a hangszínszabályzó nem módosítja a hangjukat.
+
 ### A lejátszó vezérlése a főablakból {#player-from-main-window}
 
 A főablak Lejátszó menüjéből anélkül vezérelheti a beépített lejátszót, hogy annak ablakára kellene váltania:

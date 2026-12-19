@@ -277,6 +277,11 @@ En Reproducción, **Guardar transcripción de subtítulos** exporta la pista de 
 
 Reproducción > Dispositivo de salida de audio… (D) elige los altavoces o auriculares que usa el reproductor, por ejemplo para alejar el sonido del TV de su lector de pantalla. Predeterminado del sistema sigue al dispositivo predeterminado de Windows. La elección se recuerda.
 
+
+### Ecualizador {#equalizer}
+
+En la ventana del reproductor, abra Reproducción > Ecualizador para dar forma al sonido del reproductor integrado. Recorra los controles con Tab: un interruptor Activar ecualizador, una elección de Preajuste (Plano, Refuerzo de graves, Refuerzo de agudos, Claridad vocal, Clásica, Rock, Pop, Baile, Suave y Auriculares), un control de Preamplificador y diez controles de banda de 60 Hz a 16 kHz. Las teclas de flecha ajustan el control enfocado en un decibelio, de -20 a +20, y cada control anuncia su banda y su valor. Los cambios se escuchan al instante; elegir un preajuste activa el ecualizador, y mover un control convierte el preajuste en Personalizado. Restablecer devuelve cada control a cero. Aceptar guarda sus ajustes; Cancelar, o Escape, restaura los ajustes con los que se abrió el diálogo. Sus ajustes se recuerdan entre sesiones y se aplican a cada canal que reproduce el reproductor integrado. Los reproductores externos conservan sus propios ajustes de sonido, así que el ecualizador no cambia lo que reproducen.
+
 ### Controlar el reproductor desde la ventana principal {#player-from-main-window}
 
 El menú Reproductor de la ventana principal actúa sobre el reproductor integrado sin cambiar a él:

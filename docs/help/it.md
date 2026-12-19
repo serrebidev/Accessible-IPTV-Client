@@ -277,6 +277,11 @@ In Riproduzione, **Salva trascrizione dei sottotitoli** esporta la traccia di te
 
 Riproduzione > Dispositivo di uscita audio… (D) sceglie gli altoparlanti o le cuffie che il lettore usa, per esempio per tenere lontano il suono della TV dal proprio lettore di schermo. Predefinito di sistema segue il dispositivo predefinito di Windows. La scelta è ricordata.
 
+
+### Equalizzatore {#equalizer}
+
+Nella finestra del lettore, aprire Riproduzione > Equalizzatore per modellare il suono del lettore integrato. Percorrere i controlli con Tab: un interruttore Attiva equalizzatore, una scelta di Preimpostazione (Piatto, Rinforzo dei bassi, Rinforzo degli acuti, Chiarezza vocale, Classica, Rock, Pop, Dance, Morbido e Cuffie), un cursore Preamplificatore e dieci cursori di banda da 60 Hz a 16 kHz. I tasti freccia regolano il cursore attivo di un decibel, da -20 a +20, e ogni cursore annuncia la sua banda e il suo valore. Le modifiche si sentono subito; scegliere una preimpostazione attiva l'equalizzatore, e spostare un cursore trasforma la preimpostazione in Personalizzato. Reimposta riporta ogni cursore a zero. OK salva le impostazioni; Annulla, o Esc, ripristina le impostazioni con cui la finestra si è aperta. Le impostazioni sono ricordate tra le sessioni e valgono per ogni canale che il lettore integrato riproduce. I lettori esterni mantengono le proprie impostazioni del suono, quindi l'equalizzatore non cambia ciò che riproducono.
+
 ### Pilotare il lettore dalla finestra principale {#player-from-main-window}
 
 Il menu Lettore della finestra principale agisce sul lettore integrato senza passarci:

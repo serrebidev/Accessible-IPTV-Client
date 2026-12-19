@@ -575,6 +575,8 @@ def load_config() -> Dict:
         "last_audio_track": "",
         "channel_audio_tracks": {},
         "channel_audio_track_indices": {},
+        "equalizer": {"enabled": False, "preset": "Flat",
+                      "preamp_db": 0.0, "bands_db": [0.0] * 10},
     }
     resolve_internal_player_settings(default)
     macos_config = _macos_bundle_config_path()
@@ -933,6 +935,8 @@ def normalize_channel_and_audio_settings(cfg: Dict) -> None:
     cfg["channel_audio_track_indices"] = coerce_channel_audio_track_indices(cfg.get("channel_audio_track_indices"))
     cfg["prefer_audio_description"] = coerce_bool(cfg.get("prefer_audio_description"), False)
     cfg["shutdown_after_recordings"] = coerce_bool(cfg.get("shutdown_after_recordings"), False)
+    import equalizer as _equalizer
+    cfg["equalizer"] = _equalizer.normalize(cfg.get("equalizer"))
 
 
 def _windows_videos_dir():

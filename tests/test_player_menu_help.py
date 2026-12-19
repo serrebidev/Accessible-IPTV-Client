@@ -54,6 +54,7 @@ def test_player_menu_registers_specific_help_topics(monkeypatch):
         _on_record=lambda *args: None,
         _configure_sleep_timer=lambda *args: None,
         _on_audio_device_menu=lambda *args: None,
+        _on_equalizer_menu=lambda *args: None,
         _on_subtitle_menu_select=lambda *args: None,
         _load_subtitle_file=lambda *args: None,
         _read_embedded_track=lambda *args: None,
@@ -65,6 +66,7 @@ def test_player_menu_registers_specific_help_topics(monkeypatch):
     frame._add_navigation_menu = types.MethodType(internal_player.MediaNavigationMixin._add_navigation_menu, frame)
     internal_player.InternalPlayerFrame._build_menu_bar(frame)
     assert "audio-output-device" in frame.help_menu_topics.values()
+    assert "equalizer" in frame.help_menu_topics.values()
     assert frame.help_menu_topics[frame.record_menu_item.GetId()] == "recordings"
     assert "casting" in frame.help_menu_topics.values()
     assert frame.help_menu_topics[frame.speak_subtitles_item.GetId()] == "subtitle-speech"
