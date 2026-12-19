@@ -12,7 +12,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: tools/i18n_tools.py\n"
 
-#: internal_player.py:626
+#: internal_player.py:890
 msgid "&Playback"
 msgstr "&प्लेबैक"
 
@@ -169,7 +169,7 @@ msgstr "फ़ोल्डर जोड़ें..."
 msgid "Add Named Bookmark"
 msgstr "नाम वाला बुकमार्क जोड़ें"
 
-#: internal_player.py:564
+#: internal_player.py:826
 msgid "Add Named Bookmark..."
 msgstr "नाम वाला बुकमार्क जोड़ें..."
 
@@ -212,7 +212,7 @@ msgstr "पसंदीदा में जोड़ें"
 msgid "Add to Playback Queue"
 msgstr "प्लेबैक कतार में जोड़ें"
 
-#: main.py:9863
+#: main.py:9876
 msgid "All"
 msgstr "सभी"
 
@@ -278,7 +278,7 @@ msgstr "एक अपडेट पहले से ही चल रहा ह�
 msgid "Announce and save in history"
 msgstr "घोषणा करें और इतिहास में सहेजें"
 
-#: main.py:8303
+#: main.py:8305
 msgid "Application voice output"
 msgstr "एप्लिकेशन वॉइस आउटपुट"
 
@@ -286,11 +286,11 @@ msgstr "एप्लिकेशन वॉइस आउटपुट"
 msgid "Application voice output..."
 msgstr "एप्लिकेशन वॉइस आउटपुट..."
 
-#: main.py:8335
+#: main.py:8337
 msgid "Application voice output: {name}"
 msgstr "एप्लिकेशन वॉइस आउटपुट: {name}"
 
-#: main.py:8259
+#: main.py:8261
 msgid "Application voice speed"
 msgstr "ऐप की आवाज़ की गति"
 
@@ -298,7 +298,7 @@ msgstr "ऐप की आवाज़ की गति"
 msgid "Application voice speed..."
 msgstr "ऐप की आवाज़ की गति…"
 
-#: main.py:8228
+#: main.py:8230
 msgid "Application voice volume"
 msgstr "एप्लिकेशन वॉइस वॉल्यूम"
 
@@ -313,6 +313,11 @@ msgstr "क्या यह समय परिवर्तन लागू क�
 #: dialogs_misc.py:806
 msgid "Apply to future occurrences too"
 msgstr "आगे की रिकॉर्डिंग पर भी लागू करें"
+
+#: internal_player.py:231
+#: internal_player.py:369
+msgid "Arrow keys adjust the focused slider by one decibel. Changes preview while you listen."
+msgstr "तीर कुंजियाँ केंद्रित स्लाइडर को एक डेसिबल बदलती हैं। बदलाव तुरंत सुनाई देते हैं।"
 
 #: accessible_tools_ui.py:66
 msgid "Assign Programme Guide"
@@ -332,21 +337,21 @@ msgstr "एक समय में अधिकतम {limit} अनुस्म
 msgid "Attempt to add provider XMLTV"
 msgstr "प्रदाता का XMLTV जोड़ने का प्रयास करें"
 
-#: internal_player.py:120
-#: internal_player.py:707
+#: internal_player.py:121
+#: internal_player.py:972
 msgid "Audio Output Device"
 msgstr "ऑडियो आउटपुट डिवाइस"
 
-#: internal_player.py:596
+#: internal_player.py:858
 msgid "Audio Output Device..."
 msgstr "ऑडियो आउटपुट डिवाइस..."
 
-#: internal_player.py:580
+#: internal_player.py:842
 #: shortcuts.py:119
 msgid "Audio Track"
 msgstr "ऑडियो ट्रैक"
 
-#: internal_player.py:2636
+#: internal_player.py:2984
 msgid "Audio Track: {name}"
 msgstr "ऑडियो ट्रैक: {name}"
 
@@ -370,12 +375,12 @@ msgstr "केवल ऑडियो (Opus)"
 msgid "Audio only (WAV)"
 msgstr "केवल ऑडियो (WAV)"
 
-#: internal_player.py:135
-#: internal_player.py:155
+#: internal_player.py:136
+#: internal_player.py:156
 msgid "Audio output devices"
 msgstr "ऑडियो आउटपुट डिवाइस"
 
-#: internal_player.py:2672
+#: internal_player.py:3020
 msgid "Audio track unavailable"
 msgstr "ऑडियो ट्रैक उपलब्ध नहीं है"
 
@@ -383,9 +388,9 @@ msgstr "ऑडियो ट्रैक उपलब्ध नहीं है"
 msgid "Audio-only stream detected. Recording started ({fmt}):\n{path}"
 msgstr "केवल ऑडियो स्ट्रीम मिली. रिकॉर्डिंग प्रारंभ हुई ({fmt}):\n{path}"
 
-#: internal_player.py:2111
-#: internal_player.py:2691
-#: internal_player.py:2700
+#: internal_player.py:2459
+#: internal_player.py:3039
+#: internal_player.py:3048
 msgid "Audio: {name}"
 msgstr "ऑडियो: {name}"
 
@@ -507,15 +512,15 @@ msgstr "वर्तमान सामग्री के बुकमार्
 msgid "Breaking changes"
 msgstr "असंगत बदलाव"
 
-#: options.py:1053
+#: options.py:1057
 msgid "Browse..."
 msgstr "ब्राउज़ करें..."
 
-#: internal_player.py:923
-#: internal_player.py:1972
-#: internal_player.py:1985
-#: internal_player.py:2065
-#: internal_player.py:2334
+#: internal_player.py:1271
+#: internal_player.py:2320
+#: internal_player.py:2333
+#: internal_player.py:2413
+#: internal_player.py:2682
 msgid "Buffering..."
 msgstr "बफ़र हो रहा है..."
 
@@ -523,12 +528,12 @@ msgstr "बफ़र हो रहा है..."
 msgid "Bug fixes"
 msgstr "त्रुटि सुधार"
 
-#: internal_player.py:215
+#: internal_player.py:460
 msgid "Built-in IPTV Player"
 msgstr "अंतर्निहित IPTV प्लेयर"
 
 #: main.py:945
-#: main.py:8369
+#: main.py:8371
 msgid "Built-in Player"
 msgstr "अंतर्निहित प्लेयर"
 
@@ -536,7 +541,7 @@ msgstr "अंतर्निहित प्लेयर"
 msgid "Built-in player is unavailable."
 msgstr "अंतर्निहित प्लेयर उपलब्ध नहीं है।"
 
-#: main.py:8509
+#: main.py:8522
 msgid "Built-in player unavailable:\n{detail}"
 msgstr "अंतर्निहित प्लेयर उपलब्ध नहीं:\n{detail}"
 
@@ -556,12 +561,13 @@ msgstr "कैलेंडर फ़ाइल (*.ics)"
 #: dialogs_misc.py:744
 #: dialogs_misc.py:811
 #: episode_continuation_ui.py:86
-#: internal_player.py:150
-#: main.py:8240
-#: main.py:8273
-#: main.py:9555
-#: main.py:10060
-#: options.py:1056
+#: internal_player.py:151
+#: internal_player.py:241
+#: main.py:8242
+#: main.py:8275
+#: main.py:9568
+#: main.py:10073
+#: options.py:1060
 #: personal_tools_ui.py:94
 #: playlist.py:3268
 #: playlist.py:3368
@@ -571,7 +577,7 @@ msgstr "कैलेंडर फ़ाइल (*.ics)"
 msgid "Cancel"
 msgstr "रद्द करें"
 
-#: main.py:9676
+#: main.py:9689
 msgid "Cancel Download"
 msgstr "डाउनलोड रद्द करें"
 
@@ -580,7 +586,7 @@ msgid "Cancel Shutdown"
 msgstr "बंद करना रद्द करें"
 
 #: buffer_clip.py:22
-#: main.py:10105
+#: main.py:10118
 msgid "Canceled"
 msgstr "रद्द किया गया"
 
@@ -588,7 +594,7 @@ msgstr "रद्द किया गया"
 msgid "Cannot find \"{text}\"."
 msgstr "\"{text}\" नहीं मिला।"
 
-#: internal_player.py:467
+#: internal_player.py:720
 msgid "Cast"
 msgstr "कास्ट करें"
 
@@ -604,65 +610,65 @@ msgstr "कास्ट करें / कनेक्ट करें..."
 msgid "Cast To..."
 msgstr "इसमें कास्ट करें..."
 
-#: internal_player.py:468
+#: internal_player.py:721
 msgid "Cast to Device"
 msgstr "डिवाइस पर कास्ट करें"
 
-#: internal_player.py:598
+#: internal_player.py:861
 #: shortcuts.py:116
 msgid "Cast..."
 msgstr "कास्ट करें..."
 
-#: internal_player.py:2033
-#: internal_player.py:2037
-#: internal_player.py:2056
-#: main.py:8492
-#: main.py:8676
-#: main.py:8700
-#: main.py:9460
+#: internal_player.py:2381
+#: internal_player.py:2385
+#: internal_player.py:2404
+#: main.py:8505
+#: main.py:8689
+#: main.py:8713
+#: main.py:9473
 msgid "Casting"
 msgstr "कास्ट हो रहा है"
 
-#: internal_player.py:2056
-#: main.py:8487
-#: main.py:8495
-#: main.py:8688
+#: internal_player.py:2404
+#: main.py:8500
+#: main.py:8508
+#: main.py:8701
 msgid "Casting Error"
 msgstr "कास्टिंग त्रुटि"
 
-#: main.py:8484
+#: main.py:8497
 msgid "Casting failed: {error}"
 msgstr "कास्टिंग विफल: {error}"
 
-#: internal_player.py:2033
+#: internal_player.py:2381
 msgid "Casting is unavailable because the caster is not initialised."
 msgstr "कास्टिंग उपलब्ध नहीं है क्योंकि कास्टर प्रारंभ नहीं किया गया है।"
 
-#: main.py:8492
-#: main.py:8699
+#: main.py:8505
+#: main.py:8712
 msgid "Casting to {device}..."
 msgstr "{device} पर कास्ट हो रहा है..."
 
 #: dialogs_misc.py:559
 #: main.py:2842
-#: main.py:8810
-#: main.py:8833
-#: main.py:8863
+#: main.py:8823
+#: main.py:8846
+#: main.py:8876
 msgid "Catch-up"
 msgstr "कैच-अप"
 
-#: main.py:8950
-#: main.py:8962
-#: main.py:9004
-#: main.py:9089
-#: main.py:9097
-#: main.py:9145
-#: main.py:9249
-#: main.py:9287
-#: main.py:9307
-#: main.py:9311
-#: main.py:9967
-#: main.py:9974
+#: main.py:8963
+#: main.py:8975
+#: main.py:9017
+#: main.py:9102
+#: main.py:9110
+#: main.py:9158
+#: main.py:9262
+#: main.py:9300
+#: main.py:9320
+#: main.py:9324
+#: main.py:9980
+#: main.py:9987
 msgid "Catch-up Download"
 msgstr "कैच-अप डाउनलोड"
 
@@ -689,7 +695,7 @@ msgstr "श्रेणियों का वृक्ष"
 msgid "Changes in each version of {app}, newest first. Notes for the latest versions appear in your language once they have been translated; older entries stay in English."
 msgstr "{app} के हर संस्करण में हुए बदलाव, सबसे नए पहले। नवीनतम संस्करणों के नोट्स अनुवाद हो जाने पर आपकी भाषा में दिखते हैं; पुरानी प्रविष्टियाँ अंग्रेज़ी में रहती हैं।"
 
-#: main.py:9849
+#: main.py:9862
 #: personal_tools_ui.py:719
 #: planning_tools.py:103
 #: planning_ui.py:94
@@ -701,7 +707,7 @@ msgstr "चैनल"
 #: favourite_transfer_ui.py:42
 #: main.py:3509
 #: main.py:7550
-#: main.py:9947
+#: main.py:9960
 #: personal_tools_ui.py:291
 #: personal_tools_ui.py:508
 #: personal_tools_ui.py:562
@@ -788,7 +794,7 @@ msgstr "स्ट्रीम प्रकार जाँचा जा रह�
 msgid "Checking {account}..."
 msgstr "{account} की जाँच हो रही है..."
 
-#: internal_player.py:495
+#: internal_player.py:748
 msgid "Choose Audio Track"
 msgstr "ऑडियो ट्रैक चुनें"
 
@@ -858,7 +864,7 @@ msgstr "इसकी जगह इस्तेमाल करने के ल�
 msgid "Choose a saved queue:"
 msgstr "सहेजी गई कतार चुनें:"
 
-#: internal_player.py:2810
+#: internal_player.py:3158
 msgid "Choose a subtitle track for speech:"
 msgstr "पढ़कर सुनाने के लिए उपशीर्षक ट्रैक चुनें:"
 
@@ -916,7 +922,7 @@ msgstr "क्या इस सत्र की सूचनाओं का इ
 #: dialogs_misc.py:421
 #: dialogs_misc.py:969
 #: main.py:347
-#: main.py:9778
+#: main.py:9791
 #: personal_tools_ui.py:94
 #: planning_tools_ui.py:195
 #: planning_ui.py:121
@@ -933,7 +939,7 @@ msgstr "बंद करें"
 msgid "Community and support"
 msgstr "समुदाय और सहायता"
 
-#: main.py:10100
+#: main.py:10113
 #: planning_tools.py:104
 #: recording_library_ui.py:65
 #: recording_library_ui.py:345
@@ -960,11 +966,11 @@ msgstr "पुष्टि करें"
 msgid "Connect"
 msgstr "कनेक्ट करें"
 
-#: main.py:9473
+#: main.py:9486
 msgid "Connected"
 msgstr "कनेक्ट किया गया"
 
-#: main.py:9473
+#: main.py:9486
 msgid "Connected to {device}"
 msgstr "{device} से कनेक्ट किया गया"
 
@@ -984,10 +990,10 @@ msgstr "उपयोग में कनेक्शन"
 msgid "Connections needed: {count}. Account limit: {limit}."
 msgstr "आवश्यक कनेक्शन: {count}। खाते की सीमा: {limit}।"
 
-#: internal_player.py:3433
+#: internal_player.py:3781
 #: main.py:6807
 #: main.py:6817
-#: main.py:8531
+#: main.py:8544
 #: resume_dialogs.py:30
 #: resume_dialogs.py:242
 msgid "Continue Watching"
@@ -999,7 +1005,7 @@ msgid "Continue Watching..."
 msgstr "देखना जारी रखें…"
 
 #: dialogs_misc.py:420
-#: main.py:9775
+#: main.py:9788
 #: session_tools_ui.py:160
 msgid "Copy Details"
 msgstr "विवरण कॉपी करें"
@@ -1017,7 +1023,7 @@ msgstr "रिपोर्ट कॉपी करें"
 msgid "Copy URL"
 msgstr "URL कॉपी करें"
 
-#: main.py:8284
+#: main.py:8286
 msgid "Could not change the application voice speed."
 msgstr "ऐप की आवाज़ की गति नहीं बदली जा सकी।"
 
@@ -1037,7 +1043,7 @@ msgstr "नैदानिक जानकारी कॉपी नहीं �
 msgid "Could not copy the text. Your report is still available."
 msgstr "टेक्स्ट कॉपी नहीं हो सका। आपकी रिपोर्ट अभी भी उपलब्ध है।"
 
-#: internal_player.py:425
+#: internal_player.py:676
 msgid "Could not create libVLC media player object."
 msgstr "libVLC मीडिया प्लेयर ऑब्जेक्ट नहीं बनाया जा सका।"
 
@@ -1051,7 +1057,7 @@ msgstr "इस चैनल के लिए स्ट्रीम URL नही
 msgid "Could not find channel '{channel}' in your playlist."
 msgstr "आपकी प्लेलिस्ट में चैनल '{channel}' नहीं मिल सका।"
 
-#: main.py:8461
+#: main.py:8474
 msgid "Could not find stream URL for this selection."
 msgstr "इस चयन के लिए स्ट्रीम URL नहीं मिल सका।"
 
@@ -1074,7 +1080,7 @@ msgstr "इस सीरीज़ के एपिसोड लोड नही�
 msgid "Could not load episodes:\n{error}"
 msgstr "एपिसोड लोड नहीं किए जा सके:\n{error}"
 
-#: internal_player.py:2886
+#: internal_player.py:3234
 msgid "Could not load subtitle file."
 msgstr "उपशीर्षक फ़ाइल लोड नहीं की जा सकी।"
 
@@ -1105,12 +1111,12 @@ msgid "Could not open the EPG window: {error}"
 msgstr "EPG विंडो नहीं खोली जा सकी: {error}"
 
 #: dialogs_misc.py:525
-#: main.py:9811
+#: main.py:9824
 #: playlist.py:3170
 msgid "Could not open the clipboard."
 msgstr "क्लिपबोर्ड नहीं खोला जा सका।"
 
-#: main.py:8530
+#: main.py:8543
 msgid "Could not prepare saved playback:\n{error}"
 msgstr "सहेजी गई स्थिति से प्लेबैक तैयार नहीं हो सका:\n{error}"
 
@@ -1140,8 +1146,8 @@ msgstr "स्ट्रीम URL हल नहीं किया जा सक
 msgid "Could not run Authenticode verification: {detail}"
 msgstr "Authenticode सत्यापन नहीं चला सका: {detail}"
 
-#: internal_player.py:3371
-#: internal_player.py:3425
+#: internal_player.py:3719
+#: internal_player.py:3773
 #: main.py:6772
 #: resume_dialogs.py:193
 #: resume_dialogs.py:219
@@ -1161,7 +1167,7 @@ msgstr "रिकॉर्डिंग का अंश सहेजा नह�
 msgid "Could not schedule recording:\n{error}"
 msgstr "रिकॉर्डिंग शेड्यूल नहीं की जा सकी:\n{error}"
 
-#: main.py:8320
+#: main.py:8322
 msgid "Could not select that output device."
 msgstr "उस आउटपुट डिवाइस का चयन नहीं किया जा सका।"
 
@@ -1169,11 +1175,11 @@ msgstr "उस आउटपुट डिवाइस का चयन नही�
 msgid "Could not shut down the computer:\n{error}"
 msgstr "कंप्यूटर बंद नहीं किया जा सका:\n{error}"
 
-#: main.py:9144
+#: main.py:9157
 msgid "Could not start catch-up download:\n{error}"
 msgstr "कैच-अप डाउनलोड शुरू नहीं हो सका:\n{error}"
 
-#: internal_player.py:916
+#: internal_player.py:1264
 msgid "Could not start playback: {error}"
 msgstr "प्लेबैक शुरू नहीं हो सका: {error}"
 
@@ -1201,7 +1207,7 @@ msgstr "बनाया गया"
 msgid "Currently airing programs"
 msgstr "वर्तमान में प्रसारित हो रहे कार्यक्रम"
 
-#: main.py:9458
+#: main.py:9471
 msgid "Currently connected to: {device}\n\nDisconnect?"
 msgstr "वर्तमान में इससे कनेक्ट किया गया: {device}\n\nडिस्कनेक्ट करें?"
 
@@ -1224,7 +1230,7 @@ msgstr "शेष दिन"
 msgid "Days since expiry"
 msgstr "समाप्ति के बाद के दिन"
 
-#: main.py:10062
+#: main.py:10075
 #: personal_tools_ui.py:623
 #: planning_ui.py:102
 #: playlist.py:3206
@@ -1285,7 +1291,7 @@ msgid "Describe what you did, what happened, and what you expected.\nYour browse
 msgstr "बताएँ कि आपने क्या किया, क्या हुआ, और आपको क्या अपेक्षा थी।\nइसके बाद आपका ब्राउज़र GitHub खोलेगा जिसमें यह भरा होगा। साइन इन करें और ‘Create’ दबाएँ।"
 
 #: dialogs_misc.py:579
-#: main.py:10267
+#: main.py:10280
 #: personal_tools_ui.py:619
 msgid "Description"
 msgstr "विवरण"
@@ -1321,7 +1327,7 @@ msgstr "नैदानिक जानकारी क्लिपबोर्�
 msgid "Disabled"
 msgstr "निष्क्रिय"
 
-#: main.py:8485
+#: main.py:8498
 msgid "Disconnected from the cast device. Open the cast menu to pick another device."
 msgstr "कास्ट डिवाइस से डिस्कनेक्ट किया गया। दूसरा डिवाइस चुनने के लिए कास्ट मेनू खोलें।"
 
@@ -1330,7 +1336,7 @@ msgstr "कास्ट डिवाइस से डिस्कनेक्ट
 msgid "Display name"
 msgstr "प्रदर्शन नाम"
 
-#: main.py:9674
+#: main.py:9687
 msgid "Do you really want to cancel this download? It cannot be resumed afterwards."
 msgstr "क्या आप वाकई यह डाउनलोड रद्द करना चाहते हैं? इसे बाद में जारी नहीं किया जा सकता।"
 
@@ -1346,35 +1352,35 @@ msgstr "डाउनलोड करें"
 msgid "Download and install now? The app will restart after the update."
 msgstr "अभी डाउनलोड और इंस्टॉल करें? अपडेट के बाद ऐप पुनः प्रारंभ होगा।"
 
-#: main.py:9286
+#: main.py:9299
 msgid "Download canceled. The incomplete file was discarded."
 msgstr "डाउनलोड रद्द कर दिया गया। अधूरी फ़ाइल हटा दी गई।"
 
-#: main.py:9310
+#: main.py:9323
 msgid "Download complete:\n{path}"
 msgstr "डाउनलोड पूरा हुआ:\n{path}"
 
-#: main.py:9563
+#: main.py:9576
 msgid "Download details"
 msgstr "डाउनलोड विवरण"
 
-#: main.py:9300
+#: main.py:9313
 msgid "Download ended early:\n{path}\n\nOnly {written} of {expected} arrived before the provider closed the connection. The incomplete file was kept."
 msgstr "डाउनलोड जल्दी समाप्त हो गया:\n{path}\n\nप्रदाता द्वारा कनेक्शन बंद किए जाने से पहले {expected} में से केवल {written} प्राप्त हुआ। अपूर्ण फ़ाइल रखी गई है।"
 
-#: main.py:9601
+#: main.py:9614
 msgid "Download failed (code {code})."
 msgstr "डाउनलोड विफल (कोड {code})."
 
-#: main.py:9348
+#: main.py:9361
 msgid "Download failed (code {code}):\n{path}\n\n{detail}"
 msgstr "डाउनलोड विफल (कोड {code}):\n{path}\n\n{detail}"
 
-#: main.py:9618
+#: main.py:9631
 msgid "Download failed - retrying (attempt {attempt} of {total}) in {seconds} seconds..."
 msgstr "डाउनलोड विफल - पुनः प्रयास (प्रयास {attempt}/{total}) {seconds} सेकंड में..."
 
-#: main.py:9345
+#: main.py:9358
 msgid "Download failed:\n{path}\n\n{reason}\n\n{detail}"
 msgstr "डाउनलोड विफल:\n{path}\n\n{reason}\n\n{detail}"
 
@@ -1382,11 +1388,11 @@ msgstr "डाउनलोड विफल:\n{path}\n\n{reason}\n\n{detail}"
 msgid "Download in progress"
 msgstr "डाउनलोड जारी है"
 
-#: main.py:9562
+#: main.py:9575
 msgid "Download progress"
 msgstr "डाउनलोड प्रगति"
 
-#: main.py:9561
+#: main.py:9574
 msgid "Download status"
 msgstr "डाउनलोड स्थिति"
 
@@ -1395,7 +1401,7 @@ msgstr "डाउनलोड स्थिति"
 msgid "Downloaded update failed SHA-256 verification."
 msgstr "डाउनलोड किया गया अपडेट SHA-256 सत्यापन में विफल रहा।"
 
-#: main.py:9669
+#: main.py:9682
 msgid "Downloaded: {size}"
 msgstr "डाउनलोड हुआ: {size}"
 
@@ -1406,8 +1412,8 @@ msgstr "डाउनलोड हुआ: {size}"
 msgid "Downloading update..."
 msgstr "अपडेट डाउनलोड हो रहा है..."
 
-#: main.py:9517
-#: main.py:9649
+#: main.py:9530
+#: main.py:9662
 msgid "Downloading {name}"
 msgstr "{name} डाउनलोड हो रहा है"
 
@@ -1422,8 +1428,8 @@ msgid "Duration (seconds)"
 msgstr "अवधि (सेकंड)"
 
 #: main.py:5031
-#: main.py:10251
-#: main.py:10253
+#: main.py:10264
+#: main.py:10266
 msgid "EPG"
 msgstr "EPG"
 
@@ -1440,7 +1446,7 @@ msgstr "EPG प्रबंधक"
 
 #: main.py:7477
 #: main.py:7495
-#: main.py:8810
+#: main.py:8823
 #: personal_tools_ui.py:737
 msgid "EPG Not Available"
 msgstr "EPG उपलब्ध नहीं"
@@ -1467,11 +1473,11 @@ msgstr "EPG आयात पृष्ठभूमि में प्रार�
 msgid "EPG is not enabled."
 msgstr "EPG सक्षम नहीं है।"
 
-#: main.py:10242
+#: main.py:10255
 msgid "EPG: {channel}"
 msgstr "EPG: {channel}"
 
-#: main.py:9875
+#: main.py:9888
 #: recording_conflicts_ui.py:94
 msgid "Edit Times..."
 msgstr "समय बदलें..."
@@ -1484,9 +1490,14 @@ msgstr "संपादित करें..."
 msgid "Elapsed: {elapsed}. Total: {total}. Remaining: {remaining}."
 msgstr "बीता: {elapsed}। कुल: {total}। शेष: {remaining}।"
 
-#: main.py:9667
+#: main.py:9680
 msgid "Elapsed: {time}"
 msgstr "बीता समय: {time}"
+
+#: internal_player.py:187
+#: internal_player.py:188
+msgid "Enable equalizer"
+msgstr "इक्वलाइज़र चालू करें"
 
 #: personal_tools_ui.py:577
 msgid "Enabled"
@@ -1505,9 +1516,9 @@ msgstr "समाप्ति (स्थानीय समय, YYYY-MM-DD HH:MM
 msgid "End of recording"
 msgstr "रिकॉर्डिंग का अंत"
 
-#: internal_player.py:2069
-#: internal_player.py:2316
-#: internal_player.py:2329
+#: internal_player.py:2417
+#: internal_player.py:2664
+#: internal_player.py:2677
 msgid "Ended"
 msgstr "समाप्त"
 
@@ -1564,7 +1575,7 @@ msgstr "1 से 240 अक्षरों का शीर्षक दर्�
 msgid "Enter a valid start date and an end date on or after it."
 msgstr "शुरू होने की मान्य तारीख दर्ज करें। समाप्ति की तारीख उससे पहले की नहीं हो सकती।"
 
-#: options.py:1060
+#: options.py:1064
 msgid "Enter player executable or path:"
 msgstr "प्लेयर निष्पादन योग्य फ़ाइल या पथ दर्ज करें:"
 
@@ -1588,7 +1599,7 @@ msgstr "पुष्टि करने के लिए रिकवरी प�
 #: client_ui.py:90
 #: client_ui.py:92
 #: dialogs_misc.py:582
-#: main.py:10270
+#: main.py:10283
 msgid "Episode description"
 msgstr "एपिसोड विवरण"
 
@@ -1600,15 +1611,35 @@ msgstr "एपिसोड {num}"
 msgid "Episode: {episode}"
 msgstr "एपिसोड: {episode}"
 
+#: internal_player.py:181
+msgid "Equalizer"
+msgstr "इक्वलाइज़र"
+
+#: internal_player.py:1032
+msgid "Equalizer off."
+msgstr "इक्वलाइज़र बंद।"
+
+#: internal_player.py:1027
+msgid "Equalizer on. Preset: {preset}. Preamp {preamp} decibels."
+msgstr "इक्वलाइज़र चालू। प्रीसेट: {preset}। प्रीएम्प {preamp} डेसिबल।"
+
+#: internal_player.py:234
+msgid "Equalizer status"
+msgstr "इक्वलाइज़र स्थिति"
+
+#: internal_player.py:859
+msgid "Equalizer..."
+msgstr "इक्वलाइज़र..."
+
 #: accessible_tools_ui.py:15
-#: internal_player.py:2070
+#: internal_player.py:2418
 #: main.py:2866
 #: main.py:2920
 #: main.py:5043
 #: main.py:7453
 #: main.py:7523
 #: main.py:7545
-#: main.py:9476
+#: main.py:9489
 #: personal_tools_ui.py:28
 #: recording_limits_ui.py:90
 #: session_tools_ui.py:14
@@ -1641,11 +1672,11 @@ msgstr "निष्पादन योग्य फ़ाइल नहीं �
 msgid "Exit"
 msgstr "बाहर निकलें"
 
-#: internal_player.py:3310
+#: internal_player.py:3658
 msgid "Exit Full Screen"
 msgstr "पूर्ण स्क्रीन से बाहर निकलें"
 
-#: internal_player.py:603
+#: internal_player.py:866
 #: shortcuts.py:127
 msgid "Exit Player"
 msgstr "प्लेयर से बाहर निकलें"
@@ -1682,7 +1713,7 @@ msgstr "पसंदीदा चैनलों की सूची निर�
 msgid "Export List to CSV..."
 msgstr "सूची को CSV में निर्यात करें…"
 
-#: main.py:10067
+#: main.py:10080
 #: planning_tools_ui.py:55
 msgid "Export Selected Recordings to Calendar..."
 msgstr "चुनी गई रिकॉर्डिंग कैलेंडर में निर्यात करें…"
@@ -1702,7 +1733,7 @@ msgid "Export saved."
 msgstr "निर्यात सहेजा गया।"
 
 #: dialogs_misc.py:1180
-#: main.py:10350
+#: main.py:10363
 #: planning_tools_ui.py:170
 #: planning_tools_ui.py:173
 #: planning_ui.py:104
@@ -1710,7 +1741,7 @@ msgstr "निर्यात सहेजा गया।"
 msgid "Export to Calendar..."
 msgstr "कैलेंडर में निर्यात करें…"
 
-#: internal_player.py:2864
+#: internal_player.py:3212
 msgid "External subtitle files are not synchronized with the local live buffer. Use the stream's embedded subtitles."
 msgstr "बाहरी उपशीर्षक फ़ाइलें स्थानीय लाइव बफ़र के साथ समन्वित नहीं हैं। स्ट्रीम में समाहित उपशीर्षकों का उपयोग करें।"
 
@@ -1722,28 +1753,28 @@ msgstr "अपडेट निकाला जा रहा है..."
 msgid "F1 is reserved for Help."
 msgstr "F1 सहायता के लिए आरक्षित है।"
 
-#: internal_player.py:3481
+#: internal_player.py:3829
 msgid "Fade-out duration before stopping (seconds); 0 disables fading."
 msgstr "रोकने से पहले धीरे-धीरे आवाज़ कम करने की अवधि (सेकंड); 0 से यह बंद हो जाता है।"
 
 #: main.py:3613
-#: main.py:10103
+#: main.py:10116
 #: planning_tools.py:105
 #: recording_library_ui.py:65
 #: recording_library_ui.py:346
 msgid "Failed"
 msgstr "विफल"
 
-#: main.py:9864
+#: main.py:9877
 msgid "Failed and Partial"
 msgstr "विफल और आंशिक"
 
-#: main.py:8495
-#: main.py:8688
+#: main.py:8508
+#: main.py:8701
 msgid "Failed to cast: {error}"
 msgstr "कास्ट करने में विफल: {error}"
 
-#: main.py:9476
+#: main.py:9489
 msgid "Failed to connect: {error}"
 msgstr "कनेक्ट करने में विफल: {error}"
 
@@ -1763,19 +1794,19 @@ msgstr "EPG डेटा प्राप्त करने में विफ�
 msgid "Failed to fetch release info ({code})."
 msgstr "रिलीज़ जानकारी प्राप्त करने में विफल ({code})।"
 
-#: internal_player.py:417
+#: internal_player.py:668
 msgid "Failed to initialise libVLC instance."
 msgstr "libVLC इंस्टेंस प्रारंभ करने में विफल।"
 
-#: internal_player.py:422
+#: internal_player.py:673
 msgid "Failed to initialise media player: {error}"
 msgstr "मीडिया प्लेयर प्रारंभ करने में विफल: {error}"
 
-#: main.py:8616
+#: main.py:8629
 msgid "Failed to launch {player}:\n{error}"
 msgstr "{player} लॉन्च करने में विफल:\n{error}"
 
-#: main.py:8608
+#: main.py:8621
 msgid "Failed to start built-in player:\n{error}"
 msgstr "अंतर्निहित प्लेयर प्रारंभ करने में विफल:\n{error}"
 
@@ -1821,7 +1852,7 @@ msgstr "फ़ाइल का आकार"
 msgid "Filter (Tab):"
 msgstr "फ़िल्टर (Tab):"
 
-#: main.py:9858
+#: main.py:9871
 msgid "Filter by title or channel"
 msgstr "शीर्षक या चैनल से छाँटें"
 
@@ -1835,7 +1866,7 @@ msgstr "कार्यक्रम फ़िल्टर करें"
 msgid "Find"
 msgstr "ढूँढें"
 
-#: main.py:10076
+#: main.py:10089
 #: recording_conflicts_ui.py:97
 #: recording_edits_ui.py:183
 #: recording_edits_ui.py:217
@@ -1875,7 +1906,7 @@ msgstr "Forgejo पर Serrebi को फ़ॉलो करें"
 msgid "Forgejo API rate limit exceeded. Please try again later."
 msgstr "Forgejo API दर सीमा पार हो गई। कृपया बाद में पुनः प्रयास करें।"
 
-#: main.py:9851
+#: main.py:9864
 msgid "Format"
 msgstr "प्रारूप"
 
@@ -1905,8 +1936,8 @@ msgstr "खाली जगह निर्धारित नहीं की �
 msgid "Friday"
 msgstr "शुक्रवार"
 
-#: internal_player.py:473
-#: internal_player.py:3310
+#: internal_player.py:726
+#: internal_player.py:3658
 msgid "Full Screen"
 msgstr "पूर्ण स्क्रीन"
 
@@ -1971,7 +2002,7 @@ msgstr "HTTPS पोर्ट"
 msgid "Help"
 msgstr "सहायता"
 
-#: internal_player.py:602
+#: internal_player.py:865
 #: shortcuts.py:126
 msgid "Hide Window"
 msgstr "विंडो छिपाएँ"
@@ -1983,22 +2014,22 @@ msgstr "पुराने रिलीज़ छिपाएँ"
 #: favorites.py:146
 #: main.py:2963
 #: main.py:7828
-#: main.py:8489
-#: main.py:8511
+#: main.py:8502
+#: main.py:8524
 msgid "IPTV Stream"
 msgstr "IPTV स्ट्रीम"
 
-#: internal_player.py:518
-#: internal_player.py:551
-#: internal_player.py:2063
+#: internal_player.py:771
+#: internal_player.py:804
+#: internal_player.py:2411
 msgid "Idle"
 msgstr "निष्क्रिय"
 
-#: main.py:8355
+#: main.py:8357
 msgid "If the output device disappears, subtitle speech pauses until it returns."
 msgstr "यदि आउटपुट डिवाइस गायब हो जाए, तो डिवाइस वापस आने तक उपशीर्षक वाचन रोका जाएगा।"
 
-#: main.py:8359
+#: main.py:8361
 msgid "If the output device disappears, the application voice falls back to the system default."
 msgstr "यदि आउटपुट डिवाइस गायब हो जाए, तो एप्लिकेशन आवाज़ सिस्टम डिफ़ॉल्ट पर वापस आ जाएगी।"
 
@@ -2090,7 +2121,7 @@ msgid "Invalid keyboard shortcut."
 msgstr "अमान्य कीबोर्ड शॉर्टकट।"
 
 #: dvr.py:272
-#: main.py:8891
+#: main.py:8904
 #: planning_tools.py:195
 #: planning_tools_ui.py:168
 msgid "Invalid programme times."
@@ -2142,7 +2173,7 @@ msgstr "चुने गए चैनल रखें"
 msgid "Keep the postponement relative to the new start time? Choose No to use the usual lead time."
 msgstr "क्या अनुस्मारक को नए प्रारंभ समय के सापेक्ष उतना ही टालना है? सामान्य अग्रिम सूचना के लिए ‘नहीं’ चुनें।"
 
-#: main.py:8328
+#: main.py:8330
 msgid "Keep this output device?\n{name}"
 msgstr "क्या यह आउटपुट डिवाइस रखें?\n{name}"
 
@@ -2178,11 +2209,11 @@ msgstr "अंतिम बार देखा"
 msgid "Last day of the pause"
 msgstr "विराम का अंतिम दिन"
 
-#: internal_player.py:1592
+#: internal_player.py:1940
 msgid "Last error: {reason}"
 msgstr "अंतिम त्रुटि: {reason}"
 
-#: internal_player.py:3060
+#: internal_player.py:3408
 msgid "Last subtitle: {text}"
 msgstr "अंतिम उपशीर्षक: {text}"
 
@@ -2190,10 +2221,10 @@ msgstr "अंतिम उपशीर्षक: {text}"
 msgid "Latest release tag is missing or invalid."
 msgstr "नवीनतम रिलीज़ टैग गायब या अमान्य है।"
 
-#: main.py:8470
-#: main.py:8509
-#: main.py:8608
-#: main.py:8617
+#: main.py:8483
+#: main.py:8522
+#: main.py:8621
+#: main.py:8630
 msgid "Launch Error"
 msgstr "लॉन्च त्रुटि"
 
@@ -2223,11 +2254,11 @@ msgstr "लाइव इनपुट समाप्त हो गया; सु
 msgid "Load Saved Queue..."
 msgstr "सहेजी गई कतार लोड करें…"
 
-#: internal_player.py:2867
+#: internal_player.py:3215
 msgid "Load Subtitle File"
 msgstr "उपशीर्षक फ़ाइल लोड करें"
 
-#: internal_player.py:584
+#: internal_player.py:846
 msgid "Load Subtitle File..."
 msgstr "उपशीर्षक फ़ाइल लोड करें..."
 
@@ -2271,7 +2302,7 @@ msgstr "रिकॉर्डिंग लोड हो रही हैं..."
 msgid "Local Live Buffer"
 msgstr "स्थानीय लाइव बफ़र"
 
-#: internal_player.py:568
+#: internal_player.py:830
 msgid "Local Live Buffer..."
 msgstr "स्थानीय लाइव बफ़र…"
 
@@ -2308,11 +2339,11 @@ msgstr "MKA (सभी ऑडियो ट्रैक अपनी मूल �
 msgid "MP4 (original video, AAC audio)"
 msgstr "MP4 (मूल वीडियो, AAC ऑडियो)"
 
-#: main.py:8394
+#: main.py:8396
 msgid "MPV subtitle speech on."
 msgstr "MPV उपशीर्षक वाचन चालू।"
 
-#: main.py:8397
+#: main.py:8399
 msgid "MPV subtitle speech unavailable."
 msgstr "MPV उपशीर्षक वाचन उपलब्ध नहीं।"
 
@@ -2379,13 +2410,13 @@ msgid "Minutes before programme:"
 msgstr "कार्यक्रम से पहले के मिनट:"
 
 #: client_timeshift.py:50
-#: internal_player.py:3470
+#: internal_player.py:3818
 #: planning_ui.py:24
 msgid "Minutes:"
 msgstr "मिनट:"
 
 #: main.py:3613
-#: main.py:10104
+#: main.py:10117
 msgid "Missed"
 msgstr "छूट गया"
 
@@ -2423,14 +2454,14 @@ msgstr "फ़िल्में"
 
 #: accessible_tools_ui.py:198
 #: accessible_tools_ui.py:229
-#: internal_player.py:560
+#: internal_player.py:822
 #: shortcuts.py:81
 #: shortcuts.py:106
 msgid "Mute / Unmute"
 msgstr "आवाज़ बंद / चालू करें"
 
-#: internal_player.py:2103
-#: internal_player.py:2539
+#: internal_player.py:2451
+#: internal_player.py:2887
 msgid "Muted"
 msgstr "आवाज़ बंद है"
 
@@ -2447,7 +2478,7 @@ msgstr "कतार का नाम:"
 msgid "Named Bookmarks"
 msgstr "नाम वाले बुकमार्क"
 
-#: internal_player.py:565
+#: internal_player.py:827
 msgid "Named Bookmarks..."
 msgstr "नाम वाले बुकमार्क..."
 
@@ -2464,7 +2495,7 @@ msgstr "नए मेल खाने वाले कार्यक्रम: 
 msgid "New..."
 msgstr "नया..."
 
-#: main.py:9863
+#: main.py:9876
 msgid "Next 7 Days"
 msgstr "अगले 7 दिन"
 
@@ -2476,7 +2507,7 @@ msgstr "अगले 7 दिन"
 msgid "Next Episode"
 msgstr "अगला एपिसोड"
 
-#: internal_player.py:595
+#: internal_player.py:857
 #: shortcuts.py:124
 msgid "Next Subtitle"
 msgstr "अगला उपशीर्षक"
@@ -2485,7 +2516,7 @@ msgstr "अगला उपशीर्षक"
 msgid "Next recording after the pause: {time}"
 msgstr "विराम के बाद पहली रिकॉर्डिंग: {time}"
 
-#: main.py:9925
+#: main.py:9938
 msgid "Next recording: {time}"
 msgstr "अगली रिकॉर्डिंग: {time}"
 
@@ -2523,12 +2554,12 @@ msgstr "कोई स्रोत नहीं"
 msgid "No Video on Demand content found."
 msgstr "कोई वीडियो ऑन डिमांड सामग्री नहीं मिली।"
 
-#: internal_player.py:2037
-#: main.py:8676
+#: internal_player.py:2385
+#: main.py:8689
 msgid "No active stream to cast."
 msgstr "कास्ट करने के लिए कोई सक्रिय स्ट्रीम नहीं है।"
 
-#: main.py:8093
+#: main.py:8095
 msgid "No active subtitle session."
 msgstr "कोई सक्रिय उपशीर्षक सत्र नहीं।"
 
@@ -2540,13 +2571,13 @@ msgstr "पिछला या अगला एपिसोड उपलब्�
 msgid "No alternative airings were found in the next 14 days."
 msgstr "अगले 14 दिनों में प्रसारण का कोई दूसरा समय नहीं मिला।"
 
-#: internal_player.py:706
+#: internal_player.py:971
 msgid "No audio output devices were found."
 msgstr "कोई ऑडियो आउटपुट डिवाइस नहीं मिला।"
 
-#: internal_player.py:2631
-#: internal_player.py:2697
-#: internal_player.py:3110
+#: internal_player.py:2979
+#: internal_player.py:3045
+#: internal_player.py:3458
 msgid "No audio tracks available"
 msgstr "कोई ऑडियो ट्रैक उपलब्ध नहीं है"
 
@@ -2556,7 +2587,7 @@ msgstr "कोई ऑडियो ट्रैक उपलब्ध नही�
 msgid "No buffered audio or video is available."
 msgstr "बफ़र में सहेजने के लिए ऑडियो या वीडियो नहीं है।"
 
-#: main.py:8832
+#: main.py:8845
 msgid "No catch-up programmes are available for this channel."
 msgstr "इस चैनल के लिए कोई कैच-अप कार्यक्रम उपलब्ध नहीं है।"
 
@@ -2583,7 +2614,7 @@ msgstr "कोई चैनल नहीं मिला।"
 
 #: dialogs_misc.py:648
 #: main.py:2775
-#: main.py:10396
+#: main.py:10409
 #: personal_tools_ui.py:322
 msgid "No description available for this programme."
 msgstr "इस कार्यक्रम के लिए कोई विवरण उपलब्ध नहीं है।"
@@ -2592,11 +2623,11 @@ msgstr "इस कार्यक्रम के लिए कोई विव�
 msgid "No devices found."
 msgstr "कोई डिवाइस नहीं मिला।"
 
-#: internal_player.py:3064
+#: internal_player.py:3412
 msgid "No earlier subtitle."
 msgstr "इससे पहले कोई उपशीर्षक नहीं है।"
 
-#: internal_player.py:2805
+#: internal_player.py:3153
 msgid "No embedded subtitle tracks were found."
 msgstr "कोई अंतर्निहित उपशीर्षक ट्रैक नहीं मिला।"
 
@@ -2610,7 +2641,7 @@ msgstr "इस सीरीज़ के लिए कोई एपिसोड 
 
 #: external_player.py:310
 #: external_player.py:361
-#: main.py:9611
+#: main.py:9624
 msgid "No error details were reported."
 msgstr "कोई त्रुटि विवरण नहीं दिया गया।"
 
@@ -2618,7 +2649,7 @@ msgstr "कोई त्रुटि विवरण नहीं दिया �
 msgid "No ffmpeg details were reported."
 msgstr "कोई ffmpeg विवरण रिपोर्ट नहीं किया गया।"
 
-#: internal_player.py:3066
+#: internal_player.py:3414
 msgid "No later subtitle."
 msgstr "इसके बाद कोई उपशीर्षक नहीं है।"
 
@@ -2647,7 +2678,7 @@ msgstr "कोई उल्लेखनीय बदलाव नहीं।"
 msgid "No previous channel is available."
 msgstr "कोई पिछला चैनल उपलब्ध नहीं है।"
 
-#: main.py:8104
+#: main.py:8106
 msgid "No previous subtitle."
 msgstr "कोई पिछला उपशीर्षक नहीं।"
 
@@ -2675,7 +2706,7 @@ msgstr "प्रदाता का कोई खाता नहीं मि�
 msgid "No provider accounts were found.\n\nXtream Codes and Stalker Portal accounts added in the Playlist Manager are listed here, along with any account detected from a playlist or stream URL."
 msgstr "कोई प्रदाता खाता नहीं मिला।\n\nप्लेलिस्ट प्रबंधक में जोड़े गए Xtream Codes और Stalker Portal खाते यहाँ सूचीबद्ध होते हैं, साथ ही प्लेलिस्ट या स्ट्रीम URL से पता चला कोई भी खाता।"
 
-#: main.py:8115
+#: main.py:8117
 msgid "No recent subtitles."
 msgstr "कोई हालिया उपशीर्षक नहीं।"
 
@@ -2705,32 +2736,32 @@ msgstr "कोई अनुस्मारक नहीं है।"
 msgid "No saved playback positions."
 msgstr "कोई सहेजी गई प्लेबैक स्थिति नहीं है।"
 
-#: internal_player.py:753
+#: internal_player.py:1101
 msgid "No stream URL provided."
 msgstr "कोई स्ट्रीम URL प्रदान नहीं किया गया।"
 
-#: internal_player.py:3054
+#: internal_player.py:3402
 msgid "No subtitle has been shown yet."
 msgstr "अभी तक कोई उपशीर्षक नहीं दिखाया गया है।"
 
-#: main.py:8095
+#: main.py:8097
 msgid "No subtitle text available yet."
 msgstr "अभी तक कोई उपशीर्षक पाठ उपलब्ध नहीं।"
 
-#: internal_player.py:2843
-#: internal_player.py:2926
+#: internal_player.py:3191
+#: internal_player.py:3274
 msgid "No subtitle text found in this file."
 msgstr "इस फ़ाइल में कोई उपशीर्षक पाठ नहीं मिला।"
 
-#: internal_player.py:3052
+#: internal_player.py:3400
 msgid "No subtitle text to read. Load a supported subtitle file."
 msgstr "पढ़ने के लिए उपशीर्षक का पाठ उपलब्ध नहीं है। समर्थित प्रारूप की उपशीर्षक फ़ाइल लोड करें।"
 
-#: main.py:9761
+#: main.py:9774
 msgid "No timed problems were found for this recording."
 msgstr "इस रिकॉर्डिंग के लॉग में समय के साथ दर्ज कोई समस्या नहीं मिली।"
 
-#: main.py:9762
+#: main.py:9775
 msgid "No timed problems were found in the newest recording log."
 msgstr "नवीनतम रिकॉर्डिंग लॉग में समय सहित कोई समस्या नहीं मिली।"
 
@@ -2738,7 +2769,7 @@ msgstr "नवीनतम रिकॉर्डिंग लॉग में �
 msgid "No upcoming schedule found for this channel."
 msgstr "इस चैनल के लिए कोई आगामी शेड्यूल नहीं मिला।"
 
-#: main.py:9294
+#: main.py:9307
 msgid "No usable download file was created.\n{path}"
 msgstr "डाउनलोड से कोई उपयोग योग्य फ़ाइल नहीं बनी।\n{path}"
 
@@ -2759,7 +2790,7 @@ msgstr "सामान्य गति"
 
 #: main.py:2173
 #: main.py:7801
-#: main.py:8461
+#: main.py:8474
 msgid "Not Found"
 msgstr "नहीं मिला"
 
@@ -2783,7 +2814,7 @@ msgstr "रिकॉर्डिंग शुरू करने के लि�
 msgid "Not reported by the server"
 msgstr "सर्वर ने नहीं बताया"
 
-#: main.py:8645
+#: main.py:8658
 msgid "Nothing is playing in the built-in player."
 msgstr "अंतर्निर्मित प्लेयर में कुछ भी नहीं चल रहा है।"
 
@@ -2814,7 +2845,7 @@ msgstr "सूचना दी गई"
 msgid "Notify before the programme starts (minutes):"
 msgstr "कार्यक्रम शुरू होने से पहले सूचना दें (मिनट):"
 
-#: main.py:9885
+#: main.py:9898
 msgid "Notify me of recording time changes after guide updates"
 msgstr "कार्यक्रम गाइड अपडेट होने पर रिकॉर्डिंग के समय में बदलाव की सूचना दें"
 
@@ -2830,19 +2861,20 @@ msgstr "अभी: {title} ({start} – {end})"
 #: dialogs_misc.py:169
 #: dialogs_misc.py:744
 #: dialogs_misc.py:810
-#: internal_player.py:149
-#: main.py:8239
-#: main.py:8272
-#: options.py:1056
+#: internal_player.py:150
+#: internal_player.py:240
+#: main.py:8241
+#: main.py:8274
+#: options.py:1060
 #: personal_tools_ui.py:91
 #: playlist.py:3267
 #: playlist.py:3367
 msgid "OK"
 msgstr "ठीक है"
 
-#: internal_player.py:2743
-#: internal_player.py:2749
-#: internal_player.py:2766
+#: internal_player.py:3091
+#: internal_player.py:3097
+#: internal_player.py:3114
 msgid "Off"
 msgstr "बंद"
 
@@ -2862,7 +2894,7 @@ msgstr "डिवाइस खोने पर: सिस्टम डिफ़�
 msgid "Only part of the programme was recorded. The available file has been kept:\n{path}"
 msgstr "कार्यक्रम का केवल कुछ हिस्सा रिकॉर्ड हुआ। उपलब्ध फ़ाइल सुरक्षित रखी गई है:\n{path}"
 
-#: main.py:8372
+#: main.py:8374
 msgid "Only players with a documented timed-text API can provide subtitle words. The built-in player reads SRT, ASS, SSA and WebVTT files; MPV works through the application's own session."
 msgstr "केवल दस्तावेज़ीकृत टाइम्ड-टेक्स्ट API वाले प्लेयर ही उपशीर्षक शब्द प्रदान कर सकते हैं। अंतर्निहित प्लेयर SRT, ASS, SSA और WebVTT फ़ाइलें पढ़ता है; MPV एप्लिकेशन के अपने सत्र के माध्यम से काम करता है।"
 
@@ -2891,7 +2923,7 @@ msgstr "लॉग फ़ोल्डर खोलें"
 msgid "Open Recordings Folder"
 msgstr "रिकॉर्डिंग फ़ोल्डर खोलें"
 
-#: internal_player.py:2785
+#: internal_player.py:3133
 #: recording_media.py:93
 msgid "Open a local Matroska recording to read its embedded subtitles."
 msgstr "अंतर्निहित उपशीर्षक सुनने के लिए स्थानीय Matroska रिकॉर्डिंग खोलें।"
@@ -2919,11 +2951,11 @@ msgstr "Forgejo पर Accessible IPTV Client प्रोजेक्ट खो
 msgid "Open the Accessible IPTV Client project on GitHub"
 msgstr "GitHub पर Accessible IPTV Client प्रोजेक्ट खोलें"
 
-#: main.py:9766
+#: main.py:9779
 msgid "Open the recorded file in VLC, press Ctrl+T, and enter a listed time. Times use the file's media clock when FFmpeg reported it; otherwise they are elapsed recording time and may be slightly later after an interruption."
 msgstr "रिकॉर्ड की गई फ़ाइल को VLC में खोलें, Ctrl+T दबाएँ और सूची में दिया गया समय दर्ज करें। FFmpeg द्वारा उपलब्ध होने पर समय फ़ाइल की मीडिया घड़ी से लिया जाता है; अन्यथा यह रिकॉर्डिंग शुरू होने से बीता समय होता है और रुकावट के बाद थोड़ा आगे हो सकता है।"
 
-#: internal_player.py:2064
+#: internal_player.py:2412
 msgid "Opening"
 msgstr "खुल रहा है"
 
@@ -2960,7 +2992,7 @@ msgstr "सर्वर द्वारा बताए गए अन्य व�
 msgid "Other playlists"
 msgstr "अन्य प्लेलिस्ट"
 
-#: main.py:8302
+#: main.py:8304
 msgid "Output device for the application voice:"
 msgstr "एप्लिकेशन वॉइस के लिए आउटपुट डिवाइस:"
 
@@ -2982,11 +3014,11 @@ msgid "Package"
 msgstr "पैकेज"
 
 #: dialogs_misc.py:774
-#: main.py:10074
+#: main.py:10087
 msgid "Padding for This Recording..."
 msgstr "इस रिकॉर्डिंग का अतिरिक्त समय…"
 
-#: main.py:10101
+#: main.py:10114
 #: planning_tools.py:104
 #: recording_library_ui.py:65
 #: recording_library_ui.py:345
@@ -3001,16 +3033,16 @@ msgstr "कार्यक्रम मार्गदर्शिका का 
 msgid "Password"
 msgstr "पासवर्ड"
 
-#: internal_player.py:447
-#: internal_player.py:920
-#: internal_player.py:1938
-#: internal_player.py:1970
-#: internal_player.py:1982
-#: internal_player.py:1995
+#: internal_player.py:700
+#: internal_player.py:1268
+#: internal_player.py:2286
+#: internal_player.py:2318
+#: internal_player.py:2330
+#: internal_player.py:2343
 msgid "Pause"
 msgstr "रोकें"
 
-#: main.py:10082
+#: main.py:10095
 #: planning_tools_ui.py:65
 msgid "Pause Recording Rule..."
 msgstr "रिकॉर्डिंग नियम को कुछ समय के लिए रोकें…"
@@ -3019,13 +3051,13 @@ msgstr "रिकॉर्डिंग नियम को कुछ समय �
 msgid "Pause from {first} through {last}, inclusive?"
 msgstr "क्या {first} से {last} तक, दोनों तारीखों सहित, रिकॉर्डिंग रोकें?"
 
-#: internal_player.py:2067
-#: internal_player.py:2287
-#: main.py:10138
+#: internal_player.py:2415
+#: internal_player.py:2635
+#: main.py:10151
 msgid "Paused"
 msgstr "रुका हुआ"
 
-#: main.py:9864
+#: main.py:9877
 msgid "Paused Recording Rules"
 msgstr "रोके गए रिकॉर्डिंग नियम"
 
@@ -3052,8 +3084,8 @@ msgstr "प्लेटफ़ॉर्म: {platform}"
 
 #: dialogs_misc.py:967
 #: dialogs_misc.py:1175
-#: internal_player.py:964
-#: internal_player.py:2083
+#: internal_player.py:1312
+#: internal_player.py:2431
 #: main.py:2809
 #: personal_tools_ui.py:362
 msgid "Play"
@@ -3075,17 +3107,17 @@ msgstr "कतार चलाएँ"
 msgid "Play from Beginning"
 msgstr "शुरू से चलाएँ"
 
-#: main.py:9781
+#: main.py:9794
 msgid "Play from This Time"
 msgstr "इस समय से चलाएँ"
 
-#: internal_player.py:448
+#: internal_player.py:701
 msgid "Play or Pause"
 msgstr "चलाएँ या रोकें"
 
 #: client_ui.py:134
 #: client_ui.py:303
-#: internal_player.py:557
+#: internal_player.py:819
 #: main.py:862
 #: shortcuts.py:86
 #: shortcuts.py:113
@@ -3097,8 +3129,8 @@ msgstr "चलाएँ/रोकें"
 msgid "Playback"
 msgstr "प्लेबैक"
 
-#: internal_player.py:908
-#: internal_player.py:2293
+#: internal_player.py:1256
+#: internal_player.py:2641
 #: main.py:3013
 msgid "Playback Error"
 msgstr "प्लेबैक त्रुटि"
@@ -3112,12 +3144,12 @@ msgstr "प्लेबैक समय"
 msgid "Playback changed. Reopen the bookmark list."
 msgstr "चल रही सामग्री बदल गई है। बुकमार्क सूची दोबारा खोलें।"
 
-#: internal_player.py:2201
+#: internal_player.py:2549
 #: recording_queue.py:172
 msgid "Playback queue stopped at {title}. {reason}"
 msgstr "{title} पर कतार का प्लेबैक रुक गया। {reason}"
 
-#: internal_player.py:3524
+#: internal_player.py:3872
 msgid "Playback volume is fading before the sleep timer stops it."
 msgstr "स्लीप टाइमर द्वारा प्लेबैक रोकने से पहले आवाज़ धीरे-धीरे कम हो रही है।"
 
@@ -3130,11 +3162,11 @@ msgstr "प्लेयर"
 msgid "Player Controls"
 msgstr "प्लेयर नियंत्रण"
 
-#: internal_player.py:751
+#: internal_player.py:1099
 msgid "Player window has been destroyed."
 msgstr "प्लेयर विंडो नष्ट कर दी गई है।"
 
-#: internal_player.py:2066
+#: internal_player.py:2414
 msgid "Playing"
 msgstr "चल रहा है"
 
@@ -3169,8 +3201,8 @@ msgstr "प्लेलिस्ट प्रकार"
 msgid "Playlist view"
 msgstr "प्लेलिस्ट दृश्य"
 
-#: internal_player.py:1253
-#: internal_player.py:1599
+#: internal_player.py:1601
+#: internal_player.py:1947
 msgid "Please try another channel or try again later."
 msgstr "कृपया दूसरा चैनल आज़माएँ या बाद में पुनः प्रयास करें।"
 
@@ -3212,6 +3244,10 @@ msgstr "संभावित पुनःप्रसारण"
 msgid "Possible time change. Check the programme."
 msgstr "समय में बदलाव संभव है। कार्यक्रम जाँचें।"
 
+#: internal_player.py:216
+msgid "Preamp"
+msgstr "प्रीएम्प"
+
 #: dialogs_misc.py:723
 #: dialogs_misc.py:726
 msgid "Prefer an audio description track when the channel has one"
@@ -3234,7 +3270,7 @@ msgstr "पसंदीदा स्ट्रीम कंटेनर प्र
 msgid "Preferred track names or languages, most wanted first:"
 msgstr "पसंदीदा ट्रैक नाम या भाषाएँ, सबसे अधिक वांछित पहले:"
 
-#: main.py:9532
+#: main.py:9545
 msgid "Preparing download..."
 msgstr "डाउनलोड तैयार हो रहा है..."
 
@@ -3243,11 +3279,16 @@ msgstr "डाउनलोड तैयार हो रहा है..."
 msgid "Preparing to restart..."
 msgstr "पुनः प्रारंभ करने की तैयारी हो रही है..."
 
-#: main.py:9766
+#: internal_player.py:192
+#: internal_player.py:198
+msgid "Preset"
+msgstr "प्रीसेट"
+
+#: main.py:9779
 msgid "Press Enter to play the recording from the selected time."
 msgstr "चुने गए समय से रिकॉर्डिंग चलाने के लिए Enter दबाएँ।"
 
-#: main.py:9546
+#: main.py:9559
 msgid "Press Escape to hide this window; the download continues. View > Show Downloads (Ctrl+Shift+D) brings it back."
 msgstr "इस विंडो को छिपाने के लिए Escape दबाएँ; डाउनलोड जारी रहता है। दृश्य > डाउनलोड दिखाएँ (Ctrl+Shift+D) इसे वापस लाता है।"
 
@@ -3267,7 +3308,7 @@ msgstr "पिछला चैनल"
 msgid "Previous Episode"
 msgstr "पिछला एपिसोड"
 
-#: internal_player.py:593
+#: internal_player.py:855
 #: shortcuts.py:123
 msgid "Previous Subtitle"
 msgstr "पिछला उपशीर्षक"
@@ -3339,7 +3380,7 @@ msgstr "कार्यक्रम गाइड के चैनल"
 msgid "Programmes"
 msgstr "कार्यक्रम"
 
-#: main.py:9666
+#: main.py:9679
 msgid "Progress: {percent}%"
 msgstr "प्रगति: {percent}%"
 
@@ -3354,8 +3395,8 @@ msgid "Provider accounts"
 msgstr "प्रदाताओं के खाते"
 
 #: main.py:3884
-#: main.py:8861
-#: main.py:9001
+#: main.py:8874
+#: main.py:9014
 msgid "Provider error: {error}"
 msgstr "प्रदाता त्रुटि: {error}"
 
@@ -3376,13 +3417,13 @@ msgstr "Python: {version}"
 msgid "Randomise MAC"
 msgstr "MAC यादृच्छिक करें"
 
-#: internal_player.py:591
+#: internal_player.py:853
 #: shortcuts.py:122
 msgid "Read Current Subtitle"
 msgstr "वर्तमान उपशीर्षक पढ़ें"
 
-#: internal_player.py:585
-#: internal_player.py:2810
+#: internal_player.py:847
+#: internal_player.py:3158
 msgid "Read Embedded Subtitle Track..."
 msgstr "अंतर्निहित उपशीर्षक ट्रैक पढ़कर सुनाएँ…"
 
@@ -3406,7 +3447,7 @@ msgstr "अंतर्निहित उपशीर्षक पढ़ने 
 msgid "Ready."
 msgstr "तैयार।"
 
-#: main.py:8123
+#: main.py:8125
 msgid "Recent Subtitles"
 msgstr "हालिया उपशीर्षक"
 
@@ -3421,39 +3462,39 @@ msgstr "हाल ही में देखा गया"
 msgid "Recently Watched..."
 msgstr "हाल ही में देखा गया..."
 
-#: internal_player.py:1616
-#: internal_player.py:2297
-#: internal_player.py:2304
-#: internal_player.py:2322
-#: internal_player.py:2337
+#: internal_player.py:1964
+#: internal_player.py:2645
+#: internal_player.py:2652
+#: internal_player.py:2670
+#: internal_player.py:2685
 msgid "Reconnecting..."
 msgstr "पुनः कनेक्ट हो रहा है..."
 
-#: internal_player.py:461
-#: internal_player.py:462
-#: internal_player.py:574
-#: internal_player.py:2004
-#: internal_player.py:2020
+#: internal_player.py:714
+#: internal_player.py:715
+#: internal_player.py:836
+#: internal_player.py:2352
+#: internal_player.py:2368
 #: main.py:2818
 #: main.py:3778
-#: main.py:8646
-#: main.py:8654
+#: main.py:8659
+#: main.py:8667
 #: shortcuts.py:115
 msgid "Record"
 msgstr "रिकॉर्ड करें"
 
 #: dialogs_misc.py:1193
-#: main.py:10360
+#: main.py:10373
 msgid "Record Daily"
 msgstr "रोज़ रिकॉर्ड करें"
 
 #: dialogs_misc.py:1195
-#: main.py:10362
+#: main.py:10375
 msgid "Record Series"
 msgstr "सीरीज़ रिकॉर्ड करें"
 
 #: dialogs_misc.py:1194
-#: main.py:10361
+#: main.py:10374
 msgid "Record Weekly"
 msgstr "हर हफ़्ते रिकॉर्ड करें"
 
@@ -3471,7 +3512,7 @@ msgstr "क्या इसकी जगह यह प्रसारण रि�
 #: main.py:4181
 #: main.py:4199
 #: main.py:4202
-#: main.py:10098
+#: main.py:10111
 msgid "Recording"
 msgstr "रिकॉर्डिंग"
 
@@ -3484,14 +3525,14 @@ msgstr "रिकॉर्डिंग के अध्याय…"
 msgid "Recording Complete"
 msgstr "रिकॉर्डिंग पूर्ण"
 
-#: main.py:10004
+#: main.py:10017
 #: recording_conflicts_ui.py:73
 #: recording_edits_ui.py:165
 #: recording_edits_ui.py:171
 msgid "Recording Conflicts"
 msgstr "रिकॉर्डिंग के टकराव"
 
-#: main.py:9878
+#: main.py:9891
 msgid "Recording Conflicts..."
 msgstr "रिकॉर्डिंग के टकराव…"
 
@@ -3512,7 +3553,7 @@ msgstr "रिकॉर्डिंग त्रुटि"
 msgid "Recording Format"
 msgstr "रिकॉर्डिंग प्रारूप"
 
-#: internal_player.py:3433
+#: internal_player.py:3781
 #: recording_library_ui.py:34
 msgid "Recording Library"
 msgstr "रिकॉर्डिंग संग्रह"
@@ -3542,9 +3583,9 @@ msgstr "रिकॉर्डिंग की प्लेबैक गति…
 
 #: main.py:4889
 #: main.py:4953
-#: main.py:9740
-#: main.py:9746
-#: main.py:9812
+#: main.py:9753
+#: main.py:9759
+#: main.py:9825
 #: recording_library_ui.py:96
 msgid "Recording Problem Times"
 msgstr "रिकॉर्डिंग की समस्याओं का समय"
@@ -3582,7 +3623,7 @@ msgstr "रिकॉर्डिंग फ़ोल्डर:"
 msgid "Recording folder: {path}\nFree space: {free} MiB\nRequired reserve: {reserve} MiB.\n\nThis check does not guarantee sufficient space for the entire recording."
 msgstr "रिकॉर्डिंग फ़ोल्डर: {path}\nखाली जगह: {free} MiB\nआवश्यक आरक्षित जगह: {reserve} MiB।\n\nयह जाँच पूरी रिकॉर्डिंग के लिए पर्याप्त जगह की गारंटी नहीं देती।"
 
-#: internal_player.py:2003
+#: internal_player.py:2351
 msgid "Recording is not available from this window."
 msgstr "इस विंडो से रिकॉर्डिंग उपलब्ध नहीं है।"
 
@@ -3659,7 +3700,7 @@ msgstr "रिकॉर्डिंग जारी है"
 msgid "Recordings in the playback queue: {count}."
 msgstr "प्लेबैक कतार में रिकॉर्डिंग की संख्या: {count}।"
 
-#: main.py:10088
+#: main.py:10101
 msgid "Recover from Channel Archive..."
 msgstr "चैनल के संग्रह से पुनः प्राप्त करें..."
 
@@ -3668,8 +3709,8 @@ msgid "Recovery copy saved and verified. Now choose the backup to import."
 msgstr "रिकवरी प्रति सहेजी और सत्यापित की गई। अब आयात करने के लिए बैकअप चुनें।"
 
 #: dialogs_misc.py:419
-#: main.py:9854
-#: main.py:10056
+#: main.py:9867
+#: main.py:10069
 #: personal_tools_ui.py:623
 #: planning_ui.py:120
 #: playlist.py:3201
@@ -3690,11 +3731,11 @@ msgstr "सभी प्लेलिस्ट रीफ़्रेश हो �
 msgid "Refreshing playlist: {name}"
 msgstr "प्लेलिस्ट रीफ़्रेश हो रही है: {name}"
 
-#: internal_player.py:1265
-#: internal_player.py:2299
-#: internal_player.py:2306
-#: internal_player.py:2319
-#: internal_player.py:2337
+#: internal_player.py:1613
+#: internal_player.py:2647
+#: internal_player.py:2654
+#: internal_player.py:2667
+#: internal_player.py:2685
 msgid "Refreshing stream..."
 msgstr "स्ट्रीम ताज़ा हो रही है..."
 
@@ -3750,7 +3791,7 @@ msgstr "सभी अनुस्मारक हटाएँ?"
 msgid "Remove all saved playback positions?"
 msgstr "सभी सहेजी गई प्लेबैक स्थितियाँ हटाएँ?"
 
-#: main.py:10208
+#: main.py:10221
 msgid "Remove all scheduled recordings from the list?"
 msgstr "सूची से सभी निर्धारित रिकॉर्डिंग हटाएँ?"
 
@@ -3762,7 +3803,7 @@ msgstr "पसंदीदा से हटाएँ"
 msgid "Remove from Queue"
 msgstr "कतार से हटाएँ"
 
-#: main.py:10213
+#: main.py:10226
 msgid "Remove scheduled recording '{title}' from the list?"
 msgstr "निर्धारित रिकॉर्डिंग '{title}' को सूची से हटाएँ?"
 
@@ -3770,7 +3811,7 @@ msgstr "निर्धारित रिकॉर्डिंग '{title}' क
 msgid "Remove the pause"
 msgstr "विराम हटाएँ"
 
-#: main.py:10210
+#: main.py:10223
 msgid "Remove the {count} selected scheduled recordings from the list? Recording files will be kept."
 msgstr "क्या चुनी गई {count} निर्धारित रिकॉर्डिंग सूची से हटाना चाहते हैं? रिकॉर्डिंग फ़ाइलें सुरक्षित रहेंगी।"
 
@@ -3798,7 +3839,7 @@ msgstr "शीर्षक बदलें..."
 msgid "Rename..."
 msgstr "नाम बदलें..."
 
-#: main.py:9897
+#: main.py:9910
 #: planning_tools_ui.py:13
 msgid "Repeat on Weekdays..."
 msgstr "चुने हुए दिनों में दोहराएँ…"
@@ -3833,6 +3874,11 @@ msgstr "GitHub पर &समस्या की रिपोर्ट करे
 msgid "Report an issue"
 msgstr "समस्या की रिपोर्ट करें"
 
+#: internal_player.py:238
+#: internal_player.py:239
+msgid "Reset"
+msgstr "रीसेट"
+
 #: media_navigation_ui.py:318
 msgid "Reset Timing"
 msgstr "समय समायोजन रीसेट करें"
@@ -3845,8 +3891,8 @@ msgstr "पुनर्स्थापित करें"
 msgid "Restore Recording"
 msgstr "रिकॉर्डिंग पुनर्स्थापित करें"
 
-#: internal_player.py:1938
-#: internal_player.py:1995
+#: internal_player.py:2286
+#: internal_player.py:2343
 #: resume_dialogs.py:17
 #: resume_dialogs.py:18
 #: resume_dialogs.py:51
@@ -3857,11 +3903,11 @@ msgstr "फिर से शुरू करें"
 msgid "Resume playback from {time}?"
 msgstr "क्या {time} से प्लेबैक फिर शुरू करें?"
 
-#: internal_player.py:571
+#: internal_player.py:833
 msgid "Return to Live"
 msgstr "लाइव पर लौटें"
 
-#: main.py:9882
+#: main.py:9895
 #: planning_tools_ui.py:128
 #: planning_ui.py:106
 #: recording_edits_ui.py:106
@@ -3877,7 +3923,7 @@ msgstr "हालिया उपशीर्षक समीक्षा..."
 msgid "Rewind Live TV"
 msgstr "लाइव टीवी पीछे करें"
 
-#: internal_player.py:569
+#: internal_player.py:831
 msgid "Rewind Live TV..."
 msgstr "लाइव टीवी पीछे करें…"
 
@@ -3907,7 +3953,7 @@ msgstr "कतार सहेजें…"
 #: client_timeshift.py:323
 #: client_timeshift.py:326
 #: client_timeshift.py:358
-#: internal_player.py:570
+#: internal_player.py:832
 msgid "Save Recent Broadcast..."
 msgstr "पिछले कुछ मिनट सहेजें…"
 
@@ -3999,8 +4045,8 @@ msgstr "शेड्यूल पैडिंग..."
 #: main.py:3475
 #: main.py:3494
 #: main.py:3501
-#: main.py:10357
-#: main.py:10405
+#: main.py:10370
+#: main.py:10418
 #: personal_tools_ui.py:191
 msgid "Schedule Recording"
 msgstr "रिकॉर्डिंग शेड्यूल करें"
@@ -4018,11 +4064,11 @@ msgstr "समय के अनुसार निर्धारित कर�
 msgid "Schedule by Time..."
 msgstr "समय के अनुसार निर्धारित करें..."
 
-#: main.py:9865
+#: main.py:9878
 msgid "Schedule view"
 msgstr "अनुसूची का दृश्य"
 
-#: main.py:10097
+#: main.py:10110
 #: planning_ui.py:160
 msgid "Scheduled"
 msgstr "शेड्यूल किया गया"
@@ -4035,17 +4081,17 @@ msgstr "शेड्यूल की गई रिकॉर्डिंग"
 
 #: main.py:1283
 #: main.py:1289
-#: main.py:9834
-#: main.py:9923
-#: main.py:9926
-#: main.py:9983
-#: main.py:9994
-#: main.py:10014
-#: main.py:10188
-#: main.py:10195
+#: main.py:9847
+#: main.py:9936
+#: main.py:9939
+#: main.py:9996
+#: main.py:10007
+#: main.py:10027
 #: main.py:10201
+#: main.py:10208
 #: main.py:10214
-#: main.py:10224
+#: main.py:10227
+#: main.py:10237
 #: recording_edits_ui.py:100
 msgid "Scheduled Recordings"
 msgstr "शेड्यूल की गई रिकॉर्डिंग"
@@ -4067,7 +4113,7 @@ msgid "Scheduled recording:\n{title}\n{time}"
 msgstr "शेड्यूल की गई रिकॉर्डिंग:\n{title}\n{time}"
 
 #: main.py:6101
-#: main.py:9846
+#: main.py:9859
 msgid "Scheduled recordings"
 msgstr "शेड्यूल की गई रिकॉर्डिंग"
 
@@ -4111,11 +4157,11 @@ msgid "Seconds behind the latest buffered picture; 0 returns to live."
 msgstr "सबसे नई सुरक्षित तस्वीर से देरी (सेकंड); 0 से लाइव पर लौटते हैं।"
 
 #: client_timeshift.py:272
-#: internal_player.py:3482
+#: internal_player.py:3830
 msgid "Seconds:"
 msgstr "सेकंड:"
 
-#: options.py:1048
+#: options.py:1052
 msgid "Select Custom Player"
 msgstr "कस्टम प्लेयर चुनें"
 
@@ -4125,7 +4171,7 @@ msgstr "कस्टम प्लेयर चुनें"
 msgid "Select Device to Cast"
 msgstr "कास्ट करने के लिए डिवाइस चुनें"
 
-#: options.py:1068
+#: options.py:1072
 msgid "Select Player Executable"
 msgstr "प्लेयर निष्पादन योग्य फ़ाइल चुनें"
 
@@ -4141,11 +4187,11 @@ msgstr "पहले रिकॉर्ड करने के लिए एक 
 msgid "Select a live channel first."
 msgstr "पहले कोई लाइव चैनल चुनें।"
 
-#: main.py:9943
+#: main.py:9956
 msgid "Select a missed, failed or partial recording."
 msgstr "कोई छूटी हुई, विफल या अधूरी रिकॉर्डिंग चुनें।"
 
-#: main.py:10405
+#: main.py:10418
 msgid "Select a programme first."
 msgstr "पहले एक कार्यक्रम चुनें।"
 
@@ -4157,9 +4203,9 @@ msgstr "कार्यक्रम गाइड का कोई चैनल �
 msgid "Select a programme, then press Enter to open it, or use the context menu to download it. Press Escape to close."
 msgstr "कोई कार्यक्रम चुनें, फिर उसे खोलने के लिए Enter दबाएँ, या उसे डाउनलोड करने के लिए संदर्भ मेनू का उपयोग करें। बंद करने के लिए Escape दबाएँ।"
 
-#: main.py:10004
-#: main.py:10188
+#: main.py:10017
 #: main.py:10201
+#: main.py:10214
 msgid "Select a scheduled recording first."
 msgstr "पहले एक शेड्यूल की गई रिकॉर्डिंग चुनें।"
 
@@ -4167,13 +4213,13 @@ msgstr "पहले एक शेड्यूल की गई रिकॉर�
 msgid "Select an account to check its status:"
 msgstr "स्थिति जाँचने के लिए एक खाता चुनें:"
 
-#: main.py:10013
+#: main.py:10026
 msgid "Select one pending or running recording to edit its times."
 msgstr "समय बदलने के लिए एक लंबित या चल रही रिकॉर्डिंग चुनें।"
 
 #: dvr.py:697
 #: dvr.py:777
-#: main.py:9982
+#: main.py:9995
 msgid "Select one pending recording that is not a series rule."
 msgstr "एक लंबित रिकॉर्डिंग चुनें जो श्रृंखला का नियम न हो।"
 
@@ -4185,7 +4231,7 @@ msgstr "दोहराई जाने वाली ऐसी रिकॉर�
 msgid "Select one subtitle to jump to its position."
 msgstr "उसके समय पर जाने के लिए एक उपशीर्षक चुनें।"
 
-#: internal_player.py:132
+#: internal_player.py:133
 msgid "Select the audio output device for the built-in player."
 msgstr "इनबिल्ट प्लेयर के लिए ऑडियो आउटपुट डिवाइस चुनें।"
 
@@ -4239,7 +4285,7 @@ msgstr "डाउनलोड फ़ोल्डर सेट करें..."
 
 #: dialogs_misc.py:1178
 #: main.py:2822
-#: main.py:10347
+#: main.py:10360
 #: personal_tools_ui.py:192
 #: personal_tools_ui.py:624
 #: planning_ui.py:101
@@ -4346,25 +4392,25 @@ msgstr "बंद करना रद्द किया गया। रिक�
 msgid "Size (bytes)"
 msgstr "आकार (बाइट)"
 
-#: main.py:9918
-#: main.py:10085
+#: main.py:9931
+#: main.py:10098
 msgid "Skip This Occurrence"
 msgstr "केवल इस बार छोड़ें"
 
-#: main.py:9917
+#: main.py:9930
 msgid "Skip this occurrence of {title}?"
 msgstr "क्या “{title}” की इस बार की रिकॉर्डिंग छोड़ दें?"
 
-#: main.py:10106
+#: main.py:10119
 msgid "Skipped"
 msgstr "छोड़ दी गई"
 
-#: internal_player.py:3470
-#: internal_player.py:3482
+#: internal_player.py:3818
+#: internal_player.py:3830
 msgid "Sleep Timer"
 msgstr "स्लीप टाइमर"
 
-#: internal_player.py:559
+#: internal_player.py:821
 msgid "Sleep Timer..."
 msgstr "स्लीप टाइमर…"
 
@@ -4372,7 +4418,7 @@ msgstr "स्लीप टाइमर…"
 msgid "Sort by"
 msgstr "इसके अनुसार क्रमबद्ध करें"
 
-#: internal_player.py:2539
+#: internal_player.py:2887
 msgid "Sound restored"
 msgstr "आवाज़ चालू कर दी गई"
 
@@ -4385,7 +4431,7 @@ msgstr "आवाज़ चालू कर दी गई"
 msgid "Source {number}"
 msgstr "स्रोत {number}"
 
-#: internal_player.py:588
+#: internal_player.py:850
 #: shortcuts.py:121
 msgid "Speak Subtitles"
 msgstr "उपशीर्षक बोलकर पढ़ें"
@@ -4402,7 +4448,7 @@ msgstr "एप्लिकेशन वॉइस से बोलें"
 msgid "Speak through screen reader"
 msgstr "स्क्रीन रीडर से बोलें"
 
-#: main.py:8264
+#: main.py:8266
 msgid "Speech speed (-10 to 10; 0 is normal):"
 msgstr "बोलने की गति (-10 से 10 तक; 0 सामान्य है):"
 
@@ -4458,7 +4504,7 @@ msgstr "{start} पर शुरू: {title}"
 #: account_info.py:552
 #: account_info.py:554
 #: account_info.py:604
-#: main.py:9850
+#: main.py:9863
 #: planning_tools.py:103
 #: planning_ui.py:94
 #: recording_library_ui.py:64
@@ -4468,8 +4514,8 @@ msgstr "स्थिति"
 
 #: client_ui.py:135
 #: client_ui.py:304
-#: internal_player.py:453
-#: internal_player.py:558
+#: internal_player.py:706
+#: internal_player.py:820
 #: main.py:863
 #: shortcuts.py:87
 #: shortcuts.py:114
@@ -4480,11 +4526,11 @@ msgstr "रोकें"
 msgid "Stop All Recordings"
 msgstr "सभी रिकॉर्डिंग रोकें"
 
-#: internal_player.py:454
+#: internal_player.py:707
 msgid "Stop Playback"
 msgstr "प्लेबैक रोकें"
 
-#: internal_player.py:2020
+#: internal_player.py:2368
 #: main.py:2816
 #: main.py:4917
 msgid "Stop Recording"
@@ -4502,7 +4548,7 @@ msgstr "वर्तमान रिकॉर्डिंग के बाद �
 msgid "Stop below (MiB):"
 msgstr "इससे कम होने पर रोकें (MiB):"
 
-#: internal_player.py:3469
+#: internal_player.py:3817
 msgid "Stop built-in playback after 1–1440 minutes; enter 0 to cancel the timer."
 msgstr "अंतर्निहित प्लेयर का प्लेबैक 1–1440 मिनट बाद रोकें; टाइमर रद्द करने के लिए 0 दर्ज करें।"
 
@@ -4514,8 +4560,8 @@ msgstr "कास्ट डिवाइस पर जाने से पहल�
 msgid "Stop recordings safely when space is critically low"
 msgstr "स्थान बहुत कम होने पर रिकॉर्डिंग सही प्रक्रिया से रोकें"
 
-#: internal_player.py:965
-#: internal_player.py:2068
+#: internal_player.py:1313
+#: internal_player.py:2416
 msgid "Stopped"
 msgstr "रुका हुआ"
 
@@ -4523,14 +4569,14 @@ msgstr "रुका हुआ"
 msgid "Stopped because the app exited."
 msgstr "ऐप बंद होने के कारण रिकॉर्डिंग रुक गई।"
 
-#: main.py:10102
+#: main.py:10115
 #: planning_tools.py:104
 #: recording_library_ui.py:65
 #: recording_library_ui.py:345
 msgid "Stopped by user"
 msgstr "उपयोगकर्ता ने रोका"
 
-#: main.py:10099
+#: main.py:10112
 msgid "Stopping"
 msgstr "रुक रहा है"
 
@@ -4546,8 +4592,8 @@ msgstr "रिकॉर्डिंग रुक रही है..."
 msgid "Stopping {count} recording(s)..."
 msgstr "{count} रिकॉर्डिंग रुक रही हैं..."
 
-#: internal_player.py:1254
-#: internal_player.py:1600
+#: internal_player.py:1602
+#: internal_player.py:1948
 msgid "Stream Lost"
 msgstr "स्ट्रीम खो गई"
 
@@ -4556,17 +4602,17 @@ msgstr "स्ट्रीम खो गई"
 msgid "Stream URL"
 msgstr "स्ट्रीम URL"
 
-#: internal_player.py:1595
+#: internal_player.py:1943
 msgid "Stream disconnected after {count} retries. The stream may be offline or experiencing issues."
 msgstr "{count} पुनः प्रयासों के बाद स्ट्रीम डिस्कनेक्ट हो गई। स्ट्रीम ऑफ़लाइन हो सकती है या समस्याएँ आ रही हो सकती हैं।"
 
-#: internal_player.py:1252
+#: internal_player.py:1600
 msgid "Stream disconnected. The stream may be offline or experiencing issues."
 msgstr "स्ट्रीम कट गई। यह ऑफ़लाइन हो सकती है या इसमें समस्या हो सकती है।"
 
-#: internal_player.py:1257
-#: internal_player.py:1603
-#: internal_player.py:2339
+#: internal_player.py:1605
+#: internal_player.py:1951
+#: internal_player.py:2687
 msgid "Stream lost"
 msgstr "स्ट्रीम खो गई"
 
@@ -4579,16 +4625,16 @@ msgstr "स्ट्रीम आउटपुट"
 msgid "Subscription"
 msgstr "सदस्यता"
 
-#: main.py:8375
+#: main.py:8377
 msgid "Subtitle Capabilities"
 msgstr "उपशीर्षक क्षमताएं"
 
 #: client_ui.py:453
-#: main.py:8214
-#: main.py:8285
-#: main.py:8321
-#: main.py:8325
-#: main.py:8329
+#: main.py:8216
+#: main.py:8287
+#: main.py:8323
+#: main.py:8327
+#: main.py:8331
 msgid "Subtitle Speech"
 msgstr "उपशीर्षक वाचन"
 
@@ -4610,11 +4656,11 @@ msgstr "उपशीर्षक की देरी मिलीसेकंड
 msgid "Subtitle delay: {milliseconds} ms."
 msgstr "उपशीर्षक की देरी: {milliseconds} मिलीसेकंड।"
 
-#: internal_player.py:2890
+#: internal_player.py:3238
 msgid "Subtitle file loaded: {name}"
 msgstr "उपशीर्षक फ़ाइल लोड की गई: {name}"
 
-#: internal_player.py:2868
+#: internal_player.py:3216
 msgid "Subtitle files (*.srt;*.ass;*.ssa;*.vtt)"
 msgstr "उपशीर्षक फ़ाइलें (*.srt;*.ass;*.ssa;*.vtt)"
 
@@ -4622,41 +4668,41 @@ msgstr "उपशीर्षक फ़ाइलें (*.srt;*.ass;*.ssa;*.vtt)
 msgid "Subtitle matches"
 msgstr "उपशीर्षकों में मिले परिणाम"
 
-#: main.py:8079
+#: main.py:8081
 msgid "Subtitle speech %s."
 msgstr "उपशीर्षक वाणी %s।"
 
-#: main.py:8175
-#: main.py:8184
-#: main.py:8324
+#: main.py:8177
+#: main.py:8186
+#: main.py:8326
 msgid "Subtitle speech failed."
 msgstr "उपशीर्षक वाचन विफल रहा।"
 
-#: internal_player.py:2896
+#: internal_player.py:3244
 msgid "Subtitle speech needs a supported text subtitle file."
 msgstr "पढ़कर सुनाने के लिए समर्थित पाठ उपशीर्षक फ़ाइल आवश्यक है।"
 
-#: internal_player.py:3096
+#: internal_player.py:3444
 msgid "Subtitle speech off"
 msgstr "उपशीर्षक वाचन बंद"
 
-#: internal_player.py:3098
+#: internal_player.py:3446
 msgid "Subtitle speech on"
 msgstr "उपशीर्षक वाचन चालू"
 
-#: internal_player.py:3100
+#: internal_player.py:3448
 msgid "Subtitle speech on. Load a subtitle file to hear subtitles."
 msgstr "उपशीर्षक पढ़कर सुनाना चालू है। पाठ सुनने के लिए उपशीर्षक फ़ाइल लोड करें।"
 
-#: main.py:8178
+#: main.py:8180
 msgid "Subtitle speech paused: the selected audio output is unavailable."
 msgstr "उपशीर्षक वाणी रोकी गई: चयनित ऑडियो आउटपुट उपलब्ध नहीं है।"
 
-#: main.py:8221
+#: main.py:8223
 msgid "Subtitle speech will use the application voice."
 msgstr "उपशीर्षक वाचन एप्लिकेशन वॉइस का उपयोग करेगा।"
 
-#: main.py:8223
+#: main.py:8225
 msgid "Subtitle speech will use your screen reader."
 msgstr "उपशीर्षक वाचन आपके स्क्रीन रीडर का उपयोग करेगा।"
 
@@ -4664,20 +4710,20 @@ msgstr "उपशीर्षक वाचन आपके स्क्रीन
 msgid "Subtitle timing could not be changed."
 msgstr "उपशीर्षक का समय समायोजन बदला नहीं जा सका।"
 
-#: internal_player.py:2734
+#: internal_player.py:3082
 msgid "Subtitle track unavailable"
 msgstr "सबटाइटल ट्रैक उपलब्ध नहीं है"
 
 #: client_ui.py:231
 #: client_ui.py:383
-#: internal_player.py:583
-#: internal_player.py:2865
+#: internal_player.py:845
+#: internal_player.py:3213
 #: media_navigation_ui.py:25
 #: shortcuts.py:120
 msgid "Subtitles"
 msgstr "उपशीर्षक"
 
-#: internal_player.py:2746
+#: internal_player.py:3094
 msgid "Subtitles: {name}"
 msgstr "उपशीर्षक: {name}"
 
@@ -4685,8 +4731,8 @@ msgstr "उपशीर्षक: {name}"
 msgid "Sunday"
 msgstr "रविवार"
 
-#: internal_player.py:121
-#: main.py:8295
+#: internal_player.py:122
+#: main.py:8297
 msgid "System default"
 msgstr "सिस्टम डिफ़ॉल्ट"
 
@@ -4728,7 +4774,7 @@ msgstr "ऐप बंद होगा। बहाली पूरी करन�
 msgid "The application is closing."
 msgstr "ऐप बंद हो रहा है।"
 
-#: main.py:8213
+#: main.py:8215
 msgid "The application voice is only available on Windows with SAPI."
 msgstr "एप्लिकेशन वॉइस केवल SAPI के साथ Windows पर उपलब्ध है।"
 
@@ -4761,7 +4807,7 @@ msgstr "चैनल की स्पष्ट पहचान नहीं ह�
 #: favorite_collections.py:143
 #: favourite_transfer_ui.py:107
 #: favourite_transfer_ui.py:120
-#: main.py:9965
+#: main.py:9978
 #: personal_tools_ui.py:264
 #: personal_tools_ui.py:286
 #: personal_tools_ui.py:312
@@ -4774,7 +4820,7 @@ msgstr "चैनल की स्पष्ट पहचान नहीं ह�
 msgid "The channel list changed. Try again."
 msgstr "चैनल सूची बदल गई है। फिर कोशिश करें।"
 
-#: internal_player.py:2521
+#: internal_player.py:2869
 msgid "The channel volume could not be saved:\n{error}"
 msgstr "चैनल की आवाज़ का स्तर सहेजा नहीं जा सका:\n{error}"
 
@@ -4793,6 +4839,14 @@ msgstr "प्रदाता से कनेक्शन का समय स�
 #: manual_schedule.py:49
 msgid "The end must be in the future and after the start, within seven days."
 msgstr "समाप्ति भविष्य में और आरंभ के बाद, उससे सात दिनों के भीतर होनी चाहिए।"
+
+#: internal_player.py:1067
+msgid "The equalizer settings could not be restored."
+msgstr "इक्वलाइज़र सेटिंग बहाल नहीं की जा सकी।"
+
+#: internal_player.py:1037
+msgid "The equalizer settings could not be saved."
+msgstr "इक्वलाइज़र सेटिंग सहेजी नहीं जा सकी।"
 
 #: personal_tools_ui.py:156
 msgid "The first recording must start on a selected weekday."
@@ -4860,9 +4914,9 @@ msgid "The operation could not be completed. Refresh and try again."
 msgstr "कार्रवाई पूरी नहीं हो सकी। रीफ़्रेश करके फिर कोशिश करें।"
 
 #: accessible_tools_ui.py:15
-#: internal_player.py:3432
-#: main.py:10194
-#: main.py:10223
+#: internal_player.py:3780
+#: main.py:10207
+#: main.py:10236
 #: personal_tools_ui.py:28
 #: personal_tools_ui.py:906
 #: planning_tools_ui.py:44
@@ -4887,17 +4941,25 @@ msgstr "प्लेबैक का स्थान अभी उपलब्�
 msgid "The playback speed could not be changed."
 msgstr "प्लेबैक की गति नहीं बदली जा सकी।"
 
-#: internal_player.py:2535
+#: internal_player.py:1034
+msgid "The player could not apply the equalizer settings."
+msgstr "प्लेयर इक्वलाइज़र सेटिंग लागू नहीं कर सका।"
+
+#: internal_player.py:362
+msgid "The player could not apply the equalizer settings; they will be saved but not applied."
+msgstr "प्लेयर इक्वलाइज़र सेटिंग लागू नहीं कर सका; वे सहेजी जाएँगी लेकिन लागू नहीं होंगी।"
+
+#: internal_player.py:2883
 msgid "The player could not change its mute state."
 msgstr "प्लेयर आवाज़ बंद या चालू करने की स्थिति नहीं बदल सका।"
 
-#: internal_player.py:2194
+#: internal_player.py:2542
 #: media_navigation_ui.py:377
 #: media_navigation_ui.py:413
 msgid "The player could not seek to the requested position."
 msgstr "प्लेयर अनुरोधित स्थान पर नहीं जा सका।"
 
-#: internal_player.py:3357
+#: internal_player.py:3705
 #: main.py:6805
 msgid "The playlists changed while checking this content. Reopen Continue Watching and try again."
 msgstr "जाँच के दौरान प्लेलिस्ट बदल गईं। देखना जारी रखें विंडो फिर से खोलें और दोबारा प्रयास करें।"
@@ -4982,7 +5044,7 @@ msgstr "रिकॉर्डिंग में पूरा निर्धा
 msgid "The recording file changed. Refresh the library."
 msgstr "रिकॉर्डिंग फ़ाइल बदल गई है। संग्रह ताज़ा करें।"
 
-#: main.py:8521
+#: main.py:8534
 #: recording_library.py:174
 #: recording_library.py:341
 #: recording_library.py:344
@@ -5058,7 +5120,7 @@ msgstr "अनुस्मारक संबंधी कार्रवाई 
 msgid "The requested position is too large."
 msgstr "अनुरोधित स्थान बहुत बड़ा है।"
 
-#: internal_player.py:3411
+#: internal_player.py:3759
 msgid "The saved playback position could not be restored."
 msgstr "सहेजी गई प्लेबैक स्थिति बहाल नहीं हो सकी।"
 
@@ -5071,7 +5133,7 @@ msgstr "सहेजी गई कतारों की सीमा पूर�
 msgid "The saved search history is damaged."
 msgstr "सहेजी गई खोजों का इतिहास क्षतिग्रस्त है।"
 
-#: main.py:8195
+#: main.py:8197
 msgid "The selected audio output is unavailable. Subtitle speech is paused."
 msgstr "चयनित ऑडियो आउटपुट उपलब्ध नहीं है। उपशीर्षक वाणी रोकी गई है।"
 
@@ -5086,7 +5148,7 @@ msgstr "चुना हुआ अंश अब बफ़र में उपल
 msgid "The selected list no longer exists."
 msgstr "चयनित सूची अब मौजूद नहीं है।"
 
-#: internal_player.py:2848
+#: internal_player.py:3196
 msgid "The selected subtitle track is ready for speech."
 msgstr "चुना गया उपशीर्षक ट्रैक पढ़कर सुनाने के लिए तैयार है।"
 
@@ -5129,8 +5191,8 @@ msgstr "नए समय के लिए अनुस्मारक पहल�
 msgid "There is not enough free space to save the buffered programme."
 msgstr "बफ़र में मौजूद अंश सहेजने के लिए पर्याप्त खाली जगह नहीं है।"
 
-#: main.py:8949
-#: main.py:9088
+#: main.py:8962
+#: main.py:9101
 msgid "This catch-up programme is already downloading."
 msgstr "यह कैच-अप कार्यक्रम पहले से डाउनलोड हो रहा है।"
 
@@ -5155,11 +5217,11 @@ msgstr "इस प्रविष्टि को पसंदीदा मे�
 msgid "This favourite is already available."
 msgstr "यह पसंदीदा चैनल पहले से उपलब्ध है।"
 
-#: main.py:8652
+#: main.py:8665
 msgid "This is a catch-up stream. Use Download in the catch-up list to save it."
 msgstr "यह एक कैच-अप स्ट्रीम है। इसे सहेजने के लिए कैच-अप सूची में डाउनलोड का उपयोग करें।"
 
-#: main.py:8323
+#: main.py:8325
 msgid "This is the application voice."
 msgstr "यह एप्लिकेशन आवाज़ है।"
 
@@ -5189,7 +5251,7 @@ msgstr "यह कार्यक्रम पहले ही समाप्�
 msgid "This programme is already scheduled to record."
 msgstr "यह कार्यक्रम पहले से ही रिकॉर्ड करने के लिए शेड्यूल किया गया है।"
 
-#: main.py:8904
+#: main.py:8917
 msgid "This programme is not available as catch-up content yet."
 msgstr "यह कार्यक्रम अभी कैच-अप सामग्री के रूप में उपलब्ध नहीं है।"
 
@@ -5197,7 +5259,7 @@ msgstr "यह कार्यक्रम अभी कैच-अप साम�
 msgid "This programme is older than the catch-up window allows."
 msgstr "यह कार्यक्रम चैनल के संग्रह में उपलब्ध अवधि से पहले प्रसारित हुआ था।"
 
-#: main.py:9954
+#: main.py:9967
 msgid "This programme is unavailable in the channel archive."
 msgstr "यह कार्यक्रम चैनल के संग्रह में उपलब्ध नहीं है।"
 
@@ -5227,7 +5289,7 @@ msgstr "इस शेड्यूल के लिए एक ही खाते
 msgid "This stream does not support seeking."
 msgstr "इस स्ट्रीम में समय बदलकर आगे-पीछे जाना समर्थित नहीं है।"
 
-#: internal_player.py:2821
+#: internal_player.py:3169
 #: recording_media.py:150
 msgid "This subtitle track cannot be read aloud."
 msgstr "यह उपशीर्षक ट्रैक पढ़कर सुनाया नहीं जा सकता।"
@@ -5236,19 +5298,19 @@ msgstr "यह उपशीर्षक ट्रैक पढ़कर सु�
 msgid "Thursday"
 msgstr "गुरुवार"
 
-#: main.py:9847
-#: main.py:10254
+#: main.py:9860
+#: main.py:10267
 #: media_navigation_ui.py:24
 #: planning_ui.py:93
 msgid "Time"
 msgstr "समय"
 
-#: main.py:9668
+#: main.py:9681
 msgid "Time remaining: {time}"
 msgstr "शेष समय: {time}"
 
-#: main.py:9848
-#: main.py:10255
+#: main.py:9861
+#: main.py:10268
 #: personal_tools_ui.py:119
 #: planning_tools.py:103
 #: planning_ui.py:93
@@ -5259,8 +5321,8 @@ msgstr "शेष समय: {time}"
 msgid "Title"
 msgstr "शीर्षक"
 
-#: internal_player.py:474
-#: internal_player.py:599
+#: internal_player.py:727
+#: internal_player.py:862
 #: shortcuts.py:125
 msgid "Toggle Full Screen"
 msgstr "पूर्ण स्क्रीन टॉगल करें"
@@ -5274,11 +5336,11 @@ msgstr "बहुत सारे परिणाम मिले। चैन�
 msgid "Topics"
 msgstr "विषय"
 
-#: internal_player.py:2587
-#: internal_player.py:2675
-#: internal_player.py:2728
-#: internal_player.py:2745
-#: internal_player.py:2808
+#: internal_player.py:2935
+#: internal_player.py:3023
+#: internal_player.py:3076
+#: internal_player.py:3093
+#: internal_player.py:3156
 msgid "Track {id}"
 msgstr "ट्रैक {id}"
 
@@ -5325,11 +5387,11 @@ msgstr "मेनिफ़ेस्ट डाउनलोड नहीं कि
 msgid "Unable to download update. Please check your connection."
 msgstr "अपडेट डाउनलोड नहीं किया जा सका। कृपया अपना कनेक्शन जाँचें।"
 
-#: main.py:9003
+#: main.py:9016
 msgid "Unable to prepare catch-up download:\n{error}"
 msgstr "कैच-अप डाउनलोड तैयार नहीं किया जा सका:\n{error}"
 
-#: main.py:8862
+#: main.py:8875
 msgid "Unable to prepare catch-up stream:\n{error}"
 msgstr "कैच-अप स्ट्रीम तैयार नहीं की जा सकी:\n{error}"
 
@@ -5337,7 +5399,7 @@ msgstr "कैच-अप स्ट्रीम तैयार नहीं क�
 msgid "Unable to reach Forgejo. Please check your connection."
 msgstr "Forgejo तक नहीं पहुँचा जा सका। कृपया अपना कनेक्शन जाँचें।"
 
-#: internal_player.py:2809
+#: internal_player.py:3157
 msgid "Unavailable for speech"
 msgstr "पढ़कर सुनाने की सुविधा उपलब्ध नहीं है"
 
@@ -5555,16 +5617,16 @@ msgstr "EPG देखें..."
 msgid "Visit the projects site, projects.serrebiradio.com"
 msgstr "प्रोजेक्ट साइट projects.serrebiradio.com पर जाएँ"
 
-#: internal_player.py:2101
+#: internal_player.py:2449
 msgid "Vol {value}%"
 msgstr "वॉल्यूम {value}%"
 
-#: internal_player.py:479
-#: internal_player.py:2522
+#: internal_player.py:732
+#: internal_player.py:2870
 msgid "Volume"
 msgstr "वॉल्यूम"
 
-#: internal_player.py:489
+#: internal_player.py:742
 msgid "Volume Control"
 msgstr "वॉल्यूम नियंत्रण"
 
@@ -5578,7 +5640,7 @@ msgstr "आवाज़ कम करें"
 msgid "Volume Up"
 msgstr "आवाज़ बढ़ाएँ"
 
-#: main.py:8232
+#: main.py:8234
 msgid "Volume:"
 msgstr "वॉल्यूम:"
 
@@ -5596,7 +5658,7 @@ msgstr "बुधवार"
 
 #: client_ui.py:128
 #: client_ui.py:292
-#: internal_player.py:600
+#: internal_player.py:863
 #: shortcuts.py:100
 #: shortcuts.py:128
 msgid "What Is Playing"
@@ -5680,7 +5742,7 @@ msgstr "उपलब्ध"
 msgid "channel stream URL"
 msgstr "चैनल स्ट्रीम URL"
 
-#: main.py:9602
+#: main.py:9615
 msgid "ffmpeg exit code: {code}"
 msgstr "ffmpeg एग्ज़िट कोड: {code}"
 
@@ -5692,11 +5754,11 @@ msgstr "इस प्लेयर द्वारा समर्थित न�
 msgid "not verified yet"
 msgstr "अभी सत्यापित नहीं"
 
-#: main.py:8078
+#: main.py:8080
 msgid "off"
 msgstr "बंद"
 
-#: main.py:8078
+#: main.py:8080
 msgid "on"
 msgstr "चालू"
 
@@ -5704,7 +5766,7 @@ msgstr "चालू"
 msgid "playlist URL"
 msgstr "प्लेलिस्ट URL"
 
-#: internal_player.py:214
+#: internal_player.py:459
 msgid "python-vlc (libVLC) is not available."
 msgstr "python-vlc (libVLC) उपलब्ध नहीं है।"
 
@@ -5724,7 +5786,7 @@ msgstr "x264 पुनः एन्कोड (MKV)"
 msgid "x264 re-encode (MP4)"
 msgstr "x264 पुनः एन्कोड (MP4)"
 
-#: main.py:10474
+#: main.py:10487
 msgid "{app} is already running, but it did not respond. Wait a moment and try again, or close it from the notification area."
 msgstr "{app} पहले से चल रहा है, लेकिन उसने जवाब नहीं दिया। कुछ देर प्रतीक्षा करके फिर से प्रयास करें, या इसे सूचना क्षेत्र से बंद करें।"
 
@@ -5735,6 +5797,10 @@ msgstr "{app} अद्यतित है (v{version})।"
 #: main.py:5651
 msgid "{app} was successfully updated to v{version}."
 msgstr "{app} सफलतापूर्वक v{version} पर अपडेट हो गया।"
+
+#: internal_player.py:220
+msgid "{band} band"
+msgstr "{band} बैंड"
 
 #: main.py:1926
 msgid "{channel}. Now: {current}. Next: {next}. Recording: {recording}."
@@ -5786,6 +5852,10 @@ msgstr "{name} हटा दिया गया। पसंदीदा अब 
 msgid "{name} {version}"
 msgstr "{name} {version}"
 
+#: internal_player.py:335
+msgid "{name}, {gain} decibels"
+msgstr "{name}, {gain} डेसिबल"
+
 #: external_player.py:199
 msgid "{player} is not configured for Linux."
 msgstr "{player} Linux के लिए कॉन्फ़िगर नहीं किया गया है।"
@@ -5794,7 +5864,7 @@ msgstr "{player} Linux के लिए कॉन्फ़िगर नहीं
 msgid "{position} of {count}: {title}"
 msgstr "{count} में से {position}: {title}"
 
-#: main.py:9752
+#: main.py:9765
 msgid "{time} (estimated) – {message}"
 msgstr "{time} (अनुमानित) – {message}"
 
@@ -5802,11 +5872,11 @@ msgstr "{time} (अनुमानित) – {message}"
 msgid "{title}\n{channel}\nStarts: {time}"
 msgstr "{title}\n{channel}\nशुरुआत: {time}"
 
-#: internal_player.py:832
+#: internal_player.py:1180
 msgid "{title} - Built-in Player"
 msgstr "{title} - अंतर्निहित प्लेयर"
 
-#: main.py:8943
+#: main.py:8956
 msgid "{title} - {channel}"
 msgstr "{title} - {channel}"
 
@@ -5822,7 +5892,7 @@ msgstr "{title}, {channel}। पिछला समय: {old}। नया स�
 msgid "{title}, {start} to {end}"
 msgstr "{title}, {start} से {end}"
 
-#: internal_player.py:2098
+#: internal_player.py:2446
 msgid "{value}s buffer"
 msgstr "{value} सेकंड बफ़र"
 
@@ -5830,7 +5900,7 @@ msgstr "{value} सेकंड बफ़र"
 msgid "{warnings} warnings, {errors} errors and {fatals} fatal errors were logged in total."
 msgstr "कुल {warnings} चेतावनियाँ, {errors} त्रुटियाँ और {fatals} गंभीर त्रुटियाँ लॉग की गईं।"
 
-#: internal_player.py:2097
+#: internal_player.py:2445
 msgid "~{value} Mbps"
 msgstr "~{value} Mbps"
 
@@ -5839,83 +5909,3 @@ msgstr "~{value} Mbps"
 msgid "◄ Back"
 msgstr "◄ वापस"
 
-msgid "Equalizer..."
-msgstr "इक्वलाइज़र..."
-
-msgid "Equalizer"
-msgstr "इक्वलाइज़र"
-
-msgid "Enable equalizer"
-msgstr "इक्वलाइज़र चालू करें"
-
-msgid "Preset"
-msgstr "प्रीसेट"
-
-msgid "Flat"
-msgstr "समतल"
-
-msgid "Bass boost"
-msgstr "बास बढ़ाएँ"
-
-msgid "Treble boost"
-msgstr "ट्रेबल बढ़ाएँ"
-
-msgid "Vocal clarity"
-msgstr "आवाज़ की स्पष्टता"
-
-msgid "Classical"
-msgstr "शास्त्रीय"
-
-msgid "Rock"
-msgstr "रॉक"
-
-msgid "Pop"
-msgstr "पॉप"
-
-msgid "Dance"
-msgstr "डांस"
-
-msgid "Soft"
-msgstr "मृदु"
-
-msgid "Headphones"
-msgstr "हेडफ़ोन"
-
-msgid "Custom"
-msgstr "कस्टम"
-
-msgid "Preamp"
-msgstr "प्रीएम्प"
-
-msgid "{band} band"
-msgstr "{band} बैंड"
-
-msgid "{name}, {gain} decibels"
-msgstr "{name}, {gain} डेसिबल"
-
-msgid "Arrow keys adjust the focused slider by one decibel. Changes preview while you listen."
-msgstr "तीर कुंजियाँ केंद्रित स्लाइडर को एक डेसिबल बदलती हैं। बदलाव तुरंत सुनाई देते हैं।"
-
-msgid "Equalizer status"
-msgstr "इक्वलाइज़र स्थिति"
-
-msgid "Reset"
-msgstr "रीसेट"
-
-msgid "Equalizer on. Preset: {preset}. Preamp {preamp} decibels."
-msgstr "इक्वलाइज़र चालू। प्रीसेट: {preset}। प्रीएम्प {preamp} डेसिबल।"
-
-msgid "Equalizer off."
-msgstr "इक्वलाइज़र बंद।"
-
-msgid "The player could not apply the equalizer settings."
-msgstr "प्लेयर इक्वलाइज़र सेटिंग लागू नहीं कर सका।"
-
-msgid "The player could not apply the equalizer settings; they will be saved but not applied."
-msgstr "प्लेयर इक्वलाइज़र सेटिंग लागू नहीं कर सका; वे सहेजी जाएँगी लेकिन लागू नहीं होंगी।"
-
-msgid "The equalizer settings could not be saved."
-msgstr "इक्वलाइज़र सेटिंग सहेजी नहीं जा सकी।"
-
-msgid "The equalizer settings could not be restored."
-msgstr "इक्वलाइज़र सेटिंग बहाल नहीं की जा सकी।"

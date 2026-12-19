@@ -1,6 +1,16 @@
 # Changelog
 
 Readable release history for Accessible IPTV Client. New entries are prepended automatically by `build.bat release`. Older entries were reconstructed from the [Forgejo mirror](https://git.serrebiradio.com/serrebi/Accessible-IPTV-Client).
+## v1.153.0 - 2026-12-19
+
+### Features
+
+- Accessible multi-band equalizer in the built-in player
+
+### Bug fixes
+
+- Make the equalizer dialog keyboard-operable on macOS
+
 ## v1.152.19 - 2026-12-18
 
 ### Bug fixes
