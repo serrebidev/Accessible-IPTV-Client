@@ -237,11 +237,11 @@ class EqualizerDialog(wx.Dialog):
         btns = wx.BoxSizer(wx.HORIZONTAL)
         self.reset_btn = wx.Button(panel, label=_("Reset"))
         self.reset_btn.SetName(_("Reset"))
-        ok_btn = wx.Button(panel, id=wx.ID_OK, label=_("OK"))
-        cancel_btn = wx.Button(panel, id=wx.ID_CANCEL, label=_("Cancel"))
+        self.ok_btn = wx.Button(panel, id=wx.ID_OK, label=_("OK"))
+        self.cancel_btn = wx.Button(panel, id=wx.ID_CANCEL, label=_("Cancel"))
         btns.Add(self.reset_btn, 0, wx.ALL, 5)
-        btns.Add(ok_btn, 0, wx.ALL, 5)
-        btns.Add(cancel_btn, 0, wx.ALL, 5)
+        btns.Add(self.ok_btn, 0, wx.ALL, 5)
+        btns.Add(self.cancel_btn, 0, wx.ALL, 5)
         sizer.Add(btns, 0, wx.ALIGN_RIGHT | wx.ALL, 8)
         panel.SetSizer(sizer)
 
@@ -252,8 +252,83 @@ class EqualizerDialog(wx.Dialog):
             slider.Bind(wx.EVT_SLIDER,
                         lambda _evt, i=index: self._on_band(i))
         self.reset_btn.Bind(wx.EVT_BUTTON, self._on_reset)
+        # Tab and the slider arrow keys are handled here, not left to
+        # the native controls: on macOS a wx slider is not in the key
+        # view loop, so Tab from the preset choice never reaches the
+        # sliders or the buttons, and a focused slider steps two
+        # decibels per arrow press (a twentieth of its range) instead
+        # of the one decibel the status line promises.
+        self._focus_ring = [self.enabled_box, self.preset_choice,
+                            self.preamp_slider, *self.band_sliders,
+                            self.reset_btn, self.ok_btn, self.cancel_btn]
+        self.Bind(wx.EVT_CHAR_HOOK, self._on_char_hook)
         self._sync(preview=False)
         self.CenterOnParent()
+
+    def _on_char_hook(self, event):
+        key = event.GetKeyCode()
+        focus = wx.Window.FindFocus()
+        if key == wx.WXK_TAB and not event.ControlDown() \
+                and not event.AltDown():
+            ring = self._focus_ring
+            if focus in ring:
+                index = ring.index(focus)
+                index = (index - 1) % len(ring) if event.ShiftDown() \
+                    else (index + 1) % len(ring)
+            else:
+                index = len(ring) - 1 if event.ShiftDown() else 0
+            self._focus_control(ring[index])
+            return
+        sliders = [self.preamp_slider, *self.band_sliders]
+        if focus in sliders and not event.HasAnyModifiers():
+            delta = {wx.WXK_LEFT: -1, wx.WXK_DOWN: -1,
+                     wx.WXK_NUMPAD_LEFT: -1, wx.WXK_NUMPAD_DOWN: -1,
+                     wx.WXK_RIGHT: 1, wx.WXK_UP: 1,
+                     wx.WXK_NUMPAD_RIGHT: 1, wx.WXK_NUMPAD_UP: 1,
+                     wx.WXK_PAGEUP: 5, wx.WXK_PAGEDOWN: -5}.get(key)
+            if delta is not None:
+                focus.SetValue(max(-20, min(20, focus.GetValue() + delta)))
+            elif key == wx.WXK_HOME:
+                focus.SetValue(-20)
+            elif key == wx.WXK_END:
+                focus.SetValue(20)
+            else:
+                event.Skip()
+                return
+            if focus == self.preamp_slider:
+                self._on_preamp()
+            else:
+                self._on_band(self.band_sliders.index(focus))
+            return
+        event.Skip()
+
+    @staticmethod
+    def _focus_control(control):
+        # wx's SetFocus silently does nothing for a slider on macOS
+        # (the NSSlider accepts first responder, wx never asks), so
+        # ask the window directly there; everywhere else SetFocus is
+        # the whole job.
+        if platform.system() == "Darwin" and isinstance(control, wx.Slider):
+            try:
+                import ctypes
+                objc = ctypes.CDLL("/usr/lib/libobjc.A.dylib")
+                objc.sel_registerName.restype = ctypes.c_void_p
+                objc.objc_msgSend.restype = ctypes.c_void_p
+                objc.objc_msgSend.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+                handle = control.GetHandle()
+                window = objc.objc_msgSend(
+                    handle, objc.sel_registerName(b"window"))
+                objc.objc_msgSend.argtypes = [
+                    ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p]
+                if objc.objc_msgSend(
+                        window,
+                        objc.sel_registerName(b"makeFirstResponder:"),
+                        handle):
+                    return
+            except Exception:
+                LOG.debug("EqualizerDialog._focus_control: "
+                          "makeFirstResponder failed", exc_info=True)
+        control.SetFocus()
 
     @staticmethod
     def _slider_name(name, gain):
