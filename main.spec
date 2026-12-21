@@ -112,6 +112,10 @@ hidden_imports += [
 # plugins; main.py points PATH and python-vlc at them when frozen.
 platform_binaries = []
 platform_datas = []
+if sys.platform.startswith('linux'):
+    # The Linux tray imports dbus_next inside its worker thread
+    # (sni_tray.py); name it so Linux builds carry the tray icon.
+    hidden_imports += ['sni_tray', 'dbus_next', 'dbus_next.aio', 'dbus_next.service']
 if sys.platform == 'win32':
     hidden_imports += ['truststore', 'truststore._api', 'truststore._windows', 'truststore._ssl_constants']
     platform_datas += [('ffmpeg.exe', '.'), ('update_helper.ps1', '.')]

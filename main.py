@@ -844,12 +844,89 @@ class TrayIcon(wx.adv.TaskBarIcon):
         self.on_player_stop = on_player_stop
         self.on_cast = on_cast
         self.on_record_stop = on_record_stop
+        self._sni = self._start_sni() if sys.platform.startswith("linux") else None
         self.Bind(wx.adv.EVT_TASKBAR_LEFT_DCLICK, self.on_taskbar_activate)
         self.Bind(wx.adv.EVT_TASKBAR_LEFT_UP, self.on_taskbar_activate)
         self.Bind(wx.EVT_MENU, self.on_menu_select)
         self.set_icon()
 
+    def _start_sni(self):
+        # Linux: a StatusNotifierItem instead of the wx GtkStatusIcon,
+        # which panels expose to screen readers as a nameless icon with
+        # no action (see sni_tray.py). None leaves the wx icon as fallback.
+        try:
+            from sni_tray import SniTray, argb_pixmap
+        except Exception:
+            return None
+        image = wx.ArtProvider.GetBitmap(
+            wx.ART_INFORMATION, wx.ART_TOOLBAR, (16, 16)).ConvertToImage()
+        pixmap = argb_pixmap(
+            image.GetWidth(), image.GetHeight(), image.GetData(),
+            image.GetAlpha() if image.HasAlpha() else None)
+        sni = SniTray(
+            app_id="accessible-iptv",
+            title="Accessible IPTV Client",
+            tooltip="Accessible IPTV Client",
+            icon_pixmaps=[pixmap],
+            menu_provider=self._sni_menu,
+            on_activate=lambda: wx.CallLater(50, self.on_restore),
+            on_select=self._sni_select,
+            post=wx.CallAfter,
+        )
+        return sni if sni.start() else None
+
+    def _sni_menu(self):
+        # The same items as CreatePopupMenu, as dbusmenu data, the
+        # player controls enabled under the same has-media rule.
+        has_media = getattr(self.parent, "_internal_player_has_media", None)
+        loaded = bool(has_media()) if callable(has_media) else True
+        controls = [
+            {"key": "player_show", "label": _("Show Player"), "enabled": loaded},
+            {"key": "player_toggle", "label": _("Play/Pause"), "enabled": loaded},
+            {"key": "player_stop", "label": _("Stop"), "enabled": loaded},
+            {"type": "separator"},
+            {"key": "cast", "label": _("Cast / Connect..."), "enabled": loaded},
+        ]
+        items = [
+            {"key": "restore", "label": _("Restore")},
+            {"key": "player", "label": _("Player Controls"), "children": controls},
+        ]
+        if self.on_record_stop is not None and self.parent and self.parent.recorder.has_active():
+            items.append({"key": "record_stop", "label": _("Stop Recording(s)")})
+        items.append({"type": "separator"})
+        items.append({"key": "exit", "label": _("Exit")})
+        return items
+
+    def _sni_select(self, key):
+        callbacks = {
+            "restore": self.on_restore,
+            "player_show": self.on_player_show,
+            "player_toggle": self.on_player_toggle,
+            "player_stop": self.on_player_stop,
+            "cast": self.on_cast,
+            "record_stop": self.on_record_stop,
+            "exit": self.on_exit,
+        }
+        callback = callbacks.get(key)
+        if callback:
+            callback()
+
+    def is_available(self):
+        if self._sni is not None:
+            return self._sni.is_available()
+        return self.IsIconInstalled()
+
+    def dispose(self):
+        if self._sni is not None:
+            self._sni.dispose()
+            self._sni = None
+        else:
+            self.RemoveIcon()
+        self.Destroy()
+
     def set_icon(self):
+        if self._sni is not None:
+            return
         icon = wx.Icon(wx.ArtProvider.GetBitmap(wx.ART_INFORMATION, wx.ART_TOOLBAR, (16, 16)))
         self.SetIcon(icon, "Accessible IPTV Client")
 
@@ -5712,11 +5789,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
         # First, destroy the tray icon completely
         if self.tray_icon:
             try:
-                self.tray_icon.RemoveIcon()
-            except Exception:
-                LOG.debug("IPTVClient.restore_from_tray: ignored exception", exc_info=True)
-            try:
-                self.tray_icon.Destroy()
+                self.tray_icon.dispose()
             except Exception:
                 LOG.debug("IPTVClient.restore_from_tray: ignored exception", exc_info=True)
             self.tray_icon = None
@@ -6187,10 +6260,9 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             LOG.debug("IPTVClient.on_close: proxy stop failed", exc_info=True)
         if self.tray_icon:
             try:
-                self.tray_icon.RemoveIcon()
+                self.tray_icon.dispose()
             except Exception:
                 LOG.debug("IPTVClient.on_close: ignored exception", exc_info=True)
-            self.tray_icon.Destroy()
             self.tray_icon = None
         frame = getattr(self, "_internal_player_frame", None)
         if frame is not None:
