@@ -123,3 +123,4 @@ DVR state transitions can overtake a durable edit. Keep jobs in an in-flight JSO
 - Library operations, the recording queue and resume resolution must protect paths through log finalization, the completion callback and the library write. The completion callback can check for idle recordings, so protect the path separately after removing the finished capture from the recorder's active work. A live-buffer release error must leave the capture's output and completion callback intact.
 
 - Catch-up clock offsets are provider metadata. An invalid or unrepresentable shift leaves both endpoints untouched. Use the same validation for templates, explicit paths and implicit Xtream URLs.
+- Matroska cannot hold `mov_text`, the subtitle codec of MP4 films: `-c copy` of an MP4 to `.mkv` fails with "Subtitle codec 94213 is not supported". `provider_mkv` converts subtitles to SRT and drops data tracks for `.mp4`, `.m4v` and `.mov` addresses only; live streams stay a pure copy.

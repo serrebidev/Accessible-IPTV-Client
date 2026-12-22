@@ -27,6 +27,7 @@ import recording_storage
 import storage_monitor
 import recording_library
 from i18n import gettext as _
+from urllib.parse import urlsplit
 from typing import Any, Callable, Dict, List, Optional
 
 LOG = logging.getLogger(__name__)
@@ -779,6 +780,11 @@ def build_ffmpeg_command(
                 "-c:v", "copy", "-c:a", "aac", "-b:a", "192k"]
     elif fmt == "provider_mkv":
         cmd += ["-map", "0", "-c", "copy"]
+        if urlsplit(str(url)).path.lower().endswith((".mp4", ".m4v", ".mov")):
+            # A film in MP4 carries text subtitles as mov_text and often a
+            # timecode stream; Matroska takes neither, and one refused stream
+            # fails the whole file.
+            cmd += ["-dn", "-c:s", "srt"]
     elif fmt == "provider_mka":
         # Original-quality radio: copy every audio stream verbatim into a
         # Matroska Audio container. Video, subtitle and data tracks are left
