@@ -336,7 +336,8 @@ def test_main_window_recording_writes_readable_media_with_real_ffmpeg(client, tm
     with wave.open(str(source), "wb") as wav:
         wav.setparams((1, 2, 8000, 0, "NONE", "not compressed"))
         wav.writeframes(b"\0\0" * 8000)
-    client._resolve_live_url = lambda _: source.as_uri()
+    # FFmpeg on Windows cannot open file:///C:/..., only file:C:/...
+    client._resolve_live_url = lambda _: "file:" + source.as_posix()
     client.recorder = recorder.RecordingManager()
     client._record_selected()
     wait_for_gui(lambda: client._on_recording_finished.called or

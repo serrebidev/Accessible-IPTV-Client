@@ -29,7 +29,10 @@ imported inside ``start()`` so the pure layout helpers can be tested
 anywhere.
 """
 
+import logging
 import threading
+
+LOG = logging.getLogger(__name__)
 
 # Menu item keys that build_layout turns into integer D-Bus menu ids.
 FIRST_ITEM_ID = 1
@@ -208,8 +211,8 @@ class SniTray:
                 bus.send(
                     Message.new_signal(path, interface, signal, signature, body)
                 )
-            except Exception:  # noqa: BLE001, S110 - best-effort tray signal
-                pass
+            except Exception:  # noqa: BLE001 - best-effort tray signal
+                LOG.debug("Tray D-Bus call failed", exc_info=True)
 
         loop.call_soon_threadsafe(send)
 
@@ -220,8 +223,8 @@ class SniTray:
         if bus is not None:
             try:
                 bus.disconnect()
-            except Exception:  # noqa: BLE001, S110 - best-effort tray signal
-                pass
+            except Exception:  # noqa: BLE001 - best-effort tray signal
+                LOG.debug("Tray D-Bus call failed", exc_info=True)
         self._bus = None
 
     def _run(self):

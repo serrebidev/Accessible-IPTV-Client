@@ -88,7 +88,8 @@ def test_manual_variant_resolution_preserves_both_and_legacy_entries():
         ('<font color="red">2 < 3</font><i>!</i>', "2 < 3!"),
         ("<v Speaker>Így: &lt;adat&gt;</v>", "Így: <adat>"),
         ("<00:02.100><c.green>Halló</c>", "Halló"),
-        ("<i " * 10000 + "<b>szó</b>", "<i " * 10000 + "szó"),
+        # Named: a generated id would put 30,000 characters in an environment variable.
+        pytest.param("<i " * 10000 + "<b>szó</b>", "<i " * 10000 + "szó", id="many-open-tags"),
     ],
 )
 def test_subtitle_math_and_inline_markup(text, result):

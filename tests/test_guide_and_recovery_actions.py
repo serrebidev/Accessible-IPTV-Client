@@ -1,4 +1,5 @@
 """Exercise the same guide, archive, favourites and seek actions as the native UI."""
+import ctypes
 import datetime as dt
 from pathlib import Path
 import threading
@@ -133,7 +134,12 @@ def test_guide_details_reads_selected_long_text_and_escape_keeps_selection(gui, 
     def modal(details):
         field = next(w for w in details.panel.GetChildren() if isinstance(w, wx.TextCtrl))
         captured.append((field.GetValue(), field.GetName(), field.IsEditable(), field.IsMultiLine()))
-        wx.CallLater(100, wx.UIActionSimulator().Char, wx.WXK_ESCAPE)
+        # Posted to the field itself: a simulated key goes to the foreground window,
+        # which on a desktop in use is somebody's own work.
+        if wx.Platform == "__WXMSW__":
+            wx.CallLater(100, ctypes.windll.user32.PostMessageW, field.GetHandle(), 0x0100, 0x1B, 0x00010001)
+        else:
+            wx.CallLater(100, wx.UIActionSimulator().Char, wx.WXK_ESCAPE)
         # Ensure a broken native Escape path fails the test without stranding the suite.
         fallback = wx.CallLater(1500, lambda: details.EndModal(wx.ID_ABORT) if details.IsModal() else None)
         result = details.ShowModal()
