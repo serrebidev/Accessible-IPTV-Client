@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import tempfile
+import time
 
 from cryptography.fernet import Fernet, InvalidToken
 
@@ -43,7 +44,15 @@ def export_settings(path: str, config: dict, password: str) -> None:
             output.write(encoded)
             output.flush()
             os.fsync(output.fileno())
-        os.replace(temp_path, destination)
+        for attempt in range(5):
+            try:
+                os.replace(temp_path, destination)
+                break
+            except PermissionError:
+                # Windows refuses while a sync or antivirus tool holds the old backup open.
+                if attempt == 4:
+                    raise
+                time.sleep(0.1)
     finally:
         Path(temp_path).unlink(missing_ok=True)
 

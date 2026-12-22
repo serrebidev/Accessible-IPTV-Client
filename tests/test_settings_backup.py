@@ -64,9 +64,12 @@ def test_concurrent_legacy_exports_use_independent_temporary_files(tmp_path, mon
     configs = [{"playlists": [name], "epgs": []} for name in ("first", "second")]
     both_ready = Barrier(2, timeout=10)
     atomic_replace = settings_backup.os.replace
+    started = set()
 
     def replace_together(temporary, destination):
-        both_ready.wait()
+        if temporary not in started:  # a retry after a locked destination goes alone
+            started.add(temporary)
+            both_ready.wait()
         atomic_replace(temporary, destination)
 
     monkeypatch.setattr(settings_backup.os, "replace", replace_together)
