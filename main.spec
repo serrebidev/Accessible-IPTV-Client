@@ -37,8 +37,10 @@ try:
     _spec_dir = SPECPATH  # PyInstaller-injected: directory containing this spec
 except NameError:
     _spec_dir = os.getcwd()
+sys.path.insert(0, _spec_dir)
 sys.path.insert(0, os.path.join(_spec_dir, 'tools'))
 import i18n_tools
+from app_meta import APP_VERSION
 i18n_tools.cmd_compile()
 
 # Ship every locale/<lang>/LC_MESSAGES/*.mo preserving the directory layout so
@@ -204,6 +206,7 @@ if sys.platform == 'darwin':
         coll,
         name='AccessibleIPTVClient.app',
         bundle_identifier='com.serrebidev.accessibleiptvclient',
+        version=APP_VERSION,
         info_plist={
             'NSHighResolutionCapable': True,
             'NSLocalNetworkUsageDescription': 'Accessible IPTV Client finds and casts to devices on your network.',
