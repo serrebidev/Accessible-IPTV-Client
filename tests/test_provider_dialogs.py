@@ -138,7 +138,7 @@ def test_playlist_selected_actions_live_in_the_context_menu(manager, monkeypatch
             return wx.DefaultPosition
 
     manager._on_source_context_menu(_ContextEvent())
-    assert labels == ["Copy URL", "Rename", "Delete"]
+    assert labels == ["Copy URL", "Edit...", "Rename", "Delete"]
 
 
 def test_deleting_a_playlist_asks_first(wx_app, monkeypatch):
@@ -242,14 +242,14 @@ def test_epg_manager_copy_url(wx_app, monkeypatch):
     try:
         dlg.lb.SetSelection(0)
         dlg._on_source_context_menu(_ContextEvent())
-        assert states == [("Copy URL", True), ("Rename", True), ("Delete", True)]
+        assert states == [("Copy URL", True), ("Edit...", True), ("Rename", True), ("Delete", True)]
         dlg._copy_selected_url(None)
         assert copied == ["https://epg.example/plar.xml"]
 
         dlg.lb.SetSelection(1)
         dlg._on_source_context_menu(_ContextEvent())
         # A file row has no URL to copy, but can still be renamed or deleted.
-        assert states[-3:] == [("Copy URL", False), ("Rename", True), ("Delete", True)]
+        assert states[-4:] == [("Copy URL", False), ("Edit...", True), ("Rename", True), ("Delete", True)]
         dlg._copy_selected_url(None)
         assert copied == ["https://epg.example/plar.xml"]
     finally:

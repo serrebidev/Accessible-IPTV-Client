@@ -42,7 +42,7 @@ def test_epg_manager_row_actions_live_in_the_context_menu(wx_app, monkeypatch):
         assert "Rename" not in labels and "Delete" not in labels
         dlg.lb.SetSelection(0)
         assert _context_menu(dlg, monkeypatch) == [
-            ("Copy URL", True), ("Rename", True), ("Delete", True)]
+            ("Copy URL", True), ("Edit...", True), ("Rename", True), ("Delete", True)]
     finally:
         dlg.Destroy()
 

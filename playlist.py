@@ -7,6 +7,7 @@ import sqlite3
 import urllib.request
 import urllib.error
 import urllib.parse
+import viewing_tools
 import xml.etree.ElementTree as ET
 import datetime
 import logging
@@ -2608,6 +2609,9 @@ class EPGDatabase:
     # =========================
     # Streaming importer with detailed debug
     # =========================
+    # Source name key -> minutes that guide's programme times are moved by.
+    guide_shifts: Optional[Dict[str, int]] = None
+
     def import_epg_xml(self, xml_sources: List[str], progress_callback=None):
         # Block until we can import; avoid user-facing warnings. The lock is
         # always released in a finally so an unexpected error can never leave a
@@ -2732,6 +2736,7 @@ class EPGDatabase:
             attempts_left = 3
             source_ok = False
             source_key = hashlib.sha1(src.encode("utf-8", "surrogatepass")).hexdigest()
+            shift = viewing_tools.guide_shift(self.guide_shifts, source_name_key(src)) if self.guide_shifts else 0
             while attempts_left > 0:
                 chan_count, prog_count, sample_ok = 0, 0, 0
                 seen_channel_ids.clear()
@@ -2845,8 +2850,9 @@ class EPGDatabase:
                                 st_raw = elem.get("start", "")
                                 en_raw = elem.get("stop") or elem.get("end", "")
 
-                                st_utc = _parse_xmltv_to_utc_str(st_raw)
-                                en_utc = _parse_xmltv_to_utc_str(en_raw) if en_raw else None
+                                st_utc = viewing_tools.shift_utc(_parse_xmltv_to_utc_str(st_raw), shift)
+                                en_utc = viewing_tools.shift_utc(
+                                    _parse_xmltv_to_utc_str(en_raw), shift) if en_raw else None
                                 if not en_utc and st_utc:
                                     en_utc = _calc_end_from_length_or_duration(st_utc, elem)
 
@@ -3079,6 +3085,8 @@ class _SourceNamesMixin:
             self.OnRename(event)
         elif key == wx.WXK_DELETE:
             self.OnRemove(event)
+        elif key == ord("E") and event.ControlDown():
+            self.OnEdit(event)
         elif key == wx.WXK_F5 and getattr(self, "_on_refresh", None):
             self.OnRefresh(event)
         elif key == ord("A") and event.ControlDown() and getattr(self, "_on_refresh", None):
@@ -3139,6 +3147,45 @@ class _SourceNamesMixin:
         self.lb.SetString(index, self._format_source_label(source))
         self.lb.SetSelection(index)
         self.lb.SetFocus()
+
+    def OnEdit(self, _event):
+        """Change a source's address or account details, keeping its identity and name."""
+        index = self.lb.GetSelection()
+        if index == wx.NOT_FOUND:
+            return
+        sources = getattr(self, "playlist_sources", None)
+        if sources is None:
+            sources = self.epg_sources
+        source = sources[index]
+        if isinstance(source, dict):
+            edited = self._edit_account(source)
+        else:
+            with wx.TextEntryDialog(self, _("Address or file"), _("Edit Source"), value=source) as dlg:
+                edited = dlg.GetValue().strip() if dlg.ShowModal() == wx.ID_OK else None
+        if edited and edited != source:
+            if isinstance(source, str):
+                name = self.source_names.pop(source_name_key(source), None)
+                if name:
+                    self.source_names[source_name_key(edited)] = name
+            sources[index] = edited
+            self.lb.SetString(index, self._format_source_label(edited))
+        self.lb.SetSelection(index)
+        self.lb.SetFocus()
+
+    def _edit_account(self, source):
+        dialog_cls = {"xtream": XtreamCodesDialog, "stalker": StalkerPortalDialog}.get(
+            str(source.get("type") or "").lower())
+        if dialog_cls is None:
+            return None
+        dlg = dialog_cls(self, source)
+        try:
+            if _show_modal_raised(dlg, dlg.first_field) != wx.ID_OK:
+                return None
+            data = dlg.get_data()
+            # The id ties favorites, hidden categories and saved positions to the account.
+            return {**source, **data} if data else None
+        finally:
+            dlg.Destroy()
 
     def GetNames(self):
         return dict(self.source_names)
@@ -3202,6 +3249,9 @@ class _SourceNamesMixin:
             refresh_item = menu.Append(wx.ID_ANY, label + "\tF5")
             refresh_item.Enable(has_selection or self._refresh_all)
             menu.Bind(wx.EVT_MENU, self.OnRefresh, refresh_item)
+        edit_item = menu.Append(wx.ID_ANY, _("Edit...") + "\tCtrl+E")
+        edit_item.Enable(has_selection)
+        menu.Bind(wx.EVT_MENU, self.OnEdit, edit_item)
         rename_item = menu.Append(wx.ID_ANY, _("Rename") + "\tF2")
         remove_item = menu.Append(wx.ID_ANY, _("Delete") + "\tDel")
         rename_item.Enable(has_selection)
@@ -3504,15 +3554,29 @@ else:
             return []
 
 
+def _fill_account_fields(dialog, source):
+    """Load a saved provider account into its dialog for editing."""
+    for control, key in ((dialog.name_ctrl, "name"), (dialog.url_ctrl, "base_url"),
+                         (dialog.user_ctrl, "username"), (dialog.pass_ctrl, "password")):
+        control.SetValue(str(source.get(key) or ""))
+    dialog.auto_epg_ctrl.SetValue(bool(source.get("auto_epg", True)))
+    dialog.ok_btn.SetLabel(_("Save"))
+
+
 if WX_AVAILABLE:
     class XtreamCodesDialog(wx.Dialog):
         STREAM_TYPES = ["m3u_plus", "m3u", "enigma2"]
         OUTPUT_TYPES = ["ts", "m3u8", "rtmp"]
 
-        def __init__(self, parent):
-            super().__init__(parent, title=_("Add Xtream Codes Account"))
+        def __init__(self, parent, source=None):
+            super().__init__(parent, title=_("Edit Xtream Codes Account") if source
+                             else _("Add Xtream Codes Account"))
             self.help_topic = "xtream-codes"
             self._build_ui()
+            if source:
+                _fill_account_fields(self, source)
+                self.stream_ctrl.SetStringSelection(str(source.get("stream_type") or "m3u_plus"))
+                self.output_ctrl.SetStringSelection(str(source.get("output") or "ts"))
             self.CenterOnParent()
 
         def _build_ui(self):
@@ -3624,10 +3688,14 @@ if WX_AVAILABLE:
 
 
     class StalkerPortalDialog(wx.Dialog):
-        def __init__(self, parent):
-            super().__init__(parent, title=_("Add Stalker Portal Account"))
+        def __init__(self, parent, source=None):
+            super().__init__(parent, title=_("Edit Stalker Portal Account") if source
+                             else _("Add Stalker Portal Account"))
             self.help_topic = "stalker-portal"
             self._build_ui()
+            if source:
+                _fill_account_fields(self, source)
+                self.mac_ctrl.SetValue(str(source.get("mac") or ""))
             self.CenterOnParent()
 
         def _build_ui(self):
