@@ -69,6 +69,8 @@ L'elenco delle categorie contiene i gruppi di canali delle playlist. Le sue prim
 - Tab apre la categoria evidenziata e passa al campo Cerca.
 - Le frecce sinistra e destra comprono ed espandono una categoria con sottogruppi.
 
+Su una categoria, il tasto applicazioni o Shift+F10 offre Nascondi e Scegli categorie. Una categoria nascosta non compare nell'elenco delle categorie, in Tutti i canali né nelle ricerche; i suoi canali preferiti restano in Preferiti. Visualizza > Scegli categorie elenca ogni categoria con una casella di controllo, per nasconderne o mostrarne molte insieme. I canali in diretta e i video on demand hanno ciascuno il proprio elenco.
+
 ### Ricerca {#search}
 
 Digitare il nome del canale, anche parziale, e premere Invio o Tab. Svuotare il campo e premere Invio per visualizzare nuovamente l’intera categoria. Per cercare per titolo un programma in onda, premere Ctrl+W e usare il filtro.
@@ -85,6 +87,8 @@ L'elenco dei canali mostra i canali della categoria o ricerca scelta.
 - Ctrl+Shift+I annuncia il canale corrente, gli orari dei programmi, il programma successivo e lo stato della registrazione senza spostare il focus.
 
 I canali preferiti sono marcati "(Preferito)", e ogni riga nomina anche la trasmissione in onda quando la guida la conosce. Quando una ricerca ha trovato anche trasmissioni, le sue righe nominano la trasmissione e il canale su cui va.
+
+Ctrl+Pag giù e Ctrl+Pag su riproducono il canale successivo e quello precedente dell'elenco sullo schermo. Visualizza > Ordina canali ordina l'elenco secondo la playlist, il nome o il numero del canale, oppure mette per primi i film e le serie più recenti.
 
 ### Descrizione dell'episodio e URL del flusso {#episode-description}
 
@@ -118,6 +122,8 @@ Riproduzione > Episodio precedente (Ctrl+PagSu) ed Episodio successivo (Ctrl+Pag
 
 Continua a guardare permette di scegliere il tipo: video su richiesta o registrazioni. Le posizioni locali sono salvate separatamente. Il controllo cerca in background solo nelle cartelle configurate e richiede percorso e caratteristiche del file corrispondenti. I file mancanti o sostituiti non vengono riprodotti. Rimozione e cancellazione delle posizioni interessano solo il tipo selezionato.
 
+Tutti i film e le serie, in cima all'elenco delle categorie, contiene l'intero catalogo, quindi una ricerca lì copre ogni categoria. Ctrl+D aggiunge un film o una serie ai Preferiti, che allora compaiono come categoria. Il tasto applicazioni su un titolo offre anche Scarica, che salva il film o l'episodio con le registrazioni, e Dettagli, che legge trama, interpreti, genere e valutazione quando il fornitore li ha.
+
 ## Gestione playlist {#playlist-manager}
 
 File > Gestione playlist (Ctrl+M) elenca le sorgenti delle playlist. Si apre con il focus sull'elenco.
@@ -132,6 +138,8 @@ Su una sorgente dell'elenco, il tasto applicazioni o Shift+F10 apre il suo menu:
 Aggiorna (F5) nello stesso menu scarica di nuovo quella playlist, ricarica i canali e avvisa quando ha finito. Una nuova playlist va prima salvata con OK. Le playlist vengono aggiornate anche a ogni avvio del programma e ogni tre ore. Viene aggiornata solo la playlist evidenziata; le altre mantengono i loro canali. Per aggiornare tutte le playlist, premi prima Ctrl+A nell'elenco.
 
 Scegliere OK per mantenere le modifiche, o Annulla per scartarle. I canali si ricaricano dopo OK.
+
+Modifica (Ctrl+E) nello stesso menu cambia l'indirizzo di una sorgente o i dati di un account. Un account modificato mantiene i preferiti e le categorie nascoste.
 
 ### Account Xtream Codes {#xtream-codes}
 
@@ -159,6 +167,8 @@ File > Gestione EPG (Ctrl+E) elenca le sorgenti della guida.
 Usa anche l'EPG indicato da ogni playlist: molte playlist indicano il proprio EPG nella prima riga. Finché questa casella è selezionata (lo è per impostazione predefinita), questi EPG vengono importati insieme alle sorgenti qui sopra, e un EPG che hai già aggiunto non viene importato due volte.
 
 Il tasto applicazioni o Shift+F10 su una sorgente apre il suo menu: Copia URL, Rinomina (F2) e Elimina (Canc). Scegliere OK per mantenere le modifiche.
+
+Modifica (Ctrl+E) cambia l'indirizzo di una guida. Se gli orari di una guida sono sbagliati di una quantità fissa, Opzioni > Spostamento orario della guida li anticipa o li posticipa dei minuti indicati, poi importa di nuovo le guide.
 
 ### Importare la guida {#import-epg}
 
@@ -252,6 +262,8 @@ Disattiva / Riattiva audio silenzia il lettore integrato senza sospendere riprod
 Nel menu Riproduzione del lettore integrato, Aggiungi segnalibro con nome salva la posizione corrente di contenuti su richiesta o registrazioni locali. Sono necessari lo spostamento nella riproduzione e una durata nota. Segnalibri con nome mostra quelli del contenuto attuale: Invio o Vai al segnalibro raggiunge la posizione; Rinomina ed Elimina gestiscono la voce selezionata. I nomi devono essere unici all’interno del contenuto. Sono disponibili fino a 1000 segnalibri complessivi, separati dalla posizione di ripresa automatica.
 
 Con il buffer locale attivo, Riproduzione > Salva gli ultimi minuti crea un nuovo file MPEG-TS. Indica la durata in secondi e scegli un nome per il file. Vengono salvati segmenti interi, quindi l’estratto può iniziare un po’ prima. Puoi annullare l’esportazione.
+
+N e P riproducono il canale successivo e quello precedente dell'elenco della finestra principale. Maiusc+I apre Informazioni sul flusso, con la dimensione dell'immagine, i formati video e audio e il buffer. Nel menu Riproduzione, Ritardo audio corregge un suono in anticipo o in ritardo sull'immagine nel flusso attuale, e Formato dell'immagine cambia un'immagine allungata o schiacciata finché non si chiude il lettore.
 
 ### Tracce audio {#audio-tracks}
 
@@ -433,6 +445,7 @@ Il menu Opzioni contiene le impostazioni del programma. Ognuna è salvata appena
 - Annunci automatici: scegli Nessuno, Solo errori, Eventi importanti o Stato dettagliato per il feedback automatico del giocatore e del canale. Lo stesso menu attiva o disattiva separatamente tre tipi di annunci: Riproduzione, Sottotitoli e Guida.
 - Scorciatoie da tastiera: modifica la combinazione di tasti di un comando. Le scorciatoie in conflitto vengono rifiutate; riavviare il programma dopo aver salvato.
 - Impostazioni di esportazione e impostazioni di importazione: salva o ripristina un backup crittografato di playlist, fonti guida, preferiti e preferenze. Conserva la password di backup; ti serve per ripristinare le credenziali del provider. L'importazione prima spiega e salva una copia di ripristino crittografata e verificata delle impostazioni attuali con una nuova password creata da te, poi chiede la password esistente del backup da importare; annullare lascia le impostazioni invariate.
+- Impostazioni di riproduzione e aggiornamento: il buffer del lettore, la qualità massima del flusso, ogni quanto si aggiornano le playlist (ogni tre ore per impostazione predefinita) e la guida ai programmi, e se all'avvio del programma parte l'ultimo canale guardato.
 
 ### Lingua {#language}
 
@@ -487,6 +500,7 @@ Finestra principale:
 - Ctrl+Shift+D: mostrare le finestre di download dei replay.
 - Ctrl+Shift+J: mostrare il lettore integrato.
 - Ctrl+0: torna al canale precedente. Ctrl+H: scegli un canale guardato di recente. Ctrl+G: inserisci un numero di canale.
+- Ctrl+Pag giù e Ctrl+Pag su: canale successivo e precedente nell'elenco.
 - Ctrl+Shift+I: annuncia cosa è in riproduzione adesso e dopo, incluso lo stato della registrazione.
 - Ctrl+Shift+P: riprodurre o mettere in pausa il lettore integrato.
 - Ctrl+Shift+S: fermare il lettore integrato.
@@ -503,6 +517,7 @@ Lettore integrato:
 - Ctrl+S: fermare.
 - Ctrl+R: registrare.
 - S: Scorri le tracce dei sottotitoli. I: Annuncia cosa sta suonando. Maiusc+S: leggi i sottotitoli ad alta voce. C: leggere il sottotitolo attuale. Pag su e Pag giù: sottotitoli precedenti e successivi.
+- N e P: canale successivo e precedente. Maiusc+I: informazioni sul flusso.
 - Su e Giù: volume a passi del 2%; con Ctrl, passi del 5%.
 - A: traccia audio successiva.
 - D: dispositivo di uscita audio.
@@ -515,6 +530,7 @@ Elenchi delle sorgenti nella Gestione playlist e nella Gestione EPG:
 
 - F2: rinominare.
 - Canc: eliminare.
+- Ctrl+E: modifica.
 
 ## Ottenere aiuto {#support}
 

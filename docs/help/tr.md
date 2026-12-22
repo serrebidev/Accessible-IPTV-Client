@@ -68,6 +68,8 @@ Kategori listesi, oynatma listelerinizdeki kanal gruplarını tutar. İlk satır
 - Tab vurgulanan kategoriyi açar ve Ara alanına geçer.
 - Sol ve Sağ oklar, alt grupları olan bir kategoriyi kapatır ve açar.
 
+Bir kategoride Uygulamalar tuşu ya da Shift+F10, Gizle ve Kategorileri seç komutlarını sunar. Gizli bir kategori kategori listesinde, Tüm kanallar'da ve aramalarda yer almaz; sık kullanılan kanalları Sık kullanılanlar'da kalır. Görünüm > Kategorileri seç, her kategoriyi bir onay kutusuyla listeler; böylece birçoğunu tek seferde gizleyebilir ya da gösterebilirsiniz. Canlı kanalların ve isteğe bağlı videonun ayrı listeleri vardır.
+
 ### Arama {#search}
 
 Kanal adını veya bir bölümünü yazıp Enter ya da Tab tuşuna basın. Kategorinin tamamını yeniden görmek için alanı temizleyip Enter tuşuna basın. Yayındaki bir programı adına göre aramak için Ctrl+W tuşlarına basıp filtreyi kullanın.
@@ -84,6 +86,8 @@ Kanal listesi, seçili kategorinin ya da aramanın kanallarını gösterir.
 - Ctrl+Shift+I, odağı hareket ettirmeden mevcut kanalı, program zamanlarını, sonraki programı ve kayıt durumunu duyurur.
 
 Sık kullanılan kanallar "(Sık kullanılan)" olarak işaretlenir ve her satır, rehberde varsa şu an yayında olan programı da adlandırır. Bir arama program da bulduysa, satırları programı ve onun yayınlandığı kanalı adlandırır.
+
+Ctrl+Page Down ve Ctrl+Page Up ekrandaki listenin sonraki ve önceki kanalını oynatır. Görünüm > Kanalları sırala, listeyi oynatma listesi sırasına, ada ya da kanal numarasına göre dizer veya en yeni filmleri ve dizileri başa alır.
 
 ### Bölüm açıklaması ve yayın URL'si {#episode-description}
 
@@ -117,6 +121,8 @@ Oynatma > Önceki Bölüm (Ctrl+PageUp) ve Sonraki Bölüm (Ctrl+PageDown) geçe
 
 İzlemeye Devam Et, isteğe bağlı video veya kayıt türünü seçmenizi sağlar. Yerel konumlar ayrı saklanır. Denetim, yalnızca yapılandırılan klasörleri arka planda tarar ve dosya yolu ile özelliklerinin eşleşmesini gerektirir. Eksik veya değiştirilmiş dosyalar oynatılmaz. Konumları kaldırma veya temizleme yalnızca seçilen türü etkiler.
 
+Kategori listesinin başındaki Tüm filmler ve diziler kataloğun tamamını içerir; bu yüzden oradaki bir arama her kategoriyi kapsar. Ctrl+D bir filmi ya da diziyi Sık kullanılanlar'a ekler; Sık kullanılanlar da artık bir kategori olarak görünür. Bir başlıkta Uygulamalar tuşu ayrıca filmi ya da bölümü kayıtlarınızla birlikte saklayan İndir'i ve sağlayıcıda varsa konuyu, oyuncuları, türü ve puanı okuyan Ayrıntılar'ı sunar.
+
 ## Oynatma listesi yöneticisi {#playlist-manager}
 
 Dosya > Oynatma listesi yöneticisi (Ctrl+M) oynatma listesi kaynaklarınızı listeler. Odak listede olarak açılır.
@@ -131,6 +137,8 @@ Listedeki bir kaynak üzerinde Uygulamalar tuşu ya da Shift+F10 menüsünü aç
 Aynı menüdeki Yenile (F5), o oynatma listesini yeniden indirir, kanalları yeniden yükler ve bittiğinde bildirir. Yeni bir oynatma listesi önce Tamam ile kaydedilmelidir. Oynatma listeleri ayrıca program her başladığında ve üç saatte bir yenilenir. Yalnızca vurgulanan oynatma listesi yenilenir; diğerleri kanallarını korur. Tüm oynatma listelerini yenilemek için önce listede Ctrl+A tuşlarına basın.
 
 Değişikliklerinizi korumak için Tamam'ı, atmak için İptal'i seçin. Tamam'dan sonra kanallar yeniden yüklenir.
+
+Aynı menüdeki Düzenle (Ctrl+E) bir kaynağın adresini ya da bir hesabın bilgilerini değiştirir. Düzenlenen hesap sık kullanılanlarını ve gizli kategorilerini korur.
 
 ### Xtream Codes hesapları {#xtream-codes}
 
@@ -158,6 +166,8 @@ Dosya > EPG Yöneticisi (Ctrl+E) rehber kaynaklarınızı listeler.
 Her oynatma listesinin belirttiği EPG'yi de kullan: birçok oynatma listesi kendi EPG'sini ilk satırında belirtir. Bu kutu işaretli olduğu sürece (varsayılan olarak işaretlidir), bu EPG'ler yukarıdaki kaynaklarla birlikte içe aktarılır ve zaten eklediğiniz bir EPG iki kez içe aktarılmaz.
 
 Bir kaynak üzerinde Uygulamalar tuşu ya da Shift+F10 menüsünü açar: URL'yi kopyala, Yeniden adlandır (F2) ve Sil (Delete). Değişikliklerinizi korumak için Tamam'ı seçin.
+
+Düzenle (Ctrl+E) bir rehberin adresini değiştirir. Bir rehberin saatleri sabit bir miktarda yanlışsa Seçenekler > Rehber saat kaydırması onları girdiğiniz dakika kadar öne ya da ileriye alır, ardından rehberleri yeniden içe aktarır.
 
 ### Rehberi içe aktarma {#import-epg}
 
@@ -251,6 +261,8 @@ Sesi kapat / aç, oynatmayı veya kaydı duraklatmadan yerleşik oynatıcının 
 Yerleşik oynatıcının Oynatma menüsündeki Adlandırılmış Yer İşareti Ekle, isteğe bağlı içerik veya yerel kaydın geçerli konumunu kaydeder. İçerik içinde gezinme ve bilinen süre gerekir. Adlandırılmış Yer İşaretleri geçerli içeriğin işaretlerini listeler: Enter veya Yer İşaretine Git konuma gider; Yeniden Adlandır ve Sil seçili girdiyi yönetir. Aynı içerikte adlar benzersiz olmalıdır. Otomatik sürdürme konumundan bağımsız olarak toplam 1000 yer işareti kaydedilebilir.
 
 Yerel arabellek etkinken Oynatma > Son dakikaları kaydet, seçtiğiniz bölümü yeni bir MPEG-TS dosyasına kaydeder. Süreyi saniye olarak girip bir dosya adı seçin. Tam parçalar kullanıldığı için kayıt biraz daha erken başlayabilir. Dışa aktarmayı iptal edebilirsiniz.
+
+N ve P, ana penceredeki listenin sonraki ve önceki kanalını oynatır. Shift+I, görüntü boyutunu, video ve ses biçimlerini ve arabelleği içeren Yayın bilgileri'ni açar. Oynatma menüsünde Ses gecikmesi, geçerli yayında görüntünün önünde ya da gerisinde kalan sesi düzeltir; Görüntü biçimi ise esnetilmiş ya da sıkıştırılmış bir görüntüyü oynatıcıyı kapatana kadar değiştirir.
 
 ### Ses parçaları {#audio-tracks}
 
@@ -432,6 +444,7 @@ Seçenekler menüsü programın ayarlarını tutar. Her biri değiştirdiğiniz 
 - Otomatik Duyurular: Otomatik oynatıcı ve kanal geri bildirimi için Hiçbiri, Yalnızca hatalar, Önemli olaylar veya Ayrıntılı durum seçeneğini seçin. Aynı menü üç tür duyuruyu ayrı ayrı açar veya kapatır: Oynatma, Altyazılar ve Rehber.
 - Klavye Kısayolları: komutun tuş kombinasyonunu değiştirin. Çakışan kısayollar reddedilir; kaydettikten sonra programı yeniden başlatın.
 - Ayarları Dışa Aktarma ve Ayarları İçe Aktarma: çalma listelerinin, rehber kaynaklarının, favorilerin ve tercihlerin şifrelenmiş bir yedeğini kaydedin veya geri yükleyin. Yedekleme şifresini saklayın; sağlayıcı kimlik bilgilerini geri yüklemek için buna ihtiyacınız var. İçe aktarma önce geçerli ayarlarınızın doğrulanmış şifreli kurtarma kopyasını oluşturduğunuz yeni bir parolayla açıklayıp kaydeder, ardından içe aktarılacak yedeğin mevcut parolasını sorar; iptal etmek ayarlarınızı değiştirmez.
+- Oynatma ve yenileme ayarları: oynatıcının arabelleği, en yüksek yayın kalitesi, oynatma listelerinin (varsayılan olarak üç saatte bir) ve program rehberinin ne sıklıkta yenileneceği ve program başladığında son izlenen kanalın oynatılıp oynatılmayacağı.
 
 ### Dil {#language}
 
@@ -486,6 +499,7 @@ Ana pencere:
 - Ctrl+Shift+D: geri izleme indirme pencerelerini gösterme.
 - Ctrl+Shift+J: yerleşik oynatıcıyı gösterme.
 - Ctrl+0: önceki kanala dönme. Ctrl+H: yakın zamanda izlenen bir kanalı seçin. Ctrl+G: bir kanal numarası girin.
+- Ctrl+Page Down ve Ctrl+Page Up: listedeki sonraki ve önceki kanal.
 - Ctrl+Shift+I: Kayıt durumu da dahil olmak üzere şimdi ve sonraki oynatılanları duyurun.
 - Ctrl+Shift+P: yerleşik oynatıcıyı oynatma ya da duraklatma.
 - Ctrl+Shift+S: yerleşik oynatıcıyı durdurma.
@@ -502,6 +516,7 @@ Yerleşik oynatıcı:
 - Ctrl+S: durdurma.
 - Ctrl+R: kaydetme.
 - S: Altyazı parçaları arasında geçiş yapın. I: Neyin oynandığını duyurun. Shift+S: altyazıları seslendir. C: geçerli altyazıyı okur. Page Up ve Page Down: önceki ve sonraki altyazılar.
+- N ve P: sonraki ve önceki kanal. Shift+I: yayın bilgileri.
 - Yukarı ve Aşağı: ses düzeyi %2 adımlarla; Ctrl ile %5 adımlarla.
 - A: sonraki ses parçası.
 - D: ses çıkış cihazı.
@@ -514,6 +529,7 @@ Oynatma listesi yöneticisi ve EPG Yöneticisi'ndeki kaynak listeleri:
 
 - F2: yeniden adlandırma.
 - Delete: silme.
+- Ctrl+E: düzenle.
 
 ## Yardım alma {#support}
 

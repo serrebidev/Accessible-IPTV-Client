@@ -119,6 +119,8 @@ import shortcuts
 from client_timeshift import LiveBufferMixin
 import power
 import user_guide
+import viewing_tools
+from viewing_tools_ui import ViewingToolsMixin
 # Pure helpers live outside this module: the dialogs and the worker code import
 # them too, and they must not import main (main imports them).
 from catchup_urls import (
@@ -1014,7 +1016,7 @@ def _channel_numbers(channel: Dict[str, str]) -> frozenset:
 
 
 
-class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBufferMixin, EpgRoutingMixin, RecordingReportsMixin, UiMixin, M3uCacheMixin, wx.Frame):
+class IPTVClient(AccessibleToolsMixin, ViewingToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBufferMixin, EpgRoutingMixin, RecordingReportsMixin, UiMixin, M3uCacheMixin, wx.Frame):
     # Labels double as the stored ``media_player`` config value, so they stay
     # English here; N_() only marks the one non-brand entry for extraction and
     # the menu translates it at build time via _(label).
@@ -1111,6 +1113,8 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
         self.view_mode = "live"
         self.vod_group_order: List[str] = []
         self.vod_groups: Dict[str, List[Dict]] = {}
+        # Category keys in the order the Video on Demand tree lists them.
+        self._vod_keys: List[str] = []
         self.vod_current_group: Optional[str] = None
         self.vod_loaded = False
         self.vod_loading = False
@@ -1453,7 +1457,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
         """
         if self._favorites_cache is None:
             self._favorites_cache = favorites.filter_channels(
-                self.scoped_all_channels(), self._favorite_key_set)
+                self.scoped_all_channels(include_hidden=True), self._favorite_key_set)
         return self._favorites_cache
 
     def _invalidate_favorites_cache(self):
@@ -1641,28 +1645,38 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             self._scope_mouse_armed = False
             self.on_playlist_scope_changed(True, scope)
 
-    def scoped_all_channels(self) -> List[Dict[str, str]]:
-        """``self.all_channels`` filtered to the playlist scope."""
+    def scoped_all_channels(self, *, include_hidden: bool = False) -> List[Dict[str, str]]:
+        """``self.all_channels`` filtered to the playlist scope, without hidden categories."""
         get_index = getattr(self, "_get_playlist_index", None)
         index = get_index() if get_index is not None else None
         if index is not None:
-            return index.all_for_scope(self.playlist_scope)
-        return _scoped_channels(self.all_channels, self.playlist_scope)
+            channels = index.all_for_scope(self.playlist_scope)
+        else:
+            channels = _scoped_channels(self.all_channels, self.playlist_scope)
+        hidden = IPTVClient._hidden_categories(self)
+        if include_hidden or not hidden:
+            return channels
+        cached = getattr(self, "_visible_channels_cache", None)
+        if cached is None or cached[0] is not channels or cached[1] != hidden:
+            cached = self._visible_channels_cache = (
+                channels, hidden, viewing_tools.visible_channels(channels, hidden))
+        return cached[2]
 
     def scoped_channels_by_group(self) -> Dict[str, List[Dict[str, str]]]:
-        """``self.channels_by_group`` filtered to the playlist scope."""
+        """``self.channels_by_group`` filtered like :meth:`scoped_all_channels`."""
         get_index = getattr(self, "_get_playlist_index", None)
         index = get_index() if get_index is not None else None
+        hidden = IPTVClient._hidden_categories(self)
         if index is not None:
-            return index.groups_for_scope(self.playlist_scope)
+            return viewing_tools.visible_groups(index.groups_for_scope(self.playlist_scope), hidden)
         scope = self.playlist_scope
         if scope == ALL_PLAYLISTS_SCOPE:
-            return self.channels_by_group
-        return {
+            return viewing_tools.visible_groups(self.channels_by_group, hidden)
+        return viewing_tools.visible_groups({
             grp: [ch for ch in lst if _scope_includes_channel(ch, scope)]
             for grp, lst in self.channels_by_group.items()
             if any(_scope_includes_channel(ch, scope) for ch in lst)
-        }
+        }, hidden)
 
     def _sync_favorites_from_config(self):
         """Re-read favorites after the config has been reloaded from disk."""
@@ -1686,7 +1700,9 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
         """
         label = name
         favorite_set = getattr(self, "_favorite_key_set", None)
-        if favorite_set and self.current_group != favorites.FAVORITES_GROUP:
+        shown = (getattr(self, "vod_current_group", None) if getattr(self, "view_mode", "live") == "vod"
+                 else self.current_group)
+        if favorite_set and shown != favorites.FAVORITES_GROUP:
             try:
                 if favorites.channel_key(channel) in favorite_set:
                     label = _("{name} (Favorite)").format(name=name)
@@ -1914,7 +1930,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
         threading.Thread(target=self._refresh_now_playing_labels, daemon=True).start()
 
     def _toggle_favorite_selected(self, *_args):
-        channel = self._selected_channel()
+        channel = self._favorite_target()
         if not channel:
             message_box(_("Select a channel first."), _("Favorites"),
                           wx.OK | wx.ICON_INFORMATION)
@@ -1928,6 +1944,11 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
                           wx.OK | wx.ICON_WARNING)
             return
         was_favorite = self._is_favorite(channel)
+        if not was_favorite and channel.get("resume-type") == "episode":
+            message_box(_("Add the whole series to Favorites instead: go back to the list "
+                          "of series and press Ctrl+D there."), _("Favorites"),
+                        wx.OK | wx.ICON_INFORMATION)
+            return
         keys, is_favorite = favorites.toggle(self.favorite_keys, channel, channels=self.all_channels)
         self.favorite_keys = keys
         self._favorite_key_set = set(keys)
@@ -1937,6 +1958,9 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
         self._update_favorites_group_row()
         self._sync_favorite_menu_item()
         name = self._channel_display_name(channel)
+        if getattr(self, "view_mode", "live") == "vod":
+            self._vod_favorite_changed()
+            return
         if was_favorite and self.current_group == favorites.FAVORITES_GROUP:
             # The row this was on has just left the category being displayed.
             self._rebuild_favorites_view(name)
@@ -2032,7 +2056,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
     def _rebuild_favorites_view(self, removed_name: str = ""):
         """Refresh the Favorites category after a channel was removed from it."""
         index = self.channel_list.GetSelection()
-        entries = [{"type": "channel", "data": ch} for ch in self._favorite_channels()]
+        entries = [{"type": "channel", "data": ch} for ch in IPTVClient._in_chosen_order(self, self._favorite_channels())]
         self._populate_token += 1
         IPTVClient._replace_displayed(self, entries)
         if not entries:
@@ -2053,12 +2077,15 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
         focus out of it, which is exactly what must not happen while the user is
         marking favorites from the channel list.
         """
-        if getattr(self, "view_mode", "live") != "live":
-            return
-        keys = self._group_keys
-        if not keys or keys[0] != "All Channels":
+        vod_view = getattr(self, "view_mode", "live") != "live"
+        keys = getattr(self, "_vod_keys", []) if vod_view else self._group_keys
+        if vod_view:
+            if not keys or self._vod_series_return_group:
+                return  # still loading, or inside a series
+        elif not keys or keys[0] != "All Channels":
             return  # still loading, or showing the placeholder row
-        count = len(self._favorite_channels())
+        count = len(self._vod_items(favorites.FAVORITES_GROUP) if vod_view else self._favorite_channels())
+        first = 0 if vod_view and keys[0] != viewing_tools.ALL_VOD else 1
         try:
             existing = keys.index(favorites.FAVORITES_GROUP)
         except ValueError:
@@ -2066,9 +2093,9 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
         selection = self.group_list.GetSelection()
         try:
             if count and existing == -1:
-                self.group_list.Insert(self._favorites_group_label(count), 1)
-                keys.insert(1, favorites.FAVORITES_GROUP)
-                if selection != wx.NOT_FOUND and selection >= 1:
+                self.group_list.Insert(self._favorites_group_label(count), first)
+                keys.insert(first, favorites.FAVORITES_GROUP)
+                if selection != wx.NOT_FOUND and selection >= first:
                     selection += 1
             elif count and existing != -1:
                 self.group_list.SetString(existing, self._favorites_group_label(count))
@@ -2079,7 +2106,10 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
                     selection -= 1
                 elif selection == existing:
                     selection = 0
-                    self.current_group = "All Channels"
+                    if vod_view:
+                        self.vod_current_group = None
+                    else:
+                        self.current_group = "All Channels"
             if selection != wx.NOT_FOUND and 0 <= selection < self.group_list.GetCount():
                 self.group_list.SetSelection(selection)
         except Exception:
@@ -2088,11 +2118,16 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
     def _favorite_action_label(self, channel: Optional[Dict[str, str]] = None) -> str:
         """Whether the favorites action would add or remove, for the channel it will hit."""
         if channel is None:
-            channel = self._selected_channel()
+            channel = self._favorite_target()
         return _("Remove from Favorites") if self._is_favorite(channel) else _("Add to Favorites")
 
     def _go_to_favorites(self, *_args):
         """Move the category selection to Favorites and focus the channel list."""
+        if (getattr(self, "view_mode", "live") == "vod"
+                and favorites.FAVORITES_GROUP in getattr(self, "_vod_keys", ())):
+            self.group_list.SetSelection(self._vod_keys.index(favorites.FAVORITES_GROUP))
+            self._vod_on_group_select()
+            return
         if getattr(self, "view_mode", "live") != "live":
             self._set_view_mode("live")
         if not self._favorite_channels():
@@ -2348,7 +2383,9 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             self.Bind(wx.EVT_TIMER, self.on_timer_refresh, self.refresh_timer)
         else:
             self.refresh_timer.Stop()
-        self.refresh_timer.Start(3 * 60 * 60 * 1000, wx.TIMER_CONTINUOUS)
+        hours = viewing_tools.refresh_hours(self.config.get("playlist_refresh_hours"))
+        if hours:
+            self.refresh_timer.Start(hours * 60 * 60 * 1000, wx.TIMER_CONTINUOUS)
 
     def on_timer_refresh(self, event):
         # This full cycle can be triggered by the timer.
@@ -2750,6 +2787,9 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
                 self._speak(done)
             # Now that playlists are loaded, start the other processes.
             self.start_refresh_timer()
+            play_last = getattr(self, "_play_last_channel_at_start", None)
+            if play_last is not None:
+                play_last()
             self._schedule_auto_update_check()
             LOG.info("Playlist load finished: %d channels applied in %.1f s",
                      len(all_channels), time.monotonic() - started)
@@ -2880,6 +2920,9 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             channel = item.get("data")
         elif item.get("type") == "epg":
             channel = self._find_channel_for_epg(item.get("data", {}))
+        elif item.get("type") == "vod_series":
+            self._show_series_context_menu(item["data"])
+            return
         if not channel:
             return
         menu = wx.Menu()
@@ -2890,10 +2933,13 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
         menu.Bind(wx.EVT_MENU, lambda evt, ch=channel: self._toggle_favorite(ch), fav_item)
 
         if self.recorder.is_recording(self._channel_record_key(channel)):
-            rec_item = menu.Append(wx.ID_ANY, _("Stop Recording"))
+            rec_item = menu.Append(wx.ID_ANY, _("Cancel Download") if channel.get("kind") == vod.KIND_MOVIE
+                                   else _("Stop Recording"))
         else:
-            rec_item = menu.Append(wx.ID_ANY, _("Record"))
+            rec_item = menu.Append(wx.ID_ANY, _("Download") if channel.get("kind") == vod.KIND_MOVIE
+                                   else _("Record"))
         menu.Bind(wx.EVT_MENU, lambda evt, ch=channel: self._record_channel(ch), rec_item)
+        self._add_vod_details_item(menu, channel)
 
         if item.get("type") == "epg":
             reminder_item = menu.Append(wx.ID_ANY, _("Set Reminder..."))
@@ -2905,13 +2951,13 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
                 lambda evt, ch=channel, prog=item.get("data", {}): self._schedule_program_recording(ch, prog),
                 sched_item,
             )
-        elif not self._channel_is_epg_exempt(channel):
+        elif not self._channel_is_epg_exempt(channel) and channel.get("kind") != vod.KIND_MOVIE:
             # A channel row is just as useful a starting point as a search result:
             # open its upcoming guide so the user can choose the programme first.
             sched_item = menu.Append(wx.ID_ANY, _("Schedule Recording..."))
             menu.Bind(wx.EVT_MENU, lambda evt, ch=channel: self._schedule_channel_recording(ch), sched_item)
 
-        if not self._channel_is_epg_exempt(channel):
+        if not self._channel_is_epg_exempt(channel) and channel.get("kind") != vod.KIND_MOVIE:
             epg_item = menu.Append(wx.ID_ANY, _("View EPG..."))
             menu.Bind(wx.EVT_MENU, lambda evt, ch=channel: self._view_channel_epg(ch), epg_item)
 
@@ -3173,11 +3219,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             message_box(_("Enter a positive channel number."),
                         _("Go to Channel Number"), wx.OK | wx.ICON_WARNING)
             return
-        def number(ch):
-            data = ch.get("provider-data") or {}
-            portal_number = data.get("number") if isinstance(data, dict) and ch.get("provider-type") == "stalker" else ""
-            return channel_number(ch.get("number") or ch.get("tvg-chno") or portal_number)
-        matches = [ch for ch in channels if number(ch) == digits]
+        matches = [ch for ch in channels if viewing_tools.number_of(ch) == digits]
         if len(matches) > 1:
             aliases = {_source_scope_id(src): self._scope_choice_label(src)
                        for src in self._scoped_sources()}
@@ -3196,7 +3238,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
         channel = matches[0] if matches else None
         if channel is None and len(digits) <= len(str(len(channels))) and int(digits) <= len(channels):
             at_position = channels[int(digits) - 1]
-            if not number(at_position):
+            if not viewing_tools.number_of(at_position):
                 channel = at_position
         if channel is None:
             message_box(_("Channel number {number} was not found.").format(number=digits),
@@ -6702,6 +6744,13 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             self.group_list.Clear()
             self.channel_list.Clear()
 
+            if not scoped_channels and IPTVClient._hidden_categories(self) and self.scoped_all_channels(
+                    include_hidden=True):
+                self.group_list.Append(_("Every category is hidden. Open View, then Choose Categories."))
+                self._group_keys = []
+                self._maybe_autostart_epg_import()
+                return
+
             if not scoped_channels:
                 # The playlist may still be loading. Saying "No channels
                 # found." then is the opposite of the truth: the app's own log
@@ -6959,7 +7008,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
         clients = dict(self.provider_clients)
         # Honour the playlist scope: only the selected playlist's VOD entries.
         m3u_channels = [
-            ch for ch in self.scoped_all_channels()
+            ch for ch in self.scoped_all_channels(include_hidden=True)
             if ch.get("provider-type") not in ("xtream", "stalker")
         ]
         scope = self.playlist_scope
@@ -7020,6 +7069,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
         try:
             self.group_list.Clear()
             self.channel_list.Clear()
+            self._vod_keys = []
             if not self.vod_group_order:
                 self.group_list.Append(_("No Video on Demand content found."))
                 self.group_list.SetSelection(0)
@@ -7027,39 +7077,67 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
                 # An empty list is silent to a screen-reader user: say it.
                 self._speak(_("No Video on Demand content found."))
                 return
-            for label in self.vod_group_order:
-                count = len(self.vod_groups.get(label, []))
-                self.group_list.Append(f"{label} ({count})")
+            hidden = IPTVClient._hidden_categories(self)
+            shown = [label for label in self.vod_group_order
+                     if (viewing_tools.VOD_SCOPE, label) not in hidden]
+            if len(self.vod_group_order) > 1:
+                shown.insert(0, viewing_tools.ALL_VOD)
+            self._vod_keys = shown
+            if self._vod_items(favorites.FAVORITES_GROUP):
+                shown.insert(int(len(self.vod_group_order) > 1), favorites.FAVORITES_GROUP)
+            for label in shown:
+                count = len(self._vod_items(label))
+                if label == favorites.FAVORITES_GROUP:
+                    self.group_list.Append(self._favorites_group_label(count))
+                elif label == viewing_tools.ALL_VOD:
+                    # A path of its own: "/" and ">" in a translation must not make branches.
+                    text = _("All Movies and Series")
+                    self.group_list.Append(f"{text} ({count})", tree_path=[("all", text)])
+                else:
+                    self.group_list.Append(f"{label} ({count})")
             self.group_list.SetSelection(0)
         finally:
             try:
                 self.group_list.Thaw()
             except Exception:
                 LOG.debug("IPTVClient._refresh_vod_group_ui: ignored exception", exc_info=True)
-        if self.vod_group_order:
+        if self._vod_keys:
             self.on_group_select()
+
+    def _vod_items(self, key) -> List[Dict]:
+        """The rows of one Video on Demand category, sentinels included."""
+        if key in (viewing_tools.ALL_VOD, favorites.FAVORITES_GROUP):
+            hidden = IPTVClient._hidden_categories(self) if key == viewing_tools.ALL_VOD else ()
+            items = [item for label in self.vod_group_order
+                     if (viewing_tools.VOD_SCOPE, label) not in hidden
+                     for item in self.vod_groups.get(label, [])]
+            return items if key == viewing_tools.ALL_VOD else favorites.filter_channels(
+                items, self._favorite_key_set)
+        return self.vod_groups.get(key, [])
 
     def _vod_on_group_select(self):
         sel = self.group_list.GetSelection()
-        if sel == wx.NOT_FOUND or sel >= len(self.vod_group_order):
+        if sel == wx.NOT_FOUND or sel >= len(self._vod_keys):
             return
-        label = self.vod_group_order[sel]
+        label = self._vod_keys[sel]
         self.vod_current_group = label
         self._vod_series_return_group = None
-        items = self.vod_groups.get(label, [])
-        self._vod_show_items(items)
+        self._vod_show_items(self._vod_items(label))
 
     def _vod_show_items(self, items: List[Dict]):
         """Render a category listing: movies play directly, series drill in."""
         self._vod_episode_request = None
         aliases = {_source_scope_id(src): self._scope_choice_label(src) for src in self._scoped_sources()}
         displayed = []
+        items = IPTVClient._in_chosen_order(self, items)
         for item, label in zip(items, favorites.history_labels(items, aliases)):
             if item.get("kind") == vod.KIND_SERIES:
-                displayed.append({"type": "vod_series", "data": item, "label": label})
+                displayed.append({"type": "vod_series", "data": item,
+                                  "plain": label, "label": self._decorate_channel_label(label, item)})
             else:
                 row = {"type": "channel", "data": item}
                 if label != item.get("name"):
+                    row["plain"] = label
                     row["label"] = self._decorate_channel_label(label, item)
                 displayed.append(row)
         self._populate_token += 1
@@ -7146,9 +7224,9 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
     def _vod_go_back(self):
         label = self._vod_series_return_group or self.vod_current_group
         self._vod_series_return_group = None
-        if label and label in self.vod_groups:
+        if label and (label in self.vod_groups or label in self._vod_keys):
             self.vod_current_group = label
-            self._vod_show_items(self.vod_groups.get(label, []))
+            self._vod_show_items(self._vod_items(label))
         else:
             self._refresh_vod_group_ui()
 
@@ -7156,7 +7234,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
         """Substring-filter the current VOD category by item name."""
         if not self.vod_current_group:
             return
-        items = self.vod_groups.get(self.vod_current_group, [])
+        items = self._vod_items(self.vod_current_group)
         if not txt:
             self._vod_show_items(items)
             return
@@ -7184,9 +7262,14 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
 
     def _hash_epg_sources(self, sources: List[str]) -> str:
         normalized = []
+        shifts = getattr(self, "config", {}).get("epg_time_shifts")
         for src in sources:
             if isinstance(src, str):
                 normalized.append(src.strip())
+                shift = viewing_tools.guide_shift(shifts, source_name_key(src))
+                if shift:
+                    # Moving a guide's times has to bring it in again.
+                    normalized.append(f"{src.strip()}@{shift}")
             else:
                 try:
                     normalized.append(json.dumps(src, sort_keys=True))
@@ -7343,6 +7426,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             try:
                 db = EPGDatabase(get_db_path(), for_threading=True)
                 try:
+                    db.guide_shifts = self.config.get("epg_time_shifts")
                     loaded = db.import_epg_xml(sources)
                 finally:
                     db.close()
@@ -7674,7 +7758,7 @@ class IPTVClient(AccessibleToolsMixin, PersonalToolsMixin, PlanningMixin, LiveBu
             grp = label.split(" (", 1)[0]
         self.current_group = grp
 
-        source = self._source_for_group(grp)
+        source = IPTVClient._in_chosen_order(self, self._source_for_group(grp))
         self._populate_channel_list_chunked(
             source,
             selected_channel_key=selected_channel_key,

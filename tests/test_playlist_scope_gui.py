@@ -338,3 +338,97 @@ def test_back_discards_a_late_xtream_episode_result(scope_frame, monkeypatch, fa
     app.Yield()
     assert frame.displayed[0]["type"] == "vod_series"
     assert not messages
+
+
+@pytest.fixture
+def tools_frame(scope_frame, monkeypatch):
+    """The real window with both playlists shown and settings kept in memory."""
+    frame, _saves, app = scope_frame
+    monkeypatch.setattr(frame, "_save_tool_settings", frame.config.update)
+    monkeypatch.setattr(frame, "_schedule_media_probe", lambda *_args: None)
+    spoken = []
+    monkeypatch.setattr(frame, "_show_playing_info", spoken.append)
+    frame.playlist_scope = main.ALL_PLAYLISTS_SCOPE
+    frame.config.pop("hidden_categories", None)
+    frame.all_channels = [
+        {"name": name, "group": group, "playlist-id": scope, "url": "http://h/" + name}
+        for name, group, scope in (("b", "First", "p1"), ("a", "First", "p1"), ("c", "First", "p2"))]
+    frame.channels_by_group = {"First": frame.all_channels}
+    frame._invalidate_playlist_index()
+    frame._refresh_group_ui()
+    app.Yield()
+    return frame, app, spoken
+
+
+def test_hiding_a_category_hides_only_that_playlists_one(tools_frame):
+    frame, app, _spoken = tools_frame
+    frame.group_list.SetSelection(frame._group_keys.index(("playlist-group", "p1", "First")))
+    pairs, name = frame._selected_category()
+    assert (pairs, name) == ({("p1", "First")}, "First")
+    assert frame._save_hidden_categories(pairs)
+    app.Yield()
+    assert [row["data"]["name"] for row in frame.displayed] == ["c"]
+    assert ("playlist-group", "p1", "First") not in frame._group_keys
+    assert frame._save_hidden_categories({("p1", "First"), ("p2", "First")})
+    assert frame._group_keys == [] and "hidden" in frame.group_list.GetString(0)
+    assert frame._save_hidden_categories(set())
+    assert len(frame.displayed) == 3
+
+
+def test_category_picker_hides_what_was_unchecked(tools_frame, monkeypatch):
+    import viewing_tools_ui
+
+    frame, _app, _spoken = tools_frame
+
+    def uncheck_first(dialog):
+        assert dialog.list.GetCount() == 2 and "One" in dialog.list.GetString(0)
+        dialog.list.Check(0, False)
+        return wx.ID_OK
+    monkeypatch.setattr(viewing_tools_ui, "show_modal", uncheck_first)
+    frame._choose_categories()
+    assert frame.config["hidden_categories"] == [["p1", "First"]]
+
+
+def test_sorted_list_is_the_order_channel_up_and_down_follow(tools_frame, monkeypatch):
+    frame, _app, _spoken = tools_frame
+    played = []
+    monkeypatch.setattr(frame, "_play_live_channel", lambda channel: played.append(channel["name"]))
+    frame.config["channel_sort"] = "name"
+    frame._refresh_current_view()
+    assert [row["data"]["name"] for row in frame.displayed] == ["a", "b", "c"]
+    frame._internal_player_channel = frame.displayed[0]["data"]
+    frame._step_channel(1)
+    frame._step_channel(-1)
+    assert played == ["b", "c"]
+    # Not on screen any more: its own category is walked instead.
+    frame.displayed = []
+    frame._step_channel(1)
+    assert played[-1] == "b"
+
+
+def test_vod_tree_offers_everything_and_starred_titles(tools_frame, monkeypatch):
+    import viewing_tools
+
+    frame, app, _spoken = tools_frame
+    monkeypatch.setattr(main, "save_config", lambda value: None)
+    film = {"kind": "movie", "name": "Film", "url": "http://h/f", "provider-id": "p1", "added": "1"}
+    show = {"kind": "series", "name": "Show", "series_id": 1, "provider-id": "p1", "added": "2"}
+    frame.view_mode, frame.vod_loaded = "vod", True
+    frame.vod_group_order, frame.vod_groups = ["Movies", "Series"], {"Movies": [film], "Series": [show]}
+    frame._refresh_vod_group_ui()
+    app.Yield()
+    assert frame._vod_keys == [viewing_tools.ALL_VOD, "Movies", "Series"]
+    assert [row["data"]["name"] for row in frame.displayed] == ["Film", "Show"]
+    frame._vod_apply_filter("sho")
+    assert [row["data"]["name"] for row in frame.displayed] == ["Show"]
+    frame._toggle_favorite_selected()
+    assert frame._vod_keys[1] == main.favorites.FAVORITES_GROUP
+    assert "Favorite" in frame.channel_list.OnGetItemText(0, 0)
+    frame._go_to_favorites()
+    assert [row["data"]["name"] for row in frame.displayed] == ["Show"]
+    frame._toggle_favorite_selected()
+    assert main.favorites.FAVORITES_GROUP not in frame._vod_keys
+    frame.config["channel_sort"] = "newest"
+    frame._refresh_current_view()
+    assert [row["data"]["name"] for row in frame.displayed] == ["Show", "Film"]
+    frame.view_mode = "live"

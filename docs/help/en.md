@@ -78,6 +78,8 @@ The category list holds the channel groups from your playlists. Its first rows a
 - Tab opens the highlighted category and moves to the Search field.
 - Left and Right arrows collapse and expand a category that has sub-groups.
 
+The Applications key or Shift+F10 on a category offers Hide and Choose Categories. A hidden category is left out of the category list, All Channels and searches; its favorite channels stay in Favorites. View > Choose Categories lists every category with a check box, so you can hide or show many at once. Live channels and video on demand each have their own list.
+
 ### Searching {#search}
 
 Enter a channel name or part of it in Search and press Enter or Tab. Clear the field and press Enter to show the whole category again. To find a programme currently on air by title, press Ctrl+W and use the Filter field.
@@ -94,6 +96,8 @@ The channel list shows the channels of the chosen category or search.
 - Ctrl+Shift+I announces the current channel, programme times, next programme and recording status without moving focus.
 
 Favorite channels are marked "(Favorite)", and each row also names the programme on air now when the guide has it. When a search also found programmes, their rows name the programme and the channel it is on.
+
+Ctrl+Page Down and Ctrl+Page Up play the next and previous channel of the list on screen. View > Sort Channels orders the list by playlist order, name or channel number, or puts the newest films and series first.
 
 ### Episode description and stream URL {#episode-description}
 
@@ -127,6 +131,8 @@ Playback > Previous Episode (Ctrl+PageUp) and Next Episode (Ctrl+PageDown) switc
 
 Continue Watching now has a Type choice for Video on Demand or Recordings. Local positions remain in a separate store. Checking a recording searches only the configured recording folders in the background and requires its exact path and file signature. Missing or replaced files are not played. Removing or clearing positions affects only the selected type.
 
+All Movies and Series, at the top of the category list, holds the whole catalogue, so a search there covers every category. Ctrl+D adds a film or series to Favorites, which then appears as a category. The Applications key on a title also offers Download, which saves the film or episode with your recordings, and Details, which reads the plot, cast, genre and rating when the provider has them.
+
 ## Playlist Manager {#playlist-manager}
 
 File > Playlist Manager (Ctrl+M) lists your playlist sources. It opens with the list focused.
@@ -141,6 +147,8 @@ On a source in the list, the Applications key or Shift+F10 opens its menu: Copy 
 Refresh (F5) on the same menu downloads that playlist again and reloads the channels, and says when it is done. A new playlist has to be saved with OK first. Playlists are also refreshed each time the program starts and every three hours. Only the highlighted playlist is refreshed; the others keep their channels. To refresh every playlist, press Ctrl+A in the list first.
 
 Choose OK to keep your changes, or Cancel to forget them. The channels reload after OK.
+
+Edit (Ctrl+E) on the same menu changes a source's address or an account's details. An edited account keeps its favorites and hidden categories.
 
 ### Xtream Codes accounts {#xtream-codes}
 
@@ -168,6 +176,8 @@ File > EPG Manager (Ctrl+E) lists your guide sources.
 Also use the guide each playlist links to: many playlists name their own guide in their first line. While this is checked, as it is by default, those guides are imported along with the sources above, and a guide you already added is not imported twice.
 
 The Applications key or Shift+F10 on a source opens its menu: Copy URL, Rename (F2) and Delete (Del). Choose OK to keep your changes.
+
+Edit (Ctrl+E) changes a guide's address. If a guide's times are wrong by a fixed amount, Options > Guide Time Shift moves them earlier or later by the minutes you enter, then imports the guides again.
 
 ### Importing the guide {#import-epg}
 
@@ -261,6 +271,8 @@ Mute / Unmute silences the built-in player without pausing playback or recording
 In the built-in player's Playback menu, Add Named Bookmark saves the current position in on-demand media or a local recording. Seeking and a known duration are required. Named Bookmarks lists the current item's bookmarks: Enter or Go to Bookmark jumps to a position; Rename and Delete manage the selected entry. Names must be unique within that item. Up to 1000 bookmarks can be saved in total. These bookmarks are separate from the automatic resume position.
 
 With the local live buffer active, Playback > Save Recent Broadcast saves the last seconds or minutes as a new MPEG-TS file. Choose the duration and a filename. Only complete local segments are used, so the excerpt may start slightly earlier. Cancel stops the export and keeps existing files.
+
+N and P play the next and previous channel of the list in the main window. Shift+I opens Stream Information, with the picture size, the video and audio formats and the buffer. On the Playback menu, Audio Delay corrects sound that is ahead of or behind the picture in the current stream, and Picture Shape changes a stretched or squeezed picture until you close the player.
 
 ### Audio tracks {#audio-tracks}
 
@@ -441,6 +453,7 @@ The Options menu holds the program's settings. Each one is saved as soon as you 
 - Automatic Announcements: choose None, Errors only, Important events or Detailed status for automatic player and channel feedback. The same menu switches three kinds of announcements on or off separately: Playback, Subtitles and Guide.
 - Keyboard Shortcuts: change a command's key combination. Conflicting shortcuts are rejected; restart the program after saving.
 - Export Settings and Import Settings: save or restore an encrypted backup of playlists, guide sources, favorites and preferences. Keep the backup password; you need it to restore provider credentials. Import first explains and saves a verified encrypted recovery copy of your current settings under a new password you create, then asks for the existing password of the backup being imported; cancelling leaves your settings unchanged.
+- Playback and Refresh Settings: the player's buffer, the highest stream quality, how often playlists (every three hours by default) and the programme guide are refreshed, and whether the last watched channel plays when the program starts.
 
 ### Language {#language}
 
@@ -495,6 +508,7 @@ Main window:
 - Ctrl+Shift+D: show the catch-up download windows.
 - Ctrl+Shift+J: show the built-in player.
 - Ctrl+0: return to the previous channel. Ctrl+H: choose a recently watched channel. Ctrl+G: enter a channel number.
+- Ctrl+Page Down and Ctrl+Page Up: next and previous channel in the list.
 - Ctrl+Shift+I: announce what is playing now and next, including recording status.
 - Ctrl+Shift+P: play or pause the built-in player.
 - Ctrl+Shift+S: stop the built-in player.
@@ -511,6 +525,7 @@ Built-in player:
 - Ctrl+S: stop.
 - Ctrl+R: record.
 - S: cycle subtitle tracks. I: announce what is playing. Shift+S: speak subtitles. C: read the current subtitle. Page Up and Page Down: earlier and later subtitles.
+- N and P: next and previous channel. Shift+I: stream information.
 - Up and Down: volume in 2% steps; with Ctrl, 5% steps.
 - A: next audio track.
 - D: audio output device.
@@ -523,6 +538,7 @@ Lists of sources in the Playlist Manager and EPG Manager:
 
 - F2: rename.
 - Delete: delete.
+- Ctrl+E: edit.
 
 ## Getting help {#support}
 

@@ -69,6 +69,8 @@ Lista kategorii zawiera grupy kanałów z twoich playlist. Jej pierwsze wiersze 
 - Tab otwiera podświetloną kategorię i przechodzi do pola Szukaj.
 - Strzałki lewo i prawo zwijają i rozwijają kategorię z podgrupami.
 
+Na kategorii klawisz aplikacji albo Shift+F10 oferuje polecenia Ukryj i Wybierz kategorie. Ukryta kategoria nie pojawia się na liście kategorii, w sekcji Wszystkie kanały ani w wyszukiwaniu; jej ulubione kanały pozostają w Ulubionych. Widok > Wybierz kategorie pokazuje każdą kategorię z polem wyboru, więc można ukryć lub pokazać wiele naraz. Kanały na żywo i wideo na żądanie mają osobne listy.
+
 ### Wyszukiwanie {#search}
 
 Wpisz nazwę kanału lub jej fragment i naciśnij Enter albo Tab. Wyczyść pole i naciśnij Enter, aby ponownie wyświetlić całą kategorię. Aby wyszukać nadawaną właśnie audycję według tytułu, naciśnij Ctrl+W i użyj filtra.
@@ -85,6 +87,8 @@ Lista kanałów pokazuje kanały wybranej kategorii albo wyszukiwania.
 - Ctrl+Shift+I ogłasza bieżący kanał, godziny programu, następny program i stan nagrywania bez przesuwania fokusu.
 
 Ulubione kanały są oznaczone „(Ulubione)", a każdy wiersz podaje też audycję właśnie nadawaną, gdy przewodnik ją zna. Gdy wyszukiwanie znalazło też audycje, jego wiersze podają audycję i kanał, na którym leci.
+
+Ctrl+Page Down i Ctrl+Page Up odtwarzają następny i poprzedni kanał z listy na ekranie. Widok > Sortuj kanały układa listę według listy odtwarzania, nazwy albo numeru kanału lub umieszcza najnowsze filmy i seriale na początku.
 
 ### Opis odcinka i adres URL strumienia {#episode-description}
 
@@ -118,6 +122,8 @@ Odtwarzanie > Poprzedni odcinek (Ctrl+PageUp) i Następny odcinek (Ctrl+PageDown
 
 Kontynuuj oglądanie pozwala wybrać typ: wideo na żądanie lub nagrania. Lokalne pozycje są przechowywane osobno. Sprawdzanie przeszukuje w tle tylko skonfigurowane foldery i wymaga zgodnej ścieżki oraz cech pliku. Brakujące lub zastąpione pliki nie są odtwarzane. Usuwanie lub czyszczenie pozycji dotyczy tylko wybranego typu.
 
+Wszystkie filmy i seriale, na początku listy kategorii, zawiera cały katalog, więc wyszukiwanie tam obejmuje każdą kategorię. Ctrl+D dodaje film lub serial do Ulubionych, które pojawiają się wtedy jako kategoria. Klawisz aplikacji na tytule oferuje też Pobierz, które zapisuje film lub odcinek razem z nagraniami, oraz Szczegóły, które odczytują fabułę, obsadę, gatunek i ocenę, jeśli dostawca je ma.
+
 ## Menedżer playlist {#playlist-manager}
 
 Plik > Menedżer playlist (Ctrl+M) wypisuje twoje źródła playlist. Otwiera się z fokusem na liście.
@@ -132,6 +138,8 @@ Na źródle na liście klawisz aplikacji albo Shift+F10 otwiera jego menu: Kopiu
 Odśwież (F5) w tym samym menu ponownie pobiera tę listę odtwarzania, wczytuje kanały od nowa i informuje o zakończeniu. Nową listę trzeba najpierw zapisać przyciskiem OK. Listy odtwarzania są też odświeżane przy każdym uruchomieniu programu i co trzy godziny. Odświeżana jest tylko zaznaczona lista; pozostałe zachowują swoje kanały. Aby odświeżyć wszystkie listy, najpierw naciśnij Ctrl+A na liście.
 
 Wybierz OK, aby zachować zmiany, albo Anuluj, aby je porzucić. Po OK kanały ładują się na nowo.
+
+Edytuj (Ctrl+E) w tym samym menu zmienia adres źródła lub dane konta. Edytowane konto zachowuje ulubione i ukryte kategorie.
 
 ### Konta Xtream Codes {#xtream-codes}
 
@@ -159,6 +167,8 @@ Plik > Menedżer EPG (Ctrl+E) wypisuje twoje źródła przewodnika.
 Używaj też EPG wskazanego przez każdą playlistę: wiele playlist podaje własny EPG w pierwszym wierszu. Dopóki to pole jest zaznaczone (domyślnie jest), te EPG są importowane razem z powyższymi źródłami, a EPG, który już dodano, nie jest importowany dwa razy.
 
 Klawisz aplikacji albo Shift+F10 na źródle otwiera jego menu: Kopiuj adres URL, Zmień nazwę (F2) i Usuń (Delete). Wybierz OK, aby zachować zmiany.
+
+Edytuj (Ctrl+E) zmienia adres przewodnika. Jeśli godziny przewodnika są błędne o stałą wartość, Opcje > Przesunięcie czasu przewodnika przesuwa je wcześniej lub później o podaną liczbę minut, a potem importuje przewodniki ponownie.
 
 ### Importowanie przewodnika {#import-epg}
 
@@ -252,6 +262,8 @@ Wycisz / Włącz dźwięk wycisza wbudowany odtwarzacz bez wstrzymywania odtwarz
 W menu Odtwarzanie wbudowanego odtwarzacza Dodaj nazwaną zakładkę zapisuje bieżącą pozycję materiału na żądanie lub lokalnego nagrania. Wymagane są przewijanie i znany czas trwania. Nazwane zakładki pokazuje wpisy bieżącego materiału: Enter lub Przejdź do zakładki otwiera pozycję; Zmień nazwę i Usuń zarządzają wybranym wpisem. Nazwy muszą być unikalne w obrębie materiału. Łącznie można zapisać do 1000 zakładek, niezależnie od automatycznej pozycji wznowienia.
 
 Gdy działa lokalny bufor, polecenie Odtwarzanie > Zapisz ostatnie minuty zapisuje fragment w nowym pliku MPEG-TS. Podaj długość w sekundach i nazwę pliku. Zapisywane są całe segmenty, więc fragment może zaczynać się nieco wcześniej. Eksport można anulować.
+
+N i P odtwarzają następny i poprzedni kanał z listy w oknie głównym. Shift+I otwiera Informacje o strumieniu z rozmiarem obrazu, formatami wideo i dźwięku oraz buforem. W menu Odtwarzanie polecenie Opóźnienie dźwięku poprawia dźwięk, który wyprzedza obraz albo się za nim spóźnia w bieżącym strumieniu, a Kształt obrazu zmienia rozciągnięty lub ściśnięty obraz do czasu zamknięcia odtwarzacza.
 
 ### Ścieżki audio {#audio-tracks}
 
@@ -433,6 +445,7 @@ Menu Opcje zawiera ustawienia programu. Każde jest zapisywane od razu po zmiani
 - Automatyczne powiadomienia: wybierz Brak, Tylko błędy, Ważne zdarzenia lub Szczegółowy status, aby uzyskać automatyczną informację zwrotną o odtwarzaczu i kanale. To samo menu włącza lub wyłącza osobno trzy rodzaje ogłoszeń: Odtwarzanie, Napisy i Przewodnik.
 - Skróty klawiaturowe: zmień kombinację klawiszy polecenia. Skróty powodujące konflikt są odrzucane; uruchom ponownie program po zapisaniu.
 - Eksportuj ustawienia i importuj ustawienia: zapisz lub przywróć zaszyfrowaną kopię zapasową list odtwarzania, źródeł przewodników, ulubionych i preferencji. Zachowaj hasło zapasowe; potrzebujesz go, aby przywrócić dane uwierzytelniające dostawcy. Import najpierw wyjaśnia i zapisuje zweryfikowaną zaszyfrowaną kopię odzyskiwania bieżących ustawień pod nowym hasłem utworzonym przez użytkownika, a następnie pyta o istniejące hasło importowanej kopii zapasowej; anulowanie pozostawia ustawienia bez zmian.
+- Ustawienia odtwarzania i odświeżania: bufor odtwarzacza, najwyższa jakość strumienia, częstotliwość odświeżania list odtwarzania (domyślnie co trzy godziny) i przewodnika po programach oraz to, czy po uruchomieniu programu odtwarzany jest ostatnio oglądany kanał.
 
 ### Język {#language}
 
@@ -487,6 +500,7 @@ Okno główne:
 - Ctrl+Shift+D: pokazanie okien pobierania powtórek.
 - Ctrl+Shift+J: pokazanie wbudowanego odtwarzacza.
 - Ctrl+0: powrót do poprzedniego kanału. Ctrl+H: wybierz ostatnio oglądany kanał. Ctrl+G: wprowadź numer kanału.
+- Ctrl+Page Down i Ctrl+Page Up: następny i poprzedni kanał na liście.
 - Ctrl+Shift+I: ogłaszaj, co jest odtwarzane teraz i w następnej kolejności, łącznie ze stanem nagrania.
 - Ctrl+Shift+P: odtwarzanie albo wstrzymanie wbudowanego odtwarzacza.
 - Ctrl+Shift+S: zatrzymanie wbudowanego odtwarzacza.
@@ -503,6 +517,7 @@ Wbudowany odtwarzacz:
 - Ctrl+S: zatrzymanie.
 - Ctrl+R: nagrywanie.
 - S: Cykliczne ścieżki napisów. I: Ogłoś, co jest odtwarzane. Shift+S: odczytuj napisy. C: odczytaj bieżący napis. Page Up i Page Down: wcześniejsze i późniejsze napisy.
+- N i P: następny i poprzedni kanał. Shift+I: informacje o strumieniu.
 - Góra i Dół: głośność skokami po 2%; z Ctrl, skoki po 5%.
 - A: następna ścieżka audio.
 - D: urządzenie wyjścia audio.
@@ -515,6 +530,7 @@ Listy źródeł w Menedżerze playlist i Menedżerze EPG:
 
 - F2: zmiana nazwy.
 - Delete: usuwanie.
+- Ctrl+E: edytuj.
 
 ## Uzyskiwanie pomocy {#support}
 

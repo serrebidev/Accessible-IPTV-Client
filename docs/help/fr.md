@@ -69,6 +69,8 @@ La liste des catégories contient les groupes de chaînes de vos listes. Ses pre
 - Tab ouvre la catégorie surlignée et passe au champ Rechercher.
 - Les flèches gauche et droite replient et déplient une catégorie qui a des sous-groupes.
 
+Sur une catégorie, la touche Applications ou Shift+F10 propose Masquer et Choisir les catégories. Une catégorie masquée n'apparaît plus dans la liste des catégories, dans Toutes les chaînes ni dans les recherches ; ses chaînes favorites restent dans Favoris. Affichage > Choisir les catégories présente toutes les catégories avec une case à cocher, pour en masquer ou en afficher beaucoup à la fois. Les chaînes en direct et la vidéo à la demande ont chacune leur propre liste.
+
 ### Recherche {#search}
 
 Saisissez tout ou partie du nom de la chaîne, puis appuyez sur Entrée ou Tab. Effacez le champ et appuyez sur Entrée pour retrouver toute la catégorie. Pour rechercher par titre une émission en cours, appuyez sur Ctrl+W et utilisez le filtre.
@@ -85,6 +87,8 @@ La liste des chaînes affiche les chaînes de la catégorie ou de la recherche c
 - Ctrl+Shift+I annonce la chaîne actuelle, les horaires des programmes, le prochain programme et l'état d'enregistrement sans déplacer le focus.
 
 Les chaînes favorites sont marquées « (Favori) », et chaque ligne nomme aussi l'émission à l'antenne quand le guide la connaît. Quand une recherche a aussi trouvé des émissions, ses lignes nomment l'émission et la chaîne qui la diffuse.
+
+Ctrl+Page suivante et Ctrl+Page précédente lisent la chaîne suivante et la chaîne précédente de la liste affichée. Affichage > Trier les chaînes classe la liste selon l'ordre de la liste de lecture, le nom ou le numéro de chaîne, ou place d'abord les films et séries les plus récents.
 
 ### Description de l'épisode et URL du flux {#episode-description}
 
@@ -118,6 +122,8 @@ Lecture > Épisode précédent (Ctrl+Page précédente) et Épisode suivant (Ctr
 
 Continuer à regarder propose un choix de type : vidéo à la demande ou enregistrements. Les positions locales restent séparées. Leur vérification recherche en arrière-plan dans les seuls dossiers configurés et exige un chemin et des caractéristiques de fichier identiques. Les fichiers absents ou remplacés ne sont pas lus. La suppression des positions concerne seulement le type sélectionné.
 
+Tous les films et séries, en haut de la liste des catégories, contient tout le catalogue : une recherche y couvre donc toutes les catégories. Ctrl+D ajoute un film ou une série aux Favoris, qui apparaissent alors comme une catégorie. Sur un titre, la touche Applications propose aussi Télécharger, qui enregistre le film ou l'épisode avec vos enregistrements, et Détails, qui lit l'intrigue, la distribution, le genre et la note lorsque le fournisseur les a.
+
 ## Gestionnaire de listes de lecture {#playlist-manager}
 
 Fichier > Gestionnaire de listes de lecture (Ctrl+M) liste vos sources de listes de lecture. Il s'ouvre avec le focus sur la liste.
@@ -132,6 +138,8 @@ Sur une source de la liste, la touche Applications ou Shift+F10 ouvre son menu :
 Actualiser (F5), dans le même menu, télécharge à nouveau cette liste et recharge les chaînes, puis annonce la fin. Une nouvelle liste doit d'abord être enregistrée avec OK. Les listes sont aussi actualisées à chaque démarrage du programme et toutes les trois heures. Seule la liste en surbrillance est actualisée ; les autres gardent leurs chaînes. Pour actualiser toutes les listes, appuyez d'abord sur Ctrl+A dans la liste.
 
 Choisissez OK pour conserver vos modifications, ou Annuler pour les abandonner. Les chaînes se rechargent après OK.
+
+Modifier (Ctrl+E), dans le même menu, change l'adresse d'une source ou les informations d'un compte. Un compte modifié garde ses favoris et ses catégories masquées.
 
 ### Comptes Xtream Codes {#xtream-codes}
 
@@ -159,6 +167,8 @@ Fichier > Gestionnaire EPG (Ctrl+E) liste vos sources de guide.
 Utiliser aussi l'EPG indiqué par chaque liste de lecture : beaucoup de listes indiquent leur propre EPG dans leur première ligne. Tant que cette case est cochée (c'est le cas par défaut), ces EPG sont importés avec les sources ci-dessus, et un EPG que vous avez déjà ajouté n'est pas importé deux fois.
 
 La touche Applications ou Shift+F10 sur une source ouvre son menu : Copier l'URL, Renommer (F2) et Supprimer (Suppr). Choisissez OK pour conserver vos modifications.
+
+Modifier (Ctrl+E) change l'adresse d'un guide. Si les horaires d'un guide sont décalés d'une durée fixe, Options > Décalage horaire du guide les avance ou les retarde du nombre de minutes saisi, puis importe à nouveau les guides.
 
 ### Importer le guide {#import-epg}
 
@@ -252,6 +262,8 @@ Activer / Désactiver le son coupe le son du lecteur intégré sans interrompre 
 Dans le menu Lecture du lecteur intégré, Ajouter un signet nommé mémorise la position actuelle d’un contenu à la demande ou d’un enregistrement local. Le déplacement et une durée connue sont nécessaires. Signets nommés affiche les signets du contenu actuel : Entrée ou Aller au signet rejoint la position ; Renommer et Supprimer gèrent l’entrée choisie. Chaque nom doit être unique pour ce contenu. Jusqu’à 1000 signets peuvent être conservés, indépendamment de la position de reprise automatique.
 
 Si la mémoire tampon locale est active, Lecture > Enregistrer les dernières minutes crée un fichier MPEG-TS. Indiquez la durée en secondes et choisissez un nouveau nom de fichier. L’extrait commence au début d’un segment complet et peut donc démarrer un peu plus tôt. L’exportation peut être annulée.
+
+N et P lisent la chaîne suivante et la chaîne précédente de la liste de la fenêtre principale. Maj+I ouvre Informations sur le flux, avec la taille de l'image, les formats vidéo et audio et la mémoire tampon. Dans le menu Lecture, Décalage audio corrige un son en avance ou en retard sur l'image dans le flux actuel, et Format de l'image change une image étirée ou écrasée jusqu'à la fermeture du lecteur.
 
 ### Pistes audio {#audio-tracks}
 
@@ -433,6 +445,7 @@ Le menu Options contient les réglages du programme. Chacun est sauvegardé dès
 - Annonces automatiques : choisissez Aucune, Erreurs uniquement, Événements importants ou État détaillé pour les commentaires automatiques des joueurs et des chaînes. Le même menu active ou désactive séparément trois types d'annonces : Lecture, Sous-titres et Guide.
 - Raccourcis clavier : modifiez la combinaison de touches d'une commande. Les raccourcis conflictuels sont rejetés ; redémarrez le programme après avoir enregistré.
 - Paramètres d'exportation et paramètres d'importation : enregistrez ou restaurez une sauvegarde cryptée des listes de lecture, des sources de guide, des favoris et des préférences. Conservez le mot de passe de sauvegarde ; vous en avez besoin pour restaurer les informations d'identification du fournisseur. L'importation explique et enregistre d'abord une copie de récupération chiffrée et vérifiée de vos paramètres actuels avec un nouveau mot de passe que vous créez, puis demande le mot de passe existant de la sauvegarde à importer ; l'annulation laisse vos paramètres inchangés.
+- Réglages de lecture et d'actualisation : la mémoire tampon du lecteur, la qualité de flux maximale, la fréquence d'actualisation des listes de lecture (toutes les trois heures par défaut) et du guide des programmes, et la lecture ou non de la dernière chaîne regardée au démarrage du programme.
 
 ### Langue {#language}
 
@@ -487,6 +500,7 @@ Fenêtre principale :
 - Ctrl+Shift+D : montrer les fenêtres de téléchargement de rattrapage.
 - Ctrl+Shift+J : montrer le lecteur intégré.
 - Ctrl+0 : revenir à la chaîne précédente. Ctrl+H : choisissez une chaîne récemment regardée. Ctrl+G : saisissez un numéro de chaîne.
+- Ctrl+Page suivante et Ctrl+Page précédente : chaîne suivante et précédente dans la liste.
 - Ctrl+Shift+I : annonce ce qui est en cours de lecture maintenant et ensuite, y compris l'état de l'enregistrement.
 - Ctrl+Shift+P : lire ou mettre en pause le lecteur intégré.
 - Ctrl+Shift+S : arrêter le lecteur intégré.
@@ -503,6 +517,7 @@ Lecteur intégré :
 - Ctrl+S : arrêter.
 - Ctrl+R : enregistrer.
 - S: Cycle des pistes de sous-titres. I: Annoncez ce qui se joue. Maj+S : lire les sous-titres à voix haute. C : lire le sous-titre actuel. Page précédente et Page suivante : sous-titres précédents et suivants.
+- N et P : chaîne suivante et précédente. Maj+I : informations sur le flux.
 - Haut et Bas : volume par pas de 2 % ; avec Ctrl, pas de 5 %.
 - A : piste audio suivante.
 - D : périphérique de sortie audio.
@@ -515,6 +530,7 @@ Listes de sources dans le Gestionnaire de listes de lecture et le Gestionnaire E
 
 - F2 : renommer.
 - Suppr : supprimer.
+- Ctrl+E : modifier.
 
 ## Obtenir de l'aide {#support}
 

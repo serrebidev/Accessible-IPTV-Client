@@ -69,6 +69,8 @@ A lista de categorias contém os grupos de canais das suas listas. Suas primeira
 - Tab abre a categoria destacada e passa para o campo Pesquisar.
 - As setas para a esquerda e para a direita recolhem e expandem uma categoria com subgrupos.
 
+A tecla de menu de aplicativo ou Shift+F10 em uma categoria oferece Ocultar e Escolher categorias. Uma categoria oculta fica fora da lista de categorias, de Todos os canais e das buscas; seus canais favoritos continuam em Favoritos. Exibir > Escolher categorias lista todas as categorias com uma caixa de seleção, para ocultar ou mostrar muitas de uma vez. Os canais ao vivo e o vídeo sob demanda têm cada um a sua própria lista.
+
 ### Pesquisa {#search}
 
 Digite o nome do canal ou parte dele e pressione Enter ou Tab. Limpe o campo e pressione Enter para exibir toda a categoria novamente. Para buscar um programa no ar pelo título, pressione Ctrl+W e use o filtro.
@@ -85,6 +87,8 @@ A lista de canais mostra os canais da categoria ou pesquisa escolhida.
 - Ctrl+Shift+I anuncia o canal atual, os horários dos programas, o próximo programa e o status da gravação sem mover o foco.
 
 Os canais favoritos são marcados com "(Favorito)", e cada linha também nomeia o programa no ar quando o guia o tem. Quando uma pesquisa também encontrou programas, suas linhas nomeiam o programa e o canal em que ele passa.
+
+Ctrl+Page Down e Ctrl+Page Up reproduzem o próximo canal e o canal anterior da lista na tela. Exibir > Ordenar canais ordena a lista pela ordem da lista de reprodução, por nome ou por número do canal, ou coloca primeiro os filmes e séries mais recentes.
 
 ### Descrição do episódio e URL da transmissão {#episode-description}
 
@@ -118,6 +122,8 @@ Reprodução > Episódio anterior (Ctrl+PageUp) e Episódio seguinte (Ctrl+PageD
 
 Continuar assistindo permite escolher o tipo: vídeo sob demanda ou gravações. As posições locais são armazenadas separadamente. A verificação busca em segundo plano apenas nas pastas configuradas e exige o mesmo caminho e as mesmas características do arquivo. Arquivos ausentes ou substituídos não são reproduzidos. Remover ou limpar posições afeta apenas o tipo selecionado.
 
+Todos os filmes e séries, no topo da lista de categorias, contém o catálogo inteiro, então uma busca ali abrange todas as categorias. Ctrl+D adiciona um filme ou uma série aos Favoritos, que então aparece como categoria. A tecla de menu de aplicativo em um título também oferece Transferir, que salva o filme ou o episódio com suas gravações, e Detalhes, que lê o enredo, o elenco, o gênero e a avaliação quando o provedor os tem.
+
 ## Gerenciador de listas de reprodução {#playlist-manager}
 
 Arquivo > Gerenciador de listas de reprodução (Ctrl+M) lista suas fontes de listas de reprodução. Ele abre com o foco na lista.
@@ -132,6 +138,8 @@ Sobre uma fonte da lista, a tecla de menu de aplicativo ou Shift+F10 abre o menu
 Atualizar (F5) no mesmo menu baixa essa lista de novo e recarrega os canais, avisando quando termina. Uma lista nova precisa ser salva com OK antes. As listas também são atualizadas sempre que o programa inicia e a cada três horas. Só a lista destacada é atualizada; as outras mantêm seus canais. Para atualizar todas as listas, pressione Ctrl+A na lista antes.
 
 Escolha OK para manter suas mudanças, ou Cancelar para descartá-las. Os canais recarregam depois de OK.
+
+Editar (Ctrl+E) no mesmo menu muda o endereço de uma fonte ou os dados de uma conta. Uma conta editada mantém seus favoritos e suas categorias ocultas.
 
 ### Contas Xtream Codes {#xtream-codes}
 
@@ -159,6 +167,8 @@ Arquivo > Gerenciador de EPG (Ctrl+E) lista suas fontes de guia.
 Usar também o EPG indicado por cada lista de reprodução: muitas listas indicam o próprio EPG na primeira linha. Enquanto esta caixa estiver marcada (padrão), esses EPGs são importados junto com as fontes acima, e um EPG que você já adicionou não é importado duas vezes.
 
 A tecla de menu de aplicativo ou Shift+F10 sobre uma fonte abre o menu dela: Copiar URL, Renomear (F2) e Eliminar (Delete). Escolha OK para manter suas mudanças.
+
+Editar (Ctrl+E) muda o endereço de um guia. Se os horários de um guia estiverem errados por um valor fixo, Opções > Ajuste de horário do guia os adianta ou atrasa pelos minutos que você informar e depois importa os guias novamente.
 
 ### Importar o guia {#import-epg}
 
@@ -252,6 +262,8 @@ Silenciar / Ativar som silencia o player integrado sem pausar a reprodução nem
 No menu Reprodução do reprodutor integrado, Adicionar marcador com nome salva a posição atual de conteúdo sob demanda ou de uma gravação local. É necessário poder avançar ou retroceder e conhecer a duração. Marcadores com nome lista os marcadores do conteúdo atual: Enter ou Ir para o marcador abre a posição; Renomear e Excluir gerenciam a entrada selecionada. Os nomes devem ser únicos no mesmo conteúdo. Podem ser salvos até 1000 marcadores no total, separados da posição automática de retomada.
 
 Com o buffer local ativo, Reprodução > Salvar os últimos minutos cria um novo arquivo MPEG-TS. Informe a duração em segundos e escolha um nome para o arquivo. Como os segmentos são salvos por inteiro, o trecho pode começar um pouco antes. A exportação pode ser cancelada.
+
+N e P reproduzem o próximo canal e o canal anterior da lista na janela principal. Shift+I abre Informações da transmissão, com o tamanho da imagem, os formatos de vídeo e áudio e o buffer. No menu Reprodução, Atraso do áudio corrige o som adiantado ou atrasado em relação à imagem na transmissão atual, e Formato da imagem muda uma imagem esticada ou espremida até você fechar o reprodutor.
 
 ### Faixas de áudio {#audio-tracks}
 
@@ -433,6 +445,7 @@ O menu Opções contém as configurações do programa. Cada uma é salva assim 
 - Anúncios automáticos: escolha Nenhum, Somente erros, Eventos importantes ou Status detalhado para feedback automático do player e do canal. O mesmo menu ativa ou desativa separadamente três tipos de anúncios: Reprodução, Legendas e Guia.
 - Atalhos de teclado: altere a combinação de teclas de um comando. Atalhos conflitantes são rejeitados; reinicie o programa após salvar.
 - Configurações de exportação e configurações de importação: salve ou restaure um backup criptografado de listas de reprodução, fontes de guia, favoritos e preferências. Mantenha a senha de backup; você precisa dele para restaurar as credenciais do provedor. A importação primeiro explica e guarda uma cópia de recuperação encriptada e verificada das suas definições atuais com uma nova senha criada por si e depois pede a senha existente da cópia de segurança a importar; cancelar deixa as suas definições inalteradas.
+- Configurações de reprodução e atualização: o buffer do reprodutor, a maior qualidade de transmissão, com que frequência as listas de reprodução (a cada três horas por padrão) e o guia de programação são atualizados, e se o último canal assistido é reproduzido quando o programa inicia.
 
 ### Idioma {#language}
 
@@ -487,6 +500,7 @@ Janela principal:
 - Ctrl+Shift+D: mostrar as janelas de transferência de replay.
 - Ctrl+Shift+J: mostrar o reprodutor integrado.
 - Ctrl+0: retorna ao canal anterior. Ctrl+H: escolha um canal assistido recentemente. Ctrl+G: insira um número de canal.
+- Ctrl+Page Down e Ctrl+Page Up: próximo canal e canal anterior da lista.
 - Ctrl+Shift+I: anuncia o que está tocando agora e o próximo, incluindo o status da gravação.
 - Ctrl+Shift+P: reproduzir ou pausar o reprodutor integrado.
 - Ctrl+Shift+S: parar o reprodutor integrado.
@@ -503,6 +517,7 @@ Reprodutor integrado:
 - Ctrl+S: parar.
 - Ctrl+R: gravar.
 - S: Percorra as faixas de legenda. I: Anuncie o que está tocando. Shift+S: ler legendas em voz alta. C: ler a legenda atual. Page Up e Page Down: legendas anteriores e seguintes.
+- N e P: próximo canal e canal anterior. Shift+I: informações da transmissão.
 - Acima e Abaixo: volume em passos de 2%; com Ctrl, passos de 5%.
 - A: próxima faixa de áudio.
 - D: dispositivo de saída de áudio.
@@ -515,6 +530,7 @@ Listas de fontes no Gerenciador de listas de reprodução e no Gerenciador de EP
 
 - F2: renomear.
 - Delete: eliminar.
+- Ctrl+E: editar.
 
 ## Obter ajuda {#support}
 

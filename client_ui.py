@@ -54,6 +54,7 @@ class UiMixin:
         self.group_list = _AccessibleCategoryTree(p)
         self.group_list.Bind(wx.EVT_CHAR_HOOK, self.on_group_key)
         self.group_list.bind_activation(self._on_group_activated)
+        self.group_list.Bind(wx.EVT_CONTEXT_MENU, self._on_category_context_menu)
         self.playlist_scope_combo.Bind(wx.EVT_CHOICE, self.on_playlist_scope_choice)
         self._fill_playlist_scope_combo()
         vs_l.Add(self.playlist_scope_combo, 0, wx.EXPAND | wx.ALL, 5)
@@ -161,6 +162,7 @@ class UiMixin:
                 self.Bind(wx.EVT_MENU, self._play_previous_channel, id=1320)
                 self.Bind(wx.EVT_MENU, self._show_recent_channels, id=1321)
                 self.Bind(wx.EVT_MENU, self._go_to_channel_number, id=1322)
+                self._add_viewing_tools_menu(view_menu)
                 self._add_personal_tools_menu(view_menu)
                 self._add_channel_tools_menu(view_menu)
                 menu.AppendSubMenu(view_menu, _("View"))
@@ -179,6 +181,7 @@ class UiMixin:
                 if self.default_player == "Custom":
                     customitem.Check(True)
                 menu.AppendSubMenu(player_menu, _("Media Player to Use"))
+                self._add_viewing_settings_menu(menu)
                 menu.Append(1312, _("Preferred Audio Track..."))
                 self.Bind(wx.EVT_MENU, self._show_audio_preference_dialog, id=1312)
                 # Recordings submenu (Linux)
@@ -327,6 +330,7 @@ class UiMixin:
             # and a modeless window is easy to lose behind this one: this is
             # the way back to it.
             self.show_downloads_item = vm.Append(wx.ID_ANY, self._shortcut_label(_("Show Downloads"), "downloads"))
+            self._add_viewing_tools_menu(vm)
             self._add_personal_tools_menu(vm)
             self._add_channel_tools_menu(vm)
             mb.Append(vm, _("View"))
@@ -347,6 +351,7 @@ class UiMixin:
                 self.player_menu_items.append((item, label))
             self.player_Custom = player_menu.AppendRadioItem(wx.ID_ANY, _("Custom Player..."))
             om.AppendSubMenu(player_menu, _("Media Player to Use"))
+            self._add_viewing_settings_menu(om)
             self.audio_preference_item = om.Append(wx.ID_ANY, _("Preferred Audio Track..."))
             self.Bind(wx.EVT_MENU, self._show_audio_preference_dialog, self.audio_preference_item)
             # Language submenu (Windows/macOS)
@@ -568,6 +573,8 @@ class UiMixin:
         self.Bind(wx.EVT_MENU, self.show_whats_on_now, id=4025)
         self.Bind(wx.EVT_MENU, self._announce_what_is_playing, id=4026)
         self.Bind(wx.EVT_MENU, self._toggle_player_mute, id=4027)
+        self.Bind(wx.EVT_MENU, lambda _: self._step_channel(1), id=4028)
+        self.Bind(wx.EVT_MENU, lambda _: self._step_channel(-1), id=4029)
         self.Bind(wx.EVT_MENU, self._show_catchup_downloads, id=4020)
         self.Bind(wx.EVT_MENU, self._menu_show_player,
                   id=_MAIN_ACCEL_SHOW_PLAYER_ID)

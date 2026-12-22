@@ -245,6 +245,7 @@ def xtream_movie_items(client, provider_id):
             "group": categories.get(str(row.get("category_id")), _("Movies")),
             "provider-type": "xtream", "provider-id": provider_id,
             "resume-type": "movie", "resume-id": sid,
+            "added": row.get("added"),
         })
     return result
 
@@ -283,6 +284,7 @@ def build_xtream_catalog(client, provider_id: Optional[str]) -> Tuple[List[str],
                 "series_id": series_id,
                 "provider-id": provider_id,
                 "provider-type": "xtream",
+                "added": s.get("last_modified"),
             }
             _add(group_order, groups, _("Series") + " — " + category, series)
     except Exception:

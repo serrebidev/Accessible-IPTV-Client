@@ -88,6 +88,8 @@ SOURCE_FILES = [
     "saved_searches.py",
     "full_backup.py",
     "personal_tools_ui.py",
+    "viewing_tools.py",
+    "viewing_tools_ui.py",
     "recording_storage.py",
     "account_info.py",
     "updater.py",

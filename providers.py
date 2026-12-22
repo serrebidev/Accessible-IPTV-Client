@@ -197,6 +197,10 @@ class XtreamCodesClient:
         data = self._player_api("get_series_info", extra, timeout=timeout)
         return data if isinstance(data, dict) else {}
 
+    def get_vod_info(self, vod_id, timeout: int = 30) -> Dict:
+        data = self._player_api("get_vod_info", {"vod_id": str(vod_id)}, timeout=timeout)
+        return data if isinstance(data, dict) else {}
+
     def vod_stream_url(self, stream_id, ext: str = "mp4") -> str:
         ext = (ext or "mp4").lstrip(".")
         user = urllib.parse.quote(self.cfg.username, safe="")

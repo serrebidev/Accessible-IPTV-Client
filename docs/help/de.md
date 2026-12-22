@@ -69,6 +69,8 @@ Die Kategorieliste enthält die Sendergruppen Ihrer Wiedergabelisten. Ihre erste
 - Tab öffnet die markierte Kategorie und springt zum Suchfeld.
 - Pfeil links und rechts klappen eine Kategorie mit Untergruppen zu bzw. auf.
 
+Auf einer Kategorie bietet die Anwendungstaste oder Shift+F10 Ausblenden und Kategorien auswählen. Eine ausgeblendete Kategorie fehlt in der Kategorieliste, in Alle Sender und bei der Suche; ihre Lieblingssender bleiben in den Favoriten. Ansicht > Kategorien auswählen listet jede Kategorie mit einem Kontrollkästchen auf, sodass Sie viele auf einmal aus- oder einblenden können. Live-Sender und Video-on-Demand haben jeweils ihre eigene Liste.
+
 ### Suchen {#search}
 
 Geben Sie den Sendernamen oder einen Teil davon ein und drücken Sie Eingabe oder Tab. Leeren Sie das Suchfeld und drücken Sie Eingabe, um die ganze Kategorie wieder anzuzeigen. Aktuelle Sendungen finden Sie nach Titel mit Strg+W im Filterfeld.
@@ -85,6 +87,8 @@ Die Senderliste zeigt die Sender der gewählten Kategorie oder Suche.
 - Strg+Umschalt+I kündigt den aktuellen Sender, die Programmzeiten, das nächste Programm und den Aufnahmestatus an, ohne den Fokus zu verschieben.
 
 Favoritensender sind mit „(Favorit)“ markiert, und jede Zeile nennt auch die Sendung, die gerade läuft, wenn die Zeitschrift sie führt. Wenn eine Suche auch Sendungen fand, nennen ihre Zeilen die Sendung und den Sender, auf dem sie läuft.
+
+Strg+Bild ab und Strg+Bild auf spielen den nächsten und den vorherigen Sender der angezeigten Liste. Ansicht > Sender sortieren ordnet die Liste nach der Wiedergabeliste, dem Namen oder der Sendernummer oder stellt die neuesten Filme und Serien an den Anfang.
 
 ### Folgenbeschreibung und Stream-URL {#episode-description}
 
@@ -118,6 +122,8 @@ Wiedergabe > Vorherige Episode (Strg+BildAuf) und Nächste Episode (Strg+BildAb)
 
 Weitersehen bietet eine Typauswahl für Video auf Abruf oder Aufnahmen. Lokale Positionen werden getrennt gespeichert. Die Prüfung sucht im Hintergrund nur in eingerichteten Aufnahmeordnern und verlangt passenden Pfad und passende Dateimerkmale. Fehlende oder ersetzte Dateien werden nicht abgespielt. Entfernen und Leeren betrifft nur den gewählten Typ.
 
+Alle Filme und Serien am Anfang der Kategorieliste enthält den gesamten Katalog, sodass eine Suche dort alle Kategorien erfasst. Strg+D fügt einen Film oder eine Serie zu den Favoriten hinzu, die dann als Kategorie erscheinen. Die Anwendungstaste auf einem Titel bietet außerdem Herunterladen, das den Film oder die Folge bei Ihren Aufnahmen speichert, und Details, das Handlung, Besetzung, Genre und Bewertung vorliest, sofern der Anbieter sie hat.
+
 ## Wiedergabelisten-Manager {#playlist-manager}
 
 Datei > Wiedergabelisten-Manager (Ctrl+M) listet Ihre Wiedergabelistenquellen auf. Er öffnet mit dem Fokus auf der Liste.
@@ -132,6 +138,8 @@ Auf einer Quelle in der Liste öffnet die Anwendungstaste oder Shift+F10 ihr Men
 Aktualisieren (F5) im selben Menü lädt diese Wiedergabeliste erneut herunter, lädt die Sender neu und sagt an, wenn es fertig ist. Eine neue Wiedergabeliste muss zuerst mit OK gespeichert werden. Wiedergabelisten werden außerdem bei jedem Programmstart und alle drei Stunden aktualisiert. Nur die markierte Wiedergabeliste wird aktualisiert; die anderen behalten ihre Sender. Um alle Wiedergabelisten zu aktualisieren, drücken Sie zuerst Strg+A in der Liste.
 
 Wählen Sie OK, um Ihre Änderungen zu behalten, oder Abbrechen, um sie zu verwerfen. Nach OK laden die Sender neu.
+
+Bearbeiten (Strg+E) im selben Menü ändert die Adresse einer Quelle oder die Daten eines Kontos. Ein bearbeitetes Konto behält seine Favoriten und ausgeblendeten Kategorien.
 
 ### Xtream-Codes-Konten {#xtream-codes}
 
@@ -159,6 +167,8 @@ Datei > EPG-Manager (Ctrl+E) listet Ihre Zeitschriftenquellen auf.
 Auch den EPG verwenden, auf den jede Wiedergabeliste verweist: Viele Wiedergabelisten nennen in ihrer ersten Zeile ihren eigenen EPG. Solange dieses Kästchen aktiviert ist (Standard), werden diese EPGs zusammen mit den obigen Quellen importiert, und ein bereits hinzugefügter EPG wird nicht doppelt importiert.
 
 Die Anwendungstaste oder Shift+F10 auf einer Quelle öffnet ihr Menü: URL kopieren, Umbenennen (F2) und Löschen (Entf). Wählen Sie OK, um Ihre Änderungen zu behalten.
+
+Bearbeiten (Strg+E) ändert die Adresse einer Programmzeitschrift. Sind deren Zeiten um einen festen Betrag falsch, verschiebt Optionen > Zeitverschiebung der Programmzeitschrift sie um die eingegebenen Minuten nach vorn oder hinten und importiert die Programmzeitschriften dann erneut.
 
 ### Die Zeitschrift importieren {#import-epg}
 
@@ -252,6 +262,8 @@ Stummschaltung ein/aus schaltet nur den integrierten Player stumm; Wiedergabe un
 Im Wiedergabemenü des integrierten Players speichert Benanntes Lesezeichen hinzufügen die aktuelle Position in Abrufmedien oder lokalen Aufnahmen. Die Wiedergabe muss suchbar und ihre Dauer bekannt sein. Benannte Lesezeichen zeigt die Einträge des aktuellen Inhalts: Eingabe oder Zum Lesezeichen springen wechselt zur Position; Umbenennen und Löschen bearbeiten den gewählten Eintrag. Namen müssen innerhalb eines Inhalts eindeutig sein. Insgesamt sind bis zu 1000 Lesezeichen möglich, unabhängig von der automatischen Fortsetzungsposition.
 
 Bei aktivem lokalem Puffer speichert Wiedergabe > Die letzten Minuten speichern einen Ausschnitt als neue MPEG-TS-Datei. Geben Sie die Dauer in Sekunden und einen neuen Dateinamen an. Der Ausschnitt beginnt am Anfang eines vollständigen Segments und dadurch gegebenenfalls etwas früher. Sie können den Export abbrechen.
+
+N und P spielen den nächsten und den vorherigen Sender der Liste im Hauptfenster. Umschalt+I öffnet Streaminformationen mit der Bildgröße, den Video- und Audioformaten und dem Puffer. Im Menü Wiedergabe korrigiert Tonverzögerung einen Ton, der dem Bild im aktuellen Stream vorauseilt oder nachhinkt, und Bildformat ändert ein gestrecktes oder gestauchtes Bild, bis Sie den Player schließen.
 
 ### Tonspuren {#audio-tracks}
 
@@ -433,6 +445,7 @@ Das Optionen-Menü enthält die Einstellungen des Programms. Jede wird gespeiche
 - Automatische Ankündigungen: Wählen Sie „Keine“, „Nur Fehler“, „Wichtige Ereignisse“ oder „Detaillierter Status“ für automatisches Spieler- und Kanal-Feedback. Dasselbe Menü schaltet drei Arten von Ankündigungen getrennt ein oder aus: Wiedergabe, Untertitel und Programmführer.
 - Tastaturkürzel: Ändern Sie die Tastenkombination eines Befehls. Widersprüchliche Verknüpfungen werden abgelehnt; Starten Sie das Programm nach dem Speichern neu.
 - Exporteinstellungen und Importeinstellungen: Speichern oder wiederherstellen Sie eine verschlüsselte Sicherung von Wiedergabelisten, Guide-Quellen, Favoriten und Präferenzen. Behalten Sie das Backup-Passwort; Sie benötigen es, um die Anmeldeinformationen des Anbieters wiederherzustellen. Der Import erklärt und speichert zuerst eine überprüfte verschlüsselte Wiederherstellungskopie Ihrer aktuellen Einstellungen unter einem neuen Passwort, das Sie erstellen, und fragt dann nach dem vorhandenen Passwort der zu importierenden Sicherung; Abbrechen lässt Ihre Einstellungen unverändert.
+- Einstellungen für Wiedergabe und Aktualisierung: der Puffer des Players, die höchste Streamqualität, wie oft Wiedergabelisten (standardmäßig alle drei Stunden) und die Programmzeitschrift aktualisiert werden und ob beim Programmstart der zuletzt gesehene Sender läuft.
 
 ### Sprache {#language}
 
@@ -487,6 +500,7 @@ Hauptfenster:
 - Ctrl+Shift+D: die Nachholen-Downloadfenster zeigen.
 - Ctrl+Shift+J: den integrierten Player zeigen.
 - Strg+0: Rückkehr zum vorherigen Kanal. Strg+H: Wählen Sie einen kürzlich angesehenen Kanal aus. Strg+G: Geben Sie eine Kanalnummer ein.
+- Strg+Bild ab und Strg+Bild auf: nächster und vorheriger Sender in der Liste.
 - Strg+Umschalt+I: Ansagen, was jetzt und als nächstes abgespielt wird, einschließlich Aufnahmestatus.
 - Ctrl+Shift+P: den integrierten Player wiedergeben oder pausieren.
 - Ctrl+Shift+S: den integrierten Player stoppen.
@@ -503,6 +517,7 @@ Integrierter Player:
 - Ctrl+S: stoppen.
 - Ctrl+R: aufnehmen.
 - S: Durchlaufen Sie Untertitelspuren. I: Kündigen Sie an, was gerade gespielt wird. Umschalt+S: Untertitel vorlesen. C: aktuellen Untertitel vorlesen. Bild auf und Bild ab: frühere und spätere Untertitel.
+- N und P: nächster und vorheriger Sender. Umschalt+I: Streaminformationen.
 - Pfeil auf und ab: Lautstärke in 2%-Schritten; mit Ctrl 5%-Schritte.
 - A: nächste Tonspur.
 - D: Audioausgabegerät.
@@ -515,6 +530,7 @@ Quellenlisten im Wiedergabelisten-Manager und EPG-Manager:
 
 - F2: umbenennen.
 - Entf: löschen.
+- Strg+E: bearbeiten.
 
 ## Hilfe holen {#support}
 

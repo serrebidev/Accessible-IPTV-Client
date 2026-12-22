@@ -69,6 +69,8 @@ La lista de categorías contiene los grupos de canales de sus listas. Sus primer
 - Tab abre la categoría resaltada y pasa al campo Buscar.
 - Las flechas izquierda y derecha contraen y expanden una categoría con subgrupos.
 
+La tecla de aplicaciones o Shift+F10 sobre una categoría ofrece Ocultar y Elegir categorías. Una categoría oculta no aparece en la lista de categorías, en Todos los canales ni en las búsquedas; sus canales favoritos siguen en Favoritos. Ver > Elegir categorías muestra todas las categorías con una casilla, para ocultar o mostrar muchas a la vez. Los canales en directo y el vídeo bajo demanda tienen cada uno su propia lista.
+
 ### Búsqueda {#search}
 
 Introduzca el nombre del canal o parte de él y pulse Intro o Tab. Vacíe el campo y pulse Intro para volver a mostrar toda la categoría. Para buscar por título un programa en emisión, pulse Ctrl+W y utilice el filtro.
@@ -85,6 +87,8 @@ La lista de canales muestra los canales de la categoría o búsqueda elegida.
 - Ctrl+Shift+I anuncia el canal actual, los horarios del programa, el próximo programa y el estado de la grabación sin mover el foco.
 
 Los canales favoritos se marcan con "(Favorito)", y cada fila también nombra el programa en emisión cuando la guía lo tiene. Cuando una búsqueda también encontró programas, sus filas nombran el programa y el canal que lo emite.
+
+Ctrl+Av Pág y Ctrl+Re Pág reproducen el canal siguiente y el anterior de la lista en pantalla. Ver > Ordenar canales ordena la lista según la lista de reproducción, por nombre o por número de canal, o pone primero las películas y series más recientes.
 
 ### Descripción del episodio y URL del flujo {#episode-description}
 
@@ -118,6 +122,8 @@ Reproducción > Episodio anterior (Ctrl+RePág) y Episodio siguiente (Ctrl+AvPá
 
 Continuar viendo permite elegir el tipo: vídeo bajo demanda o grabaciones. Las posiciones locales se guardan por separado. La comprobación busca en segundo plano únicamente en las carpetas configuradas y exige coincidencia de ruta y características del archivo. No reproduce archivos ausentes o sustituidos. Quitar o borrar posiciones solo afecta al tipo seleccionado.
 
+Todas las películas y series, al principio de la lista de categorías, contiene el catálogo completo, así que una búsqueda allí abarca todas las categorías. Ctrl+D añade una película o serie a Favoritos, que entonces aparece como categoría. La tecla de aplicaciones sobre un título también ofrece Descargar, que guarda la película o el episodio con sus grabaciones, y Detalles, que lee el argumento, el reparto, el género y la valoración cuando el proveedor los tiene.
+
 ## Administrador de listas de reproducción {#playlist-manager}
 
 Archivo > Administrador de listas de reproducción (Ctrl+M) enumera sus fuentes de listas. Se abre con el foco en la lista.
@@ -132,6 +138,8 @@ Sobre una fuente de la lista, la tecla de aplicaciones o Shift+F10 abre su menú
 Actualizar (F5) en el mismo menú vuelve a descargar esa lista y recarga los canales, y avisa cuando termina. Una lista nueva debe guardarse antes con Aceptar. Las listas también se actualizan cada vez que se inicia el programa y cada tres horas. Solo se actualiza la lista resaltada; las demás conservan sus canales. Para actualizar todas las listas, pulse primero Ctrl+A en la lista.
 
 Elija Aceptar para conservar sus cambios, o Cancelar para descartarlos. Los canales se recargan tras Aceptar.
+
+Editar (Ctrl+E) en el mismo menú cambia la dirección de una fuente o los datos de una cuenta. Una cuenta editada conserva sus favoritos y sus categorías ocultas.
 
 ### Cuentas de Xtream Codes {#xtream-codes}
 
@@ -159,6 +167,8 @@ Archivo > Administrador de EPG (Ctrl+E) enumera sus fuentes de guía.
 Usar también la EPG que indica cada lista de reproducción: muchas listas indican su propia EPG en su primera línea. Mientras esta casilla esté marcada (lo está por defecto), esas EPG se importan junto con las fuentes de arriba, y una EPG que ya haya añadido no se importa dos veces.
 
 La tecla de aplicaciones o Shift+F10 sobre una fuente abre su menú: Copiar URL, Renombrar (F2) y Eliminar (Supr). Elija Aceptar para conservar sus cambios.
+
+Editar (Ctrl+E) cambia la dirección de una guía. Si los horarios de una guía están equivocados en una cantidad fija, Opciones > Ajuste horario de la guía los adelanta o los retrasa los minutos que indique y luego vuelve a importar las guías.
 
 ### Importar la guía {#import-epg}
 
@@ -252,6 +262,8 @@ Silenciar / Activar sonido silencia el reproductor integrado sin pausar la repro
 En el menú Reproducción del reproductor integrado, Añadir marcador con nombre guarda la posición actual de un contenido a la carta o una grabación local. Requiere desplazamiento y duración conocida. Marcadores con nombre muestra los del contenido actual: Intro o Ir al marcador salta a la posición; Cambiar nombre y Eliminar gestionan la entrada seleccionada. Los nombres deben ser únicos dentro del mismo contenido. Se pueden guardar hasta 1000 marcadores en total, independientes de la posición automática de reanudación.
 
 Con el búfer local activo, Reproducción > Guardar los últimos minutos permite guardar un fragmento en un archivo MPEG-TS nuevo. Indique la duración en segundos y elija un nombre. Como se usan segmentos completos, el fragmento puede empezar un poco antes. Puede cancelar la exportación.
+
+N y P reproducen el canal siguiente y el anterior de la lista de la ventana principal. Mayús+I abre Información de la transmisión, con el tamaño de la imagen, los formatos de vídeo y audio y el búfer. En el menú Reproducción, Retardo de audio corrige el sonido que va adelantado o atrasado respecto a la imagen en la transmisión actual, y Forma de la imagen cambia una imagen estirada o aplastada hasta que cierre el reproductor.
 
 ### Pistas de audio {#audio-tracks}
 
@@ -433,6 +445,7 @@ El menú Opciones contiene los ajustes del programa. Cada uno se guarda en cuant
 - Anuncios automáticos: elija Ninguno, Sólo errores, Eventos importantes o Estado detallado para obtener comentarios automáticos del reproductor y del canal. El mismo menú activa o desactiva por separado tres tipos de anuncios: Reproducción, Subtítulos y Guía.
 - Atajos de teclado: cambia la combinación de teclas de un comando. Se rechazan los atajos conflictivos; reinicie el programa después de guardar.
 - Configuración de exportación y configuración de importación: guarde o restaure una copia de seguridad cifrada de listas de reproducción, fuentes de guías, favoritos y preferencias. Guarde la contraseña de respaldo; lo necesita para restaurar las credenciales del proveedor. La importación primero explica y guarda una copia de recuperación cifrada y verificada de sus ajustes actuales con una contraseña nueva que usted crea, y luego pide la contraseña existente de la copia de seguridad que se va a importar; cancelar deja sus ajustes sin cambios.
+- Ajustes de reproducción y actualización: el búfer del reproductor, la máxima calidad de transmisión, cada cuánto se actualizan las listas de reproducción (cada tres horas de forma predeterminada) y la guía de programación, y si se reproduce el último canal visto al iniciar el programa.
 
 ### Idioma {#language}
 
@@ -487,6 +500,7 @@ Ventana principal:
 - Ctrl+Shift+D: mostrar las ventanas de descarga de repetición.
 - Ctrl+Shift+J: mostrar el reproductor integrado.
 - Ctrl+0: vuelve al canal anterior. Ctrl+H: elige un canal visto recientemente. Ctrl+G: ingresa un número de canal.
+- Ctrl+Av Pág y Ctrl+Re Pág: canal siguiente y anterior de la lista.
 - Ctrl+Shift+I: anuncia lo que se está reproduciendo ahora y lo próximo, incluido el estado de la grabación.
 - Ctrl+Shift+P: reproducir o pausar el reproductor integrado.
 - Ctrl+Shift+S: detener el reproductor integrado.
@@ -503,6 +517,7 @@ Reproductor integrado:
 - Ctrl+S: detener.
 - Ctrl+R: grabar.
 - S: Ciclo de pistas de subtítulos. I: Anuncia lo que está sonando. Mayús+S: leer subtítulos en voz alta. C: leer el subtítulo actual. Re Pág y Av Pág: subtítulos anteriores y posteriores.
+- N y P: canal siguiente y anterior. Mayús+I: información de la transmisión.
 - Arriba y Abajo: volumen en pasos de 2%; con Ctrl, pasos de 5%.
 - A: siguiente pista de audio.
 - D: dispositivo de salida de audio.
@@ -515,6 +530,7 @@ Listas de fuentes en el Administrador de listas de reproducción y el Administra
 
 - F2: renombrar.
 - Supr: eliminar.
+- Ctrl+E: editar.
 
 ## Obtener ayuda {#support}
 

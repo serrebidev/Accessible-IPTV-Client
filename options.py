@@ -548,6 +548,14 @@ def load_config() -> Dict:
         # playlist links to".
         "use_playlist_epg": True,
         "epg_auto_import_interval_hours": 6.0,
+        "playlist_refresh_hours": 3,
+        "play_last_channel_at_start": False,
+        # "playlist", "name", "number" or "newest" (viewing_tools.SORT_MODES).
+        "channel_sort": "playlist",
+        # [playlist id, category] pairs left out of the category list.
+        "hidden_categories": [],
+        # Guide source name key -> minutes its programme times are moved by.
+        "epg_time_shifts": {},
         "show_player_on_enter": True,
         "show_channel_url": True,
         "language": "auto",
@@ -925,6 +933,7 @@ def normalize_channel_and_audio_settings(cfg: Dict) -> None:
     cfg["prevent_sleep_while_recording"] = coerce_bool(cfg.get("prevent_sleep_while_recording"), True)
     cfg["wake_for_recordings"] = coerce_bool(cfg.get("wake_for_recordings"), False)
     cfg["auto_next_episode"] = coerce_bool(cfg.get("auto_next_episode"), False)
+    cfg["play_last_channel_at_start"] = coerce_bool(cfg.get("play_last_channel_at_start"), False)
     cfg["notify_reminder_guide_changes"] = coerce_bool(cfg.get("notify_reminder_guide_changes"), False)
     cfg["notify_recording_guide_changes"] = coerce_bool(cfg.get("notify_recording_guide_changes"), False)
     cfg["favorite_collections"] = favorite_collections.normalize(cfg.get("favorite_collections"))

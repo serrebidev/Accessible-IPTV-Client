@@ -247,7 +247,7 @@ def _vod_client(order=None, groups=None):
     client._vod_load_token = 0
     client.provider_clients = {}
     client.playlist_scope = "all"
-    client.scoped_all_channels = lambda: []
+    client.scoped_all_channels = lambda **_scope: []
     client.on_group_select = lambda: None
     client._on_vod_catalog_ready = lambda token, order, groups: None
 

@@ -44,6 +44,8 @@ MAIN = {
     "whats_on_now": ("Ctrl+W", 4025),
     "what_is_playing": ("Ctrl+Shift+I", 4026),
     "mute": ("Ctrl+Shift+M", 4027),
+    "next_in_list": ("Ctrl+PageDown", 4028),
+    "previous_in_list": ("Ctrl+PageUp", 4029),
 }
 
 PLAYER = {
@@ -73,6 +75,9 @@ PLAYER = {
     "hide": "Ctrl+W",
     "exit": "Ctrl+Q",
     "what_is_playing": "I",
+    "next_in_list": "N",
+    "previous_in_list": "P",
+    "stream_details": "Shift+I",
 }
 
 # Menu labels, so a conflict names the command the user knows, not the internal key.
@@ -98,6 +103,8 @@ LABELS = {
         "recent_channels": N_("Recently Watched..."),
         "whats_on_now": N_("What's on Now"),
         "what_is_playing": N_("What Is Playing"),
+        "next_in_list": N_("Next Channel in List"),
+        "previous_in_list": N_("Previous Channel in List"),
     },
     "player": {
         "previous_episode": N_("Previous Episode"),
@@ -126,6 +133,9 @@ LABELS = {
         "hide": N_("Hide Window"),
         "exit": N_("Exit Player"),
         "what_is_playing": N_("What Is Playing"),
+        "next_in_list": N_("Next Channel in List"),
+        "previous_in_list": N_("Previous Channel in List"),
+        "stream_details": N_("Stream Information..."),
     },
 }
 
