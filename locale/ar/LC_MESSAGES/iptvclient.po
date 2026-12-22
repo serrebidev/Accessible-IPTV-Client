@@ -40,7 +40,7 @@ msgid "(thumbprint {thumbprint})."
 msgstr "(بصمة {thumbprint})."
 
 #: personal_tools_ui.py:978
-#: settings_backup.py:20
+#: settings_backup.py:21
 msgid "A backup password is required."
 msgstr "مطلوب كلمة مرور احتياطية."
 
@@ -499,12 +499,12 @@ msgstr "رجوع 60 ثانية"
 
 #: full_backup.py:55
 #: full_backup.py:69
-#: settings_backup.py:53
+#: settings_backup.py:62
 msgid "Backup file is too large."
 msgstr "ملف النسخة الاحتياطية كبير جدًا."
 
 #: full_backup.py:76
-#: settings_backup.py:79
+#: settings_backup.py:88
 msgid "Backup settings are invalid."
 msgstr "إعدادات النسخة الاحتياطية غير صالحة."
 
@@ -2223,7 +2223,7 @@ msgstr "رسالة المثبت: {message}"
 msgid "Installing the update. {app} will close and start again by itself - please do not open it yourself in the meantime."
 msgstr "جارٍ تثبيت التحديث. سيتم إغلاق {app} ثم تشغيله تلقائيًا من جديد — يرجى عدم فتحه بنفسك في هذه الأثناء."
 
-#: settings_backup.py:72
+#: settings_backup.py:81
 msgid "Invalid backup salt."
 msgstr "قيمة الملح في النسخة الاحتياطية غير صالحة."
 
@@ -2940,8 +2940,8 @@ msgid "Not Found"
 msgstr "غير موجود"
 
 #: full_backup.py:170
-#: settings_backup.py:61
-#: settings_backup.py:63
+#: settings_backup.py:70
+#: settings_backup.py:72
 msgid "Not an Accessible IPTV settings backup."
 msgstr "ليست نسخة احتياطية لإعدادات Accessible IPTV."
 
@@ -4510,8 +4510,8 @@ msgid "Settings Backup"
 msgstr "النسخ الاحتياطي للإعدادات"
 
 #: full_backup.py:136
-#: settings_backup.py:29
-#: settings_backup.py:37
+#: settings_backup.py:30
+#: settings_backup.py:38
 msgid "Settings are too large to back up."
 msgstr "الإعدادات أكبر من أن يتم نسخها احتياطيًا."
 
@@ -5953,9 +5953,9 @@ msgid "Windows did not get permission to install the update."
 msgstr "لم يحصل Windows على إذن لتثبيت التحديث."
 
 #: full_backup.py:177
-#: settings_backup.py:66
-#: settings_backup.py:70
-#: settings_backup.py:77
+#: settings_backup.py:75
+#: settings_backup.py:79
+#: settings_backup.py:86
 msgid "Wrong password or damaged backup."
 msgstr "كلمة المرور خاطئة أو النسخة الاحتياطية تالفة."
 

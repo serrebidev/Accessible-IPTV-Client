@@ -1,6 +1,19 @@
 # Changelog
 
 Readable release history for Accessible IPTV Client. New entries are prepended automatically by `build.bat release`. Older entries were reconstructed from the [Forgejo mirror](https://git.serrebiradio.com/serrebi/Accessible-IPTV-Client).
+## v1.154.0 - 2026-12-22
+
+### Features
+
+- Hide categories, sort channels, step to the next channel and browse all films and series
+- Stream information, audio delay and picture shape in the built-in player
+- Edit playlist sources, provider accounts and guide addresses
+
+### Bug fixes
+
+- Retry a settings backup when another program briefly holds the old file
+- Save films with MP4 subtitles as MKV recordings
+
 ## v1.153.1 - 2026-12-21
 
 ### Bug fixes
