@@ -95,6 +95,23 @@ class ToolDialog(wx.Dialog):
         self.layout.Add(row, 0, wx.ALL | wx.EXPAND, 4)
 
 
+def show_text(parent, title, text, topic):
+    """A read-only report the arrow keys can read line by line."""
+    dialog = ToolDialog(parent, title)
+    dialog.help_topic = topic
+    dialog.label(_("Details"))
+    field = wx.TextCtrl(dialog.panel, value=text, style=wx.TE_MULTILINE | wx.TE_READONLY)
+    field.SetName(_("Details"))
+    dialog.layout.Add(field, 1, wx.EXPAND | wx.ALL, 8)
+    dialog.buttons([])
+    field.SetInsertionPoint(0)
+    field.SetFocus()
+    try:
+        show_modal(dialog)
+    finally:
+        dialog.Destroy()
+
+
 def field_timestamp(parent, field):
     try:
         return manual_schedule.local_timestamp(field.GetValue())
@@ -320,18 +337,9 @@ class GuideAtDialog(ToolDialog):
             if info['episode']:
                 lines.append(_("Episode: {episode}").format(episode=info['episode']))
             lines.append(info['description'] or _("No description available for this programme."))
-            dialog = ToolDialog(self, _("Programme Details..."))
-            dialog.help_topic = 'whats-on-now'
-            field = wx.TextCtrl(dialog.panel, value="\n\n".join(lines), style=wx.TE_MULTILINE | wx.TE_READONLY)
-            field.SetName(_("Details"))
-            dialog.layout.Add(field, 1, wx.EXPAND | wx.ALL, 8)
-            dialog.buttons([])
-            field.SetInsertionPoint(0)
-            field.SetFocus()
             try:
-                show_modal(dialog)
+                show_text(self, _("Programme Details..."), "\n\n".join(lines), 'whats-on-now')
             finally:
-                dialog.Destroy()
                 self.listbox.SetFocus()
         start_operation(self, "guide-details", read, ready, wx.CallAfter)
 
@@ -746,6 +754,14 @@ class PersonalToolsMixin:
         bar = getattr(self, "_info_status_bar", None)
         if bar is not None:
             bar.SetStatusText(text)
+
+    def _save_tool_settings(self, changes):
+        with options._SAVE_LOCK:
+            config = options.load_config()
+            config.update(changes)
+            if options._save_config_locked(config) is False:
+                raise OSError(_("The settings could not be saved. Check the free space and write permissions, then try again."))
+        self.config.update(changes)
 
     def _save_tool_setting(self, key, operation):
         # Re-read under the existing configuration save lock: a dialog may have

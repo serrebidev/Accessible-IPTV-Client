@@ -260,12 +260,7 @@ class AccessibleToolsMixin:
                        "recording_warn_free_mib": dialog.warning.GetValue(),
                        "recording_stop_free_mib": dialog.critical.GetValue(),
                        "recording_stop_low_space": dialog.stop.GetValue()}
-            with options._SAVE_LOCK:
-                config = options.load_config()
-                config.update(changes)
-                if options._save_config_locked(config) is False:
-                    raise OSError(_("The settings could not be saved. Check the free space and write permissions, then try again."))
-            self.config.update(changes)
+            self._save_tool_settings(changes)
             self.recorder.storage_preferences = storage_monitor.settings(self.config)
         except Exception as error:
             error_box(self, error)

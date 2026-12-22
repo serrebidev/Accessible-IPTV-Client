@@ -369,6 +369,7 @@ def test_player_advances_queue_only_on_local_end_and_honours_stop(media, native_
         deadline = time.monotonic() + 12
         while not queue.ended.called and time.monotonic() < deadline:
             app.Yield()
+            frame._on_timer(None)  # no event loop runs here to deliver the 500 ms poll
             time.sleep(0.03)
         queue.ended.assert_called_once_with(frame, frame._vlc_generation, queue.ticket)
         queue.ended.reset_mock()
@@ -456,3 +457,31 @@ def test_recording_keeps_every_audio_sample_while_reading_subtitles_and_searchin
             producer.kill()
             producer.wait()
         manager.stop_all(wait=True)
+
+
+def test_player_reports_the_stream_and_changes_audio_delay_and_shape(media, native_vlc, monkeypatch):
+    import personal_tools_ui
+
+    app = wx.GetApp() or wx.App(False)
+    frame = internal_player.InternalPlayerFrame(None)
+    reports, said = [], []
+    monkeypatch.setattr(personal_tools_ui, "show_text", lambda parent, title, text, topic: reports.append(text))
+    monkeypatch.setattr(frame, "_navigation_message", said.append)
+    try:
+        frame._show_stream_details()  # nothing is loaded yet
+        frame.play(media.as_uri(), "Concert", stream_kind="vod", video_visible=False, focus_controls=False)
+        deadline = time.monotonic() + 8
+        while "Audio" not in reports[-1] and time.monotonic() < deadline:
+            app.Yield()
+            time.sleep(0.05)
+            frame._show_stream_details()
+        assert "Concert" in reports[-1] and "Hz" in reports[-1]
+        frame._apply_audio_delay(250)
+        assert frame.player.audio_get_delay() == 250000 and "250" in said[-1]
+        frame.apply_buffer_settings(SimpleNamespace(
+            base_buffer_seconds=4.0, max_buffer_seconds=20.0, variant_max_mbps=0.0))
+        assert (frame._initial_buffer_seconds, frame._max_buffer_seconds, frame._variant_max_mbps) == (4.0, 20.0, None)
+    finally:
+        frame.stop(manual=True)
+        frame.Destroy()
+        app.Yield()

@@ -247,6 +247,7 @@ def test_subtitle_timing_dialog_has_native_controls_and_cancel_preserves_the_del
     frame._vlc_generation=1
     frame.player=SimpleNamespace(video_get_spu_delay=lambda:1500000)
     frame._apply_subtitle_timing=changes.append
+    frame._ask_delay=MediaNavigationMixin._ask_delay.__get__(frame)
     frame._navigation_message=lambda text:pytest.fail(text)
     def inspect(dialog):
         fields=[child for child in dialog.GetChildren() if isinstance(child,wx.SpinCtrl)]

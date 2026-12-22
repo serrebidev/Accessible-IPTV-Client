@@ -7,6 +7,8 @@ Moved here from `agents.md` on 2026-10-22, verbatim. `agents.md`
 points at this file; read it before changing the code it names and
 grep it for the module, symbol or error you are about to touch.
 
+- python-vlc declares `libvlc_media_track_t`'s audio/video/subtitle union as three separate pointers, so `Media.tracks_get()` and `MediaPlayer.get_tracks_info()` crash the process (python-vlc 3.0.x with libVLC 3.0.24). Read tracks with `vlc_tracks.read_tracks`, which declares the real layout.
+- libVLC forgets the audio delay at every `set_media`, but keeps the aspect ratio on the player. `_audio_delay_ms` is therefore re-applied at Playing after a reconnect, and cleared for a new channel.
 - `sitecustomize.py` must remain a shim. The internal player implementation belongs in `internal_player.py` only.
 - Live stream VLC options should allow late-frame dropping/skipping so playback can catch up to real time. Catch-up/VOD can use stricter frame options.
 - Internal-player caching honors the configured duration across access types, without bitrate floors, extra padding or forced demux read-ahead. Retry increases apply only to the current stream; changing channels resets the initial duration. Xtream-style refresh should wait for sustained buffering instead of restarting on tiny blips.

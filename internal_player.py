@@ -1115,6 +1115,7 @@ class InternalPlayerFrame(MediaNavigationMixin, wx.Frame):
             self._recording_seek_when_ready = ((generation, requested, time.monotonic() + 30)
                                                if requested is not None and requested > 0 else None)
             self._subtitle_timing_ms = 0
+            self._audio_delay_ms = 0
         self._subtitle_timing_pending = True
 
         if _retry:
@@ -1488,6 +1489,13 @@ class InternalPlayerFrame(MediaNavigationMixin, wx.Frame):
         if resolved < base_value:
             return base_value
         return resolved
+
+    def apply_buffer_settings(self, settings) -> None:
+        """Take changed buffering settings; the next stream opens with them."""
+        self._max_buffer_seconds = self._resolve_max_buffer(
+            settings.max_buffer_seconds, settings.base_buffer_seconds)
+        self._initial_buffer_seconds = settings.base_buffer_seconds
+        self._variant_max_mbps = self._sanitize_variant_cap(settings.variant_max_mbps)
 
     def _update_cache_bounds(self) -> None:
         self._max_network_cache_seconds = self._max_buffer_seconds
@@ -2604,6 +2612,8 @@ class InternalPlayerFrame(MediaNavigationMixin, wx.Frame):
                             raise ValueError('libVLC rejected subtitle delay')
                     except Exception:
                         LOG.warning('Could not restore subtitle timing', exc_info=True)
+                if getattr(self, '_audio_delay_ms', 0):
+                    self.player.audio_set_delay(self._audio_delay_ms * 1000)
             self._maybe_apply_preferred_audio_track()
             self._maybe_reapply_audio_track()
 
@@ -2750,6 +2760,12 @@ class InternalPlayerFrame(MediaNavigationMixin, wx.Frame):
             self._navigate_episode(1)
         elif action == 'subtitle_timing':
             self._subtitle_timing()
+        elif action == "next_in_list":
+            self.GetParent()._step_channel(1)
+        elif action == "previous_in_list":
+            self.GetParent()._step_channel(-1)
+        elif action == "stream_details":
+            self._show_stream_details()
         elif action == "volume_up":
             self._adjust_volume(5 if event.ControlDown() else 2)
         elif action == "volume_down":

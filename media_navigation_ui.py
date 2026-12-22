@@ -56,6 +56,16 @@ class MediaNavigationMixin:
             user_guide.set_menu_help(self, item, 'subtitle-speech' if action == 'subtitle_timing' else 'video-on-demand')
             self._navigation_help_items.append((item, 'subtitle-speech' if action == 'subtitle_timing' else 'video-on-demand'))
 
+        for label, action, handler in (
+                (_("Next Channel in List"), "next_in_list", lambda e: self.GetParent()._step_channel(1)),
+                (_("Previous Channel in List"), "previous_in_list", lambda e: self.GetParent()._step_channel(-1)),
+                (_("Stream Information..."), "stream_details", lambda e: self._show_stream_details()),
+                (_("Audio Delay..."), None, lambda e: self._audio_delay()),
+                (_("Picture Shape..."), None, lambda e: self._choose_aspect_ratio())):
+            item = menu.Append(wx.ID_ANY, self._shortcut_label(label, action) if action else label)
+            self.Bind(wx.EVT_MENU, handler, item)
+            self._navigation_help_items.append((item, "built-in-player"))
+
         for label, action, topic in (
                 (_("Find Text in Recording Subtitles..."), lambda e: self._find_subtitle_text(e), "subtitle-speech"),
                 (_("Recording Playback Speed..."), lambda e: self._choose_recording_speed(e), "recordings"),
@@ -304,27 +314,76 @@ class MediaNavigationMixin:
     def _subtitle_timing(self, _event=None):
         if getattr(self, '_destroyed', False) or getattr(self, '_manual_stop', False):
             return
+        self._ask_delay(
+            _("Subtitle Timing..."),
+            _("Subtitle delay in milliseconds (-600000 to 600000). Positive values display and read subtitles later; 0 resets timing."),
+            self.player.video_get_spu_delay, 600000, 500, 'subtitle-speech', self._apply_subtitle_timing)
+
+    def _audio_delay(self):
+        if getattr(self, '_destroyed', False) or getattr(self, '_manual_stop', False):
+            return
+        self._ask_delay(
+            _("Audio Delay..."),
+            _("Audio delay in milliseconds (-10000 to 10000). Positive values play the sound later; 0 resets it."),
+            self.player.audio_get_delay, 10000, 50, 'built-in-player', self._apply_audio_delay)
+
+    def _apply_audio_delay(self, milliseconds):
+        if self.player.audio_set_delay(milliseconds * 1000) == -1:
+            raise ValueError(_("The audio delay could not be changed."))
+        self._audio_delay_ms = milliseconds
+        self._navigation_message(_("Audio delay: {milliseconds} ms.").format(milliseconds=milliseconds))
+
+    def _choose_aspect_ratio(self):
+        ratios = (None, "16:9", "4:3", "16:10", "21:9", "1:1")
+        with wx.SingleChoiceDialog(self, _("Picture shape:"), _("Picture Shape..."),
+                                   [_("Automatic"), *ratios[1:]]) as dialog:
+            user_guide.set_help_topic(dialog, "built-in-player")
+            current = self.player.video_get_aspect_ratio()
+            dialog.SetSelection(ratios.index(current) if current in ratios else 0)
+            if show_modal(dialog) == wx.ID_OK and not getattr(self, "_destroyed", False):
+                self.player.video_set_aspect_ratio(ratios[dialog.GetSelection()])
+                self._navigation_message(_("Picture shape: {shape}").format(shape=dialog.GetStringSelection()))
+
+    def _show_stream_details(self):
+        """What is being decoded, for "why does this channel sound or look bad"."""
+        if getattr(self, "_destroyed", False):
+            return
+        import internal_player
+        import viewing_tools
+        import vlc_tracks
+        from personal_tools_ui import show_text
+        media = self.player.get_media()
+        try:
+            tracks = vlc_tracks.read_tracks(internal_player.vlc, media) if media else []
+        except Exception as error:
+            self._navigation_message(str(error))
+            return
+        state = self._localized_state(self._state_name(self.player.get_state()))
+        show_text(self, _("Stream Information..."), viewing_tools.stream_details(
+            self._current_title or _("IPTV Stream"), state, tracks, self.base_buffer_seconds), "built-in-player")
+
+    def _ask_delay(self, title, label, read, limit, step, topic, apply):
+        """Ask for a delay in milliseconds and apply it to the stream it was read from."""
         generation = getattr(self, '_vlc_generation', 0)
         try:
-            current = self.player.video_get_spu_delay() // 1000
-            dialog = wx.Dialog(self, title=_("Subtitle Timing..."))
+            current = read() // 1000
+            dialog = wx.Dialog(self, title=title)
             layout = wx.BoxSizer(wx.VERTICAL)
-            label = _("Subtitle delay in milliseconds (-600000 to 600000). Positive values display and read subtitles later; 0 resets timing.")
             layout.Add(wx.StaticText(dialog, label=label), 0, wx.ALL, 10)
-            value = wx.SpinCtrl(dialog, min=-600000, max=600000, initial=max(-600000, min(600000, current)))
+            value = wx.SpinCtrl(dialog, min=-limit, max=limit, initial=max(-limit, min(limit, current)))
             value.SetName(label)
-            value.SetIncrement(500)
+            value.SetIncrement(step)
             layout.Add(value, 0, wx.EXPAND | wx.ALL, 10)
             reset = wx.Button(dialog, label=_("Reset Timing"))
             reset.Bind(wx.EVT_BUTTON, lambda event: value.SetValue(0))
             layout.Add(reset, 0, wx.ALL, 10)
             layout.Add(dialog.CreateButtonSizer(wx.OK | wx.CANCEL), 0, wx.EXPAND | wx.ALL, 10)
             dialog.SetSizerAndFit(layout)
-            user_guide.set_help_topic(dialog, 'subtitle-speech')
+            user_guide.set_help_topic(dialog, topic)
             value.SetFocus()
             try:
                 if show_modal(dialog) == wx.ID_OK and generation == getattr(self, '_vlc_generation', 0):
-                    self._apply_subtitle_timing(value.GetValue())
+                    apply(value.GetValue())
             finally:
                 dialog.Destroy()
         except Exception as error:
