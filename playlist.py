@@ -3078,6 +3078,8 @@ def normalize_source_names(names):
 
 
 class _SourceNamesMixin:
+    edited_sources = ()  # (old address, new address), in order
+
     def _on_source_shortcut(self, event):
         """Provide the standard Windows rename and remove list shortcuts."""
         key = event.GetKeyCode()
@@ -3167,6 +3169,7 @@ class _SourceNamesMixin:
                 name = self.source_names.pop(source_name_key(source), None)
                 if name:
                     self.source_names[source_name_key(edited)] = name
+                self.edited_sources = [*self.edited_sources, (source, edited)]
             sources[index] = edited
             self.lb.SetString(index, self._format_source_label(edited))
         self.lb.SetSelection(index)

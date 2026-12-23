@@ -109,6 +109,8 @@ def test_the_epg_manager_dialog_is_destroyed_when_the_save_raises(monkeypatch):
     destroyed = []
 
     class _Dialog:
+        edited_sources = ()
+
         def __init__(self, *_args, **_kwargs):
             pass
 
@@ -139,3 +141,82 @@ def test_the_epg_manager_dialog_is_destroyed_when_the_save_raises(monkeypatch):
         main.IPTVClient.show_epg_manager(client, None)
 
     assert destroyed, "the dialog was left allocated and parent-owned"
+
+
+def test_a_guide_keeps_its_time_shift_when_its_address_is_edited(wx_app, monkeypatch):
+    import wx
+    import main
+    from playlist import EPGManagerDialog, source_name_key
+    old, new = "https://guide.example/a.xml", "https://guide.example/b.xml"
+
+    class _Entry:
+        def __init__(self, *_args, **_kwargs):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+        def ShowModal(self):
+            return wx.ID_OK
+
+        def GetValue(self):
+            return new
+
+    class _Dialog(EPGManagerDialog):
+        def __init__(self, _parent, *args, **kwargs):
+            super().__init__(None, *args, **kwargs)
+
+        def ShowModal(self):
+            self.lb.SetSelection(0)
+            self.OnEdit(None)
+            return wx.ID_OK
+
+    monkeypatch.setattr(wx, "TextEntryDialog", _Entry)
+    monkeypatch.setattr(wx, "CallLater", lambda *_args: None)
+    monkeypatch.setattr(main, "EPGManagerDialog", _Dialog)
+    monkeypatch.setattr(main, "save_config", lambda _config: None)
+    client = types.SimpleNamespace(
+        config={"epgs": [old], "epg_time_shifts": {source_name_key(old): 60, "other": 30}},
+        reload_epg_sources=lambda: None)
+    main.IPTVClient.show_epg_manager(client, None)
+    assert client.config["epgs"] == [new]
+    assert client.config["epg_time_shifts"] == {source_name_key(new): 60, "other": 30}
+
+
+def test_a_playlist_keeps_its_hidden_categories_when_its_address_is_edited(monkeypatch):
+    import wx
+    import main
+    urls = [f"https://provider.example/{name}.m3u" for name in "abc"]
+    scopes = [main._source_scope_id(url) for url in urls]
+
+    class _Dialog:
+        edited_sources = [(urls[0], urls[1]), (urls[1], urls[2])]
+
+        def __init__(self, *_args, **_kwargs):
+            pass
+
+        def ShowModal(self):
+            return wx.ID_OK
+
+        def GetResult(self):
+            return [urls[2]]
+
+        def GetNames(self):
+            return {}
+
+        def Destroy(self):
+            pass
+
+    monkeypatch.setattr(main, "PlaylistManagerDialog", _Dialog)
+    monkeypatch.setattr(main, "save_config", lambda _config: None)
+    client = types.SimpleNamespace(
+        playlist_sources=[urls[0]], playlist_scope=scopes[0],
+        config={"hidden_categories": [[scopes[0], "Shopping"], ["account", "News"]]},
+        _refresh_playlist_sources=None, _fill_playlist_scope_combo=lambda: None,
+        start_playlist_load=lambda: None)
+    main.IPTVClient.show_manager(client, None)
+    assert client.config["hidden_categories"] == sorted([[scopes[2], "Shopping"], ["account", "News"]])
+    assert client.playlist_scope == client.config["playlist_scope"] == scopes[2]

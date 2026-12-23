@@ -7526,6 +7526,17 @@ class IPTVClient(AccessibleToolsMixin, ViewingToolsMixin, PersonalToolsMixin, Pl
             self.playlist_sources = dlg.GetResult()
             self.config["playlists"] = self.playlist_sources
             self.config["playlist_names"] = dlg.GetNames()
+            moved = {}
+            for old, new in dlg.edited_sources:
+                old, new = _source_scope_id(old), _source_scope_id(new)
+                moved = {**{key: new if value == old else value for key, value in moved.items()}, old: new}
+            if moved:
+                # A playlist keeps its hidden categories when its address is corrected.
+                self.config["hidden_categories"] = sorted(
+                    [moved.get(scope, scope), group]
+                    for scope, group in viewing_tools.normalize_hidden(self.config.get("hidden_categories")))
+                self.playlist_scope = moved.get(self.playlist_scope, self.playlist_scope)
+                self.config["playlist_scope"] = self.playlist_scope
             self._fill_playlist_scope_combo()
             save_config(self.config)
             self.start_playlist_load() # Reload everything after changes
@@ -7569,6 +7580,14 @@ class IPTVClient(AccessibleToolsMixin, ViewingToolsMixin, PersonalToolsMixin, Pl
         try:
             if dlg.ShowModal() == wx.ID_OK:
                 self.config["epgs"] = dlg.GetResult()
+                shifts = self.config.get("epg_time_shifts")
+                if dlg.edited_sources and isinstance(shifts, dict):
+                    # A guide keeps its time shift when its address is corrected.
+                    shifts = dict(shifts)
+                    for old, new in dlg.edited_sources:
+                        if source_name_key(old) in shifts:
+                            shifts[source_name_key(new)] = shifts.pop(source_name_key(old))
+                    self.config["epg_time_shifts"] = shifts
                 self.config["epg_names"] = dlg.GetNames()
                 self.config["use_playlist_epg"] = dlg.GetUsePlaylistEpg()
                 save_config(self.config)
