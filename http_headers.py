@@ -1,5 +1,6 @@
 """Shared helpers for building HTTP header dictionaries from channel metadata."""
 
+import re
 import urllib.parse
 from typing import Dict, List, Optional, Tuple
 
@@ -17,6 +18,12 @@ _MODIFIER_ALIASES = {
     "accept": "accept", "http-accept": "accept",
     "range": "range", "http-range": "range",
 }
+
+# Kodi separates the headers after one "|" with "&". A "&" splits only before a
+# clear header name, so a raw one inside a value (a cookie, an address) stays in it.
+_MODIFIER_SEPARATOR_RE = re.compile(
+    r"\||&(?=(?:user-agent|referr?er|origin|cookie|authorization|x-forwarded-for|http-[a-z-]+)=)",
+    re.IGNORECASE)
 
 
 def normalize_header_name(key: str) -> str:
@@ -38,7 +45,7 @@ def split_stream_modifiers(url: str) -> Tuple[str, Dict[str, object]]:
     headers: Dict[str, object] = {}
     extras: List[str] = []
     if sep:
-        for part in tail.split("|"):
+        for part in _MODIFIER_SEPARATOR_RE.split(tail):
             token = part.strip()
             if not token or "=" not in token:
                 continue

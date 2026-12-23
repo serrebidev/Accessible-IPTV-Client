@@ -47,6 +47,13 @@ class TestSplitStreamModifiers:
         assert headers["authorization"] == "Bearer abc123"
         assert headers["_extra"] == ["X-Custom: hello"]
 
+    def test_kodi_ampersands_separate_headers_but_stay_inside_values(self):
+        url, headers = http_headers.split_stream_modifiers(
+            LIVE + "|User-Agent=curl&Referer=http://x.invalid/?a=1&auth=2&Cookie=k=v")
+        assert url == LIVE
+        assert headers == {
+            "user-agent": "curl", "referer": "http://x.invalid/?a=1&auth=2", "cookie": "k=v"}
+
     def test_empty_and_malformed_tails_are_ignored(self):
         assert http_headers.split_stream_modifiers("") == ("", {})
         _url, headers = http_headers.split_stream_modifiers(LIVE + "|garbage|Referer=")
