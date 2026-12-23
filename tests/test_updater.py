@@ -1193,3 +1193,17 @@ def test_update_helper_takes_the_window_back_when_the_update_needs_it(tmp_path):
         "if ($script:UserLeftStatusWindow) { throw 'the latch was not reopened' }\n"
         "if ($script:activations -le $before) { throw 'the install was never announced' }\n"
     ))
+
+
+def test_a_download_cut_short_is_tried_again(monkeypatch, tmp_path):
+    """A dropped connection reads as an ordinary end of file."""
+    payload = b"x" * 64
+    cut = _DownloadResponse(payload[:20])
+    cut.headers = {"Content-Length": str(len(payload))}
+    answers = [cut, _DownloadResponse(payload)]
+    monkeypatch.setattr(updater, "_open", lambda req, timeout: answers.pop(0))
+    monkeypatch.setattr(updater, "_retry_sleep", lambda attempt: None)
+    dest = tmp_path / "update.zip"
+    digest = updater.download_file_with_sha256("https://example.test/update.zip", str(dest))
+    assert digest == hashlib.sha256(payload).hexdigest()
+    assert dest.read_bytes() == payload

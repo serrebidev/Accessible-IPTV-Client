@@ -815,6 +815,9 @@ def download_file_with_sha256(url: str, dest_path: str, *, progress_cb=None) -> 
                         fraction = (downloaded / total) if total > 0 else None
                         if progress_cb(fraction) is False:
                             raise UpdateCancelled(_("Update cancelled."))
+                # A dropped connection reads as an ordinary end of file.
+                if downloaded < total:
+                    raise http.client.IncompleteRead(b"", total - downloaded)
         except UpdateCancelled:
             raise
         except urllib.error.HTTPError as exc:
