@@ -778,3 +778,29 @@ def test_stopping_the_global_proxy_ends_it_and_its_converters(monkeypatch):
     assert stream_proxy_module._PROXY is None, "the stopped proxy was left behind"
     # A second call must not raise.
     stream_proxy_module.stop_proxy()
+
+
+def test_segments_on_a_redirected_host_keep_the_channel_user_agent(monkeypatch):
+    """Only the User-Agent goes there; the channel's credentials stay home."""
+    import types
+
+    import stream_proxy
+
+    proxy = StreamProxy()
+    proxy.host, proxy.port = "127.0.0.1", 12345
+    url = proxy.get_gateway_url("https://provider.example.test/live.m3u8",
+                                {"Cookie": "session=secret", "User-Agent": "ChannelUA"})
+    sid = url.split("/g/")[1].split("/")[0]
+    monkeypatch.setattr(stream_proxy, "get_proxy", lambda: proxy)
+    sent = []
+
+    def opened(req, timeout):
+        sent.append(dict(req.header_items()))
+        raise OSError("not needed")
+
+    monkeypatch.setattr(stream_proxy, "_open_upstream", opened)
+    handler = types.SimpleNamespace(headers={"User-Agent": "Receiver"}, send_error=lambda code: None,
+                                    _GATEWAY_PASS_HEADERS=())
+    path = types.SimpleNamespace(path=f"/g/{sid}/https/cdn.example.test/seg.ts", query="")
+    stream_proxy.StreamProxyHandler._serve_gateway(handler, path)
+    assert sent == [{"User-agent": "ChannelUA"}]

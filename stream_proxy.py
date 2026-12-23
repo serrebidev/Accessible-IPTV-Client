@@ -953,6 +953,11 @@ class StreamProxyHandler(http.server.BaseHTTPRequestHandler):
             return self.send_error(404)
         if not request_headers:
             LOG.info("Gateway request names a host this session does not use: %s", netloc)
+            # A redirected playlist's segments live on such a host. The channel's
+            # User-Agent follows them as it followed the redirect.
+            agent = (proxy.gateway_headers(sid) or {}).get('User-Agent')
+            if agent:
+                request_headers['User-Agent'] = agent
         if not any(k.lower() == 'user-agent' for k in request_headers):
             request_headers['User-Agent'] = self.headers.get('User-Agent') or _DEFAULT_UPSTREAM_USER_AGENT
         for name in self._GATEWAY_PASS_HEADERS:
