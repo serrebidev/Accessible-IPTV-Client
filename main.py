@@ -3787,6 +3787,12 @@ class IPTVClient(AccessibleToolsMixin, ViewingToolsMixin, PersonalToolsMixin, Pl
         # busy check, so its connection cannot refuse this recording on a
         # one-stream provider.
         self._terminate_media_probe(channel)
+        took_over_at = None
+        if RecordingReportsMixin._hand_over_recording(
+                self, job, dict(channel, url=url), single_stream_provider_key(url)):
+            took_over_at = time.time()
+            # The wait can outlive a portal's stream link.
+            url = self._resolve_live_url(channel) or url
         if IPTVClient._single_stream_provider_busy(self, url):
             raise RuntimeError(IPTVClient._single_stream_provider_refusal(self))
         # Issue #33: revalidate the stream type at execution time. A job saved
@@ -3823,7 +3829,8 @@ class IPTVClient(AccessibleToolsMixin, ViewingToolsMixin, PersonalToolsMixin, Pl
             out_dir,
             key="dvr:{id}".format(id=job.get("id")),
             metadata={"dvr_job_id": job.get("id"), "planned_stop_ts": job.get("stop_ts"),
-                      "channel_name": dvr.channel_name(channel), "channel": dict(channel)},
+                      "channel_name": dvr.channel_name(channel), "channel": dict(channel),
+                      **({"took_over_at": took_over_at} if took_over_at else {})},
             on_finish=self._on_recording_finished,
             audio_track=audio_track,
             audio_track_count=audio_count,

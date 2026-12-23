@@ -121,6 +121,12 @@ def valid_pause_period(period):
         return False
 
 
+def programme_window(job):
+    """The programme's own start and end, without the recording's padding."""
+    return (_number(job.get("start_ts")) + _number(job.get("pre_padding_minutes")) * 60,
+            _number(job.get("stop_ts")) - _number(job.get("post_padding_minutes")) * 60)
+
+
 def paused_occurrence(job, period=None):
     period = job.get("pause_dates") if period is None else period
     if not period:
@@ -1047,6 +1053,10 @@ class DVRScheduler:
         with self._lock:
             if job_id in self._stopping_deadlines:
                 self._stopping_deadlines[job_id] = float(self.clock()) + seconds + STOP_GRACE_SECONDS
+
+    def stop_for_handover(self, job_id: str) -> None:
+        """End a recording in its closing padding: the next one needs its connection."""
+        self._stop_job(job_id)
 
     def _stop_job(self, job_id: str, *, due=False) -> None:
         with self._lock:
