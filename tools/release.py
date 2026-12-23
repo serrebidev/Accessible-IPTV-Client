@@ -116,8 +116,9 @@ _SKIP_FOOTER = re.compile(r"^changelog\s*:\s*(?:skip|none)\s*$", re.IGNORECASE |
 def is_changelog_exempt(commit):
     """True for a commit kept in git history but left out of the release notes.
 
-    That is one whose only changes are release-note catalogues, or one with an
-    explicit ``Changelog: skip`` footer.
+    That is one whose only changes are release-note catalogues or build-server
+    settings, an automatic dependency update, or one with an explicit
+    ``Changelog: skip`` footer.
     """
     if _SKIP_FOOTER.search(commit.get("body") or ""):
         return True
@@ -125,10 +126,11 @@ def is_changelog_exempt(commit):
     # version tag points at it, so it falls outside the next release's
     # range; when a tag is deleted and the release re-issued (v1.150.50),
     # it lands inside the range and would surface as a "V1.150.50" bullet.
-    if (commit.get("subject") or "").lower().startswith("chore(release):"):
+    if (commit.get("subject") or "").lower().startswith(("chore(release):", "chore(deps", "build(deps")):
         return True
     files = [name.replace("\\", "/") for name in commit.get("files") or ()]
-    return bool(files) and all(_NOTES_CATALOGUE.match(name) for name in files)
+    return bool(files) and all(
+        _NOTES_CATALOGUE.match(name) or name.startswith(".github/") for name in files)
 
 
 def classify_commit(commit):

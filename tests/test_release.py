@@ -142,12 +142,15 @@ def test_release_note_translation_commits_stay_out_of_the_changelog():
          "files": ["locale/hu/LC_MESSAGES/iptvclient.po",
                    "locale/hu/LC_MESSAGES/release_notes.po"]},
         {"subject": "chore: tidy the build", "body": "Changelog: skip", "files": ["build.bat"]},
+        {"subject": "chore(deps): update pytest requirement", "body": "", "files": ["requirements-dev.txt"]},
+        {"subject": "ci: run on newer servers", "body": "", "files": [".github/dependabot.yml"]},
         {"subject": "fix: label the Cancel buttons", "body": "", "files": ["playlist.py"]},
         {"subject": "docs: no file list", "body": ""},
     ]
     notes = release.build_release_notes(commits)
     assert "What's New translations" not in notes
     assert "Tidy the build" not in notes
+    assert "pytest" not in notes and "newer servers" not in notes
     assert "fix a menu label" in notes
     assert "- Label the Cancel buttons" in notes
     assert "- No file list" in notes
