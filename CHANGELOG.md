@@ -1,6 +1,18 @@
 # Changelog
 
 Readable release history for Accessible IPTV Client. New entries are prepended automatically by `build.bat release`. Older entries were reconstructed from the [Forgejo mirror](https://git.serrebiradio.com/serrebi/Accessible-IPTV-Client).
+## v1.154.1 - 2026-12-23
+
+### Bug fixes
+
+- Sign in to a Stalker portal again after a failed login
+- Read stream headers that Kodi playlists separate with an ampersand
+- Cast channels whose playlist sends its segments from another server
+- Try an update download again when the connection drops partway
+- Keep a guide's time shift and a playlist's hidden categories when its address is edited
+- Record two programmes back to back on an account with one connection
+- The Mac app reports its real version
+
 ## v1.154.0 - 2026-12-22
 
 ### Features
