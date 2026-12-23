@@ -281,6 +281,23 @@ class TestStalkerHandshake:
         }
         assert client._token == "session_token_456"
 
+    @patch.object(StalkerPortalClient, '_portal_call')
+    def test_a_failed_login_is_tried_again_next_time(self, mock_portal_call):
+        """The handshake token alone must not pass for a session for 25 minutes."""
+        mock_portal_call.side_effect = [
+            {"js": {"token": "handshake_1"}}, ProviderError("timed out"),
+            {"js": {"token": "handshake_2"}}, {"js": {"token": "session"}},
+        ]
+        client = StalkerPortalClient(StalkerPortalConfig(
+            base_url="http://portal.example.com", username="user", password="pass",
+            mac="00:1A:79:00:00:01"))
+
+        with pytest.raises(ProviderError):
+            client._ensure_token()
+        client._ensure_token()
+
+        assert client._token == "session"
+
     def test_a_rejected_portal_token_does_not_deadlock(self):
         """A portal that answers 401 must report the failure, not hang.
 

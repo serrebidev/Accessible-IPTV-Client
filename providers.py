@@ -335,13 +335,19 @@ class StalkerPortalClient:
             # cookie and the handshake token.  Only perform the optional portal
             # login when the user supplied at least one credential field.
             if self.cfg.username or self.cfg.password:
-                auth = self._portal_call({
-                    "type": "stb",
-                    "action": "login",
-                    "login": self.cfg.username,
-                    "password": self.cfg.password,
-                    "JsHttpRequest": "1-xml"
-                })
+                try:
+                    auth = self._portal_call({
+                        "type": "stb",
+                        "action": "login",
+                        "login": self.cfg.username,
+                        "password": self.cfg.password,
+                        "JsHttpRequest": "1-xml"
+                    })
+                except ProviderError:
+                    # A token that never logged in must not pass for a session
+                    # for the next 25 minutes.
+                    self._token = None
+                    raise
                 new_token = auth.get("token") or _portal_js(auth).get("token")
                 if new_token:
                     self._token = new_token
