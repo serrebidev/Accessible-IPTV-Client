@@ -52,10 +52,11 @@ _LANGUAGE_LABELS = [
     ("zh", "中文（简体） (Chinese, Simplified)"),
     ("ja", "日本語 (Japanese)"),
     ("hu", "Magyar (Hungarian)"),
+    ("uk", "Українська (Ukrainian)"),
 ]
 
 # Languages we actually ship a compiled catalogue for (source language is English).
-SHIPPED_CATALOGS = ("es", "ar", "pt", "fr", "de", "ru", "tr", "it", "pl", "hi", "zh", "ja", "hu")
+SHIPPED_CATALOGS = ("es", "ar", "pt", "fr", "de", "ru", "tr", "it", "pl", "hi", "zh", "ja", "hu", "uk")
 
 _translation: _gettext.NullTranslations = _gettext.NullTranslations()
 _notes_translation: _gettext.NullTranslations = _gettext.NullTranslations()
