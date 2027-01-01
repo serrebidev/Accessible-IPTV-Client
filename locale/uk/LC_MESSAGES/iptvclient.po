@@ -78,7 +78,7 @@ msgstr "Збережена черга з такою назвою вже існу
 
 #: dialogs_misc.py:118
 msgid "A screen reader accessible IPTV client for Windows and Linux.\n\nSupports M3U/M3U Plus playlists, Stalker Portal, Xtream Codes, built-in VLC playback, casting, and XMLTV EPG."
-msgstr "IPTV-клієнт для Windows і Linux, доступний для скрінрідерів.\n\nПідтримує плейлисти M3U та M3U Plus, Stalker Portal, Xtream Codes, вбудоване відтворення через VLC, трансляцію на пристрої та програму передач XMLTV."
+msgstr "IPTV-клієнт для Windows і Linux, доступний для користувачів програм зчитування з екрана.\n\nПідтримує плейлисти M3U та M3U Plus, Stalker Portal, Xtream Codes, вбудоване відтворення через VLC, трансляцію на пристрої та програму передач XMLTV."
 
 #: personal_tools_ui.py:1092
 msgid "A verified recovery copy of your current settings, recordings and reminders is saved at {path}."
@@ -267,7 +267,7 @@ msgstr "Усі записи завершено.\n\nКомп'ютер вимкн�
 
 #: recording_limits_ui.py:29
 msgid "Allow for playback and other devices when setting this budget. Existing recordings are never stopped to free a connection."
-msgstr "Встановлюючи це обмеження, врахуйте перегляд та інші пристрої. Записи, які вже тривають, ніколи не зупиняються заради вільного підключення."
+msgstr "Встановлюючи це обмеження, врахуйте також підключення для перегляду та інших пристроїв. Записи, які вже тривають, ніколи не зупиняються заради вільного підключення."
 
 #: account_info.py:576
 msgid "Allowed formats"
@@ -275,7 +275,7 @@ msgstr "Дозволені формати"
 
 #: playlist.py:3317
 msgid "Also use the guide each playlist links to"
-msgstr "Також використовувати програму передач, на яку посилається кожен плейлист"
+msgstr "Також використовувати програму передач, указану в плейлистах"
 
 #: main.py:5253
 msgid "An update is already in progress."
@@ -283,35 +283,35 @@ msgstr "Оновлення вже триває."
 
 #: client_recording.py:54
 msgid "Announce and save in history"
-msgstr "Оголошувати й зберігати в історії"
+msgstr "Озвучувати й зберігати в історії"
 
 #: main.py:8487
 msgid "Application voice output"
-msgstr "Пристрій виведення для голосу застосунку"
+msgstr "Пристрій виведення для синтезатора"
 
 #: client_ui.py:433
 msgid "Application voice output..."
-msgstr "Пристрій виведення для голосу застосунку..."
+msgstr "Пристрій виведення для синтезатора..."
 
 #: main.py:8519
 msgid "Application voice output: {name}"
-msgstr "Пристрій виведення для голосу застосунку: {name}"
+msgstr "Пристрій виведення для синтезатора: {name}"
 
 #: main.py:8443
 msgid "Application voice speed"
-msgstr "Швидкість голосу застосунку"
+msgstr "Швидкість синтезатора"
 
 #: client_ui.py:436
 msgid "Application voice speed..."
-msgstr "Швидкість голосу застосунку..."
+msgstr "Швидкість синтезатора..."
 
 #: main.py:8412
 msgid "Application voice volume"
-msgstr "Гучність голосу застосунку"
+msgstr "Гучність синтезатора"
 
 #: client_ui.py:430
 msgid "Application voice volume..."
-msgstr "Гучність голосу застосунку..."
+msgstr "Гучність синтезатора..."
 
 #: recording_edits_ui.py:135
 msgid "Apply this time change?"
@@ -324,7 +324,7 @@ msgstr "Застосувати й до майбутніх повторів"
 #: internal_player.py:232
 #: internal_player.py:370
 msgid "Arrow keys adjust the focused slider by one decibel. Changes preview while you listen."
-msgstr "Клавіші зі стрілками змінюють вибраний повзунок на один децибел. Зміни чути одразу під час прослуховування."
+msgstr "Клавіші зі стрілками змінюють значення вибраного повзунка на один децибел. Зміни чути одразу."
 
 #: accessible_tools_ui.py:130
 msgid "Assign Programme Guide"
@@ -458,7 +458,7 @@ msgstr "Автоматично"
 #: client_ui.py:239
 #: client_ui.py:394
 msgid "Automatic Announcements"
-msgstr "Автоматичні оголошення"
+msgstr "Автоматичне озвучення повідомлень"
 
 #: accessible_tools_ui.py:251
 msgid "Automatically Play the Next Episode"
@@ -480,7 +480,7 @@ msgstr "Доступно"
 
 #: client_timeshift.py:302
 msgid "Available history: {seconds} seconds."
-msgstr "Збережено ефіру: {seconds} с."
+msgstr "Можна зберегти до {seconds} с ефіру."
 
 #: media_navigation_ui.py:13
 #: shortcuts.py:114
@@ -517,7 +517,7 @@ msgstr "Сервер Xtream Codes"
 
 #: equalizer.py:31
 msgid "Bass boost"
-msgstr "Підсилення басів"
+msgstr "Підсилені низькі частоти"
 
 #: personal_tools_ui.py:1033
 msgid "Before importing, the app will save an encrypted recovery copy of your current settings, recording schedules, reminders and saved searches. First create a new password for that recovery copy, then choose where to save it. Only after the recovery copy is saved and verified will you choose the backup to import and enter its existing password. Cancel now to stop without changing your settings."
@@ -763,7 +763,7 @@ msgstr "Канал не знайдено"
 #: providers.py:429
 #: providers.py:450
 msgid "Channel missing command reference"
-msgstr "У каналу немає посилання на команду"
+msgstr "Портал не надав даних, потрібних для відтворення каналу"
 
 #: viewing_tools_ui.py:161
 msgid "Channel number"
@@ -903,7 +903,7 @@ msgstr "Виберіть нову назву файлу для уривка."
 #: session_tools_ui.py:30
 #: session_tools_ui.py:101
 msgid "Choose a position before the end of the media."
-msgstr "Виберіть позицію до кінця матеріалу."
+msgstr "Укажіть час, менший за тривалість матеріалу."
 
 #: recording_library_ui.py:208
 msgid "Choose a recording folder"
@@ -928,7 +928,7 @@ msgstr "Виберіть зміну часу для перегляду:"
 
 #: planning_tools_ui.py:104
 msgid "Choose a valid pause ending today or later."
-msgstr "Виберіть правильну паузу, яка закінчується сьогодні або пізніше."
+msgstr "Укажіть правильний період паузи. Він має закінчуватися сьогодні або пізніше."
 
 #: recording_media.py:194
 msgid "Choose a valid recording range and an MKV filename."
@@ -956,7 +956,7 @@ msgstr "Виберіть дні тижня від понеділка до нед
 
 #: equalizer.py:34
 msgid "Classical"
-msgstr "Класика"
+msgstr "Класична музика"
 
 #: planning_ui.py:103
 msgid "Clear All Reminders"
@@ -1082,7 +1082,7 @@ msgstr "Копіювати адресу"
 
 #: main.py:8468
 msgid "Could not change the application voice speed."
-msgstr "Не вдалося змінити швидкість голосу застосунку."
+msgstr "Не вдалося змінити швидкість синтезатора."
 
 #: resume_dialogs.py:161
 msgid "Could not check availability."
@@ -1098,7 +1098,7 @@ msgstr "Не вдалося скопіювати діагностичні дан
 
 #: dialogs_misc.py:77
 msgid "Could not copy the text. Your report is still available."
-msgstr "Не вдалося скопіювати текст. Ваш звіт збережено, він досі доступний."
+msgstr "Не вдалося скопіювати текст. Введений текст звіту не втрачено."
 
 #: internal_player.py:677
 msgid "Could not create libVLC media player object."
@@ -1179,7 +1179,7 @@ msgstr "Не вдалося відкрити буфер обміну."
 
 #: main.py:8725
 msgid "Could not prepare saved playback:\n{error}"
-msgstr "Не вдалося підготувати збережене відтворення:\n{error}"
+msgstr "Не вдалося продовжити відтворення зі збереженої позиції:\n{error}"
 
 #: providers.py:100
 #: providers.py:143
@@ -1274,7 +1274,7 @@ msgstr "Зараз підключено до: {device}\n\nВідключитис
 
 #: equalizer.py:24
 msgid "Custom"
-msgstr "Користувацький"
+msgstr "Власний"
 
 #: client_ui.py:179
 #: client_ui.py:352
@@ -1283,7 +1283,7 @@ msgstr "Інший програвач..."
 
 #: equalizer.py:37
 msgid "Dance"
-msgstr "Танцювальна"
+msgstr "Танцювальна музика"
 
 #: planning_tools.py:103
 #: recording_library_ui.py:69
@@ -1415,7 +1415,7 @@ msgstr "Назва у списку"
 
 #: main.py:9869
 msgid "Do you really want to cancel this download? It cannot be resumed afterwards."
-msgstr "Справді скасувати це завантаження? Продовжити його потім не можна буде."
+msgstr "Справді скасувати це завантаження? Продовжити його потім буде неможливо."
 
 #: release_notes.py:36
 msgid "Documentation"
@@ -1642,7 +1642,7 @@ msgstr "Введіть назву завдовжки від 1 до 80 симво
 
 #: main.py:3219
 msgid "Enter a positive channel number."
-msgstr "Введіть додатний номер каналу."
+msgstr "Номер каналу має бути більшим за нуль."
 
 #: recording_queue.py:51
 msgid "Enter a queue name of 1 to 80 characters and include a recording."
@@ -1658,7 +1658,7 @@ msgstr "Введіть пошуковий запит завдовжки від 2
 
 #: main.py:2299
 msgid "Enter a shortcut (leave blank to restore the default):"
-msgstr "Введіть сполучення клавіш (залиште порожнім, щоб повернути типове):"
+msgstr "Введіть комбінацію клавіш (залиште порожнім, щоб повернути типову):"
 
 #: manual_schedule.py:58
 msgid "Enter a title of 1 to 240 characters."
@@ -1755,7 +1755,7 @@ msgstr "Лише помилки"
 
 #: main.py:6756
 msgid "Every category is hidden. Open View, then Choose Categories."
-msgstr "Усі категорії приховано. Відкрийте меню «Вигляд», пункт «Видимі категорії»."
+msgstr "Усі категорії приховано. Щоб показати їх, відкрийте «Вигляд» > «Видимі категорії»."
 
 #: external_player.py:422
 #: external_player.py:432
@@ -1841,7 +1841,7 @@ msgstr "Експортувати до календаря..."
 
 #: internal_player.py:3229
 msgid "External subtitle files are not synchronized with the local live buffer. Use the stream's embedded subtitles."
-msgstr "Зовнішні файли субтитрів не синхронізуються з локальним буфером ефіру. Користуйтеся вбудованими субтитрами потоку."
+msgstr "Коли ввімкнено буфер для перемотування ефіру, відкрити файл субтитрів неможливо. Скористайтеся субтитрами самого каналу."
 
 #: main.py:5501
 msgid "Extracting update..."
@@ -1853,7 +1853,7 @@ msgstr "Клавіша F1 зарезервована для довідки."
 
 #: internal_player.py:3846
 msgid "Fade-out duration before stopping (seconds); 0 disables fading."
-msgstr "Тривалість згасання звуку перед зупинкою (секунди); 0 вимикає згасання."
+msgstr "За скільки секунд до зупинки почати зменшувати гучність; 0 — не зменшувати."
 
 #: main.py:3732
 #: main.py:10298
@@ -1999,7 +1999,7 @@ msgstr "Перший пропущений запис: {time}"
 
 #: equalizer.py:30
 msgid "Flat"
-msgstr "Рівний"
+msgstr "Без підсилення"
 
 #: dialogs_misc.py:138
 msgid "Follow Serrebi on Forgejo"
@@ -2137,7 +2137,7 @@ msgstr "Приховати «{name}»"
 
 #: viewing_tools_ui.py:91
 msgid "Highest stream quality to choose (Mbps, 0 is no limit):"
-msgstr "Найвища якість потоку, яку можна вибирати (Мбіт/с, 0 — без обмеження):"
+msgstr "Найвища дозволена якість потоку (Мбіт/с, 0 — без обмеження):"
 
 #: favorites.py:146
 #: main.py:3086
@@ -2156,11 +2156,11 @@ msgstr "Нічого не відтворюється"
 
 #: main.py:8539
 msgid "If the output device disappears, subtitle speech pauses until it returns."
-msgstr "Якщо пристрій виведення зникне, озвучення субтитрів призупиниться, доки він не повернеться."
+msgstr "Якщо пристрій виведення стане недоступним, озвучення субтитрів призупиниться до його повторного підключення."
 
 #: main.py:8543
 msgid "If the output device disappears, the application voice falls back to the system default."
-msgstr "Якщо пристрій виведення зникне, голос застосунку перейде на типовий пристрій системи."
+msgstr "Якщо пристрій виведення стане недоступним, синтезатор використовуватиме типовий пристрій системи."
 
 #: main.py:7509
 msgid "Import Complete"
@@ -2208,7 +2208,7 @@ msgstr "Імпорт зупинено: після запису не вдалос
 
 #: viewing_tools_ui.py:96
 msgid "Import the programme guide every (hours, 0 is at every start):"
-msgstr "Оновлювати програму передач кожні (години, 0 — під час кожного запуску):"
+msgstr "Через скільки годин оновлювати програму передач (0 — під час кожного запуску):"
 
 #: client_ui.py:227
 #: client_ui.py:379
@@ -2252,7 +2252,7 @@ msgstr "Неправильний файл списку улюблених."
 
 #: shortcuts.py:146
 msgid "Invalid keyboard shortcut."
-msgstr "Неправильне сполучення клавіш."
+msgstr "Неправильна комбінація клавіш."
 
 #: dvr.py:278
 #: main.py:9086
@@ -2267,15 +2267,15 @@ msgstr "Неправильний час запису."
 
 #: programme_reminders.py:315
 msgid "Invalid reminder postponement."
-msgstr "Неправильне відкладення нагадування."
+msgstr "Неправильний час відкладеного нагадування."
 
 #: programme_reminders.py:208
 msgid "Invalid reminders could not be backed up. Changes are disabled to protect the original file."
-msgstr "Не вдалося зробити резервну копію неправильних нагадувань. Щоб захистити початковий файл, зміни вимкнено."
+msgstr "Не вдалося зробити резервну копію пошкоджених нагадувань. Щоб захистити початковий файл, зміни вимкнено."
 
 #: programme_reminders.py:201
 msgid "Invalid reminders were skipped. The original file was preserved at {path}."
-msgstr "Неправильні нагадування пропущено. Початковий файл збережено тут: {path}."
+msgstr "Пошкоджені нагадування пропущено. Початковий файл збережено тут: {path}."
 
 #: providers.py:152
 #: providers.py:193
@@ -2293,7 +2293,7 @@ msgstr "Неправильна затримка субтитрів."
 
 #: dialogs_misc.py:46
 msgid "Issue title: one line saying what went wrong or what you would like"
-msgstr "Заголовок звернення: один рядок про те, що пішло не так або чого ви хотіли б"
+msgstr "Заголовок звернення: одним рядком опишіть проблему або побажання"
 
 #: dialogs_misc.py:134
 msgid "Join the SerrebiProjects Telegram group"
@@ -2305,7 +2305,7 @@ msgstr "Залишити вибрані канали"
 
 #: planning_tools_ui.py:152
 msgid "Keep the postponement relative to the new start time? Choose No to use the usual lead time."
-msgstr "Перенести відкладене нагадування відповідно до нового часу початку? Виберіть «Ні», щоб нагадати за звичайний час до початку."
+msgstr "Перенести відкладене нагадування відповідно до нового часу початку? Виберіть «Ні», щоб нагадати за встановлену раніше кількість хвилин до початку."
 
 #: main.py:8512
 msgid "Keep this output device?\n{name}"
@@ -2313,7 +2313,7 @@ msgstr "Залишити цей пристрій виведення?\n{name}"
 
 #: client_timeshift.py:49
 msgid "Keep up to this many minutes of live TV (1–30); 0 disables the local buffer."
-msgstr "Скільки хвилин ефіру зберігати (1–30); 0 вимикає локальний буфер."
+msgstr "Скільки хвилин ефіру зберігати для перемотування (1–30); 0 вимикає буфер."
 
 #: main.py:2275
 #: main.py:2285
@@ -2322,12 +2322,12 @@ msgstr "Скільки хвилин ефіру зберігати (1–30); 0 в
 #: main.py:2310
 #: main.py:2314
 msgid "Keyboard Shortcuts"
-msgstr "Сполучення клавіш"
+msgstr "Комбінації клавіш"
 
 #: client_ui.py:240
 #: client_ui.py:461
 msgid "Keyboard Shortcuts..."
-msgstr "Сполучення клавіш..."
+msgstr "Комбінації клавіш..."
 
 #: client_ui.py:201
 #: client_ui.py:367
@@ -2386,11 +2386,11 @@ msgstr "Канали"
 
 #: client_timeshift.py:415
 msgid "Live input ended; retained history is still available."
-msgstr "Надходження ефіру припинилося; збережена історія досі доступна."
+msgstr "Потік ефіру припинився. Збережену частину ще можна переглянути."
 
 #: recording_queue.py:312
 msgid "Load Saved Queue..."
-msgstr "Завантажити збережену чергу..."
+msgstr "Відкрити збережену чергу..."
 
 #: internal_player.py:3232
 msgid "Load Subtitle File"
@@ -2467,7 +2467,7 @@ msgstr "MAC-адреса"
 
 #: playlist.py:3805
 msgid "MAC address must contain six octets (e.g., 00:1A:79:12:34:56)."
-msgstr "MAC-адреса має складатися із шести октетів (наприклад, 00:1A:79:12:34:56)."
+msgstr "MAC-адреса має складатися із шести пар символів (наприклад, 00:1A:79:12:34:56)."
 
 #: playlist.py:3756
 msgid "MAC address presented to the portal"
@@ -2491,20 +2491,20 @@ msgstr "Озвучення субтитрів MPV недоступне."
 
 #: shortcuts.py:213
 msgid "Main-window shortcuts need Ctrl or Alt."
-msgstr "Сполучення клавіш головного вікна мають містити Ctrl або Alt."
+msgstr "Комбінації клавіш головного вікна мають містити Ctrl або Alt."
 
 #: planning_tools_ui.py:137
 #: recording_edits_ui.py:118
 msgid "Matching programme details."
-msgstr "Відповідні відомості про передачу."
+msgstr "Відомості про передачу збігаються."
 
 #: account_info.py:568
 msgid "Maximum connections"
-msgstr "Найбільше підключень"
+msgstr "Дозволено підключень"
 
 #: client_timeshift.py:67
 msgid "Maximum local buffer size per session (MiB). Old data is removed when either limit is reached."
-msgstr "Найбільший розмір локального буфера на сеанс (МіБ). Коли досягнуто будь-якого з обмежень, старі дані видаляються."
+msgstr "Найбільший розмір буфера (МіБ). Коли досягнуто обмеження за часом або розміром, найдавніша частина ефіру видаляється."
 
 #: client_ui.py:183
 #: client_ui.py:353
@@ -2531,11 +2531,11 @@ msgstr "Згортати до системного лотка"
 
 #: main.py:5061
 msgid "Minimum Free Space..."
-msgstr "Мінімум місця для початку запису..."
+msgstr "Мінімальний обсяг місця для початку запису..."
 
 #: planning_ui.py:488
 msgid "Minimum free space to keep before starting a recording (MiB):"
-msgstr "Скільки вільного місця має залишатися перед початком запису (МіБ):"
+msgstr "Скільки вільного місця потрібно, щоб розпочати запис (МіБ):"
 
 #: dialogs_misc.py:787
 #: recording_conflicts_ui.py:190
@@ -2582,7 +2582,7 @@ msgstr "Перемістити вгору"
 
 #: viewing_tools_ui.py:57
 msgid "Move this guide's times by this many minutes (negative is earlier, 0 is no change):"
-msgstr "Зсунути час цієї програми передач на стільки хвилин (від'ємне число — раніше, 0 — без змін):"
+msgstr "На скільки хвилин зсунути час цієї програми передач (від'ємне число — раніше, 0 — без змін):"
 
 #: recording_library_ui.py:99
 #: recording_library_ui.py:409
@@ -2725,11 +2725,11 @@ msgstr "Немає активного потоку для трансляції."
 
 #: main.py:8277
 msgid "No active subtitle session."
-msgstr "Немає активного сеансу субтитрів."
+msgstr "Зараз немає субтитрів, які можна прочитати."
 
 #: episode_continuation_ui.py:53
 msgid "No adjacent episode is available."
-msgstr "Сусідньої серії немає."
+msgstr "Попередньої або наступної серії немає."
 
 #: recording_edits_ui.py:183
 msgid "No alternative airings were found in the next 14 days."
@@ -2807,7 +2807,7 @@ msgstr "Серій цього серіалу не знайдено."
 #: external_player.py:361
 #: main.py:9806
 msgid "No error details were reported."
-msgstr "Подробиць помилки не повідомлено."
+msgstr "Подробиць про помилку немає."
 
 #: client_recording.py:236
 msgid "No ffmpeg details were reported."
@@ -2889,7 +2889,7 @@ msgstr "Історії випусків немає."
 
 #: updater.py:984
 msgid "No release notes provided."
-msgstr "Приміток до випуску не надано."
+msgstr "Опису змін немає."
 
 #: planning_ui.py:181
 msgid "No reminders."
@@ -2935,7 +2935,7 @@ msgstr "Для цього каналу не знайдено майбутніх 
 
 #: main.py:9489
 msgid "No usable download file was created.\n{path}"
-msgstr "Придатного файлу завантаження не створено.\n{path}"
+msgstr "Завантажити не вдалося: придатного для відтворення файлу немає.\n{path}"
 
 #: planning_tools.py:76
 msgid "No valid recording window was found for the selected weekdays."
@@ -2944,7 +2944,7 @@ msgstr "Для вибраних днів тижня не знайдено при
 #: client_ui.py:226
 #: client_ui.py:378
 msgid "None"
-msgstr "Без оголошень"
+msgstr "Без озвучення"
 
 #: media_navigation_ui.py:73
 #: media_navigation_ui.py:100
@@ -2985,7 +2985,7 @@ msgstr "У вбудованому програвачі нічого не від�
 #: client_recording.py:89
 #: client_recording.py:197
 msgid "Nothing was recorded: the stream ended before it wrote anything."
-msgstr "Нічого не записано: потік закінчився раніше, ніж надійшли якісь дані."
+msgstr "Нічого не записано: потік перервався, перш ніж надійшли дані."
 
 #: session_tools_ui.py:148
 #: session_tools_ui.py:192
@@ -3048,11 +3048,11 @@ msgstr "Старіші випуски (англійською)"
 
 #: client_ui.py:446
 msgid "On device loss: pause until the device returns"
-msgstr "Якщо пристрій зник: призупинити, доки не повернеться"
+msgstr "Призупиняти озвучення, якщо пристрій недоступний"
 
 #: client_ui.py:447
 msgid "On device loss: use the system default"
-msgstr "Якщо пристрій зник: перейти на типовий пристрій системи"
+msgstr "Використовувати типовий пристрій, якщо вибраний недоступний"
 
 #: client_recording.py:221
 msgid "Only part of the programme was recorded. The available file has been kept:\n{path}"
@@ -3060,7 +3060,7 @@ msgstr "Записано лише частину передачі. Наявни�
 
 #: main.py:8556
 msgid "Only players with a documented timed-text API can provide subtitle words. The built-in player reads SRT, ASS, SSA and WebVTT files; MPV works through the application's own session."
-msgstr "Слова субтитрів можуть передавати лише програвачі з описаним API для тексту з часовими мітками. Вбудований програвач читає файли SRT, ASS, SSA та WebVTT; MPV працює через власний сеанс застосунку."
+msgstr "Озвучувати субтитри можна лише в програвачах, які передають їхній текст іншим програмам. Вбудований програвач підтримує файли SRT, ASS, SSA та WebVTT. MPV підтримується, якщо його запущено із цього застосунку."
 
 #: recording_edits_ui.py:224
 msgid "Only the first 100 results are shown."
@@ -3090,22 +3090,22 @@ msgstr "Відкрити папку записів"
 #: internal_player.py:3150
 #: recording_media.py:93
 msgid "Open a local Matroska recording to read its embedded subtitles."
-msgstr "Щоб прочитати вбудовані субтитри, відкрийте локальний запис Matroska."
+msgstr "Щоб прочитати вбудовані субтитри, відкрийте збережений на комп'ютері запис у форматі MKV або MKA."
 
 #: media_navigation_ui.py:283
 msgid "Open a local recording to browse its chapters."
-msgstr "Щоб переглянути розділи, відкрийте локальний запис."
+msgstr "Щоб переглянути розділи, відкрийте запис, збережений на комп'ютері."
 
 #: media_navigation_ui.py:213
 msgid "Open a local recording with text subtitles first."
-msgstr "Спершу відкрийте локальний запис із текстовими субтитрами."
+msgstr "Спершу відкрийте збережений на комп'ютері запис із текстовими субтитрами."
 
 #: media_navigation_ui.py:95
 #: media_navigation_ui.py:124
 #: media_navigation_ui.py:132
 #: media_navigation_ui.py:224
 msgid "Open a seekable local recording first."
-msgstr "Спершу відкрийте локальний запис, який можна перемотувати."
+msgstr "Спершу відкрийте збережений на комп'ютері запис, який можна перемотувати."
 
 #: dialogs_misc.py:135
 msgid "Open the Accessible IPTV Client project on Forgejo"
@@ -3117,7 +3117,7 @@ msgstr "Відкрити проєкт Accessible IPTV Client на GitHub"
 
 #: main.py:9961
 msgid "Open the recorded file in VLC, press Ctrl+T, and enter a listed time. Times use the file's media clock when FFmpeg reported it; otherwise they are elapsed recording time and may be slightly later after an interruption."
-msgstr "Відкрийте записаний файл у VLC, натисніть Ctrl+T і введіть час зі списку. Якщо FFmpeg повідомив час за годинником файлу, показано саме його; інакше це час від початку запису, і після переривання він може бути трохи пізнішим."
+msgstr "Відкрийте записаний файл у VLC, натисніть Ctrl+T і введіть час зі списку. Якщо FFmpeg повідомив точний час у файлі, показано саме його; інакше це час від початку запису, і після переривання він може бути трохи пізнішим."
 
 #: internal_player.py:2421
 msgid "Opening"
@@ -3159,7 +3159,7 @@ msgstr "Інші плейлисти"
 
 #: main.py:8486
 msgid "Output device for the application voice:"
-msgstr "Пристрій виведення для голосу застосунку:"
+msgstr "Пристрій виведення для синтезатора:"
 
 #: recording_conflicts_ui.py:86
 msgid "Overlapping Recordings"
@@ -3233,7 +3233,7 @@ msgstr "Очікує"
 
 #: planning_ui.py:426
 msgid "Pending programme reminders: {count}.\n\nNotifications require the application to remain running. Exit anyway?"
-msgstr "Нагадувань про передачі, що очікують: {count}.\n\nЩоб нагадування спрацювали, застосунок має залишатися запущеним. Усе одно вийти?"
+msgstr "Активних нагадувань про передачі: {count}.\n\nЩоб нагадування спрацювали, застосунок має залишатися запущеним. Усе одно вийти?"
 
 #: recording_library_ui.py:490
 msgid "Permanently delete {count} selected recording files? This cannot be undone."
@@ -3326,11 +3326,11 @@ msgstr "Повідомити час відтворення"
 #: viewing_tools_ui.py:83
 #: viewing_tools_ui.py:149
 msgid "Playback and Refresh Settings..."
-msgstr "Параметри відтворення й оновлення..."
+msgstr "Відтворення й оновлення плейлистів..."
 
 #: session_tools_ui.py:98
 msgid "Playback changed. Reopen the bookmark list."
-msgstr "Відтворення змінилося. Відкрийте список закладок ще раз."
+msgstr "Тепер відтворюється інший матеріал. Відкрийте список закладок ще раз."
 
 #: internal_player.py:2558
 #: recording_queue.py:173
@@ -3373,7 +3373,7 @@ msgstr "Керування плейлистами"
 
 #: viewing_tools_ui.py:161
 msgid "Playlist order"
-msgstr "Порядок плейлиста"
+msgstr "Як у плейлисті"
 
 #: main.py:7563
 #: main.py:7569
@@ -3392,7 +3392,7 @@ msgstr "Тип плейлиста"
 #: client_ui.py:42
 #: client_ui.py:44
 msgid "Playlist view"
-msgstr "Показаний плейлист"
+msgstr "Плейлист"
 
 #: internal_player.py:1610
 #: internal_player.py:1956
@@ -3465,7 +3465,7 @@ msgstr "Бажаний формат контейнера потоку"
 
 #: dialogs_misc.py:730
 msgid "Preferred track names or languages, most wanted first:"
-msgstr "Бажані назви доріжок або мови, спочатку найбажаніші:"
+msgstr "Бажані назви або мови доріжок у порядку важливості:"
 
 #: main.py:9727
 msgid "Preparing download..."
@@ -3491,7 +3491,7 @@ msgstr "Натисніть Escape, щоб приховати це вікно; з
 
 #: accessible_tools_ui.py:213
 msgid "Prevent Automatic Sleep While Recording"
-msgstr "Не давати комп'ютеру заснути під час запису"
+msgstr "Блокувати автоматичний перехід у режим сну під час запису"
 
 #: client_ui.py:157
 #: client_ui.py:325
@@ -3611,7 +3611,7 @@ msgstr "Помилка провайдера: {error}"
 
 #: main.py:3500
 msgid "Provider quality (copy, MKV)"
-msgstr "Якість провайдера (копія, MKV)"
+msgstr "Початкова якість, без перекодування (MKV)"
 
 #: main.py:1581
 #: playlist.py:3547
@@ -3654,7 +3654,7 @@ msgstr "Повний список авторів і подяк"
 
 #: recording_media.py:71
 msgid "Reading the embedded subtitles timed out."
-msgstr "Час очікування під час читання вбудованих субтитрів вичерпано."
+msgstr "Читання вбудованих субтитрів тривало занадто довго, тому його зупинено."
 
 #: dialogs_misc.py:507
 msgid "Ready."
@@ -3834,11 +3834,11 @@ msgstr "Папка записів:"
 
 #: planning_ui.py:509
 msgid "Recording folder: {path}\nFree space: {free} MiB\nRequired reserve: {reserve} MiB.\n\nThis check does not guarantee sufficient space for the entire recording."
-msgstr "Папка записів: {path}\nВільне місце: {free} МіБ\nПотрібний запас: {reserve} МіБ.\n\nЦя перевірка не гарантує, що місця вистачить на весь запис."
+msgstr "Папка записів: {path}\nВільне місце: {free} МіБ\nПотрібно щонайменше: {reserve} МіБ.\n\nЦя перевірка не гарантує, що місця вистачить на весь запис."
 
 #: internal_player.py:2360
 msgid "Recording is not available from this window."
-msgstr "З цього вікна запис недоступний."
+msgstr "Розпочати запис із цього вікна неможливо."
 
 #: recording_library.py:53
 msgid "Recording metadata could not be read. The media files are still available."
@@ -3846,7 +3846,7 @@ msgstr "Не вдалося прочитати відомості про зап�
 
 #: recording_library.py:102
 msgid "Recording metadata exceeds its size limit. The previous index was kept."
-msgstr "Відомості про запис перевищують дозволений розмір. Збережено попередній покажчик."
+msgstr "Відомості про записи перевищують дозволений розмір. Збережено попередні відомості."
 
 #: client_recording.py:110
 msgid "Recording of {name} ended unexpectedly (code {code}).\n\n{detail}"
@@ -3870,7 +3870,7 @@ msgstr "Розклад записів збережено."
 
 #: main.py:3608
 msgid "Recording scheduled.\n\nThe programme guide has not been imported yet, so the Scheduled Recordings window may not list anything, and this may be the only episode you can schedule. Import the guide from File > Import EPG to DB to see and schedule upcoming programmes."
-msgstr "Запис заплановано.\n\nПрограму передач ще не завантажено, тож вікно «Заплановані записи» може бути порожнім, і це може бути єдина серія, яку вдасться запланувати. Щоб бачити й планувати майбутні передачі, виберіть «Файл» > «Оновити програму передач»."
+msgstr "Запис заплановано.\n\nПрограму передач ще не завантажено, тож вікно «Заплановані записи» може бути порожнім, і це може бути єдина передача, яку вдасться запланувати. Щоб бачити й планувати майбутні передачі, виберіть «Файл» > «Оновити програму передач»."
 
 #: accessible_tools_ui.py:341
 msgid "Recording space is critically low ({free} MiB). The {count} recording(s) on this drive are being stopped safely.\n{path}"
@@ -3938,7 +3938,7 @@ msgstr "Оновити всі плейлисти"
 
 #: viewing_tools_ui.py:93
 msgid "Refresh playlists every (hours, 0 is only at start):"
-msgstr "Оновлювати плейлисти кожні (години, 0 — лише під час запуску):"
+msgstr "Через скільки годин оновлювати плейлисти (0 — лише під час запуску):"
 
 #: main.py:7565
 msgid "Refreshing all playlists..."
@@ -4111,7 +4111,7 @@ msgstr "Відновити вікно"
 
 #: recording_library_ui.py:100
 msgid "Restore Recording"
-msgstr "Відновити запис"
+msgstr "Відновити запис із кошика"
 
 #: internal_player.py:2295
 #: internal_player.py:2352
@@ -4155,7 +4155,7 @@ msgstr "Рок"
 
 #: recording_edits_ui.py:206
 msgid "Same episode"
-msgstr "Та сама серія"
+msgstr "Той самий випуск"
 
 #: recording_edits_ui.py:207
 msgid "Same time, different source"
@@ -4204,7 +4204,7 @@ msgstr "Спершу збережіть запасну копію поточни
 
 #: client_recording.py:54
 msgid "Save in history only"
-msgstr "Лише зберігати в історії"
+msgstr "Зберігати лише в історії"
 
 #: recording_queue.py:256
 msgid "Saved Playback Queues"
@@ -4246,7 +4246,7 @@ msgstr "Збереження уривка ефіру..."
 
 #: recording_media.py:225
 msgid "Saving the recording excerpt timed out."
-msgstr "Час очікування під час збереження уривка запису вичерпано."
+msgstr "Збереження уривка тривало занадто довго, тому його зупинено."
 
 #: recording_conflicts_ui.py:102
 msgid "Schedule Anyway"
@@ -4285,11 +4285,11 @@ msgstr "Запланувати запис..."
 
 #: personal_tools_ui.py:133
 msgid "Schedule by Time"
-msgstr "Запланувати запис за часом"
+msgstr "Запланувати запис на вибраний час"
 
 #: main.py:5063
 msgid "Schedule by Time..."
-msgstr "Запланувати запис за часом..."
+msgstr "Запланувати запис на вибраний час..."
 
 #: main.py:10060
 msgid "Schedule view"
@@ -4349,7 +4349,7 @@ msgstr "Заплановані записи"
 #: client_ui.py:69
 #: personal_tools_ui.py:582
 msgid "Search"
-msgstr "Пошук"
+msgstr "Пошук за назвою"
 
 #: personal_tools_ui.py:627
 msgid "Search Results"
@@ -4413,11 +4413,11 @@ msgstr "Спершу виберіть канал для запису."
 
 #: accessible_tools_ui.py:351
 msgid "Select a live channel first."
-msgstr "Спершу виберіть канал, що йде в ефірі."
+msgstr "Спершу виберіть канал. Для фільмів ця команда недоступна."
 
 #: main.py:10138
 msgid "Select a missed, failed or partial recording."
-msgstr "Виберіть запис, який не відбувся, не вдався або є частковим."
+msgstr "Виберіть запис, який не відбувся, не вдався або зберігся частково."
 
 #: main.py:10600
 msgid "Select a programme first."
@@ -4425,7 +4425,7 @@ msgstr "Спершу виберіть передачу."
 
 #: accessible_tools_ui.py:196
 msgid "Select a programme guide channel, or choose automatic matching."
-msgstr "Виберіть канал програми передач або автоматичне зіставлення."
+msgstr "Виберіть канал програми передач або натисніть «Визначати автоматично»."
 
 #: dialogs_misc.py:565
 msgid "Select a programme, then press Enter to open it, or use the context menu to download it. Press Escape to close."
@@ -4443,21 +4443,21 @@ msgstr "Виберіть обліковий запис, щоб перевіри�
 
 #: main.py:10208
 msgid "Select one pending or running recording to edit its times."
-msgstr "Щоб змінити час, виберіть один запис, який очікує або вже триває."
+msgstr "Щоб змінити час, виберіть один запис, який ще не розпочався або вже триває."
 
 #: dvr.py:703
 #: dvr.py:783
 #: main.py:10177
 msgid "Select one pending recording that is not a series rule."
-msgstr "Виберіть один запис, який очікує і не записує всі випуски передачі."
+msgstr "Виберіть один запис, який ще не розпочався й не записує всіх випусків передачі."
 
 #: dvr.py:856
 msgid "Select one pending recurring recording."
-msgstr "Виберіть один повторюваний запис, який очікує."
+msgstr "Виберіть один повторюваний запис, який ще не розпочався."
 
 #: media_navigation_ui.py:168
 msgid "Select one subtitle to jump to its position."
-msgstr "Виберіть один субтитр, щоб перейти до його місця."
+msgstr "Виберіть один субтитр, щоб перейти до часу його появи."
 
 #: internal_player.py:134
 msgid "Select the audio output device for the built-in player."
@@ -4483,7 +4483,7 @@ msgstr "Вибрано: {count}; загальний розмір: {size} МіБ.
 
 #: dialogs_misc.py:736
 msgid "Separate them with commas, for example: audio description, English. A track is used when its name contains one of these words. Leave this empty to keep whatever track the channel starts on."
-msgstr "Розділяйте їх комами, наприклад: audio description, English. Доріжка вибирається, якщо її назва містить одне із цих слів. Залиште поле порожнім, щоб слухати ту доріжку, з якої починається канал."
+msgstr "Розділяйте їх комами, наприклад: audio description, English. Доріжка вибирається, якщо її назва містить одне із цих слів. Залиште поле порожнім, щоб не змінювати доріжку, увімкнену на каналі початково."
 
 #: vod.py:279
 #: vod.py:289
@@ -4544,11 +4544,11 @@ msgstr "Налаштування завеликі для резервної ко
 
 #: shortcuts.py:217
 msgid "Shortcut conflicts with {command}."
-msgstr "Це сполучення клавіш уже використовує команда «{command}»."
+msgstr "Цю комбінацію клавіш уже призначено команді «{command}»."
 
 #: main.py:2313
 msgid "Shortcut saved. Restart the app to use it."
-msgstr "Сполучення клавіш збережено. Щоб воно запрацювало, перезапустіть застосунок."
+msgstr "Комбінацію клавіш збережено. Щоб вона запрацювала, перезапустіть застосунок."
 
 #: viewing_tools_ui.py:31
 msgid "Show All"
@@ -4653,7 +4653,7 @@ msgstr "Таймер сну..."
 
 #: equalizer.py:38
 msgid "Soft"
-msgstr "М'який"
+msgstr "М'яке звучання"
 
 #: viewing_tools_ui.py:141
 #: viewing_tools_ui.py:164
@@ -4663,11 +4663,11 @@ msgstr "Сортувати канали..."
 
 #: recording_library_ui.py:68
 msgid "Sort by"
-msgstr "Сортувати за"
+msgstr "Сортування"
 
 #: viewing_tools_ui.py:164
 msgid "Sort channels by:"
-msgstr "Сортувати канали за:"
+msgstr "Порядок сортування каналів:"
 
 #: internal_player.py:2904
 msgid "Sound restored"
@@ -4693,11 +4693,11 @@ msgstr "Озвучувати субтитри"
 
 #: client_ui.py:401
 msgid "Speak through application voice"
-msgstr "Озвучувати голосом застосунку"
+msgstr "Озвучувати системним синтезатором мовлення"
 
 #: client_ui.py:400
 msgid "Speak through screen reader"
-msgstr "Озвучувати через скрінрідер"
+msgstr "Озвучувати програмою зчитування з екрана"
 
 #: main.py:8448
 msgid "Speech speed (-10 to 10; 0 is normal):"
@@ -4719,7 +4719,7 @@ msgstr "Клієнт Stalker Portal не запущено."
 
 #: client_epg.py:178
 msgid "Stalker portal entry missing provider identifier."
-msgstr "У записі Stalker Portal бракує ідентифікатора провайдера."
+msgstr "У відомостях про канал Stalker Portal бракує ідентифікатора провайдера."
 
 #: viewing_tools.py:152
 msgid "Starring"
@@ -4745,7 +4745,7 @@ msgstr "Спершу розпочніть відтворення у вбудов
 
 #: dialogs_misc.py:779
 msgid "Start scheduled recordings early or keep recording after the programme ends. Manual recordings are not changed."
-msgstr "Починати заплановані записи раніше або продовжувати їх після завершення передачі. Записи, розпочаті вручну, не змінюються."
+msgstr "Заплановані записи можна починати раніше й продовжувати після завершення передачі. На записи, розпочаті вручну, це не впливає."
 
 #: main.py:5363
 msgid "Starting update..."
@@ -4800,19 +4800,19 @@ msgstr "Зупинити записи"
 
 #: recording_queue.py:310
 msgid "Stop after Current Recording"
-msgstr "Зупинитися після поточного запису"
+msgstr "Зупинити відтворення після поточного запису"
 
 #: accessible_tools_ui.py:114
 msgid "Stop below (MiB):"
-msgstr "Зупиняти, якщо менше (МіБ):"
+msgstr "Зупиняти записи, якщо вільного місця менше ніж (МіБ):"
 
 #: internal_player.py:3834
 msgid "Stop built-in playback after 1–1440 minutes; enter 0 to cancel the timer."
-msgstr "Зупинити відтворення у вбудованому програвачі через 1–1440 хвилин; введіть 0, щоб скасувати таймер."
+msgstr "Через скільки хвилин зупинити відтворення у вбудованому програвачі (1–1440); 0 скасовує таймер."
 
 #: client_timeshift.py:109
 msgid "Stop local buffered playback before switching to a cast device."
-msgstr "Перш ніж перейти на пристрій трансляції, зупиніть відтворення з локального буфера."
+msgstr "Перш ніж розпочати трансляцію на пристрій, зупиніть відтворення з буфера."
 
 #: accessible_tools_ui.py:111
 msgid "Stop recordings safely when space is critically low"
@@ -4825,7 +4825,7 @@ msgstr "Зупинено"
 
 #: client_recording.py:191
 msgid "Stopped because the app exited."
-msgstr "Зупинено, бо застосунок закрився."
+msgstr "Зупинено, бо застосунок було закрито."
 
 #: main.py:10297
 #: planning_tools.py:104
@@ -4868,11 +4868,11 @@ msgstr "Адреса потоку"
 
 #: internal_player.py:1952
 msgid "Stream disconnected after {count} retries. The stream may be offline or experiencing issues."
-msgstr "Потік від'єднано. Кількість повторних спроб: {count}. Можливо, він не працює або має збої."
+msgstr "З'єднання з потоком розірвано. Кількість повторних спроб: {count}. Можливо, потік недоступний або працює зі збоями."
 
 #: internal_player.py:1609
 msgid "Stream disconnected. The stream may be offline or experiencing issues."
-msgstr "Потік від'єднано. Можливо, він не працює або має збої."
+msgstr "З'єднання з потоком розірвано. Можливо, потік недоступний або працює зі збоями."
 
 #: internal_player.py:1614
 #: internal_player.py:1960
@@ -4914,7 +4914,7 @@ msgstr "Підтримка субтитрів у програвачах..."
 
 #: media_navigation_ui.py:320
 msgid "Subtitle delay in milliseconds (-600000 to 600000). Positive values display and read subtitles later; 0 resets timing."
-msgstr "Затримка субтитрів у мілісекундах (від -600000 до 600000). З додатним значенням субтитри показуються й читаються пізніше; 0 скидає затримку."
+msgstr "Затримка субтитрів у мілісекундах (від -600000 до 600000). З додатним значенням субтитри показуються й озвучуються пізніше; 0 скидає затримку."
 
 #: media_navigation_ui.py:412
 msgid "Subtitle delay: {milliseconds} ms."
@@ -4922,7 +4922,7 @@ msgstr "Затримка субтитрів: {milliseconds} мс."
 
 #: internal_player.py:3255
 msgid "Subtitle file loaded: {name}"
-msgstr "Файл субтитрів завантажено: {name}"
+msgstr "Відкрито файл субтитрів: {name}"
 
 #: internal_player.py:3233
 msgid "Subtitle files (*.srt;*.ass;*.ssa;*.vtt)"
@@ -4964,11 +4964,11 @@ msgstr "Озвучення субтитрів призупинено: вибра
 
 #: main.py:8405
 msgid "Subtitle speech will use the application voice."
-msgstr "Субтитри озвучуватиме голос застосунку."
+msgstr "Субтитри озвучуватиме системний синтезатор мовлення."
 
 #: main.py:8407
 msgid "Subtitle speech will use your screen reader."
-msgstr "Субтитри озвучуватиме ваш скрінрідер."
+msgstr "Субтитри озвучуватиме ваша програма зчитування з екрана."
 
 #: media_navigation_ui.py:398
 msgid "Subtitle timing could not be changed."
@@ -5011,7 +5011,7 @@ msgstr "Текст для пошуку:"
 
 #: main.py:3001
 msgid "The EPG database was created by an older version and is missing newer fields. Import the guide again to update it?\n\n(Without this, the EPG views cannot show programme descriptions.)"
-msgstr "Базу програми передач створила старіша версія, і в ній бракує нових полів. Завантажити програму передач ще раз, щоб оновити базу?\n\n(Без цього у вікнах програми передач не буде описів.)"
+msgstr "Базу програми передач створено старішою версією застосунку, тому в ній бракує нових полів. Завантажити програму передач ще раз, щоб оновити базу?\n\n(Без цього у вікнах програми передач не буде описів.)"
 
 #: main.py:3011
 #: main.py:7665
@@ -5024,7 +5024,7 @@ msgstr "Оновлення програми передач не завершил
 
 #: main.py:7508
 msgid "The EPG import has finished. The programme guide is up to date."
-msgstr "Програма передач актуальна."
+msgstr "Програму передач оновлено."
 
 #: main.py:7513
 msgid "The EPG import loaded {loaded} of {total} sources. The programme guide may be incomplete."
@@ -5041,7 +5041,7 @@ msgstr "Застосунок закривається."
 
 #: main.py:8397
 msgid "The application voice is only available on Windows with SAPI."
-msgstr "Голос застосунку доступний лише у Windows із SAPI."
+msgstr "Системний синтезатор мовлення доступний лише у Windows із компонентом SAPI."
 
 #: client_recording.py:105
 msgid "The audio could not be copied into an MKA container, so nothing was recorded and nothing was transcoded. Choose another audio format from Recordings > Recording Format and try again.\n\n{detail}"
@@ -5061,7 +5061,7 @@ msgstr "Досягнуто обмеження кількості закладо�
 
 #: dialogs_misc.py:62
 msgid "The browser could not open the report. You can try again or copy your text."
-msgstr "Браузер не зміг відкрити звіт. Спробуйте ще раз або скопіюйте свій текст."
+msgstr "Не вдалося відкрити звіт у браузері. Спробуйте ще раз або скопіюйте свій текст."
 
 #: buffer_clip.py:145
 msgid "The buffered programme could not be saved."
@@ -5099,7 +5099,7 @@ msgstr "Буфер обміну недоступний."
 
 #: main.py:4378
 msgid "The computer will shut down once every recording that is running or still scheduled has finished.\n\nYou get a countdown you can cancel first, and this setting turns itself off again as soon as it has been used.\n\nShut down the computer when recordings finish?"
-msgstr "Комп'ютер вимкнеться, коли завершаться всі записи: і ті, що тривають, і ті, що заплановані.\n\nСпершу почнеться зворотний відлік, який можна скасувати, а після використання цей параметр вимкнеться сам.\n\nВимкнути комп'ютер після завершення записів?"
+msgstr "Комп'ютер вимкнеться, коли завершаться всі записи: і ті, що тривають, і ті, що заплановані.\n\nСпершу почнеться зворотний відлік, який можна скасувати, а після використання цей параметр вимкнеться автоматично.\n\nВимкнути комп'ютер після завершення записів?"
 
 #: catchup_urls.py:88
 msgid "The connection to the provider timed out."
@@ -5151,15 +5151,15 @@ msgstr "Бібліотека може містити до 20 папок."
 
 #: main.py:3785
 msgid "The live buffer is switching sources. The scheduled recording could not start."
-msgstr "Буфер ефіру саме перемикає джерела. Запланований запис не розпочався."
+msgstr "Не вдалося розпочати запланований запис: саме тоді змінювалося джерело для буфера ефіру."
 
 #: client_timeshift.py:61
 msgid "The local buffer is still feeding a recording. Stop the recording before disabling it."
-msgstr "З локального буфера досі ведеться запис. Перш ніж вимкнути буфер, зупиніть запис."
+msgstr "Запис досі ведеться з буфера. Перш ніж вимкнути буфер, зупиніть запис."
 
 #: client_timeshift.py:402
 msgid "The local buffer stopped because its storage or input failed."
-msgstr "Локальний буфер зупинився через збій сховища або вхідного потоку."
+msgstr "Буфер зупинено: не вдалося зберегти дані або отримати потік."
 
 #: client_timeshift.py:242
 msgid "The local live buffer could not start. No extra provider connection was opened. Disable the buffer to retry direct playback."
@@ -5180,7 +5180,7 @@ msgstr "Наступна серія почнеться через {seconds} с: 
 
 #: client_timeshift.py:406
 msgid "The old buffered position expired; playback moved to the retained window."
-msgstr "Стара позиція вже зникла з буфера; відтворення перейшло до збереженого відрізка."
+msgstr "Цього моменту вже немає в буфері. Відтворення перейшло до найдавнішого збереженого моменту."
 
 #: personal_tools_ui.py:689
 msgid "The operation could not be completed. Refresh and try again."
@@ -5203,7 +5203,7 @@ msgstr "Паролі не збігаються."
 
 #: client_timeshift.py:391
 msgid "The paused position expired. Playback resumed at the oldest retained picture."
-msgstr "Місце паузи вже зникло з буфера. Відтворення продовжено з найдавнішого збереженого моменту."
+msgstr "Моменту, на якому ви зупинилися, уже немає в буфері. Відтворення продовжено з найдавнішого збереженого моменту."
 
 #: media_navigation.py:33
 #: named_bookmarks.py:61
@@ -5216,21 +5216,21 @@ msgstr "Не вдалося змінити швидкість відтворен
 
 #: internal_player.py:1035
 msgid "The player could not apply the equalizer settings."
-msgstr "Програвач не зміг застосувати налаштування еквалайзера."
+msgstr "Не вдалося застосувати налаштування еквалайзера."
 
 #: internal_player.py:363
 msgid "The player could not apply the equalizer settings; they will be saved but not applied."
-msgstr "Програвач не зміг застосувати налаштування еквалайзера; їх буде збережено, але не застосовано."
+msgstr "Не вдалося застосувати налаштування еквалайзера. Їх буде збережено, але вони не діятимуть."
 
 #: internal_player.py:2900
 msgid "The player could not change its mute state."
-msgstr "Програвач не зміг вимкнути або ввімкнути звук."
+msgstr "Не вдалося вимкнути або ввімкнути звук."
 
 #: internal_player.py:2551
 #: media_navigation_ui.py:437
 #: media_navigation_ui.py:473
 msgid "The player could not seek to the requested position."
-msgstr "Програвач не зміг перейти до потрібної позиції."
+msgstr "Не вдалося перейти до вибраного часу в записі."
 
 #: internal_player.py:3722
 #: main.py:6933
@@ -5243,7 +5243,7 @@ msgstr "Плейлисти змінилися. Виберіть канал ще 
 
 #: programme_reminders.py:260
 msgid "The postponed alert falls outside the new time window."
-msgstr "Відкладене нагадування не потрапляє в новий проміжок часу."
+msgstr "Час відкладеного нагадування виходить за межі нового часу передачі."
 
 #: planning_ui.py:71
 #: playlist.py:2457
@@ -5395,7 +5395,7 @@ msgstr "Не вдалося виконати дію з нагадуванням:
 
 #: media_navigation.py:20
 msgid "The requested position is too large."
-msgstr "Потрібна позиція завелика."
+msgstr "Указано завеликий час."
 
 #: internal_player.py:3776
 msgid "The saved playback position could not be restored."
@@ -5446,7 +5446,7 @@ msgstr "Потік ще не повідомив про свої доріжки."
 
 #: catchup_urls.py:85
 msgid "The stream sent data that could not be read."
-msgstr "Потік надіслав дані, які не вдалося прочитати."
+msgstr "Не вдалося прочитати дані потоку."
 
 #: recording_media.py:82
 msgid "The subtitle data is too large to read."
@@ -5504,11 +5504,11 @@ msgstr "Цей улюблений канал уже доступний."
 
 #: main.py:8847
 msgid "This is a catch-up stream. Use Download in the catch-up list to save it."
-msgstr "Це потік з архіву передач. Щоб зберегти його, скористайтеся кнопкою «Завантажити» у списку архіву."
+msgstr "Це передача з архіву. Щоб зберегти її, виберіть у списку архіву команду «Завантажити» з контекстного меню."
 
 #: main.py:8507
 msgid "This is the application voice."
-msgstr "Це голос застосунку."
+msgstr "Це системний синтезатор мовлення."
 
 #: manual_schedule.py:31
 msgid "This local time does not exist. Check the clock-change date."
@@ -5524,7 +5524,7 @@ msgstr "Ця старіша резервна копія замінює лише 
 
 #: recording_limits.py:97
 msgid "This overlaps {count} recording(s). Continue?"
-msgstr "Збігається в часі з іншими записами: {count}. Продовжити?"
+msgstr "Цей запис збігається в часі з іншими. Кількість таких записів: {count}. Продовжити?"
 
 #: dvr.py:629
 #: main.py:3549
@@ -5542,7 +5542,7 @@ msgstr "Цієї передачі ще немає в архіві."
 
 #: client_epg.py:152
 msgid "This programme is older than the catch-up window allows."
-msgstr "Ця передача старіша, ніж дозволяє архів."
+msgstr "Цієї передачі вже немає в архіві: вона вийшла в ефір надто давно."
 
 #: main.py:10149
 msgid "This programme is unavailable in the channel archive."
@@ -5631,7 +5631,7 @@ msgstr "Доріжка {id}"
 
 #: equalizer.py:32
 msgid "Treble boost"
-msgstr "Підсилення високих частот"
+msgstr "Підсилені високі частоти"
 
 #: account_info.py:564
 msgid "Trial account"
@@ -5665,7 +5665,7 @@ msgstr "Адресу скопійовано до буфера обміну."
 
 #: client_epg.py:155
 msgid "Unable to construct catch-up URL for this programme."
-msgstr "Не вдалося скласти адресу архіву для цієї передачі."
+msgstr "Не вдалося отримати адресу цієї передачі в архіві."
 
 #: updater.py:782
 msgid "Unable to download manifest. Please check your connection."
@@ -5734,7 +5734,7 @@ msgstr "Невідомий час"
 
 #: recording_queue.py:227
 msgid "Upcoming recordings"
-msgstr "Майбутні записи"
+msgstr "Записи в черзі"
 
 #: main.py:5347
 msgid "Update Available"
@@ -5843,7 +5843,7 @@ msgstr "Оновлення {app}"
 
 #: accessible_tools_ui.py:145
 msgid "Use Automatic Matching"
-msgstr "Використовувати автоматичне зіставлення"
+msgstr "Визначати автоматично"
 
 #: planning_tools_ui.py:146
 msgid "Use the new time for this reminder?"
@@ -5917,7 +5917,7 @@ msgstr "Відвідати сайт проєктів projects.serrebiradio.com"
 
 #: equalizer.py:33
 msgid "Vocal clarity"
-msgstr "Чіткість голосу"
+msgstr "Виразний голос"
 
 #: internal_player.py:2458
 msgid "Vol {value}%"
@@ -5948,11 +5948,11 @@ msgstr "Гучність:"
 
 #: accessible_tools_ui.py:214
 msgid "Wake for Scheduled Recordings (Windows)"
-msgstr "Виводити комп'ютер зі сну для запланованих записів (Windows)"
+msgstr "Виводити комп'ютер із режиму сну, щоб розпочати запланований запис"
 
 #: accessible_tools_ui.py:109
 msgid "Warn below (MiB):"
-msgstr "Попереджати, якщо менше (МіБ):"
+msgstr "Попереджати, якщо вільного місця менше ніж (МіБ):"
 
 #: planning_tools_ui.py:24
 msgid "Wednesday"
@@ -5981,11 +5981,11 @@ msgstr "Що зараз в ефірі"
 
 #: dialogs_misc.py:718
 msgid "When a channel offers more than one audio track, the built-in player can switch to the track you want on its own."
-msgstr "Якщо канал має кілька звукових доріжок, вбудований програвач може сам перемикатися на потрібну вам."
+msgstr "Якщо канал має кілька звукових доріжок, вбудований програвач може автоматично перемикатися на потрібну."
 
 #: client_recording.py:56
 msgid "When a recording starts or finishes successfully:"
-msgstr "Коли запис розпочався або успішно завершився:"
+msgstr "Як сповіщати про початок і успішне завершення запису:"
 
 #: recording_power.py:89
 msgid "Windows could not enable the recording wake timer."
@@ -6120,7 +6120,7 @@ msgstr "Заплановано записів, які ще не розпочал
 
 #: recording_library_ui.py:414
 msgid "{count} recording(s). Active recordings are not listed."
-msgstr "Записів: {count}. Активні записи не показано."
+msgstr "Записів: {count}. Записи, які ще тривають, не показано."
 
 #: account_info.py:134
 msgid "{kind} – {who}"
