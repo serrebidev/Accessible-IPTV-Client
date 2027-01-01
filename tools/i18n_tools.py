@@ -71,6 +71,7 @@ SOURCE_FILES = [
     "channel_widgets.py",
     "catchup_urls.py",  # _ffmpeg_exit_reason() translates provider errors
     "internal_player.py",
+    "equalizer.py",  # preset names are stable keys, translated at display time
     "playlist.py",
     "options.py",
     "providers.py",
