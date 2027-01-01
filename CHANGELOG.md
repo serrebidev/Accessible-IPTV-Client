@@ -1,6 +1,23 @@
 # Changelog
 
 Readable release history for Accessible IPTV Client. New entries are prepended automatically by `build.bat release`. Older entries were reconstructed from the [Forgejo mirror](https://git.serrebiradio.com/serrebi/Accessible-IPTV-Client).
+## v1.155.0 - 2027-01-01
+
+### Features
+
+- Add Ukrainian translation of the interface (#139)
+
+### Bug fixes
+
+- Give choice and text dialogs the app's own OK and Cancel buttons
+- Make the equalizer preset names translatable
+- Translate the Uncategorized category fallback
+
+### Other changes
+
+- I18n: add the Ukrainian user guide and list Ukrainian in the guides
+- I18n: translate the equalizer preset names into Ukrainian
+
 ## v1.154.1 - 2026-12-23
 
 ### Bug fixes
