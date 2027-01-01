@@ -238,6 +238,7 @@ def test_output_preview_decline_or_failure_restores_default(preview_ok):
     wx.SingleChoiceDialog = lambda *args: SimpleNamespace(
         SetSelection=lambda index: None, ShowModal=lambda: wx.ID_OK,
         GetSelection=lambda: 1, Destroy=lambda: None)
+    env["ChoiceDialog"] = wx.SingleChoiceDialog
     env["message_box"] = lambda *args: wx.NO
     instance._choose_app_tts_output()
     assert actions == [("set", "headphones-id"), ("reset", "")]

@@ -27,6 +27,7 @@ from typing import Dict, List, Optional, Tuple, Set
 import sys
 
 from i18n import gettext as _
+from accessible_tools_ui import TextEntryDialog
 
 try:
     import wx  # type: ignore
@@ -3130,7 +3131,7 @@ class _SourceNamesMixin:
         source = sources[index]
         current = (source.get("name", "") if isinstance(source, dict)
                    else self.source_names.get(source_name_key(source), ""))
-        with wx.TextEntryDialog(self, _("Name"),
+        with TextEntryDialog(self, _("Name"),
                                 _("Rename"), value=current) as dlg:
             if dlg.ShowModal() != wx.ID_OK:
                 return
@@ -3162,7 +3163,7 @@ class _SourceNamesMixin:
         if isinstance(source, dict):
             edited = self._edit_account(source)
         else:
-            with wx.TextEntryDialog(self, _("Address or file"), _("Edit Source"), value=source) as dlg:
+            with TextEntryDialog(self, _("Address or file"), _("Edit Source"), value=source) as dlg:
                 edited = dlg.GetValue().strip() if dlg.ShowModal() == wx.ID_OK else None
         if edited and edited != source:
             if isinstance(source, str):
@@ -3348,7 +3349,7 @@ if WX_AVAILABLE:
                     self.lb.SetSelection(len(self.epg_sources) - 1)
 
         def OnAddURL(self, _event):
-            with wx.TextEntryDialog(self, _("Enter EPG XML URL")) as dlg:
+            with TextEntryDialog(self, _("Enter EPG XML URL")) as dlg:
                 if dlg.ShowModal() == wx.ID_OK:
                     url = dlg.GetValue().strip()
                     if url:
@@ -3448,7 +3449,7 @@ if WX_AVAILABLE:
                     self.lb.SetSelection(len(self.playlist_sources) - 1)
 
         def OnAddURL(self, _event):
-            with wx.TextEntryDialog(self, _("Enter M3U URL")) as dlg:
+            with TextEntryDialog(self, _("Enter M3U URL")) as dlg:
                 if dlg.ShowModal() == wx.ID_OK:
                     url = dlg.GetValue().strip()
                     if url:

@@ -5,7 +5,7 @@ import favorites
 import options
 import user_guide
 import viewing_tools
-from accessible_tools_ui import error_box, standard_buttons
+from accessible_tools_ui import ChoiceDialog, error_box, standard_buttons
 from background_tasks import start_operation
 from i18n import gettext as _
 from modal_guard import message_box, show_modal
@@ -161,7 +161,7 @@ class ViewingToolsMixin:
         labels = [_("Playlist order"), _("Name"), _("Channel number"),
                   _("Newest first (movies and series)")]
         current = self.config.get("channel_sort")
-        with wx.SingleChoiceDialog(self, _("Sort channels by:"), _("Sort Channels..."), labels) as dialog:
+        with ChoiceDialog(self, _("Sort channels by:"), _("Sort Channels..."), labels) as dialog:
             user_guide.set_help_topic(dialog, "channel-list")
             dialog.SetSelection(viewing_tools.SORT_MODES.index(current)
                                 if current in viewing_tools.SORT_MODES else 0)
@@ -197,7 +197,7 @@ class ViewingToolsMixin:
         channel = viewing_tools.adjacent_channel(rows, playing, step)
         if channel is None:
             # The playing channel is not on screen: walk its own category.
-            own = [ch for ch in self._source_for_group(("category", str((playing or {}).get("group") or "Uncategorized")))
+            own = [ch for ch in self._source_for_group(("category", str((playing or {}).get("group") or _("Uncategorized"))))
                    if ch.get("playlist-id") == (playing or {}).get("playlist-id")]
             channel = viewing_tools.adjacent_channel(self._in_chosen_order(own), playing, step)
         if channel is None:

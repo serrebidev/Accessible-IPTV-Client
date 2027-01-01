@@ -6,6 +6,7 @@ from i18n import gettext as _
 from modal_guard import message_box, show_modal
 import planning_tools
 import user_guide
+from accessible_tools_ui import ChoiceDialog
 
 
 def weekdays(parent, selected=()):
@@ -134,7 +135,7 @@ def reminder_choice(parent, rows):
         labels.append(_("{title}, {channel}. Previous: {old}. New: {new}.").format(
             title=row['title'], channel=row['channel'], old=window(row['start'], row['end']), new=window(*times))
             + " " + (_("Matching programme details.") if exact else _("Possible time change. Check the programme.")))
-    choice = wx.SingleChoiceDialog(parent, _("Choose a time change to review:"), title, labels)
+    choice = ChoiceDialog(parent, _("Choose a time change to review:"), title, labels)
     user_guide.set_help_topic(choice, "channel-epg")
     try:
         if show_modal(choice) != wx.ID_OK or choice.GetSelection() < 0:

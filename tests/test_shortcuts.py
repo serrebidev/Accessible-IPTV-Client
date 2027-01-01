@@ -81,7 +81,8 @@ def test_actual_editor_search_selects_the_correct_action_and_validates_the_new_k
     wx_stub = SimpleNamespace(TextEntryDialog=TextDialog, SingleChoiceDialog=Choice, ID_OK=1,
                               OK=2, ICON_INFORMATION=4, ICON_WARNING=8)
     cls, _ = extract_class('main.py', 'IPTVClient', ['_customize_shortcuts'], {
-        'wx': wx_stub, 'shortcuts': shortcuts,
+        'wx': wx_stub, 'ChoiceDialog': Choice, 'TextEntryDialog': TextDialog,
+        'shortcuts': shortcuts,
         'user_guide': SimpleNamespace(set_help_topic=lambda *args: None),
         'save_config': lambda config: saved.append(dict(config)),
         'message_box': lambda *args: None,

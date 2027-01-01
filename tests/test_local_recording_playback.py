@@ -182,7 +182,7 @@ def test_player_embedded_choice_publishes_prepared_text_and_cancels_on_stop(medi
     frame._set_subtitle_cues = lambda *args: internal_player.InternalPlayerFrame._set_subtitle_cues(frame, *args)
     choice = Mock()
     choice.GetSelection.return_value = 1
-    monkeypatch.setattr(wx, "SingleChoiceDialog", lambda *a: choice)
+    monkeypatch.setattr(internal_player, "ChoiceDialog", lambda *a: choice)
     monkeypatch.setattr(internal_player, "show_modal", lambda dlg: wx.ID_OK)
     try:
         internal_player.InternalPlayerFrame._read_embedded_track(frame)

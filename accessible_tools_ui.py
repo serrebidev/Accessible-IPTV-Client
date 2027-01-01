@@ -34,6 +34,70 @@ def standard_buttons(parent):
     return row
 
 
+class ChoiceDialog(wx.Dialog):
+    """Pick one item from a list, with this app's own OK and Cancel buttons.
+
+    Replaces wx.SingleChoiceDialog, whose button captions come from
+    wxWidgets itself and so stay in English whatever language the app
+    runs in (issue #140, same defect class as issue #29). Keeps the
+    shape callers rely on: the choices, SetSelection, GetSelection,
+    and a modal result of wx.ID_OK or wx.ID_CANCEL.
+    """
+
+    def __init__(self, parent, message, caption, choices):
+        super().__init__(parent, title=caption,
+                         style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
+        layout = wx.BoxSizer(wx.VERTICAL)
+        layout.Add(wx.StaticText(self, label=message), 0, wx.LEFT | wx.TOP, 8)
+        self.list = wx.ListBox(self, choices=list(choices))
+        self.list.SetName(message)
+        if choices:
+            self.list.SetSelection(0)
+        layout.Add(self.list, 1, wx.EXPAND | wx.ALL, 8)
+        layout.Add(standard_buttons(self), 0, wx.EXPAND | wx.ALL, 8)
+        self.SetSizer(layout)
+        self.list.Bind(wx.EVT_LISTBOX_DCLICK,
+                       lambda _event: self.EndModal(wx.ID_OK))
+        self.list.SetFocus()
+
+    def SetSelection(self, index):
+        self.list.SetSelection(index)
+
+    def GetSelection(self):
+        return self.list.GetSelection()
+
+
+class TextEntryDialog(wx.Dialog):
+    """Enter one line of text, with this app's own OK and Cancel buttons.
+
+    Replaces wx.TextEntryDialog for the same reason as ChoiceDialog:
+    its Cancel caption came from wxWidgets, not the app's catalogue
+    (issue #140). GetValue returns the text when the modal result is
+    wx.ID_OK, exactly as the wx dialog's callers expect.
+    """
+
+    def __init__(self, parent, message, caption="", value="", style=0):
+        super().__init__(parent, title=caption,
+                         style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
+        layout = wx.BoxSizer(wx.VERTICAL)
+        layout.Add(wx.StaticText(self, label=message), 0, wx.LEFT | wx.TOP, 8)
+        text_style = style & (wx.TE_MULTILINE | wx.TE_PROCESS_ENTER
+                              | wx.TE_PASSWORD | wx.TE_READONLY)
+        self.text = wx.TextCtrl(self, value=value, style=text_style)
+        self.text.SetName(message)
+        layout.Add(self.text, 0, wx.EXPAND | wx.ALL, 8)
+        layout.Add(standard_buttons(self), 0, wx.EXPAND | wx.ALL, 8)
+        self.SetSizer(layout)
+        self.text.SetFocus()
+        self.text.SelectAll()
+
+    def GetValue(self):
+        return self.text.GetValue()
+
+    def SetValue(self, value):
+        self.text.SetValue(value)
+
+
 class SpaceSettingsDialog(wx.Dialog):
     def __init__(self, parent):
         super().__init__(parent, title=_("Recording Space Monitor"))

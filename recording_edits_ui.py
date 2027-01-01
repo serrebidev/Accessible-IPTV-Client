@@ -15,6 +15,7 @@ from i18n import gettext as _
 from modal_guard import message_box, show_modal
 from personal_tools_ui import ToolDialog, confirm, error_box
 from playlist import EPGDatabase
+from accessible_tools_ui import ChoiceDialog
 
 
 def _review(parent, owner, job, prepare, completed, *, new=False, future_start=None, question="", validate=None):
@@ -115,7 +116,7 @@ def review_guide_changes(parent, owner, completed, *, notify_only=False):
             labels.append(_("{title} — {channel}. Previous time: {old}. New time: {new}. Padding in minutes: {before} before, {after} after.").format(
                 title=job["title"], channel=job["channel_name"], old=window(job["program"]), new=window(programme),
                 before=before, after=after) + " " + (_("Matching programme details.") if exact else _("Possible time change. Check the programme.")))
-        dialog = wx.SingleChoiceDialog(parent, _("Choose a time change to review:"), _("Review Guide Changes..."), labels)
+        dialog = ChoiceDialog(parent, _("Choose a time change to review:"), _("Review Guide Changes..."), labels)
         user_guide.set_help_topic(dialog, "scheduled-recordings")
         try:
             if show_modal(dialog) != wx.ID_OK or dialog.GetSelection() < 0:

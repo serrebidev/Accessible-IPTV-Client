@@ -15,6 +15,7 @@ import recording_limits
 import recording_outcome
 
 from i18n import gettext as _
+from accessible_tools_ui import ChoiceDialog
 
 LOG = logging.getLogger("EPG.ui")
 
@@ -52,7 +53,7 @@ class RecordingReportsMixin:
         keys = ("dialog", "speech", "history")
         labels = [_("Show a dialog"), _("Announce and save in history"), _("Save in history only")]
         current = self.config.get("recording_success_notification", "dialog")
-        with wx.SingleChoiceDialog(self, _("When a recording starts or finishes successfully:"),
+        with ChoiceDialog(self, _("When a recording starts or finishes successfully:"),
                                     title, labels) as dialog:
             user_guide.set_help_topic(dialog, "recordings")
             dialog.SetSelection(keys.index(current) if current in keys else 0)

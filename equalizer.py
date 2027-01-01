@@ -14,27 +14,29 @@ install sounds exactly as it did before this feature.
 import math
 from typing import Dict, Tuple
 
+from i18n import N_
+
 CONFIG_KEY = "equalizer"
 BAND_FREQUENCIES_HZ: Tuple[int, ...] = (
     60, 170, 310, 600, 1000, 3000, 6000, 12000, 14000, 16000)
 MIN_GAIN_DB = -20.0
 MAX_GAIN_DB = 20.0
-CUSTOM_PRESET = "Custom"
+CUSTOM_PRESET = N_("Custom")
 
 # (name, preamp dB, ten band gains dB), in dialog order.
 # "Custom" is not a preset: it is what the settings call
 # themselves after a slider moves away from every curve here.
 PRESETS: Tuple[Tuple[str, float, Tuple[float, ...]], ...] = (
-    ("Flat", 0.0, (0.0,) * 10),
-    ("Bass boost", -2.0, (6.0, 5.0, 4.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)),
-    ("Treble boost", -2.0, (0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 2.0, 4.0, 5.0, 6.0)),
-    ("Vocal clarity", 0.0, (-2.0, -1.0, 0.0, 2.0, 4.0, 4.0, 3.0, 1.0, 0.0, -1.0)),
-    ("Classical", 0.0, (4.0, 3.0, 2.0, 1.0, 0.0, 0.0, 1.0, 2.0, 3.0, 4.0)),
-    ("Rock", -1.0, (5.0, 4.0, 2.0, 0.0, -1.0, 1.0, 3.0, 4.0, 4.0, 5.0)),
-    ("Pop", -1.0, (3.0, 2.0, 1.0, 2.0, 3.0, 2.0, 1.0, 2.0, 3.0, 3.0)),
-    ("Dance", -2.0, (6.0, 5.0, 3.0, 1.0, 0.0, 1.0, 2.0, 4.0, 4.0, 4.0)),
-    ("Soft", 0.0, (2.0, 1.0, 0.0, 0.0, 1.0, 2.0, 2.0, 1.0, 0.0, 0.0)),
-    ("Headphones", -1.0, (4.0, 3.0, 2.0, 1.0, 0.0, 1.0, 2.0, 3.0, 3.0, 4.0)),
+    (N_("Flat"), 0.0, (0.0,) * 10),
+    (N_("Bass boost"), -2.0, (6.0, 5.0, 4.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)),
+    (N_("Treble boost"), -2.0, (0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 2.0, 4.0, 5.0, 6.0)),
+    (N_("Vocal clarity"), 0.0, (-2.0, -1.0, 0.0, 2.0, 4.0, 4.0, 3.0, 1.0, 0.0, -1.0)),
+    (N_("Classical"), 0.0, (4.0, 3.0, 2.0, 1.0, 0.0, 0.0, 1.0, 2.0, 3.0, 4.0)),
+    (N_("Rock"), -1.0, (5.0, 4.0, 2.0, 0.0, -1.0, 1.0, 3.0, 4.0, 4.0, 5.0)),
+    (N_("Pop"), -1.0, (3.0, 2.0, 1.0, 2.0, 3.0, 2.0, 1.0, 2.0, 3.0, 3.0)),
+    (N_("Dance"), -2.0, (6.0, 5.0, 3.0, 1.0, 0.0, 1.0, 2.0, 4.0, 4.0, 4.0)),
+    (N_("Soft"), 0.0, (2.0, 1.0, 0.0, 0.0, 1.0, 2.0, 2.0, 1.0, 0.0, 0.0)),
+    (N_("Headphones"), -1.0, (4.0, 3.0, 2.0, 1.0, 0.0, 1.0, 2.0, 3.0, 3.0, 4.0)),
 )
 
 

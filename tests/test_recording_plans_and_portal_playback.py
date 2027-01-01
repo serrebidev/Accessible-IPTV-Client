@@ -132,7 +132,7 @@ def test_cached_portal_numbers_override_list_positions(monkeypatch):
     dialog = Mock()
     dialog.ShowModal.return_value = wx.ID_OK
     dialog.GetValue.side_effect = ["1", "17"]
-    monkeypatch.setattr(wx, "TextEntryDialog", lambda *args: dialog)
+    monkeypatch.setattr(main, "TextEntryDialog", lambda *args: dialog)
     for _attempt in range(2):
         main.IPTVClient._go_to_channel_number(owner)
     assert [call.args[0] for call in owner._play_live_channel.call_args_list] == [second, first]
