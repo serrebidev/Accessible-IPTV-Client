@@ -84,7 +84,7 @@ def visible_groups(groups, hidden):
 
 
 def category_of(channel):
-    return str(channel.get("playlist-id") or ""), str(channel.get("group") or "Uncategorized")
+    return str(channel.get("playlist-id") or ""), str(channel.get("group") or _("Uncategorized"))
 
 
 def adjacent_channel(channels, current, step):

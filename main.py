@@ -88,7 +88,7 @@ import playback_resume
 import recording_storage
 import channel_preferences
 import storage_monitor
-from accessible_tools_ui import AccessibleToolsMixin
+from accessible_tools_ui import AccessibleToolsMixin, ChoiceDialog, TextEntryDialog
 from planning_ui import PlanningMixin
 from personal_tools_ui import PersonalToolsMixin
 import full_backup
@@ -2272,7 +2272,7 @@ class IPTVClient(AccessibleToolsMixin, ViewingToolsMixin, PersonalToolsMixin, Pl
         return label + "\t" + shortcuts.effective(self.config, "main")[action]
 
     def _customize_shortcuts(self, _event=None) -> None:
-        search = wx.TextEntryDialog(self, _("Find"), _("Keyboard Shortcuts"))
+        search = TextEntryDialog(self, _("Find"), _("Keyboard Shortcuts"))
         user_guide.set_help_topic(search, "keyboard-shortcuts")
         try:
             if search.ShowModal() != wx.ID_OK:
@@ -2286,7 +2286,7 @@ class IPTVClient(AccessibleToolsMixin, ViewingToolsMixin, PersonalToolsMixin, Pl
             return
         actions = [(context, action, name) for context, action, name, _label in rows]
         labels = [row[3] for row in rows]
-        dlg = wx.SingleChoiceDialog(self, _("Choose a command to change:"),
+        dlg = ChoiceDialog(self, _("Choose a command to change:"),
                                     _("Keyboard Shortcuts"), labels)
         try:
             if dlg.ShowModal() != wx.ID_OK:
@@ -2295,7 +2295,7 @@ class IPTVClient(AccessibleToolsMixin, ViewingToolsMixin, PersonalToolsMixin, Pl
         finally:
             dlg.Destroy()
         current = shortcuts.effective(self.config, context)[action]
-        entry = wx.TextEntryDialog(self,
+        entry = TextEntryDialog(self,
                                    _("Enter a shortcut (leave blank to restore the default):"),
                                    _("Keyboard Shortcuts"), current)
         try:
@@ -2431,7 +2431,7 @@ class IPTVClient(AccessibleToolsMixin, ViewingToolsMixin, PersonalToolsMixin, Pl
                 if key in seen:
                     continue
                 seen.add(key)
-                group = channel.get("group") or "Uncategorized"
+                group = channel.get("group") or _("Uncategorized")
                 if not isinstance(group, str):
                     # Older results may still hold numeric provider genre IDs.
                     group = str(group)
@@ -3191,7 +3191,7 @@ class IPTVClient(AccessibleToolsMixin, ViewingToolsMixin, PersonalToolsMixin, Pl
             message_box(_("No recently watched channels are available."),
                         _("Recently Watched"), wx.OK | wx.ICON_INFORMATION)
             return
-        dlg = wx.SingleChoiceDialog(self, _("Choose a channel to play:"),
+        dlg = ChoiceDialog(self, _("Choose a channel to play:"),
                                     _("Recently Watched"),
                                     favorites.history_labels(recent, {
                                         _source_scope_id(src): self._scope_choice_label(src)
@@ -3206,7 +3206,7 @@ class IPTVClient(AccessibleToolsMixin, ViewingToolsMixin, PersonalToolsMixin, Pl
         channels = self.scoped_all_channels()
         if not channels:
             return
-        dlg = wx.TextEntryDialog(self, _("Enter a channel number:"),
+        dlg = TextEntryDialog(self, _("Enter a channel number:"),
                                  _("Go to Channel Number"))
         try:
             if dlg.ShowModal() != wx.ID_OK:
@@ -3226,7 +3226,7 @@ class IPTVClient(AccessibleToolsMixin, ViewingToolsMixin, PersonalToolsMixin, Pl
             labels = favorites.history_labels(matches, aliases)
             if len({label.casefold() for label in labels}) != len(labels):
                 labels = [f"{index}. {label}" for index, label in enumerate(labels, 1)]
-            choice = wx.SingleChoiceDialog(self, _("Choose a channel to play:"),
+            choice = ChoiceDialog(self, _("Choose a channel to play:"),
                                            _("Go to Channel Number"), labels)
             try:
                 index = choice.GetSelection() if choice.ShowModal() == wx.ID_OK else -1
@@ -6798,7 +6798,7 @@ class IPTVClient(AccessibleToolsMixin, ViewingToolsMixin, PersonalToolsMixin, Pl
                 source_groups: Dict[str, Dict[str, int]] = {}
                 for channel in scoped_channels:
                     scope = str(channel.get("playlist-id") or "")
-                    group = str(channel.get("group") or "Uncategorized")
+                    group = str(channel.get("group") or _("Uncategorized"))
                     groups = source_groups.setdefault(scope, {})
                     groups[group] = groups.get(group, 0) + 1
 
@@ -8482,7 +8482,7 @@ class IPTVClient(AccessibleToolsMixin, ViewingToolsMixin, PersonalToolsMixin, Pl
             if sum(output.name == outputs[i - 1].name for output in outputs) > 1:
                 labels[i] += f" ({i})"
         identities = [""] + [output.id for output in outputs]
-        dlg = wx.SingleChoiceDialog(
+        dlg = ChoiceDialog(
             self, _("Output device for the application voice:"),
             _("Application voice output"), labels)
         try:
