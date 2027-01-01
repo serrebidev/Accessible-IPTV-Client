@@ -451,7 +451,7 @@ Menu Opcje zawiera ustawienia programu. Każde jest zapisywane od razu po zmiani
 
 Opcje > Język wybiera język programu. Automatycznie podąża za językiem Windows albo pulpitu i używa angielskiego, gdy nie ma dla niego tłumaczenia. Zmiana wchodzi w całości po ponownym uruchomieniu programu.
 
-Program jest dostępny po angielsku, hiszpańsku, arabsku, portugalsku brazylijskim, francusku, niemiecku, rosyjsku, turecku, włosku, polsku, hindi, chińsku uproszczonym, japońsku i węgiersku. Poprawki i nowe języki są mile widziane; zobacz Uzyskiwanie pomocy.
+Program jest dostępny po angielsku, hiszpańsku, arabsku, portugalsku brazylijskim, francusku, niemiecku, rosyjsku, turecku, włosku, polsku, hindi, chińsku uproszczonym, japońsku, węgiersku i ukraińsku. Poprawki i nowe języki są mile widziane; zobacz Uzyskiwanie pomocy.
 
 ### Zasobnik systemowy {#system-tray}
 

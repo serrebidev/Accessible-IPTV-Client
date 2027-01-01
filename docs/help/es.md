@@ -451,7 +451,7 @@ El menú Opciones contiene los ajustes del programa. Cada uno se guarda en cuant
 
 Opciones > Idioma elige el idioma del programa. Automático sigue al de su Windows o escritorio y usa inglés cuando no hay traducción para él. El cambio se aplica por completo tras reiniciar el programa.
 
-El programa está disponible en inglés, español, árabe, portugués de Brasil, francés, alemán, ruso, turco, italiano, polaco, hindi, chino simplificado, japonés y húngaro. Las correcciones y los nuevos idiomas son bienvenidos; vea Obtener ayuda.
+El programa está disponible en inglés, español, árabe, portugués de Brasil, francés, alemán, ruso, turco, italiano, polaco, hindi, chino simplificado, japonés, húngaro y ucraniano. Las correcciones y los nuevos idiomas son bienvenidos; vea Obtener ayuda.
 
 ### Bandeja del sistema {#system-tray}
 

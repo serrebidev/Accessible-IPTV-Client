@@ -451,7 +451,7 @@ Le menu Options contient les réglages du programme. Chacun est sauvegardé dès
 
 Options > Langue choisit la langue du programme. Automatique suit votre langue Windows ou du bureau et utilise l'anglais quand il n'y a pas de traduction pour elle. Le changement s'applique complètement après un redémarrage du programme.
 
-Le programme est disponible en anglais, espagnol, arabe, portugais du Brésil, français, allemand, russe, turc, italien, polonais, hindi, chinois simplifié, japonais et hongrois. Les corrections et les nouvelles langues sont bienvenues ; voir Obtenir de l'aide.
+Le programme est disponible en anglais, espagnol, arabe, portugais du Brésil, français, allemand, russe, turc, italien, polonais, hindi, chinois simplifié, japonais, hongrois et ukrainien. Les corrections et les nouvelles langues sont bienvenues ; voir Obtenir de l'aide.
 
 ### Barre d'état système {#system-tray}
 

@@ -459,7 +459,7 @@ The Options menu holds the program's settings. Each one is saved as soon as you 
 
 Options > Language chooses the language of the program. Automatic follows your Windows or desktop language and uses English when there is no translation for it. The change applies completely after restarting the program.
 
-The program is available in English, Spanish, Arabic, Brazilian Portuguese, French, German, Russian, Turkish, Italian, Polish, Hindi, Simplified Chinese, Japanese and Hungarian. Corrections and new languages are welcome; see Getting help.
+The program is available in English, Spanish, Arabic, Brazilian Portuguese, French, German, Russian, Turkish, Italian, Polish, Hindi, Simplified Chinese, Japanese, Hungarian and Ukrainian. Corrections and new languages are welcome; see Getting help.
 
 ### System tray {#system-tray}
 

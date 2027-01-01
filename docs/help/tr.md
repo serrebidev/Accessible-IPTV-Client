@@ -450,7 +450,7 @@ Seçenekler menüsü programın ayarlarını tutar. Her biri değiştirdiğiniz 
 
 Seçenekler > Dil, programın dilini seçer. Otomatik, Windows'unuzu ya da masaüstünüzün dilini izler ve çevirisi yoksa İngilizce'yi kullanır. Değişiklik, programı yeniden başlattıktan sonra tam uygulanır.
 
-Program; İngilizce, İspanyolca, Arapça, Brezilya Portekizcesi, Fransızca, Almanca, Rusça, Türkçe, İtalyanca, Lehçe, Hintçe, Basitleştirilmiş Çince, Japonca ve Macarca kullanılabilir. Düzeltmeler ve yeni diller memnuniyetle karşılanır; bkz. Yardım alma.
+Program; İngilizce, İspanyolca, Arapça, Brezilya Portekizcesi, Fransızca, Almanca, Rusça, Türkçe, İtalyanca, Lehçe, Hintçe, Basitleştirilmiş Çince, Japonca, Macarca ve Ukraynaca kullanılabilir. Düzeltmeler ve yeni diller memnuniyetle karşılanır; bkz. Yardım alma.
 
 ### Sistem tepsisi {#system-tray}
 

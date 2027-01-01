@@ -451,7 +451,7 @@ Das Optionen-Menü enthält die Einstellungen des Programms. Jede wird gespeiche
 
 Optionen > Sprache wählt die Programmsprache. Automatisch folgt Ihrer Windows- bzw. Desktop-Sprache und benutzt Englisch, wenn es dafür keine Übersetzung gibt. Die Änderung greift vollständig nach einem Neustart des Programms.
 
-Das Programm gibt es auf Englisch, Spanisch, Arabisch, Brasilianisches Portugiesisch, Französisch, Deutsch, Russisch, Türkisch, Italienisch, Polnisch, Hindi, vereinfachtem Chinesisch, Japanisch und Ungarisch. Korrekturen und neue Sprachen sind willkommen; siehe Hilfe holen.
+Das Programm gibt es auf Englisch, Spanisch, Arabisch, Brasilianisches Portugiesisch, Französisch, Deutsch, Russisch, Türkisch, Italienisch, Polnisch, Hindi, vereinfachtem Chinesisch, Japanisch, Ungarisch und Ukrainisch. Korrekturen und neue Sprachen sind willkommen; siehe Hilfe holen.
 
 ### Infobereich {#system-tray}
 
