@@ -301,7 +301,7 @@ def test_review_panel_and_optional_import_notice_use_recorded_source_and_recheck
     choose.GetSelection.return_value = 0
     monkeypatch.setattr(ui, "start_operation", inline)
     monkeypatch.setattr(ui.options, "get_db_path", lambda: path)
-    monkeypatch.setattr(ui.wx, "SingleChoiceDialog", Mock(return_value=choose))
+    monkeypatch.setattr(ui, "ChoiceDialog", Mock(return_value=choose))
     monkeypatch.setattr(ui, "show_modal", lambda dlg: ui.wx.ID_OK)
     monkeypatch.setattr(ui, "error_box", Mock())
     try:

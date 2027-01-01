@@ -83,7 +83,7 @@ def test_source_names_survive_reopen_without_changing_source(wx_app, monkeypatch
         def GetValue(self):
             return answer[0]
 
-    monkeypatch.setattr(wx, "TextEntryDialog", Entry)
+    monkeypatch.setattr(playlist, "TextEntryDialog", Entry)
     dlg = manager_class(None, [source], names)
     try:
         dlg.OnRename(None)

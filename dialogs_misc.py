@@ -24,6 +24,7 @@ from channel_widgets import _VirtualWhatsOnList
 from dialog_utils import _context_row_index
 from i18n import gettext as _
 from options import utc_to_local
+from accessible_tools_ui import TextEntryDialog
 
 LOG = logging.getLogger("EPG.ui")
 
@@ -80,7 +81,7 @@ def report_issue(parent):
 
 def _ask_text(parent, message, caption, style):
     """Text from a dialog, or None on Cancel. Multiline: Enter is a new line, Tab reaches OK."""
-    dlg = wx.TextEntryDialog(parent, message, caption, style=wx.OK | wx.CANCEL | style)
+    dlg = TextEntryDialog(parent, message, caption, style=wx.OK | wx.CANCEL | style)
     try:
         if dlg.ShowModal() != wx.ID_OK:
             return None

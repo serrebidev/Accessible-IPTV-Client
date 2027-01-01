@@ -28,6 +28,7 @@ from resume_dialogs import choose_resume
 import subtitle_cues
 import equalizer
 import live_announce
+from accessible_tools_ui import ChoiceDialog
 
 
 def _prime_vlc_search_path() -> None:
@@ -3171,7 +3172,7 @@ class InternalPlayerFrame(MediaNavigationMixin, wx.Frame):
             labels = [" — ".join(filter(None, (
                 _("Track {id}").format(id=row["index"]), row["language"], row["title"], row["codec"],
                 "" if row["readable"] else _("Unavailable for speech")))) for row in rows]
-            dialog = wx.SingleChoiceDialog(self, _("Choose a subtitle track for speech:"), _("Read Embedded Subtitle Track..."), labels)
+            dialog = ChoiceDialog(self, _("Choose a subtitle track for speech:"), _("Read Embedded Subtitle Track..."), labels)
             user_guide.set_help_topic(dialog, "subtitle-speech")
             try:
                 if show_modal(dialog) != wx.ID_OK or not current() or dialog.GetSelection() < 0:

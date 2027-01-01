@@ -10,6 +10,7 @@ from background_tasks import start_operation
 from i18n import gettext as _
 from modal_guard import show_modal
 from personal_tools_ui import ToolDialog, error_box
+from accessible_tools_ui import ChoiceDialog
 
 
 class ImportDialog(ToolDialog):
@@ -62,7 +63,7 @@ class ImportDialog(ToolDialog):
             return
         options = self.rows[i][1]
         labels = [_("Leave unresolved")] + [self.channel_label(ch, n) for n, (_key, ch) in enumerate(options)]
-        dlg = wx.SingleChoiceDialog(self, self.rows[i][0]["name"] or _("(No channel name)"), _("Choose Channel..."), labels)
+        dlg = ChoiceDialog(self, self.rows[i][0]["name"] or _("(No channel name)"), _("Choose Channel..."), labels)
         dlg.SetSelection(0 if self.choices[i] is None else self.choices[i] + 1)
         try:
             if show_modal(dlg) != wx.ID_OK:

@@ -8,6 +8,7 @@ import user_guide
 from i18n import gettext as _
 from media_navigation import clock_text
 from modal_guard import message_box, show_modal
+from accessible_tools_ui import TextEntryDialog
 
 
 def _error(parent, error):
@@ -27,7 +28,7 @@ def add_bookmark(player):
         key, position, length, generation = _context(player)
         if position >= length:
             raise ValueError(_("Choose a position before the end of the media."))
-        dialog = wx.TextEntryDialog(player, _("Bookmark name:"), _("Add Named Bookmark"), clock_text(position))
+        dialog = TextEntryDialog(player, _("Bookmark name:"), _("Add Named Bookmark"), clock_text(position))
         try:
             while show_modal(dialog) == wx.ID_OK:
                 if generation != getattr(player, "_vlc_generation", 0) or getattr(player, "_destroyed", False):
@@ -106,7 +107,7 @@ class BookmarksDialog(wx.Dialog):
         row = self.selected()
         if not row:
             return
-        dialog = wx.TextEntryDialog(self, _("Bookmark name:"), _("Rename..."), row["name"])
+        dialog = TextEntryDialog(self, _("Bookmark name:"), _("Rename..."), row["name"])
         try:
             if show_modal(dialog) == wx.ID_OK:
                 self.player.GetParent()._save_tool_setting("named_playback_bookmarks", lambda old:

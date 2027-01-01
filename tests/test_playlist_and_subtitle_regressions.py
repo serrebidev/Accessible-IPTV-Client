@@ -26,7 +26,7 @@ def test_number_through_m3u_import_keyboard_and_fallback(monkeypatch):
     dlg = Mock()
     dlg.ShowModal.return_value = main.wx.ID_OK
     dlg.GetValue.side_effect = ["2", "03", "0", "9" * 4900, "٠٢"]
-    monkeypatch.setattr(main.wx, "TextEntryDialog", lambda *args: dlg)
+    monkeypatch.setattr(main, "TextEntryDialog", lambda *args: dlg)
     monkeypatch.setattr(main, "message_box", Mock())
     owner = SimpleNamespace(scoped_all_channels=lambda: channels, _play_live_channel=Mock())
     for _ in range(5):
@@ -156,8 +156,8 @@ def test_duplicate_channel_number_asks_which_playlist_match_to_play(monkeypatch,
     chooser.ShowModal.return_value = main.wx.ID_OK if accept else main.wx.ID_CANCEL
     chooser.GetSelection.return_value = 1
     options = Mock(return_value=chooser)
-    monkeypatch.setattr(main.wx, "TextEntryDialog", Mock(return_value=prompt))
-    monkeypatch.setattr(main.wx, "SingleChoiceDialog", options)
+    monkeypatch.setattr(main, "TextEntryDialog", Mock(return_value=prompt))
+    monkeypatch.setattr(main, "ChoiceDialog", options)
     main.IPTVClient._go_to_channel_number(owner)
     labels = options.call_args.args[-1]
     assert len(set(labels)) == 2

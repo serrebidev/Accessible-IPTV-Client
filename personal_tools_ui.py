@@ -20,6 +20,7 @@ import saved_searches
 from i18n import gettext as _
 from modal_guard import message_box, show_modal
 from background_tasks import start_operation
+from accessible_tools_ui import ChoiceDialog, TextEntryDialog
 
 LOG = logging.getLogger(__name__)
 
@@ -34,7 +35,7 @@ def confirm(parent, text):
 
 
 def text_entry(parent, title, value=""):
-    dialog = wx.TextEntryDialog(parent, title, title, value)
+    dialog = TextEntryDialog(parent, title, title, value)
     try:
         return dialog.GetValue() if show_modal(dialog) == wx.ID_OK else None
     finally:
@@ -118,7 +119,7 @@ def field_timestamp(parent, field):
     except manual_schedule.AmbiguousTime as error:
         choices = [dt.datetime.fromtimestamp(stamp).astimezone().strftime("%Y-%m-%d %H:%M %z")
                    for stamp in error.candidates]
-        dialog = wx.SingleChoiceDialog(parent, str(error), field.GetName(), choices)
+        dialog = ChoiceDialog(parent, str(error), field.GetName(), choices)
         try:
             if show_modal(dialog) != wx.ID_OK:
                 return None
@@ -516,7 +517,7 @@ class FavouriteListsDialog(ToolDialog):
                 error_box(self, _("Channel Not Found"))
                 return
             labels = collections.variant_labels([label for label, ch in found])
-            choose = wx.SingleChoiceDialog(self, _("Choose a replacement channel:"),
+            choose = ChoiceDialog(self, _("Choose a replacement channel:"),
                                            _("Favourite Lists"), labels)
             try:
                 if show_modal(choose) != wx.ID_OK:
@@ -724,7 +725,7 @@ class SavedSearchesDialog(ToolDialog):
             channel = found[0]
             if len(found) > 1:
                 labels = [dvr.channel_name(c) + " — " + str(c.get("playlist-id", "")) for c in found]
-                dialog = wx.SingleChoiceDialog(self, _("Channel"), _("Choose Channel"), labels)
+                dialog = ChoiceDialog(self, _("Channel"), _("Choose Channel"), labels)
                 try:
                     if show_modal(dialog) != wx.ID_OK:
                         return

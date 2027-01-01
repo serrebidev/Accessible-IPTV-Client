@@ -7,6 +7,7 @@ import user_guide
 from i18n import gettext as _, N_
 from modal_guard import show_modal, message_box
 from media_navigation import PendingSeek, clock_text, parse_position, target_position
+from accessible_tools_ui import ChoiceDialog, TextEntryDialog
 
 SEEK_ACTIONS = {
     "seek_back_10": (-10000, N_("Back 10 Seconds")),
@@ -97,7 +98,7 @@ class MediaNavigationMixin:
         import locale
         labels = [locale.format_string("%g", value) + "×" for value in rates]
         labels[1] = _("Normal speed")
-        dialog = wx.SingleChoiceDialog(self, _("Choose the playback speed:"), _("Recording Playback Speed..."), labels)
+        dialog = ChoiceDialog(self, _("Choose the playback speed:"), _("Recording Playback Speed..."), labels)
         dialog.SetSelection(rates.index(getattr(self, "_local_playback_rate", 1.0)))
         user_guide.set_help_topic(dialog, "recordings")
         generation = self._vlc_generation
@@ -136,7 +137,7 @@ class MediaNavigationMixin:
             return
         generation = self._vlc_generation
         title = _("Find Text in Recording Subtitles...")
-        dialog = wx.TextEntryDialog(self, _("Text to find:"), title)
+        dialog = TextEntryDialog(self, _("Text to find:"), title)
         user_guide.set_help_topic(dialog, "subtitle-speech")
         try:
             if show_modal(dialog) != wx.ID_OK:
@@ -245,7 +246,7 @@ class MediaNavigationMixin:
 
             def choose(prompt, choices, selection=0):
                 labels = [f"{clock_text(position)} – {name}" for position, name in choices]
-                with wx.SingleChoiceDialog(self, prompt, title, labels) as dialog:
+                with ChoiceDialog(self, prompt, title, labels) as dialog:
                     user_guide.set_help_topic(dialog, "recordings")
                     dialog.SetSelection(selection)
                     if show_modal(dialog) == wx.ID_OK and not canceled() and dialog.GetSelection() >= 0:
@@ -290,7 +291,7 @@ class MediaNavigationMixin:
                 return
             labels = [(name or _("Chapter {number}").format(number=index + 1)) + " — " + clock_text(start)
                       for index, start, name in rows]
-            dialog = wx.SingleChoiceDialog(self, _("Choose a chapter:"), _("Recording Chapters..."), labels)
+            dialog = ChoiceDialog(self, _("Choose a chapter:"), _("Recording Chapters..."), labels)
             dialog.SetSelection(next((i for i, row in enumerate(rows) if row[0] == self.player.get_chapter()), 0))
             user_guide.set_help_topic(dialog, "recordings")
             try:
@@ -335,7 +336,7 @@ class MediaNavigationMixin:
 
     def _choose_aspect_ratio(self):
         ratios = (None, "16:9", "4:3", "16:10", "21:9", "1:1")
-        with wx.SingleChoiceDialog(self, _("Picture shape:"), _("Picture Shape..."),
+        with ChoiceDialog(self, _("Picture shape:"), _("Picture Shape..."),
                                    [_("Automatic"), *ratios[1:]]) as dialog:
             user_guide.set_help_topic(dialog, "built-in-player")
             current = self.player.video_get_aspect_ratio()
@@ -479,7 +480,7 @@ class MediaNavigationMixin:
             self._navigation_message(str(error))
             return
         generation = getattr(self, "_vlc_generation", 0)
-        dialog = wx.TextEntryDialog(self, _("Enter seconds, MM:SS or HH:MM:SS."),
+        dialog = TextEntryDialog(self, _("Enter seconds, MM:SS or HH:MM:SS."),
                                     _("Go to Time..."), clock_text(position))
         try:
             while show_modal(dialog) == wx.ID_OK:

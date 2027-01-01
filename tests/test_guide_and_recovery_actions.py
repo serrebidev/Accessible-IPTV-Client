@@ -459,7 +459,7 @@ def test_relink_native_dialog_reports_source_and_keeps_focus_on_updated_favourit
     def choose_channel(parent, prompt, title, labels):
         choices.extend(labels)
         return SimpleNamespace(GetSelection=lambda: 1, Destroy=lambda: None)
-    monkeypatch.setattr(ui.wx, "SingleChoiceDialog", choose_channel)
+    monkeypatch.setattr(ui, "ChoiceDialog", choose_channel)
     monkeypatch.setattr(ui, "show_modal", lambda dialog: wx.ID_OK)
     dlg = ui.FavouriteListsDialog(owner)
     try:

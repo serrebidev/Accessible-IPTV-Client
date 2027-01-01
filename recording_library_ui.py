@@ -549,7 +549,8 @@ class RecordingLibraryDialog(wx.Dialog):
         row = self.selected()
         if row is None or self.busy or self.filter_busy or self.deleted.GetValue():
             return
-        dialog = wx.TextEntryDialog(self, _("Recording title:"), _("Rename Title..."), row['title'])
+        from accessible_tools_ui import TextEntryDialog
+        dialog = TextEntryDialog(self, _("Recording title:"), _("Rename Title..."), row['title'])
         try:
             if show_modal(dialog) == wx.ID_OK:
                 title = dialog.GetValue()

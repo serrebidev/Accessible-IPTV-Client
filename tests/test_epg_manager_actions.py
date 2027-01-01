@@ -7,6 +7,7 @@ import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+import playlist  # noqa: E402
 from playlist import EPGDatabase  # noqa: E402
 
 
@@ -174,7 +175,7 @@ def test_a_guide_keeps_its_time_shift_when_its_address_is_edited(wx_app, monkeyp
             self.OnEdit(None)
             return wx.ID_OK
 
-    monkeypatch.setattr(wx, "TextEntryDialog", _Entry)
+    monkeypatch.setattr(playlist, "TextEntryDialog", _Entry)
     monkeypatch.setattr(wx, "CallLater", lambda *_args: None)
     monkeypatch.setattr(main, "EPGManagerDialog", _Dialog)
     monkeypatch.setattr(main, "save_config", lambda _config: None)

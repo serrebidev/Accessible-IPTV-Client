@@ -92,7 +92,7 @@ def test_find_future_subtitle_native_list_then_seek_with_delay(frame, monkeypatc
         Cue(1300, 1700, "Jó ESTÉT!"), Cue(5000, 7000, "Megint jó estét!")))
     seen = []
     def modal(dialog):
-        if isinstance(dialog, wx.TextEntryDialog):
+        if isinstance(dialog, navigation.TextEntryDialog):
             dialog.SetValue("  EsTéT  ")
         else:
             listing, = [child for child in dialog.GetChildren() if isinstance(child, navigation.SubtitleMatches)]

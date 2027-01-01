@@ -6,6 +6,7 @@ from pathlib import Path
 from background_tasks import LatestTask
 from i18n import gettext as _
 import recording_library
+from accessible_tools_ui import ChoiceDialog, TextEntryDialog
 
 
 MAX_SAVED_QUEUES = 30
@@ -255,7 +256,7 @@ def show_editor(parent, queue):
         title = _("Saved Playback Queues")
         try:
             if mode == "save":
-                with wx.TextEntryDialog(dialog, _("Name for this queue:"), title) as choice:
+                with TextEntryDialog(dialog, _("Name for this queue:"), title) as choice:
                     if show_modal(choice) != wx.ID_OK:
                         return
                     name = choice.GetValue().strip()
@@ -268,7 +269,7 @@ def show_editor(parent, queue):
                 names = sorted(queues, key=str.casefold)
                 if not names:
                     return
-                with wx.SingleChoiceDialog(dialog, _("Choose a saved queue:"), title, names) as choice:
+                with ChoiceDialog(dialog, _("Choose a saved queue:"), title, names) as choice:
                     if show_modal(choice) != wx.ID_OK or choice.GetSelection() < 0:
                         return
                     name = names[choice.GetSelection()]
