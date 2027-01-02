@@ -28,8 +28,8 @@ msgstr "（チャンネル名なし）"
 
 #: channel_widgets.py:447
 #: dialogs_misc.py:629
-#: planning_ui.py:168
-#: planning_ui.py:346
+#: planning_ui.py:169
+#: planning_ui.py:347
 #: recording_conflicts_ui.py:146
 #: recording_conflicts_ui.py:185
 msgid "(No title)"
@@ -331,11 +331,11 @@ msgstr "今後の録画にも適用"
 msgid "Arrow keys adjust the focused slider by one decibel. Changes preview while you listen."
 msgstr "矢印キーでフォーカスのあるスライダーを1デシベルずつ調整します。変更はすぐに聞こえます。"
 
-#: accessible_tools_ui.py:130
+#: accessible_tools_ui.py:190
 msgid "Assign Programme Guide"
 msgstr "番組表を割り当て"
 
-#: accessible_tools_ui.py:285
+#: accessible_tools_ui.py:345
 msgid "Assign Programme Guide..."
 msgstr "番組表を割り当て..."
 
@@ -465,7 +465,7 @@ msgstr "自動"
 msgid "Automatic Announcements"
 msgstr "自動アナウンス"
 
-#: accessible_tools_ui.py:251
+#: accessible_tools_ui.py:311
 msgid "Automatically Play the Next Episode"
 msgstr "次のエピソードを自動再生"
 
@@ -483,7 +483,7 @@ msgstr "利用状況"
 msgid "Available"
 msgstr "利用可能"
 
-#: client_timeshift.py:302
+#: client_timeshift.py:303
 msgid "Available history: {seconds} seconds."
 msgstr "保存できる履歴は直近の {seconds} 秒です。"
 
@@ -593,12 +593,12 @@ msgstr "CSV ファイル (*.csv)"
 
 #: planning_tools_ui.py:57
 #: planning_tools_ui.py:174
-#: planning_ui.py:190
+#: planning_ui.py:191
 msgid "Calendar file (*.ics)"
 msgstr "カレンダーファイル (*.ics)"
 
 #: accessible_tools_ui.py:29
-#: client_timeshift.py:329
+#: client_timeshift.py:330
 #: dialogs_misc.py:304
 #: dialogs_misc.py:745
 #: dialogs_misc.py:812
@@ -609,6 +609,7 @@ msgstr "カレンダーファイル (*.ics)"
 #: main.py:8457
 #: main.py:9750
 #: main.py:10255
+#: media_navigation_ui.py:187
 #: options.py:1069
 #: personal_tools_ui.py:95
 #: playlist.py:3322
@@ -746,7 +747,7 @@ msgstr "{app} の各バージョンの変更点（新しい順）。最新のバ
 #: main.py:10044
 #: personal_tools_ui.py:728
 #: planning_tools.py:103
-#: planning_ui.py:94
+#: planning_ui.py:95
 #: recording_library_ui.py:84
 msgid "Channel"
 msgstr "チャンネル"
@@ -760,8 +761,8 @@ msgstr "チャンネル"
 #: personal_tools_ui.py:517
 #: personal_tools_ui.py:571
 #: personal_tools_ui.py:723
-#: planning_ui.py:392
-#: planning_ui.py:460
+#: planning_ui.py:393
+#: planning_ui.py:461
 msgid "Channel Not Found"
 msgstr "チャンネルが見つかりません"
 
@@ -778,7 +779,7 @@ msgstr "チャンネル番号"
 msgid "Channel number {number} was not found."
 msgstr "チャネル番号 {number} が見つかりませんでした。"
 
-#: accessible_tools_ui.py:137
+#: accessible_tools_ui.py:197
 msgid "Channel: {name}"
 msgstr "チャンネル：{name}"
 
@@ -963,7 +964,7 @@ msgstr "月曜日から日曜日までの曜日を選択してください。"
 msgid "Classical"
 msgstr "クラシック"
 
-#: planning_ui.py:103
+#: planning_ui.py:104
 msgid "Clear All Reminders"
 msgstr "すべてのリマインダーを削除"
 
@@ -987,7 +988,7 @@ msgstr "このセッションの通知履歴を消去しますか？"
 #: main.py:9973
 #: personal_tools_ui.py:95
 #: planning_tools_ui.py:196
-#: planning_ui.py:121
+#: planning_ui.py:122
 #: recording_conflicts_ui.py:105
 #: recording_library_ui.py:104
 #: recording_limits_ui.py:38
@@ -1306,7 +1307,7 @@ msgstr "期限切れからの日数"
 
 #: main.py:10257
 #: personal_tools_ui.py:632
-#: planning_ui.py:102
+#: planning_ui.py:103
 #: playlist.py:3260
 #: session_tools_ui.py:64
 msgid "Delete"
@@ -1506,7 +1507,7 @@ msgstr "{name} をダウンロード中"
 msgid "Duration"
 msgstr "長さ"
 
-#: client_timeshift.py:303
+#: client_timeshift.py:304
 #: planning_tools.py:103
 msgid "Duration (seconds)"
 msgstr "長さ（秒）"
@@ -1793,7 +1794,7 @@ msgid "Expected thumbprints: {thumbprints}."
 msgstr "予期される拇印：{thumbprints}。"
 
 #: account_info.py:373
-#: planning_ui.py:161
+#: planning_ui.py:162
 msgid "Expired"
 msgstr "期限切れ"
 
@@ -1839,8 +1840,8 @@ msgstr "エクスポートを保存しました。"
 #: main.py:10545
 #: planning_tools_ui.py:171
 #: planning_tools_ui.py:174
-#: planning_ui.py:104
-#: planning_ui.py:190
+#: planning_ui.py:105
+#: planning_ui.py:191
 msgid "Export to Calendar..."
 msgstr "カレンダーにエクスポート…"
 
@@ -2032,7 +2033,7 @@ msgstr "60秒進む"
 msgid "Found {count} devices:"
 msgstr "{count} 台のデバイスが見つかりました："
 
-#: accessible_tools_ui.py:339
+#: accessible_tools_ui.py:399
 msgid "Free space could not be checked while recording:\n{path}"
 msgstr "録画中に空き容量を確認できませんでした：\n{path}"
 
@@ -2230,7 +2231,7 @@ msgstr "EPG データをインポート中…"
 
 #: main.py:7651
 #: media_navigation_ui.py:229
-#: planning_ui.py:237
+#: planning_ui.py:238
 #: viewing_tools_ui.py:408
 msgid "In Progress"
 msgstr "進行中"
@@ -2316,7 +2317,7 @@ msgstr "新しい開始時刻に合わせて通知の延期幅を維持します
 msgid "Keep this output device?\n{name}"
 msgstr "この出力デバイスを保持しますか？\n{name}"
 
-#: client_timeshift.py:49
+#: client_timeshift.py:50
 msgid "Keep up to this many minutes of live TV (1–30); 0 disables the local buffer."
 msgstr "ライブ映像を 1～30 分間保持します。0 でローカルバッファーを無効にします。"
 
@@ -2371,7 +2372,7 @@ msgstr "最新リリースのタグが見つからないか無効です。"
 msgid "Launch Error"
 msgstr "起動エラー"
 
-#: planning_ui.py:95
+#: planning_ui.py:96
 msgid "Lead time (minutes)"
 msgstr "事前通知（分）"
 
@@ -2389,7 +2390,7 @@ msgstr "リスト名："
 msgid "Live TV && Catch-up"
 msgstr "ライブ TV と見逃し配信"
 
-#: client_timeshift.py:415
+#: client_timeshift.py:416
 msgid "Live input ended; retained history is still available."
 msgstr "ライブ入力が終了しました。保持された履歴は引き続き利用できます。"
 
@@ -2425,7 +2426,7 @@ msgstr "詳細を読み込み中…"
 msgid "Loading episodes…"
 msgstr "エピソードを読み込み中…"
 
-#: accessible_tools_ui.py:143
+#: accessible_tools_ui.py:203
 #: personal_tools_ui.py:248
 msgid "Loading guide channels..."
 msgstr "番組表のチャンネルを読み込み中..."
@@ -2440,12 +2441,12 @@ msgstr "プレイリストを読み込み中..."
 msgid "Loading recordings..."
 msgstr "録画を読み込み中..."
 
-#: client_timeshift.py:50
-#: client_timeshift.py:62
-#: client_timeshift.py:68
-#: client_timeshift.py:110
-#: client_timeshift.py:243
-#: client_timeshift.py:379
+#: client_timeshift.py:51
+#: client_timeshift.py:63
+#: client_timeshift.py:69
+#: client_timeshift.py:111
+#: client_timeshift.py:244
+#: client_timeshift.py:380
 msgid "Local Live Buffer"
 msgstr "ローカルライブバッファー"
 
@@ -2507,7 +2508,7 @@ msgstr "番組の詳細が一致しています。"
 msgid "Maximum connections"
 msgstr "最大接続数"
 
-#: client_timeshift.py:67
+#: client_timeshift.py:68
 msgid "Maximum local buffer size per session (MiB). Old data is removed when either limit is reached."
 msgstr "セッションごとのローカルバッファーの上限（MiB）。いずれかの制限に達すると古いデータから削除されます。"
 
@@ -2524,8 +2525,8 @@ msgstr "メニュー"
 msgid "Message from provider"
 msgstr "プロバイダーからのメッセージ"
 
-#: client_timeshift.py:68
-#: planning_ui.py:489
+#: client_timeshift.py:69
+#: planning_ui.py:490
 msgid "MiB:"
 msgstr "MiB："
 
@@ -2538,7 +2539,7 @@ msgstr "システムトレイに最小化"
 msgid "Minimum Free Space..."
 msgstr "必要な最小空き容量…"
 
-#: planning_ui.py:488
+#: planning_ui.py:489
 msgid "Minimum free space to keep before starting a recording (MiB):"
 msgstr "録画開始前に必要な最小空き容量（MiB）:"
 
@@ -2556,9 +2557,9 @@ msgstr "コロンの後の分と秒は60未満にしてください。"
 msgid "Minutes before programme:"
 msgstr "番組開始前の分数:"
 
-#: client_timeshift.py:50
+#: client_timeshift.py:51
 #: internal_player.py:3835
-#: planning_ui.py:24
+#: planning_ui.py:25
 msgid "Minutes:"
 msgstr "分："
 
@@ -2571,7 +2572,7 @@ msgstr "見逃し"
 msgid "Monday"
 msgstr "月曜日"
 
-#: accessible_tools_ui.py:106
+#: accessible_tools_ui.py:166
 msgid "Monitor free space while recording"
 msgstr "録画中に空き容量を監視する"
 
@@ -2603,8 +2604,8 @@ msgstr "選択した {count} 件の録画を録画用ごみ箱に移動します
 msgid "Movies"
 msgstr "映画"
 
-#: accessible_tools_ui.py:262
-#: accessible_tools_ui.py:293
+#: accessible_tools_ui.py:322
+#: accessible_tools_ui.py:353
 #: internal_player.py:823
 #: shortcuts.py:86
 #: shortcuts.py:113
@@ -2752,7 +2753,7 @@ msgstr "利用できる音声トラックがありません"
 
 #: buffer_clip.py:15
 #: buffer_clip.py:89
-#: client_timeshift.py:299
+#: client_timeshift.py:300
 msgid "No buffered audio or video is available."
 msgstr "保存できる音声や映像がバッファーにありません。"
 
@@ -2764,7 +2765,7 @@ msgstr "このチャンネルには利用可能な見逃し配信番組があり
 msgid "No changes were found to upcoming recording times."
 msgstr "今後の録画に関する時刻変更は見つかりませんでした。"
 
-#: planning_ui.py:62
+#: planning_ui.py:63
 msgid "No changes were found to upcoming reminder times."
 msgstr "今後のリマインダーの時刻に変更はありません。"
 
@@ -2822,7 +2823,7 @@ msgstr "ffmpeg の詳細は報告されませんでした。"
 msgid "No later subtitle."
 msgstr "これより後の字幕はありません。"
 
-#: client_timeshift.py:379
+#: client_timeshift.py:380
 msgid "No local live history is available."
 msgstr "利用可能なローカルライブ履歴がありません。"
 
@@ -2896,7 +2897,7 @@ msgstr "リリース履歴はありません。"
 msgid "No release notes provided."
 msgstr "この更新のリリースノートはありません。"
 
-#: planning_ui.py:181
+#: planning_ui.py:182
 msgid "No reminders."
 msgstr "リマインダーはありません。"
 
@@ -2997,7 +2998,7 @@ msgstr "何も録音されませんでした。ストリームが何も書き込
 msgid "Notification History"
 msgstr "通知履歴"
 
-#: accessible_tools_ui.py:282
+#: accessible_tools_ui.py:342
 msgid "Notification History..."
 msgstr "通知履歴..."
 
@@ -3006,11 +3007,11 @@ msgstr "通知履歴..."
 msgid "Notifications from this session:"
 msgstr "このセッションの通知："
 
-#: planning_ui.py:161
+#: planning_ui.py:162
 msgid "Notified"
 msgstr "通知済み"
 
-#: planning_ui.py:23
+#: planning_ui.py:24
 msgid "Notify before the programme starts (minutes):"
 msgstr "番組開始前に通知する時間（分）:"
 
@@ -3018,7 +3019,7 @@ msgstr "番組開始前に通知する時間（分）:"
 msgid "Notify me of recording time changes after guide updates"
 msgstr "番組表の更新後に録画時刻の変更を通知する"
 
-#: planning_ui.py:108
+#: planning_ui.py:109
 msgid "Notify me of reminder time changes after guide updates"
 msgstr "番組表の更新でリマインダーの時刻が変わったら通知する"
 
@@ -3232,11 +3233,11 @@ msgid "Paused Recording Rules"
 msgstr "一時停止中の録画ルール"
 
 #: account_info.py:376
-#: planning_ui.py:160
+#: planning_ui.py:161
 msgid "Pending"
 msgstr "保留中"
 
-#: planning_ui.py:426
+#: planning_ui.py:427
 msgid "Pending programme reminders: {count}.\n\nNotifications require the application to remain running. Exit anyway?"
 msgstr "未通知の番組リマインダー: {count}。\n\n通知を表示するにはアプリケーションを起動したままにする必要があります。終了しますか？"
 
@@ -3494,7 +3495,7 @@ msgstr "Enter キーを押すと、選んだ位置から録画を再生します
 msgid "Press Escape to hide this window; the download continues. View > Show Downloads (Ctrl+Shift+D) brings it back."
 msgstr "Esc キーでこのウィンドウを隠せます。ダウンロードは続行されます。表示 > ダウンロードを表示 (Ctrl+Shift+D) で再表示します。"
 
-#: accessible_tools_ui.py:213
+#: accessible_tools_ui.py:273
 msgid "Prevent Automatic Sleep While Recording"
 msgstr "録画中の自動スリープを防ぐ"
 
@@ -3555,25 +3556,25 @@ msgid "Programme Guide by Time"
 msgstr "日時を指定して番組表を表示"
 
 #: planning_tools_ui.py:180
-#: planning_ui.py:392
+#: planning_ui.py:393
 msgid "Programme Reminder"
 msgstr "番組リマインダー"
 
-#: planning_ui.py:24
-#: planning_ui.py:59
-#: planning_ui.py:63
-#: planning_ui.py:82
-#: planning_ui.py:92
-#: planning_ui.py:116
-#: planning_ui.py:203
-#: planning_ui.py:228
-#: planning_ui.py:322
-#: planning_ui.py:334
-#: planning_ui.py:428
-#: planning_ui.py:435
-#: planning_ui.py:452
-#: planning_ui.py:460
-#: planning_ui.py:483
+#: planning_ui.py:25
+#: planning_ui.py:60
+#: planning_ui.py:64
+#: planning_ui.py:83
+#: planning_ui.py:93
+#: planning_ui.py:117
+#: planning_ui.py:204
+#: planning_ui.py:229
+#: planning_ui.py:323
+#: planning_ui.py:335
+#: planning_ui.py:429
+#: planning_ui.py:436
+#: planning_ui.py:453
+#: planning_ui.py:461
+#: planning_ui.py:484
 msgid "Programme Reminders"
 msgstr "番組リマインダー"
 
@@ -3581,7 +3582,7 @@ msgstr "番組リマインダー"
 msgid "Programme Reminders..."
 msgstr "番組リマインダー…"
 
-#: accessible_tools_ui.py:141
+#: accessible_tools_ui.py:201
 msgid "Programme guide channels"
 msgstr "番組表のチャンネル"
 
@@ -3720,7 +3721,7 @@ msgstr "毎週録画"
 msgid "Record this airing instead?"
 msgstr "代わりにこの放送を録画しますか？"
 
-#: accessible_tools_ui.py:248
+#: accessible_tools_ui.py:308
 #: main.py:4153
 #: main.py:4154
 #: main.py:4156
@@ -3808,7 +3809,7 @@ msgstr "録画の再生速度…"
 msgid "Recording Problem Times"
 msgstr "録画問題の発生時刻"
 
-#: accessible_tools_ui.py:103
+#: accessible_tools_ui.py:163
 msgid "Recording Space Monitor"
 msgstr "録画用空き容量の監視"
 
@@ -3816,9 +3817,9 @@ msgstr "録画用空き容量の監視"
 msgid "Recording Space Monitor..."
 msgstr "録画用空き容量の監視..."
 
-#: accessible_tools_ui.py:345
-#: planning_ui.py:489
-#: planning_ui.py:526
+#: accessible_tools_ui.py:405
+#: planning_ui.py:490
+#: planning_ui.py:527
 msgid "Recording Storage"
 msgstr "録画用ストレージ"
 
@@ -3837,7 +3838,7 @@ msgstr "録画用接続数の制限を保存しました。"
 msgid "Recording folder:"
 msgstr "録画フォルダー："
 
-#: planning_ui.py:509
+#: planning_ui.py:510
 msgid "Recording folder: {path}\nFree space: {free} MiB\nRequired reserve: {reserve} MiB.\n\nThis check does not guarantee sufficient space for the entire recording."
 msgstr "録画フォルダー: {path}\n空き容量: {free} MiB\n必要な予備容量: {reserve} MiB。\n\nこの確認は録画全体に十分な空き容量があることを保証しません。"
 
@@ -3857,7 +3858,7 @@ msgstr "録画メタデータがサイズ制限を超えています。以前の
 msgid "Recording of {name} ended unexpectedly (code {code}).\n\n{detail}"
 msgstr "{name} の録画が予期せず終了しました（コード {code}）。\n\n{detail}"
 
-#: accessible_tools_ui.py:247
+#: accessible_tools_ui.py:307
 msgid "Recording power management failed:\n{error}"
 msgstr "録画の電源管理に失敗しました：\n{error}"
 
@@ -3877,11 +3878,11 @@ msgstr "録画予約を保存しました。"
 msgid "Recording scheduled.\n\nThe programme guide has not been imported yet, so the Scheduled Recordings window may not list anything, and this may be the only episode you can schedule. Import the guide from File > Import EPG to DB to see and schedule upcoming programmes."
 msgstr "録画を予約しました。\n\n番組ガイドがまだインポートされていないため、「予約済み録画」ウィンドウには何も表示されない可能性があり、これが予約できる唯一のエピソードかもしれません。今後の番組を表示・予約するには、ファイル > EPG をデータベースにインポート からガイドをインポートしてください。"
 
-#: accessible_tools_ui.py:341
+#: accessible_tools_ui.py:401
 msgid "Recording space is critically low ({free} MiB). The {count} recording(s) on this drive are being stopped safely.\n{path}"
 msgstr "空き容量が極端に不足しています（{free} MiB）。このドライブの {count} 件の録画を正常な手順で停止しています。\n{path}"
 
-#: accessible_tools_ui.py:344
+#: accessible_tools_ui.py:404
 msgid "Recording space is running low: {free} MiB remains.\n{path}"
 msgstr "録画用の空き容量が少なくなっています。残りは {free} MiB です。\n{path}"
 
@@ -3930,7 +3931,7 @@ msgstr "復旧用コピーが保存され検証されました。次にインポ
 #: main.py:10049
 #: main.py:10251
 #: personal_tools_ui.py:632
-#: planning_ui.py:120
+#: planning_ui.py:121
 #: playlist.py:3252
 #: recording_library_ui.py:101
 #: session_tools_ui.py:161
@@ -3973,7 +3974,7 @@ msgstr "公開日"
 msgid "Relink Missing Channel..."
 msgstr "利用できないチャンネルを関連付け直す..."
 
-#: accessible_tools_ui.py:264
+#: accessible_tools_ui.py:324
 msgid "Remember Volume for Each Channel"
 msgstr "チャンネルごとの音量を記憶する"
 
@@ -3985,11 +3986,11 @@ msgstr "5 分後に再度通知"
 msgid "Remind at Programme Start"
 msgstr "番組開始時に通知"
 
-#: planning_ui.py:452
+#: planning_ui.py:453
 msgid "Reminder set."
 msgstr "リマインダーを設定しました。"
 
-#: planning_ui.py:58
+#: planning_ui.py:59
 msgid "Reminder times have changed. Open Programme Reminders and choose Review Guide Changes."
 msgstr "リマインダーの時刻が変わりました。番組リマインダーを開き、番組表の変更を確認してください。"
 
@@ -4009,7 +4010,7 @@ msgstr "ライブラリからフォルダーを削除"
 msgid "Remove Saved Position"
 msgstr "保存した位置を削除"
 
-#: planning_ui.py:216
+#: planning_ui.py:217
 msgid "Remove all reminders?"
 msgstr "すべてのリマインダーを削除しますか？"
 
@@ -4041,7 +4042,7 @@ msgstr "休止を解除"
 msgid "Remove the {count} selected scheduled recordings from the list? Recording files will be kept."
 msgstr "選択した {count} 件の予約録画を一覧から削除しますか？録画ファイルは保持されます。"
 
-#: planning_ui.py:212
+#: planning_ui.py:213
 msgid "Remove this reminder?"
 msgstr "このリマインダーを削除しますか？"
 
@@ -4136,7 +4137,7 @@ msgstr "ライブに戻る"
 
 #: main.py:10077
 #: planning_tools_ui.py:129
-#: planning_ui.py:106
+#: planning_ui.py:107
 #: recording_edits_ui.py:107
 #: recording_edits_ui.py:119
 msgid "Review Guide Changes..."
@@ -4146,7 +4147,7 @@ msgstr "番組表の変更を確認…"
 msgid "Review recent subtitles..."
 msgstr "最近の字幕を確認..."
 
-#: client_timeshift.py:273
+#: client_timeshift.py:274
 msgid "Rewind Live TV"
 msgstr "ライブ映像を巻き戻す"
 
@@ -4179,12 +4180,12 @@ msgstr "保存"
 msgid "Save Queue..."
 msgstr "キューを保存…"
 
-#: client_timeshift.py:299
-#: client_timeshift.py:303
-#: client_timeshift.py:313
-#: client_timeshift.py:323
-#: client_timeshift.py:326
-#: client_timeshift.py:358
+#: client_timeshift.py:300
+#: client_timeshift.py:304
+#: client_timeshift.py:314
+#: client_timeshift.py:324
+#: client_timeshift.py:327
+#: client_timeshift.py:359
 #: internal_player.py:833
 msgid "Save Recent Broadcast..."
 msgstr "直近の数分間を保存…"
@@ -4236,7 +4237,7 @@ msgstr "保存した再生位置"
 msgid "Saved positions can only be restored in the built-in player. Select it and disconnect casting before continuing."
 msgstr "保存した位置を復元できるのは内蔵プレーヤーのみです。内蔵プレーヤーを選択し、他のデバイスへのキャストを切断してください。"
 
-#: client_timeshift.py:357
+#: client_timeshift.py:358
 #: personal_tools_ui.py:403
 msgid "Saved to {path}."
 msgstr "{path} に保存しました。"
@@ -4245,7 +4246,7 @@ msgstr "{path} に保存しました。"
 msgid "Saving recording excerpt..."
 msgstr "録画の抜粋を保存中…"
 
-#: client_timeshift.py:328
+#: client_timeshift.py:329
 msgid "Saving the broadcast excerpt..."
 msgstr "放送の一部を保存しています…"
 
@@ -4301,7 +4302,7 @@ msgid "Schedule view"
 msgstr "録画予約の表示"
 
 #: main.py:10292
-#: planning_ui.py:160
+#: planning_ui.py:161
 msgid "Scheduled"
 msgstr "スケジュール済み"
 
@@ -4368,7 +4369,7 @@ msgstr "説明文も検索"
 msgid "Search for the replacement channel:"
 msgstr "代わりのチャンネルを検索："
 
-#: accessible_tools_ui.py:138
+#: accessible_tools_ui.py:198
 msgid "Search guide channels:"
 msgstr "番組表のチャンネルを検索："
 
@@ -4384,11 +4385,11 @@ msgstr "デバイスを検索中..."
 msgid "Searching programmes..."
 msgstr "番組を検索中..."
 
-#: client_timeshift.py:272
+#: client_timeshift.py:273
 msgid "Seconds behind the latest buffered picture; 0 returns to live."
 msgstr "最新の保持映像からの遅延（秒）。0 でライブに戻ります。"
 
-#: client_timeshift.py:272
+#: client_timeshift.py:273
 #: internal_player.py:3847
 msgid "Seconds:"
 msgstr "秒："
@@ -4416,7 +4417,7 @@ msgstr "先にチャンネルを選択してください。"
 msgid "Select a channel to record first."
 msgstr "先に録画するチャンネルを選択してください。"
 
-#: accessible_tools_ui.py:351
+#: accessible_tools_ui.py:411
 msgid "Select a live channel first."
 msgstr "最初にライブチャンネルを選択してください。"
 
@@ -4428,7 +4429,7 @@ msgstr "録画できなかった番組、または一部のみ録画された番
 msgid "Select a programme first."
 msgstr "先に番組を選択してください。"
 
-#: accessible_tools_ui.py:196
+#: accessible_tools_ui.py:256
 msgid "Select a programme guide channel, or choose automatic matching."
 msgstr "番組表のチャンネルを選択するか、自動照合を選んでください。"
 
@@ -4521,7 +4522,7 @@ msgstr "ダウンロードフォルダを設定..."
 #: main.py:10542
 #: personal_tools_ui.py:210
 #: personal_tools_ui.py:633
-#: planning_ui.py:101
+#: planning_ui.py:102
 msgid "Set Reminder..."
 msgstr "リマインダーを設定…"
 
@@ -4606,7 +4607,7 @@ msgstr "ダイアログを表示"
 msgid "Show older releases (English)"
 msgstr "古いリリースを表示（英語）"
 
-#: accessible_tools_ui.py:190
+#: accessible_tools_ui.py:250
 msgid "Showing {count} of {total} matching channels. Refine the search if needed."
 msgstr "一致する {total} チャンネルのうち {count} 件を表示しています。必要に応じて検索を絞り込んでください。"
 
@@ -4744,7 +4745,7 @@ msgstr "録画を開始"
 msgid "Start of recording"
 msgstr "録画の先頭"
 
-#: accessible_tools_ui.py:293
+#: accessible_tools_ui.py:353
 msgid "Start playback in the built-in player first."
 msgstr "最初に内蔵プレーヤーで再生を開始してください。"
 
@@ -4766,7 +4767,7 @@ msgstr "{start} に開始: {title}"
 #: account_info.py:604
 #: main.py:10045
 #: planning_tools.py:103
-#: planning_ui.py:94
+#: planning_ui.py:95
 #: recording_library_ui.py:64
 #: recording_library_ui.py:85
 #: viewing_tools.py:164
@@ -4807,7 +4808,7 @@ msgstr "録画を停止"
 msgid "Stop after Current Recording"
 msgstr "現在の録画の終了時に停止"
 
-#: accessible_tools_ui.py:114
+#: accessible_tools_ui.py:174
 msgid "Stop below (MiB):"
 msgstr "この空き容量未満で停止（MiB）："
 
@@ -4815,11 +4816,11 @@ msgstr "この空き容量未満で停止（MiB）："
 msgid "Stop built-in playback after 1–1440 minutes; enter 0 to cancel the timer."
 msgstr "内蔵プレーヤーの再生を1～1440分後に停止します。タイマーを解除するには0を入力してください。"
 
-#: client_timeshift.py:109
+#: client_timeshift.py:110
 msgid "Stop local buffered playback before switching to a cast device."
 msgstr "キャスト先の機器に切り替える前にローカルバッファーの再生を停止してください。"
 
-#: accessible_tools_ui.py:111
+#: accessible_tools_ui.py:171
 msgid "Stop recordings safely when space is critically low"
 msgstr "空き容量が極端に不足したら録画を正常な手順で停止する"
 
@@ -5158,15 +5159,15 @@ msgstr "ライブラリには最大20個のフォルダーを登録できます�
 msgid "The live buffer is switching sources. The scheduled recording could not start."
 msgstr "ライブバッファーのソースを切り替えています。予約録画を開始できませんでした。"
 
-#: client_timeshift.py:61
+#: client_timeshift.py:62
 msgid "The local buffer is still feeding a recording. Stop the recording before disabling it."
 msgstr "ローカルバッファーは録画に使用されています。無効にする前に録画を停止してください。"
 
-#: client_timeshift.py:402
+#: client_timeshift.py:403
 msgid "The local buffer stopped because its storage or input failed."
 msgstr "ストレージまたは入力の障害によりローカルバッファーが停止しました。"
 
-#: client_timeshift.py:242
+#: client_timeshift.py:243
 msgid "The local live buffer could not start. No extra provider connection was opened. Disable the buffer to retry direct playback."
 msgstr "ローカルライブバッファーを開始できませんでした。配信元への追加接続は開いていません。バッファーを無効にして直接再生を再試行してください。"
 
@@ -5183,7 +5184,7 @@ msgstr "メディアの長さはまだ取得できません。"
 msgid "The next episode starts in {seconds} seconds: {title}"
 msgstr "{seconds}秒後に次のエピソードを再生します：{title}"
 
-#: client_timeshift.py:406
+#: client_timeshift.py:407
 msgid "The old buffered position expired; playback moved to the retained window."
 msgstr "以前の位置は保持期限を過ぎたため、再生を保持範囲内に移動しました。"
 
@@ -5206,7 +5207,7 @@ msgstr "操作に失敗しました：\n{error}"
 msgid "The passwords do not match."
 msgstr "パスワードが一致しません。"
 
-#: client_timeshift.py:391
+#: client_timeshift.py:392
 msgid "The paused position expired. Playback resumed at the oldest retained picture."
 msgstr "一時停止位置は保持期限を過ぎました。保持されている最も古い映像から再生を再開しました。"
 
@@ -5242,7 +5243,7 @@ msgstr "プレーヤーは指定した位置に移動できませんでした。
 msgid "The playlists changed while checking this content. Reopen Continue Watching and try again."
 msgstr "確認中にプレイリストが変更されました。「視聴を再開」を開き直して、もう一度お試しください。"
 
-#: accessible_tools_ui.py:360
+#: accessible_tools_ui.py:420
 msgid "The playlists changed. Select the channel again."
 msgstr "プレイリストが変更されました。チャンネルを選び直してください。"
 
@@ -5250,7 +5251,7 @@ msgstr "プレイリストが変更されました。チャンネルを選び直
 msgid "The postponed alert falls outside the new time window."
 msgstr "延期した通知の時刻は新しい時間枠の範囲外です。"
 
-#: planning_ui.py:71
+#: planning_ui.py:72
 #: playlist.py:2457
 #: recording_edits.py:77
 #: recording_edits.py:182
@@ -5259,7 +5260,7 @@ msgstr "延期した通知の時刻は新しい時間枠の範囲外です。"
 msgid "The programme guide changed. Refresh the list and try again."
 msgstr "番組表が変更されました。一覧を更新してやり直してください。"
 
-#: planning_ui.py:434
+#: planning_ui.py:435
 msgid "The programme has already started or its times are invalid."
 msgstr "番組はすでに開始しているか、時刻が無効です。"
 
@@ -5392,9 +5393,9 @@ msgstr "リマインダーは番組終了前の、現在より後の時刻にの
 msgid "The reminder changed or the programme has started. Review the times again."
 msgstr "リマインダーが変更されたか、番組がすでに始まっています。時刻を再度確認してください。"
 
-#: planning_ui.py:227
-#: planning_ui.py:321
-#: planning_ui.py:482
+#: planning_ui.py:228
+#: planning_ui.py:322
+#: planning_ui.py:483
 msgid "The reminder operation failed:\n{error}"
 msgstr "リマインダーの操作に失敗しました:\n{error}"
 
@@ -5438,7 +5439,7 @@ msgstr "選択した字幕トラックを読み上げる準備ができました
 msgid "The server did not report any account details."
 msgstr "サーバーはアカウントの詳細を報告しませんでした。"
 
-#: accessible_tools_ui.py:316
+#: accessible_tools_ui.py:376
 #: main.py:4359
 #: personal_tools_ui.py:764
 #: personal_tools_ui.py:774
@@ -5465,7 +5466,7 @@ msgstr "v{version} への更新が完了しなかったため、{app} は v{curr
 msgid "The user guide could not be opened: {error}"
 msgstr "ユーザーガイドを開けませんでした: {error}"
 
-#: accessible_tools_ui.py:123
+#: accessible_tools_ui.py:183
 msgid "The warning threshold must be at least as high as the stop threshold."
 msgstr "警告のしきい値は停止のしきい値以上にしてください。"
 
@@ -5591,7 +5592,7 @@ msgstr "木曜日"
 #: main.py:10042
 #: main.py:10449
 #: media_navigation_ui.py:25
-#: planning_ui.py:93
+#: planning_ui.py:94
 msgid "Time"
 msgstr "時刻"
 
@@ -5603,7 +5604,7 @@ msgstr "残り時間: {time}"
 #: main.py:10450
 #: personal_tools_ui.py:137
 #: planning_tools.py:103
-#: planning_ui.py:93
+#: planning_ui.py:94
 #: recording_conflicts_ui.py:35
 #: recording_library_ui.py:69
 #: recording_library_ui.py:84
@@ -5731,7 +5732,7 @@ msgid "Unknown command."
 msgstr "不明なコマンドです。"
 
 #: main.py:3524
-#: planning_ui.py:166
+#: planning_ui.py:167
 #: recording_conflicts_ui.py:21
 #: resume_dialogs.py:88
 msgid "Unknown time"
@@ -5846,7 +5847,7 @@ msgstr "更新は Windows ビルドでのみサポートされています。"
 msgid "Updating {app}"
 msgstr "{app} を更新中"
 
-#: accessible_tools_ui.py:145
+#: accessible_tools_ui.py:205
 msgid "Use Automatic Matching"
 msgstr "自動照合を使用"
 
@@ -5951,11 +5952,11 @@ msgstr "ボリュームアップ"
 msgid "Volume:"
 msgstr "音量:"
 
-#: accessible_tools_ui.py:214
+#: accessible_tools_ui.py:274
 msgid "Wake for Scheduled Recordings (Windows)"
 msgstr "予約録画のためにスリープを解除（Windows）"
 
-#: accessible_tools_ui.py:109
+#: accessible_tools_ui.py:169
 msgid "Warn below (MiB):"
 msgstr "この空き容量未満で警告（MiB）："
 
@@ -6187,7 +6188,7 @@ msgstr "全 {count} 件中 {position} 件目：{title}"
 msgid "{time} (estimated) – {message}"
 msgstr "{time}（推定）– {message}"
 
-#: planning_ui.py:345
+#: planning_ui.py:346
 msgid "{title}\n{channel}\nStarts: {time}"
 msgstr "{title}\n{channel}\n開始: {time}"
 

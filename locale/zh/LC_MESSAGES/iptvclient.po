@@ -28,8 +28,8 @@ msgstr "（未提供频道名称）"
 
 #: channel_widgets.py:447
 #: dialogs_misc.py:629
-#: planning_ui.py:168
-#: planning_ui.py:346
+#: planning_ui.py:169
+#: planning_ui.py:347
 #: recording_conflicts_ui.py:146
 #: recording_conflicts_ui.py:185
 msgid "(No title)"
@@ -331,11 +331,11 @@ msgstr "也应用于以后的录制"
 msgid "Arrow keys adjust the focused slider by one decibel. Changes preview while you listen."
 msgstr "方向键以一分贝为步长调整当前滑块。更改会立即听到。"
 
-#: accessible_tools_ui.py:130
+#: accessible_tools_ui.py:190
 msgid "Assign Programme Guide"
 msgstr "指定节目指南"
 
-#: accessible_tools_ui.py:285
+#: accessible_tools_ui.py:345
 msgid "Assign Programme Guide..."
 msgstr "指定节目指南..."
 
@@ -465,7 +465,7 @@ msgstr "自动"
 msgid "Automatic Announcements"
 msgstr "自动公告"
 
-#: accessible_tools_ui.py:251
+#: accessible_tools_ui.py:311
 msgid "Automatically Play the Next Episode"
 msgstr "自动播放下一集"
 
@@ -483,7 +483,7 @@ msgstr "可用状态"
 msgid "Available"
 msgstr "可用"
 
-#: client_timeshift.py:302
+#: client_timeshift.py:303
 msgid "Available history: {seconds} seconds."
 msgstr "可用的回看时长为 {seconds} 秒。"
 
@@ -593,12 +593,12 @@ msgstr "CSV 文件 (*.csv)"
 
 #: planning_tools_ui.py:57
 #: planning_tools_ui.py:174
-#: planning_ui.py:190
+#: planning_ui.py:191
 msgid "Calendar file (*.ics)"
 msgstr "日历文件 (*.ics)"
 
 #: accessible_tools_ui.py:29
-#: client_timeshift.py:329
+#: client_timeshift.py:330
 #: dialogs_misc.py:304
 #: dialogs_misc.py:745
 #: dialogs_misc.py:812
@@ -609,6 +609,7 @@ msgstr "日历文件 (*.ics)"
 #: main.py:8457
 #: main.py:9750
 #: main.py:10255
+#: media_navigation_ui.py:187
 #: options.py:1069
 #: personal_tools_ui.py:95
 #: playlist.py:3322
@@ -746,7 +747,7 @@ msgstr "{app} 各版本的更改，最新版本在前。最近几个版本的说
 #: main.py:10044
 #: personal_tools_ui.py:728
 #: planning_tools.py:103
-#: planning_ui.py:94
+#: planning_ui.py:95
 #: recording_library_ui.py:84
 msgid "Channel"
 msgstr "频道"
@@ -760,8 +761,8 @@ msgstr "频道"
 #: personal_tools_ui.py:517
 #: personal_tools_ui.py:571
 #: personal_tools_ui.py:723
-#: planning_ui.py:392
-#: planning_ui.py:460
+#: planning_ui.py:393
+#: planning_ui.py:461
 msgid "Channel Not Found"
 msgstr "未找到频道"
 
@@ -778,7 +779,7 @@ msgstr "频道号"
 msgid "Channel number {number} was not found."
 msgstr "未找到频道号 {number}。"
 
-#: accessible_tools_ui.py:137
+#: accessible_tools_ui.py:197
 msgid "Channel: {name}"
 msgstr "频道：{name}"
 
@@ -963,7 +964,7 @@ msgstr "请选择周一至周日的日期。"
 msgid "Classical"
 msgstr "古典"
 
-#: planning_ui.py:103
+#: planning_ui.py:104
 msgid "Clear All Reminders"
 msgstr "清除所有提醒"
 
@@ -987,7 +988,7 @@ msgstr "清除此会话的通知历史记录？"
 #: main.py:9973
 #: personal_tools_ui.py:95
 #: planning_tools_ui.py:196
-#: planning_ui.py:121
+#: planning_ui.py:122
 #: recording_conflicts_ui.py:105
 #: recording_library_ui.py:104
 #: recording_limits_ui.py:38
@@ -1306,7 +1307,7 @@ msgstr "到期后天数"
 
 #: main.py:10257
 #: personal_tools_ui.py:632
-#: planning_ui.py:102
+#: planning_ui.py:103
 #: playlist.py:3260
 #: session_tools_ui.py:64
 msgid "Delete"
@@ -1506,7 +1507,7 @@ msgstr "正在下载 {name}"
 msgid "Duration"
 msgstr "时长"
 
-#: client_timeshift.py:303
+#: client_timeshift.py:304
 #: planning_tools.py:103
 msgid "Duration (seconds)"
 msgstr "时长（秒）"
@@ -1793,7 +1794,7 @@ msgid "Expected thumbprints: {thumbprints}."
 msgstr "预期指纹：{thumbprints}。"
 
 #: account_info.py:373
-#: planning_ui.py:161
+#: planning_ui.py:162
 msgid "Expired"
 msgstr "已过期"
 
@@ -1839,8 +1840,8 @@ msgstr "导出已保存。"
 #: main.py:10545
 #: planning_tools_ui.py:171
 #: planning_tools_ui.py:174
-#: planning_ui.py:104
-#: planning_ui.py:190
+#: planning_ui.py:105
+#: planning_ui.py:191
 msgid "Export to Calendar..."
 msgstr "导出到日历…"
 
@@ -2032,7 +2033,7 @@ msgstr "前进60秒"
 msgid "Found {count} devices:"
 msgstr "找到 {count} 个设备："
 
-#: accessible_tools_ui.py:339
+#: accessible_tools_ui.py:399
 msgid "Free space could not be checked while recording:\n{path}"
 msgstr "录制期间无法检查可用空间：\n{path}"
 
@@ -2230,7 +2231,7 @@ msgstr "正在导入 EPG 数据…"
 
 #: main.py:7651
 #: media_navigation_ui.py:229
-#: planning_ui.py:237
+#: planning_ui.py:238
 #: viewing_tools_ui.py:408
 msgid "In Progress"
 msgstr "进行中"
@@ -2316,7 +2317,7 @@ msgstr "是否按新的开始时间保留原有的推迟时长？选择“否”
 msgid "Keep this output device?\n{name}"
 msgstr "保留此输出设备吗？\n{name}"
 
-#: client_timeshift.py:49
+#: client_timeshift.py:50
 msgid "Keep up to this many minutes of live TV (1–30); 0 disables the local buffer."
 msgstr "保留 1–30 分钟的直播内容；设为 0 可禁用本地缓冲区。"
 
@@ -2371,7 +2372,7 @@ msgstr "最新发布标签缺失或无效。"
 msgid "Launch Error"
 msgstr "启动错误"
 
-#: planning_ui.py:95
+#: planning_ui.py:96
 msgid "Lead time (minutes)"
 msgstr "提前通知（分钟）"
 
@@ -2389,7 +2390,7 @@ msgstr "列表名称："
 msgid "Live TV && Catch-up"
 msgstr "直播电视和回看"
 
-#: client_timeshift.py:415
+#: client_timeshift.py:416
 msgid "Live input ended; retained history is still available."
 msgstr "直播输入已结束；保留的历史内容仍然可用。"
 
@@ -2425,7 +2426,7 @@ msgstr "正在加载详细信息…"
 msgid "Loading episodes…"
 msgstr "正在加载分集…"
 
-#: accessible_tools_ui.py:143
+#: accessible_tools_ui.py:203
 #: personal_tools_ui.py:248
 msgid "Loading guide channels..."
 msgstr "正在加载指南频道..."
@@ -2440,12 +2441,12 @@ msgstr "正在加载播放列表..."
 msgid "Loading recordings..."
 msgstr "正在加载录像..."
 
-#: client_timeshift.py:50
-#: client_timeshift.py:62
-#: client_timeshift.py:68
-#: client_timeshift.py:110
-#: client_timeshift.py:243
-#: client_timeshift.py:379
+#: client_timeshift.py:51
+#: client_timeshift.py:63
+#: client_timeshift.py:69
+#: client_timeshift.py:111
+#: client_timeshift.py:244
+#: client_timeshift.py:380
 msgid "Local Live Buffer"
 msgstr "本地直播缓冲区"
 
@@ -2507,7 +2508,7 @@ msgstr "节目详情一致。"
 msgid "Maximum connections"
 msgstr "最大连接数"
 
-#: client_timeshift.py:67
+#: client_timeshift.py:68
 msgid "Maximum local buffer size per session (MiB). Old data is removed when either limit is reached."
 msgstr "每个会话的本地缓冲区大小上限（MiB）。达到任一限制时将删除最早的数据。"
 
@@ -2524,8 +2525,8 @@ msgstr "菜单"
 msgid "Message from provider"
 msgstr "提供商消息"
 
-#: client_timeshift.py:68
-#: planning_ui.py:489
+#: client_timeshift.py:69
+#: planning_ui.py:490
 msgid "MiB:"
 msgstr "MiB："
 
@@ -2538,7 +2539,7 @@ msgstr "最小化到系统托盘"
 msgid "Minimum Free Space..."
 msgstr "最小可用空间…"
 
-#: planning_ui.py:488
+#: planning_ui.py:489
 msgid "Minimum free space to keep before starting a recording (MiB):"
 msgstr "开始录制前所需的最小可用空间（MiB）："
 
@@ -2556,9 +2557,9 @@ msgstr "冒号后的分钟和秒数必须小于60。"
 msgid "Minutes before programme:"
 msgstr "节目开始前的分钟数："
 
-#: client_timeshift.py:50
+#: client_timeshift.py:51
 #: internal_player.py:3835
-#: planning_ui.py:24
+#: planning_ui.py:25
 msgid "Minutes:"
 msgstr "分钟："
 
@@ -2571,7 +2572,7 @@ msgstr "已错过"
 msgid "Monday"
 msgstr "星期一"
 
-#: accessible_tools_ui.py:106
+#: accessible_tools_ui.py:166
 msgid "Monitor free space while recording"
 msgstr "录制期间监测可用空间"
 
@@ -2603,8 +2604,8 @@ msgstr "将选中的 {count} 个录制内容移至录制回收站？"
 msgid "Movies"
 msgstr "电影"
 
-#: accessible_tools_ui.py:262
-#: accessible_tools_ui.py:293
+#: accessible_tools_ui.py:322
+#: accessible_tools_ui.py:353
 #: internal_player.py:823
 #: shortcuts.py:86
 #: shortcuts.py:113
@@ -2752,7 +2753,7 @@ msgstr "没有可用的音轨"
 
 #: buffer_clip.py:15
 #: buffer_clip.py:89
-#: client_timeshift.py:299
+#: client_timeshift.py:300
 msgid "No buffered audio or video is available."
 msgstr "缓冲区中没有可保存的音频或视频。"
 
@@ -2764,7 +2765,7 @@ msgstr "此频道没有可用的回看节目。"
 msgid "No changes were found to upcoming recording times."
 msgstr "未发现近期预约录像的时间变更。"
 
-#: planning_ui.py:62
+#: planning_ui.py:63
 msgid "No changes were found to upcoming reminder times."
 msgstr "即将到来的节目提醒时间没有变化。"
 
@@ -2822,7 +2823,7 @@ msgstr "未报告任何 ffmpeg 详情。"
 msgid "No later subtitle."
 msgstr "没有更晚的字幕。"
 
-#: client_timeshift.py:379
+#: client_timeshift.py:380
 msgid "No local live history is available."
 msgstr "没有可用的本地直播历史内容。"
 
@@ -2896,7 +2897,7 @@ msgstr "没有可用的版本历史记录。"
 msgid "No release notes provided."
 msgstr "此更新没有发行说明。"
 
-#: planning_ui.py:181
+#: planning_ui.py:182
 msgid "No reminders."
 msgstr "没有提醒。"
 
@@ -2997,7 +2998,7 @@ msgstr "没有录制到任何内容：流在写入任何数据之前就结束了
 msgid "Notification History"
 msgstr "通知历史"
 
-#: accessible_tools_ui.py:282
+#: accessible_tools_ui.py:342
 msgid "Notification History..."
 msgstr "通知历史..."
 
@@ -3006,11 +3007,11 @@ msgstr "通知历史..."
 msgid "Notifications from this session:"
 msgstr "此会话的通知："
 
-#: planning_ui.py:161
+#: planning_ui.py:162
 msgid "Notified"
 msgstr "已通知"
 
-#: planning_ui.py:23
+#: planning_ui.py:24
 msgid "Notify before the programme starts (minutes):"
 msgstr "节目开始前通知（分钟）："
 
@@ -3018,7 +3019,7 @@ msgstr "节目开始前通知（分钟）："
 msgid "Notify me of recording time changes after guide updates"
 msgstr "节目单更新后通知我有关录像时间的变更"
 
-#: planning_ui.py:108
+#: planning_ui.py:109
 msgid "Notify me of reminder time changes after guide updates"
 msgstr "节目指南更新后，如果提醒时间有变则通知我"
 
@@ -3232,11 +3233,11 @@ msgid "Paused Recording Rules"
 msgstr "已暂停的录制规则"
 
 #: account_info.py:376
-#: planning_ui.py:160
+#: planning_ui.py:161
 msgid "Pending"
 msgstr "待处理"
 
-#: planning_ui.py:426
+#: planning_ui.py:427
 msgid "Pending programme reminders: {count}.\n\nNotifications require the application to remain running. Exit anyway?"
 msgstr "待通知的节目提醒：{count}。\n\n必须保持应用程序运行才能显示通知。仍要退出吗？"
 
@@ -3494,7 +3495,7 @@ msgstr "按回车键从选定的位置播放录制文件。"
 msgid "Press Escape to hide this window; the download continues. View > Show Downloads (Ctrl+Shift+D) brings it back."
 msgstr "按 Esc 隐藏此窗口；下载会继续。视图 > 显示下载 (Ctrl+Shift+D) 可重新显示。"
 
-#: accessible_tools_ui.py:213
+#: accessible_tools_ui.py:273
 msgid "Prevent Automatic Sleep While Recording"
 msgstr "录制期间阻止自动睡眠"
 
@@ -3555,25 +3556,25 @@ msgid "Programme Guide by Time"
 msgstr "按时间查看节目指南"
 
 #: planning_tools_ui.py:180
-#: planning_ui.py:392
+#: planning_ui.py:393
 msgid "Programme Reminder"
 msgstr "节目提醒"
 
-#: planning_ui.py:24
-#: planning_ui.py:59
-#: planning_ui.py:63
-#: planning_ui.py:82
-#: planning_ui.py:92
-#: planning_ui.py:116
-#: planning_ui.py:203
-#: planning_ui.py:228
-#: planning_ui.py:322
-#: planning_ui.py:334
-#: planning_ui.py:428
-#: planning_ui.py:435
-#: planning_ui.py:452
-#: planning_ui.py:460
-#: planning_ui.py:483
+#: planning_ui.py:25
+#: planning_ui.py:60
+#: planning_ui.py:64
+#: planning_ui.py:83
+#: planning_ui.py:93
+#: planning_ui.py:117
+#: planning_ui.py:204
+#: planning_ui.py:229
+#: planning_ui.py:323
+#: planning_ui.py:335
+#: planning_ui.py:429
+#: planning_ui.py:436
+#: planning_ui.py:453
+#: planning_ui.py:461
+#: planning_ui.py:484
 msgid "Programme Reminders"
 msgstr "节目提醒"
 
@@ -3581,7 +3582,7 @@ msgstr "节目提醒"
 msgid "Programme Reminders..."
 msgstr "节目提醒…"
 
-#: accessible_tools_ui.py:141
+#: accessible_tools_ui.py:201
 msgid "Programme guide channels"
 msgstr "节目指南频道"
 
@@ -3720,7 +3721,7 @@ msgstr "每周录制"
 msgid "Record this airing instead?"
 msgstr "改为录制这个时段吗？"
 
-#: accessible_tools_ui.py:248
+#: accessible_tools_ui.py:308
 #: main.py:4153
 #: main.py:4154
 #: main.py:4156
@@ -3808,7 +3809,7 @@ msgstr "录像播放速度…"
 msgid "Recording Problem Times"
 msgstr "录制问题时间点"
 
-#: accessible_tools_ui.py:103
+#: accessible_tools_ui.py:163
 msgid "Recording Space Monitor"
 msgstr "录制空间监测"
 
@@ -3816,9 +3817,9 @@ msgstr "录制空间监测"
 msgid "Recording Space Monitor..."
 msgstr "录制空间监测..."
 
-#: accessible_tools_ui.py:345
-#: planning_ui.py:489
-#: planning_ui.py:526
+#: accessible_tools_ui.py:405
+#: planning_ui.py:490
+#: planning_ui.py:527
 msgid "Recording Storage"
 msgstr "录制存储空间"
 
@@ -3837,7 +3838,7 @@ msgstr "录制连接数限制已保存。"
 msgid "Recording folder:"
 msgstr "录制文件夹："
 
-#: planning_ui.py:509
+#: planning_ui.py:510
 msgid "Recording folder: {path}\nFree space: {free} MiB\nRequired reserve: {reserve} MiB.\n\nThis check does not guarantee sufficient space for the entire recording."
 msgstr "录制文件夹：{path}\n可用空间：{free} MiB\n所需预留空间：{reserve} MiB。\n\n此检查不能保证有足够空间完成整个录制。"
 
@@ -3857,7 +3858,7 @@ msgstr "录制元数据超出大小限制。已保留原索引。"
 msgid "Recording of {name} ended unexpectedly (code {code}).\n\n{detail}"
 msgstr "{name} 的录制意外结束（代码 {code}）。\n\n{detail}"
 
-#: accessible_tools_ui.py:247
+#: accessible_tools_ui.py:307
 msgid "Recording power management failed:\n{error}"
 msgstr "录制电源管理失败：\n{error}"
 
@@ -3877,11 +3878,11 @@ msgstr "已保存录制计划。"
 msgid "Recording scheduled.\n\nThe programme guide has not been imported yet, so the Scheduled Recordings window may not list anything, and this may be the only episode you can schedule. Import the guide from File > Import EPG to DB to see and schedule upcoming programmes."
 msgstr "录制已安排。\n\n节目指南尚未导入，因此“已安排的录制”窗口可能不会列出任何内容，而且这可能是您唯一能安排的一集。请通过 文件 > 将 EPG 导入数据库 导入指南，以查看并安排即将播出的节目。"
 
-#: accessible_tools_ui.py:341
+#: accessible_tools_ui.py:401
 msgid "Recording space is critically low ({free} MiB). The {count} recording(s) on this drive are being stopped safely.\n{path}"
 msgstr "可用空间严重不足（{free} MiB）。正在正常停止此驱动器上的 {count} 个录制任务。\n{path}"
 
-#: accessible_tools_ui.py:344
+#: accessible_tools_ui.py:404
 msgid "Recording space is running low: {free} MiB remains.\n{path}"
 msgstr "录制空间即将耗尽：剩余 {free} MiB。\n{path}"
 
@@ -3930,7 +3931,7 @@ msgstr "恢复副本已保存并验证。现在选择要导入的备份。"
 #: main.py:10049
 #: main.py:10251
 #: personal_tools_ui.py:632
-#: planning_ui.py:120
+#: planning_ui.py:121
 #: playlist.py:3252
 #: recording_library_ui.py:101
 #: session_tools_ui.py:161
@@ -3973,7 +3974,7 @@ msgstr "上映日期"
 msgid "Relink Missing Channel..."
 msgstr "重新关联不可用的频道..."
 
-#: accessible_tools_ui.py:264
+#: accessible_tools_ui.py:324
 msgid "Remember Volume for Each Channel"
 msgstr "记住各频道的音量"
 
@@ -3985,11 +3986,11 @@ msgstr "5 分钟后再次提醒"
 msgid "Remind at Programme Start"
 msgstr "节目开始时提醒"
 
-#: planning_ui.py:452
+#: planning_ui.py:453
 msgid "Reminder set."
 msgstr "提醒已设置。"
 
-#: planning_ui.py:58
+#: planning_ui.py:59
 msgid "Reminder times have changed. Open Programme Reminders and choose Review Guide Changes."
 msgstr "节目提醒时间有变。请打开“节目提醒”并查看节目指南的变更。"
 
@@ -4009,7 +4010,7 @@ msgstr "从媒体库中移除文件夹"
 msgid "Remove Saved Position"
 msgstr "删除保存的位置"
 
-#: planning_ui.py:216
+#: planning_ui.py:217
 msgid "Remove all reminders?"
 msgstr "删除所有提醒？"
 
@@ -4041,7 +4042,7 @@ msgstr "取消暂停"
 msgid "Remove the {count} selected scheduled recordings from the list? Recording files will be kept."
 msgstr "从列表中移除选中的 {count} 个定时录制任务？录像文件将予以保留。"
 
-#: planning_ui.py:212
+#: planning_ui.py:213
 msgid "Remove this reminder?"
 msgstr "删除此提醒？"
 
@@ -4136,7 +4137,7 @@ msgstr "返回直播"
 
 #: main.py:10077
 #: planning_tools_ui.py:129
-#: planning_ui.py:106
+#: planning_ui.py:107
 #: recording_edits_ui.py:107
 #: recording_edits_ui.py:119
 msgid "Review Guide Changes..."
@@ -4146,7 +4147,7 @@ msgstr "核对节目单变更…"
 msgid "Review recent subtitles..."
 msgstr "查看最近的字幕..."
 
-#: client_timeshift.py:273
+#: client_timeshift.py:274
 msgid "Rewind Live TV"
 msgstr "回退直播"
 
@@ -4179,12 +4180,12 @@ msgstr "保存"
 msgid "Save Queue..."
 msgstr "保存队列…"
 
-#: client_timeshift.py:299
-#: client_timeshift.py:303
-#: client_timeshift.py:313
-#: client_timeshift.py:323
-#: client_timeshift.py:326
-#: client_timeshift.py:358
+#: client_timeshift.py:300
+#: client_timeshift.py:304
+#: client_timeshift.py:314
+#: client_timeshift.py:324
+#: client_timeshift.py:327
+#: client_timeshift.py:359
 #: internal_player.py:833
 msgid "Save Recent Broadcast..."
 msgstr "保存最近几分钟的内容…"
@@ -4236,7 +4237,7 @@ msgstr "已保存的播放位置"
 msgid "Saved positions can only be restored in the built-in player. Select it and disconnect casting before continuing."
 msgstr "只能在内置播放器中恢复保存的播放位置。请选择内置播放器，并断开投屏后再继续。"
 
-#: client_timeshift.py:357
+#: client_timeshift.py:358
 #: personal_tools_ui.py:403
 msgid "Saved to {path}."
 msgstr "文件已保存至 {path}。"
@@ -4245,7 +4246,7 @@ msgstr "文件已保存至 {path}。"
 msgid "Saving recording excerpt..."
 msgstr "正在保存录制片段…"
 
-#: client_timeshift.py:328
+#: client_timeshift.py:329
 msgid "Saving the broadcast excerpt..."
 msgstr "正在保存节目片段…"
 
@@ -4301,7 +4302,7 @@ msgid "Schedule view"
 msgstr "录制计划视图"
 
 #: main.py:10292
-#: planning_ui.py:160
+#: planning_ui.py:161
 msgid "Scheduled"
 msgstr "已安排"
 
@@ -4368,7 +4369,7 @@ msgstr "同时搜索描述"
 msgid "Search for the replacement channel:"
 msgstr "搜索替代频道："
 
-#: accessible_tools_ui.py:138
+#: accessible_tools_ui.py:198
 msgid "Search guide channels:"
 msgstr "搜索指南频道："
 
@@ -4384,11 +4385,11 @@ msgstr "正在搜索设备..."
 msgid "Searching programmes..."
 msgstr "正在搜索节目..."
 
-#: client_timeshift.py:272
+#: client_timeshift.py:273
 msgid "Seconds behind the latest buffered picture; 0 returns to live."
 msgstr "相对于最新缓冲画面的延迟秒数；设为 0 可返回直播。"
 
-#: client_timeshift.py:272
+#: client_timeshift.py:273
 #: internal_player.py:3847
 msgid "Seconds:"
 msgstr "秒："
@@ -4416,7 +4417,7 @@ msgstr "请先选择一个频道。"
 msgid "Select a channel to record first."
 msgstr "请先选择要录制的频道。"
 
-#: accessible_tools_ui.py:351
+#: accessible_tools_ui.py:411
 msgid "Select a live channel first."
 msgstr "请先选择直播频道。"
 
@@ -4428,7 +4429,7 @@ msgstr "请选择一项错过、失败或只完成了部分内容的录制。"
 msgid "Select a programme first."
 msgstr "请先选择一个节目。"
 
-#: accessible_tools_ui.py:196
+#: accessible_tools_ui.py:256
 msgid "Select a programme guide channel, or choose automatic matching."
 msgstr "请选择节目指南频道，或使用自动匹配。"
 
@@ -4521,7 +4522,7 @@ msgstr "设置下载文件夹..."
 #: main.py:10542
 #: personal_tools_ui.py:210
 #: personal_tools_ui.py:633
-#: planning_ui.py:101
+#: planning_ui.py:102
 msgid "Set Reminder..."
 msgstr "设置提醒…"
 
@@ -4606,7 +4607,7 @@ msgstr "显示对话框"
 msgid "Show older releases (English)"
 msgstr "显示较早版本（英文）"
 
-#: accessible_tools_ui.py:190
+#: accessible_tools_ui.py:250
 msgid "Showing {count} of {total} matching channels. Refine the search if needed."
 msgstr "显示 {total} 个匹配频道中的 {count} 个。必要时请缩小搜索范围。"
 
@@ -4744,7 +4745,7 @@ msgstr "开始录制"
 msgid "Start of recording"
 msgstr "录制开头"
 
-#: accessible_tools_ui.py:293
+#: accessible_tools_ui.py:353
 msgid "Start playback in the built-in player first."
 msgstr "请先在内置播放器中开始播放。"
 
@@ -4766,7 +4767,7 @@ msgstr "开始于 {start}：{title}"
 #: account_info.py:604
 #: main.py:10045
 #: planning_tools.py:103
-#: planning_ui.py:94
+#: planning_ui.py:95
 #: recording_library_ui.py:64
 #: recording_library_ui.py:85
 #: viewing_tools.py:164
@@ -4807,7 +4808,7 @@ msgstr "停止录制"
 msgid "Stop after Current Recording"
 msgstr "播完当前录像后停止"
 
-#: accessible_tools_ui.py:114
+#: accessible_tools_ui.py:174
 msgid "Stop below (MiB):"
 msgstr "低于此值时停止（MiB）："
 
@@ -4815,11 +4816,11 @@ msgstr "低于此值时停止（MiB）："
 msgid "Stop built-in playback after 1–1440 minutes; enter 0 to cancel the timer."
 msgstr "在 1–1440 分钟后停止内置播放器的播放；输入 0 可取消定时器。"
 
-#: client_timeshift.py:109
+#: client_timeshift.py:110
 msgid "Stop local buffered playback before switching to a cast device."
 msgstr "切换到投放设备前，请停止本地缓冲播放。"
 
-#: accessible_tools_ui.py:111
+#: accessible_tools_ui.py:171
 msgid "Stop recordings safely when space is critically low"
 msgstr "空间严重不足时正常停止录制"
 
@@ -5158,15 +5159,15 @@ msgstr "媒体库最多可包含 20 个文件夹。"
 msgid "The live buffer is switching sources. The scheduled recording could not start."
 msgstr "直播缓冲区正在切换源。无法启动计划录制。"
 
-#: client_timeshift.py:61
+#: client_timeshift.py:62
 msgid "The local buffer is still feeding a recording. Stop the recording before disabling it."
 msgstr "本地缓冲区仍在供录制使用。请先停止录制，再禁用缓冲区。"
 
-#: client_timeshift.py:402
+#: client_timeshift.py:403
 msgid "The local buffer stopped because its storage or input failed."
 msgstr "本地缓冲区因存储或输入故障而停止。"
 
-#: client_timeshift.py:242
+#: client_timeshift.py:243
 msgid "The local live buffer could not start. No extra provider connection was opened. Disable the buffer to retry direct playback."
 msgstr "无法启动本地直播缓冲区。未打开额外的提供商连接。请禁用缓冲区后重试直接播放。"
 
@@ -5183,7 +5184,7 @@ msgstr "媒体时长暂不可用。"
 msgid "The next episode starts in {seconds} seconds: {title}"
 msgstr "下一集将在 {seconds} 秒后开始：{title}"
 
-#: client_timeshift.py:406
+#: client_timeshift.py:407
 msgid "The old buffered position expired; playback moved to the retained window."
 msgstr "原缓冲位置已过期；播放已移至保留范围。"
 
@@ -5206,7 +5207,7 @@ msgstr "操作失败：\n{error}"
 msgid "The passwords do not match."
 msgstr "密码不匹配。"
 
-#: client_timeshift.py:391
+#: client_timeshift.py:392
 msgid "The paused position expired. Playback resumed at the oldest retained picture."
 msgstr "暂停位置已过期。已从最早保留的画面恢复播放。"
 
@@ -5242,7 +5243,7 @@ msgstr "播放器无法跳转到所请求的位置。"
 msgid "The playlists changed while checking this content. Reopen Continue Watching and try again."
 msgstr "检查期间播放列表已更改。请重新打开“继续观看”后重试。"
 
-#: accessible_tools_ui.py:360
+#: accessible_tools_ui.py:420
 msgid "The playlists changed. Select the channel again."
 msgstr "播放列表已更改。请重新选择频道。"
 
@@ -5250,7 +5251,7 @@ msgstr "播放列表已更改。请重新选择频道。"
 msgid "The postponed alert falls outside the new time window."
 msgstr "推迟后的提醒不在新的时间范围内。"
 
-#: planning_ui.py:71
+#: planning_ui.py:72
 #: playlist.py:2457
 #: recording_edits.py:77
 #: recording_edits.py:182
@@ -5259,7 +5260,7 @@ msgstr "推迟后的提醒不在新的时间范围内。"
 msgid "The programme guide changed. Refresh the list and try again."
 msgstr "节目指南已更改。请刷新列表后重试。"
 
-#: planning_ui.py:434
+#: planning_ui.py:435
 msgid "The programme has already started or its times are invalid."
 msgstr "节目已经开始，或其时间无效。"
 
@@ -5392,9 +5393,9 @@ msgstr "提醒只能延后到节目结束之前的时间。"
 msgid "The reminder changed or the programme has started. Review the times again."
 msgstr "提醒已更改或节目已经开始。请重新核对时间。"
 
-#: planning_ui.py:227
-#: planning_ui.py:321
-#: planning_ui.py:482
+#: planning_ui.py:228
+#: planning_ui.py:322
+#: planning_ui.py:483
 msgid "The reminder operation failed:\n{error}"
 msgstr "提醒操作失败：\n{error}"
 
@@ -5438,7 +5439,7 @@ msgstr "所选字幕轨道已可供朗读。"
 msgid "The server did not report any account details."
 msgstr "服务器未报告任何账户详情。"
 
-#: accessible_tools_ui.py:316
+#: accessible_tools_ui.py:376
 #: main.py:4359
 #: personal_tools_ui.py:764
 #: personal_tools_ui.py:774
@@ -5465,7 +5466,7 @@ msgstr "到 v{version} 的更新未能完成，因此 {app} 仍是 v{current}。
 msgid "The user guide could not be opened: {error}"
 msgstr "无法打开用户指南：{error}"
 
-#: accessible_tools_ui.py:123
+#: accessible_tools_ui.py:183
 msgid "The warning threshold must be at least as high as the stop threshold."
 msgstr "警告阈值不得低于停止阈值。"
 
@@ -5591,7 +5592,7 @@ msgstr "星期四"
 #: main.py:10042
 #: main.py:10449
 #: media_navigation_ui.py:25
-#: planning_ui.py:93
+#: planning_ui.py:94
 msgid "Time"
 msgstr "时间"
 
@@ -5603,7 +5604,7 @@ msgstr "剩余时间：{time}"
 #: main.py:10450
 #: personal_tools_ui.py:137
 #: planning_tools.py:103
-#: planning_ui.py:93
+#: planning_ui.py:94
 #: recording_conflicts_ui.py:35
 #: recording_library_ui.py:69
 #: recording_library_ui.py:84
@@ -5731,7 +5732,7 @@ msgid "Unknown command."
 msgstr "未知命令。"
 
 #: main.py:3524
-#: planning_ui.py:166
+#: planning_ui.py:167
 #: recording_conflicts_ui.py:21
 #: resume_dialogs.py:88
 msgid "Unknown time"
@@ -5846,7 +5847,7 @@ msgstr "更新仅在 Windows 构建上受支持。"
 msgid "Updating {app}"
 msgstr "正在更新 {app}"
 
-#: accessible_tools_ui.py:145
+#: accessible_tools_ui.py:205
 msgid "Use Automatic Matching"
 msgstr "使用自动匹配"
 
@@ -5951,11 +5952,11 @@ msgstr "调高音量"
 msgid "Volume:"
 msgstr "音量："
 
-#: accessible_tools_ui.py:214
+#: accessible_tools_ui.py:274
 msgid "Wake for Scheduled Recordings (Windows)"
 msgstr "为计划录制唤醒计算机（Windows）"
 
-#: accessible_tools_ui.py:109
+#: accessible_tools_ui.py:169
 msgid "Warn below (MiB):"
 msgstr "低于此值时警告（MiB）："
 
@@ -6187,7 +6188,7 @@ msgstr "第 {position} 项，共 {count} 项：{title}"
 msgid "{time} (estimated) – {message}"
 msgstr "{time}（估计时间）– {message}"
 
-#: planning_ui.py:345
+#: planning_ui.py:346
 msgid "{title}\n{channel}\nStarts: {time}"
 msgstr "{title}\n{channel}\n开始：{time}"
 

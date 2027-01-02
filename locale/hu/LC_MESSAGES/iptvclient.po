@@ -28,8 +28,8 @@ msgstr "(Nincs megadva csatornanév)"
 
 #: channel_widgets.py:447
 #: dialogs_misc.py:629
-#: planning_ui.py:168
-#: planning_ui.py:346
+#: planning_ui.py:169
+#: planning_ui.py:347
 #: recording_conflicts_ui.py:146
 #: recording_conflicts_ui.py:185
 msgid "(No title)"
@@ -331,11 +331,11 @@ msgstr "A ráhagyás a későbbi alkalmakra is vonatkozzon"
 msgid "Arrow keys adjust the focused slider by one decibel. Changes preview while you listen."
 msgstr "A nyílbillentyűk egy decibellel állítják a fókuszban lévő csúszkát. A módosítások azonnal hallhatók."
 
-#: accessible_tools_ui.py:130
+#: accessible_tools_ui.py:190
 msgid "Assign Programme Guide"
 msgstr "Műsorújság hozzárendelése"
 
-#: accessible_tools_ui.py:285
+#: accessible_tools_ui.py:345
 msgid "Assign Programme Guide..."
 msgstr "Műsorújság hozzárendelése…"
 
@@ -465,7 +465,7 @@ msgstr "Automatikus"
 msgid "Automatic Announcements"
 msgstr "Automatikus bemondások"
 
-#: accessible_tools_ui.py:251
+#: accessible_tools_ui.py:311
 msgid "Automatically Play the Next Episode"
 msgstr "A következő epizód automatikus lejátszása"
 
@@ -483,7 +483,7 @@ msgstr "Elérhetőség"
 msgid "Available"
 msgstr "Elérhető"
 
-#: client_timeshift.py:302
+#: client_timeshift.py:303
 msgid "Available history: {seconds} seconds."
 msgstr "Jelenleg {seconds} másodpercnyi adás menthető."
 
@@ -593,12 +593,12 @@ msgstr "CSV-fájl (*.csv)"
 
 #: planning_tools_ui.py:57
 #: planning_tools_ui.py:174
-#: planning_ui.py:190
+#: planning_ui.py:191
 msgid "Calendar file (*.ics)"
 msgstr "Naptárfájl (*.ics)"
 
 #: accessible_tools_ui.py:29
-#: client_timeshift.py:329
+#: client_timeshift.py:330
 #: dialogs_misc.py:304
 #: dialogs_misc.py:745
 #: dialogs_misc.py:812
@@ -609,6 +609,7 @@ msgstr "Naptárfájl (*.ics)"
 #: main.py:8457
 #: main.py:9750
 #: main.py:10255
+#: media_navigation_ui.py:187
 #: options.py:1069
 #: personal_tools_ui.py:95
 #: playlist.py:3322
@@ -746,7 +747,7 @@ msgstr "Az {app} egyes verzióinak változásait a legújabb kiadással kezdve t
 #: main.py:10044
 #: personal_tools_ui.py:728
 #: planning_tools.py:103
-#: planning_ui.py:94
+#: planning_ui.py:95
 #: recording_library_ui.py:84
 msgid "Channel"
 msgstr "Csatorna"
@@ -760,8 +761,8 @@ msgstr "Csatorna"
 #: personal_tools_ui.py:517
 #: personal_tools_ui.py:571
 #: personal_tools_ui.py:723
-#: planning_ui.py:392
-#: planning_ui.py:460
+#: planning_ui.py:393
+#: planning_ui.py:461
 msgid "Channel Not Found"
 msgstr "A csatorna nem található"
 
@@ -778,7 +779,7 @@ msgstr ""
 msgid "Channel number {number} was not found."
 msgstr "Nem található csatorna ezzel a számmal: {number}."
 
-#: accessible_tools_ui.py:137
+#: accessible_tools_ui.py:197
 msgid "Channel: {name}"
 msgstr "Csatorna: {name}"
 
@@ -963,7 +964,7 @@ msgstr "A hét napjai közül válasszon."
 msgid "Classical"
 msgstr ""
 
-#: planning_ui.py:103
+#: planning_ui.py:104
 msgid "Clear All Reminders"
 msgstr "Összes értesítés törlése"
 
@@ -987,7 +988,7 @@ msgstr "Törli a program jelenlegi futása során összegyűlt értesítési el�
 #: main.py:9973
 #: personal_tools_ui.py:95
 #: planning_tools_ui.py:196
-#: planning_ui.py:121
+#: planning_ui.py:122
 #: recording_conflicts_ui.py:105
 #: recording_library_ui.py:104
 #: recording_limits_ui.py:38
@@ -1306,7 +1307,7 @@ msgstr "Lejárat óta eltelt napok"
 
 #: main.py:10257
 #: personal_tools_ui.py:632
-#: planning_ui.py:102
+#: planning_ui.py:103
 #: playlist.py:3260
 #: session_tools_ui.py:64
 msgid "Delete"
@@ -1506,7 +1507,7 @@ msgstr "{name} letöltése"
 msgid "Duration"
 msgstr "Időtartam"
 
-#: client_timeshift.py:303
+#: client_timeshift.py:304
 #: planning_tools.py:103
 msgid "Duration (seconds)"
 msgstr "Időtartam (másodperc)"
@@ -1793,7 +1794,7 @@ msgid "Expected thumbprints: {thumbprints}."
 msgstr "Elvárt tanúsítvány-ujjlenyomatok: {thumbprints}."
 
 #: account_info.py:373
-#: planning_ui.py:161
+#: planning_ui.py:162
 msgid "Expired"
 msgstr "Lejárt"
 
@@ -1839,8 +1840,8 @@ msgstr "Az exportálás befejeződött."
 #: main.py:10545
 #: planning_tools_ui.py:171
 #: planning_tools_ui.py:174
-#: planning_ui.py:104
-#: planning_ui.py:190
+#: planning_ui.py:105
+#: planning_ui.py:191
 msgid "Export to Calendar..."
 msgstr "Exportálás naptárba…"
 
@@ -2032,7 +2033,7 @@ msgstr "Előre 60 másodperccel"
 msgid "Found {count} devices:"
 msgstr "{count} eszköz található:"
 
-#: accessible_tools_ui.py:339
+#: accessible_tools_ui.py:399
 msgid "Free space could not be checked while recording:\n{path}"
 msgstr "Felvétel közben nem sikerült ellenőrizni a szabad tárhelyet:\n{path}"
 
@@ -2230,7 +2231,7 @@ msgstr "A műsorújság adatainak importálása…"
 
 #: main.py:7651
 #: media_navigation_ui.py:229
-#: planning_ui.py:237
+#: planning_ui.py:238
 #: viewing_tools_ui.py:408
 msgid "In Progress"
 msgstr "Folyamatban"
@@ -2316,7 +2317,7 @@ msgstr "Az elhalasztott értesítés időpontja is annyival tolódjon el, amenny
 msgid "Keep this output device?\n{name}"
 msgstr "Megtartja ezt a hangkimeneti eszközt?\n{name}"
 
-#: client_timeshift.py:49
+#: client_timeshift.py:50
 msgid "Keep up to this many minutes of live TV (1–30); 0 disables the local buffer."
 msgstr "Az élő adás megőrzésének időtartama percben (1–30); 0-val kikapcsolható a helyi tárolás."
 
@@ -2371,7 +2372,7 @@ msgstr "A legújabb kiadás verziócímkéje hiányzik vagy érvénytelen."
 msgid "Launch Error"
 msgstr "Indítási hiba"
 
-#: planning_ui.py:95
+#: planning_ui.py:96
 msgid "Lead time (minutes)"
 msgstr "Értesítés a kezdés előtt (perc)"
 
@@ -2389,7 +2390,7 @@ msgstr "A lista neve:"
 msgid "Live TV && Catch-up"
 msgstr "Élő TV és műsorarchívum"
 
-#: client_timeshift.py:415
+#: client_timeshift.py:416
 msgid "Live input ended; retained history is still available."
 msgstr "Az élő adatfolyam véget ért; a megőrzött adásrészletek továbbra is elérhetők."
 
@@ -2425,7 +2426,7 @@ msgstr ""
 msgid "Loading episodes…"
 msgstr "Epizódok betöltése…"
 
-#: accessible_tools_ui.py:143
+#: accessible_tools_ui.py:203
 #: personal_tools_ui.py:248
 msgid "Loading guide channels..."
 msgstr "A műsorújság csatornáinak betöltése…"
@@ -2440,12 +2441,12 @@ msgstr "Lejátszási listák betöltése…"
 msgid "Loading recordings..."
 msgstr "Felvételek betöltése…"
 
-#: client_timeshift.py:50
-#: client_timeshift.py:62
-#: client_timeshift.py:68
-#: client_timeshift.py:110
-#: client_timeshift.py:243
-#: client_timeshift.py:379
+#: client_timeshift.py:51
+#: client_timeshift.py:63
+#: client_timeshift.py:69
+#: client_timeshift.py:111
+#: client_timeshift.py:244
+#: client_timeshift.py:380
 msgid "Local Live Buffer"
 msgstr "Élő adás helyi tárolása"
 
@@ -2507,7 +2508,7 @@ msgstr "A műsor azonosító adatai egyeznek."
 msgid "Maximum connections"
 msgstr "Kapcsolatok maximális száma"
 
-#: client_timeshift.py:67
+#: client_timeshift.py:68
 msgid "Maximum local buffer size per session (MiB). Old data is removed when either limit is reached."
 msgstr "A helyi tárolás munkamenetenkénti felső mérethatára MiB-ban. Bármelyik korlát elérésekor a legrégebbi adatok törlődnek."
 
@@ -2524,8 +2525,8 @@ msgstr "Menü"
 msgid "Message from provider"
 msgstr "Üzenet a szolgáltatótól"
 
-#: client_timeshift.py:68
-#: planning_ui.py:489
+#: client_timeshift.py:69
+#: planning_ui.py:490
 msgid "MiB:"
 msgstr "MiB:"
 
@@ -2538,7 +2539,7 @@ msgstr "Minimalizálás a rendszertálcára"
 msgid "Minimum Free Space..."
 msgstr "Minimális szabad hely…"
 
-#: planning_ui.py:488
+#: planning_ui.py:489
 msgid "Minimum free space to keep before starting a recording (MiB):"
 msgstr "A felvétel elindításához szükséges legkisebb szabad hely (MiB):"
 
@@ -2556,9 +2557,9 @@ msgstr "A kettőspont utáni perc- és másodpercértéknek 60-nál kisebbnek ke
 msgid "Minutes before programme:"
 msgstr "Ráhagyás a műsor előtt (perc):"
 
-#: client_timeshift.py:50
+#: client_timeshift.py:51
 #: internal_player.py:3835
-#: planning_ui.py:24
+#: planning_ui.py:25
 msgid "Minutes:"
 msgstr "Perc:"
 
@@ -2571,7 +2572,7 @@ msgstr "Elmaradt"
 msgid "Monday"
 msgstr "Hétfő"
 
-#: accessible_tools_ui.py:106
+#: accessible_tools_ui.py:166
 msgid "Monitor free space while recording"
 msgstr "Szabad tárhely ellenőrzése felvétel közben"
 
@@ -2603,8 +2604,8 @@ msgstr "Áthelyezi a kijelölt {count} felvételt a felvételi lomtárba?"
 msgid "Movies"
 msgstr "Filmek"
 
-#: accessible_tools_ui.py:262
-#: accessible_tools_ui.py:293
+#: accessible_tools_ui.py:322
+#: accessible_tools_ui.py:353
 #: internal_player.py:823
 #: shortcuts.py:86
 #: shortcuts.py:113
@@ -2752,7 +2753,7 @@ msgstr "Nincs elérhető hangsáv"
 
 #: buffer_clip.py:15
 #: buffer_clip.py:89
-#: client_timeshift.py:299
+#: client_timeshift.py:300
 msgid "No buffered audio or video is available."
 msgstr "Az élő adásból jelenleg nincs menthető részlet."
 
@@ -2764,7 +2765,7 @@ msgstr "Ehhez a csatornához nem érhetők el archív műsorok."
 msgid "No changes were found to upcoming recording times."
 msgstr "A program nem talált változást a vizsgált műsorok időpontjában."
 
-#: planning_ui.py:62
+#: planning_ui.py:63
 msgid "No changes were found to upcoming reminder times."
 msgstr "A program nem talált változást az értesítésre kijelölt műsorok adásidejében."
 
@@ -2822,7 +2823,7 @@ msgstr "Az FFmpeg nem közölt további részleteket."
 msgid "No later subtitle."
 msgstr "Nincs későbbi felirat."
 
-#: client_timeshift.py:379
+#: client_timeshift.py:380
 msgid "No local live history is available."
 msgstr "Nincs elérhető, helyben tárolt adásrészlet."
 
@@ -2896,7 +2897,7 @@ msgstr "Nem állnak rendelkezésre kiadási előzmények."
 msgid "No release notes provided."
 msgstr "Ehhez a frissítéshez nem tartoznak kiadási megjegyzések."
 
-#: planning_ui.py:181
+#: planning_ui.py:182
 msgid "No reminders."
 msgstr "Nincs beállított értesítés."
 
@@ -2997,7 +2998,7 @@ msgstr "Nem készült felvétel: az adás véget ért, mielőtt a program adatot
 msgid "Notification History"
 msgstr "Értesítési előzmények"
 
-#: accessible_tools_ui.py:282
+#: accessible_tools_ui.py:342
 msgid "Notification History..."
 msgstr "Értesítési előzmények…"
 
@@ -3006,11 +3007,11 @@ msgstr "Értesítési előzmények…"
 msgid "Notifications from this session:"
 msgstr "A program jelenlegi futása során érkezett értesítések:"
 
-#: planning_ui.py:161
+#: planning_ui.py:162
 msgid "Notified"
 msgstr "Értesítés megtörtént"
 
-#: planning_ui.py:23
+#: planning_ui.py:24
 msgid "Notify before the programme starts (minutes):"
 msgstr "Értesítés a műsor kezdete előtt (perc):"
 
@@ -3018,7 +3019,7 @@ msgstr "Értesítés a műsor kezdete előtt (perc):"
 msgid "Notify me of recording time changes after guide updates"
 msgstr "Értesítés az időpontváltozásokról a műsorújság frissítése után"
 
-#: planning_ui.py:108
+#: planning_ui.py:109
 msgid "Notify me of reminder time changes after guide updates"
 msgstr "Jelzés a műsorújság frissítése után, ha megváltozott egy értesítésre kijelölt műsor adásideje"
 
@@ -3232,11 +3233,11 @@ msgid "Paused Recording Rules"
 msgstr "Szüneteltetésre beállított felvételi szabályok"
 
 #: account_info.py:376
-#: planning_ui.py:160
+#: planning_ui.py:161
 msgid "Pending"
 msgstr "Függőben"
 
-#: planning_ui.py:426
+#: planning_ui.py:427
 msgid "Pending programme reminders: {count}.\n\nNotifications require the application to remain running. Exit anyway?"
 msgstr "Értesítésre váró műsorok: {count}.\n\nAz értesítések megjelenítéséhez az alkalmazásnak futnia kell. Ennek ellenére kilép?"
 
@@ -3494,7 +3495,7 @@ msgstr "Az Enter megnyomásával a kijelölt időponttól játszhatja le a felv�
 msgid "Press Escape to hide this window; the download continues. View > Show Downloads (Ctrl+Shift+D) brings it back."
 msgstr "Az Escape billentyűvel elrejtheti ezt az ablakot; a letöltés folytatódik. A Nézet > Letöltések megjelenítése (Ctrl+Shift+D) paranccsal ismét megjelenítheti az ablakot."
 
-#: accessible_tools_ui.py:213
+#: accessible_tools_ui.py:273
 msgid "Prevent Automatic Sleep While Recording"
 msgstr "Automatikus alvó állapot tiltása rögzítés közben"
 
@@ -3555,25 +3556,25 @@ msgid "Programme Guide by Time"
 msgstr "Műsorújság időpont szerint"
 
 #: planning_tools_ui.py:180
-#: planning_ui.py:392
+#: planning_ui.py:393
 msgid "Programme Reminder"
 msgstr "Értesítés a műsorról"
 
-#: planning_ui.py:24
-#: planning_ui.py:59
-#: planning_ui.py:63
-#: planning_ui.py:82
-#: planning_ui.py:92
-#: planning_ui.py:116
-#: planning_ui.py:203
-#: planning_ui.py:228
-#: planning_ui.py:322
-#: planning_ui.py:334
-#: planning_ui.py:428
-#: planning_ui.py:435
-#: planning_ui.py:452
-#: planning_ui.py:460
-#: planning_ui.py:483
+#: planning_ui.py:25
+#: planning_ui.py:60
+#: planning_ui.py:64
+#: planning_ui.py:83
+#: planning_ui.py:93
+#: planning_ui.py:117
+#: planning_ui.py:204
+#: planning_ui.py:229
+#: planning_ui.py:323
+#: planning_ui.py:335
+#: planning_ui.py:429
+#: planning_ui.py:436
+#: planning_ui.py:453
+#: planning_ui.py:461
+#: planning_ui.py:484
 msgid "Programme Reminders"
 msgstr "Értesítések műsorkezdés előtt"
 
@@ -3581,7 +3582,7 @@ msgstr "Értesítések műsorkezdés előtt"
 msgid "Programme Reminders..."
 msgstr "Értesítések műsorkezdés előtt…"
 
-#: accessible_tools_ui.py:141
+#: accessible_tools_ui.py:201
 msgid "Programme guide channels"
 msgstr "Műsorújságban szereplő csatornák"
 
@@ -3720,7 +3721,7 @@ msgstr "Rögzítés hetente"
 msgid "Record this airing instead?"
 msgstr "Inkább ezt az adást szeretné rögzíteni?"
 
-#: accessible_tools_ui.py:248
+#: accessible_tools_ui.py:308
 #: main.py:4153
 #: main.py:4154
 #: main.py:4156
@@ -3808,7 +3809,7 @@ msgstr "Felvétel lejátszási sebessége…"
 msgid "Recording Problem Times"
 msgstr "Felvételi problémák időpontjai"
 
-#: accessible_tools_ui.py:103
+#: accessible_tools_ui.py:163
 msgid "Recording Space Monitor"
 msgstr "Szabad tárhely figyelése"
 
@@ -3816,9 +3817,9 @@ msgstr "Szabad tárhely figyelése"
 msgid "Recording Space Monitor..."
 msgstr "Szabad tárhely figyelése…"
 
-#: accessible_tools_ui.py:345
-#: planning_ui.py:489
-#: planning_ui.py:526
+#: accessible_tools_ui.py:405
+#: planning_ui.py:490
+#: planning_ui.py:527
 msgid "Recording Storage"
 msgstr "Felvételek tárhelye"
 
@@ -3837,7 +3838,7 @@ msgstr "A felvételi kapcsolatok korlátjának mentése sikerült."
 msgid "Recording folder:"
 msgstr "Felvételi mappa:"
 
-#: planning_ui.py:509
+#: planning_ui.py:510
 msgid "Recording folder: {path}\nFree space: {free} MiB\nRequired reserve: {reserve} MiB.\n\nThis check does not guarantee sufficient space for the entire recording."
 msgstr "Felvételi mappa: {path}\nSzabad hely: {free} MiB\nElőírt szabad hely: {reserve} MiB.\n\nAz ellenőrzés nem garantálja, hogy a teljes felvételhez elegendő tárhely áll rendelkezésre."
 
@@ -3857,7 +3858,7 @@ msgstr "A felvételek kísérőadatai túllépik a méretkorlátot. A korábbi n
 msgid "Recording of {name} ended unexpectedly (code {code}).\n\n{detail}"
 msgstr "A következő felvétel váratlanul leállt: {name} (kód: {code}).\n\n{detail}"
 
-#: accessible_tools_ui.py:247
+#: accessible_tools_ui.py:307
 msgid "Recording power management failed:\n{error}"
 msgstr "A felvételek energiagazdálkodási beállítását nem sikerült alkalmazni:\n{error}"
 
@@ -3877,11 +3878,11 @@ msgstr "A felvétel ütemezése megtörtént."
 msgid "Recording scheduled.\n\nThe programme guide has not been imported yet, so the Scheduled Recordings window may not list anything, and this may be the only episode you can schedule. Import the guide from File > Import EPG to DB to see and schedule upcoming programmes."
 msgstr "A felvétel ütemezése megtörtént.\n\nA műsorújság még nincs importálva, ezért előfordulhat, hogy az Ütemezett felvételek ablakban semmi sem jelenik meg, és lehet, hogy jelenleg csak ennek a műsornak a rögzítését tudja ütemezni. A későbbi műsorok megtekintéséhez és rögzítésük ütemezéséhez válassza a Fájl > Műsorújság importálása az adatbázisba parancsot."
 
-#: accessible_tools_ui.py:341
+#: accessible_tools_ui.py:401
 msgid "Recording space is critically low ({free} MiB). The {count} recording(s) on this drive are being stopped safely.\n{path}"
 msgstr "Kritikusan kevés a szabad tárhely ({free} MiB). A program szabályosan leállítja az erre a meghajtóra készülő {count} felvételt.\n{path}"
 
-#: accessible_tools_ui.py:344
+#: accessible_tools_ui.py:404
 msgid "Recording space is running low: {free} MiB remains.\n{path}"
 msgstr "Fogytán a felvételhez használható tárhely: {free} MiB maradt.\n{path}"
 
@@ -3930,7 +3931,7 @@ msgstr "A helyreállítási másolat elmentve és ellenőrizve. Most válassza k
 #: main.py:10049
 #: main.py:10251
 #: personal_tools_ui.py:632
-#: planning_ui.py:120
+#: planning_ui.py:121
 #: playlist.py:3252
 #: recording_library_ui.py:101
 #: session_tools_ui.py:161
@@ -3973,7 +3974,7 @@ msgstr ""
 msgid "Relink Missing Channel..."
 msgstr "Másik csatorna hozzárendelése…"
 
-#: accessible_tools_ui.py:264
+#: accessible_tools_ui.py:324
 msgid "Remember Volume for Each Channel"
 msgstr "Hangerő megjegyzése csatornánként"
 
@@ -3985,11 +3986,11 @@ msgstr "Újabb értesítés 5 perc múlva"
 msgid "Remind at Programme Start"
 msgstr "Értesítés a műsor kezdetekor"
 
-#: planning_ui.py:452
+#: planning_ui.py:453
 msgid "Reminder set."
 msgstr "Az értesítés beállítása sikerült."
 
-#: planning_ui.py:58
+#: planning_ui.py:59
 msgid "Reminder times have changed. Open Programme Reminders and choose Review Guide Changes."
 msgstr "Változhatott az értesítésre kijelölt műsorok adásideje. Az „Értesítések műsorkezdés előtt” ablakban válassza az „Időpontváltozások áttekintése…” gombot."
 
@@ -4009,7 +4010,7 @@ msgstr "Mappa eltávolítása a felvételtárból"
 msgid "Remove Saved Position"
 msgstr "Mentett pozíció törlése"
 
-#: planning_ui.py:216
+#: planning_ui.py:217
 msgid "Remove all reminders?"
 msgstr "Törli a műsorokhoz beállított összes értesítést?"
 
@@ -4041,7 +4042,7 @@ msgstr "Szüneteltetés megszüntetése"
 msgid "Remove the {count} selected scheduled recordings from the list? Recording files will be kept."
 msgstr "Eltávolítja a kijelölt {count} ütemezett felvételt a listából? A felvételfájlok megmaradnak."
 
-#: planning_ui.py:212
+#: planning_ui.py:213
 msgid "Remove this reminder?"
 msgstr "Törli a kiválasztott műsorhoz beállított értesítést?"
 
@@ -4136,7 +4137,7 @@ msgstr "Visszatérés az élő adáshoz"
 
 #: main.py:10077
 #: planning_tools_ui.py:129
-#: planning_ui.py:106
+#: planning_ui.py:107
 #: recording_edits_ui.py:107
 #: recording_edits_ui.py:119
 msgid "Review Guide Changes..."
@@ -4146,7 +4147,7 @@ msgstr "Időpontváltozások áttekintése…"
 msgid "Review recent subtitles..."
 msgstr "Legutóbb megjelent feliratok áttekintése…"
 
-#: client_timeshift.py:273
+#: client_timeshift.py:274
 msgid "Rewind Live TV"
 msgstr "Élő adás visszatekerése"
 
@@ -4179,12 +4180,12 @@ msgstr "Mentés"
 msgid "Save Queue..."
 msgstr "Lejátszási sor mentése…"
 
-#: client_timeshift.py:299
-#: client_timeshift.py:303
-#: client_timeshift.py:313
-#: client_timeshift.py:323
-#: client_timeshift.py:326
-#: client_timeshift.py:358
+#: client_timeshift.py:300
+#: client_timeshift.py:304
+#: client_timeshift.py:314
+#: client_timeshift.py:324
+#: client_timeshift.py:327
+#: client_timeshift.py:359
 #: internal_player.py:833
 msgid "Save Recent Broadcast..."
 msgstr "Az elmúlt percek mentése…"
@@ -4236,7 +4237,7 @@ msgstr "Mentett lejátszási pozíciók"
 msgid "Saved positions can only be restored in the built-in player. Select it and disconnect casting before continuing."
 msgstr "A mentett pozíciók kizárólag a beépített lejátszóban állíthatók vissza. A folytatáshoz válassza ezt a lejátszót, és szakítsa meg az átküldést."
 
-#: client_timeshift.py:357
+#: client_timeshift.py:358
 #: personal_tools_ui.py:403
 msgid "Saved to {path}."
 msgstr "A mentett fájl helye: {path}"
@@ -4245,7 +4246,7 @@ msgstr "A mentett fájl helye: {path}"
 msgid "Saving recording excerpt..."
 msgstr "Felvételrészlet mentése folyamatban…"
 
-#: client_timeshift.py:328
+#: client_timeshift.py:329
 msgid "Saving the broadcast excerpt..."
 msgstr "Az adásrészlet mentése…"
 
@@ -4301,7 +4302,7 @@ msgid "Schedule view"
 msgstr "Ütemezett felvételek nézete"
 
 #: main.py:10292
-#: planning_ui.py:160
+#: planning_ui.py:161
 msgid "Scheduled"
 msgstr "Ütemezve"
 
@@ -4368,7 +4369,7 @@ msgstr "Keresés a leírásokban is"
 msgid "Search for the replacement channel:"
 msgstr "Írja be a hozzárendelendő csatorna nevét vagy annak egy részét."
 
-#: accessible_tools_ui.py:138
+#: accessible_tools_ui.py:198
 msgid "Search guide channels:"
 msgstr "Keresés a műsorújság csatornái között:"
 
@@ -4384,11 +4385,11 @@ msgstr "Eszközök keresése…"
 msgid "Searching programmes..."
 msgstr "Műsorok keresése…"
 
-#: client_timeshift.py:272
+#: client_timeshift.py:273
 msgid "Seconds behind the latest buffered picture; 0 returns to live."
 msgstr "Adja meg, hány másodperccel szeretne visszaugrani a legutóbb tárolt adásrészlethez képest. A 0 megadásával visszatérhet az élő adáshoz."
 
-#: client_timeshift.py:272
+#: client_timeshift.py:273
 #: internal_player.py:3847
 msgid "Seconds:"
 msgstr "Másodperc:"
@@ -4416,7 +4417,7 @@ msgstr "Először válasszon ki egy csatornát."
 msgid "Select a channel to record first."
 msgstr "Először válassza ki a rögzíteni kívánt csatornát."
 
-#: accessible_tools_ui.py:351
+#: accessible_tools_ui.py:411
 msgid "Select a live channel first."
 msgstr "Előbb jelöljön ki egy élő csatornát."
 
@@ -4428,7 +4429,7 @@ msgstr "Jelöljön ki egy elmaradt, sikertelen vagy részleges felvételt."
 msgid "Select a programme first."
 msgstr "Először válasszon egy műsort."
 
-#: accessible_tools_ui.py:196
+#: accessible_tools_ui.py:256
 msgid "Select a programme guide channel, or choose automatic matching."
 msgstr "Jelöljön ki egy csatornát a műsorújságból, vagy válassza az automatikus párosítást."
 
@@ -4521,7 +4522,7 @@ msgstr "Letöltési mappa beállítása…"
 #: main.py:10542
 #: personal_tools_ui.py:210
 #: personal_tools_ui.py:633
-#: planning_ui.py:101
+#: planning_ui.py:102
 msgid "Set Reminder..."
 msgstr "Értesítés kérése műsorkezdés előtt…"
 
@@ -4606,7 +4607,7 @@ msgstr "Párbeszédablak megjelenítése"
 msgid "Show older releases (English)"
 msgstr "Régebbi kiadások megjelenítése (angolul)"
 
-#: accessible_tools_ui.py:190
+#: accessible_tools_ui.py:250
 msgid "Showing {count} of {total} matching channels. Refine the search if needed."
 msgstr "A találatok száma: {total}; megjelenítve: {count}. Szükség esetén pontosítsa a keresést."
 
@@ -4744,7 +4745,7 @@ msgstr "Rögzítés indítása"
 msgid "Start of recording"
 msgstr "A felvétel kezdete"
 
-#: accessible_tools_ui.py:293
+#: accessible_tools_ui.py:353
 msgid "Start playback in the built-in player first."
 msgstr "Előbb indítsa el a lejátszást a beépített lejátszóban."
 
@@ -4766,7 +4767,7 @@ msgstr "Kezdés: {start} – {title}"
 #: account_info.py:604
 #: main.py:10045
 #: planning_tools.py:103
-#: planning_ui.py:94
+#: planning_ui.py:95
 #: recording_library_ui.py:64
 #: recording_library_ui.py:85
 #: viewing_tools.py:164
@@ -4807,7 +4808,7 @@ msgstr "Rögzítések leállítása"
 msgid "Stop after Current Recording"
 msgstr "Leállítás az aktuális felvétel végén"
 
-#: accessible_tools_ui.py:114
+#: accessible_tools_ui.py:174
 msgid "Stop below (MiB):"
 msgstr "Leállítás ennél kevesebb szabad helynél (MiB):"
 
@@ -4815,11 +4816,11 @@ msgstr "Leállítás ennél kevesebb szabad helynél (MiB):"
 msgid "Stop built-in playback after 1–1440 minutes; enter 0 to cancel the timer."
 msgstr "A beépített lejátszás leállítása 1–1440 perc múlva; az időzítő kikapcsolásához adjon meg 0-t."
 
-#: client_timeshift.py:109
+#: client_timeshift.py:110
 msgid "Stop local buffered playback before switching to a cast device."
 msgstr "Távoli lejátszóeszközre váltás előtt állítsa le a helyben tárolt adás lejátszását."
 
-#: accessible_tools_ui.py:111
+#: accessible_tools_ui.py:171
 msgid "Stop recordings safely when space is critically low"
 msgstr "Felvételek szabályos leállítása, ha kritikusan kevés a szabad hely"
 
@@ -5158,15 +5159,15 @@ msgstr "A felvételtárba legfeljebb 20 mappa vehető fel."
 msgid "The live buffer is switching sources. The scheduled recording could not start."
 msgstr "Az élő adás forrásváltása még folyamatban van. Az ütemezett felvételt nem sikerült elindítani."
 
-#: client_timeshift.py:61
+#: client_timeshift.py:62
 msgid "The local buffer is still feeding a recording. Stop the recording before disabling it."
 msgstr "Egy folyamatban lévő felvétel még a helyben tárolt adásból készül. A tárolás kikapcsolása előtt állítsa le a rögzítést."
 
-#: client_timeshift.py:402
+#: client_timeshift.py:403
 msgid "The local buffer stopped because its storage or input failed."
 msgstr "A helyi tárolás háttértár- vagy adatforráshiba miatt leállt."
 
-#: client_timeshift.py:242
+#: client_timeshift.py:243
 msgid "The local live buffer could not start. No extra provider connection was opened. Disable the buffer to retry direct playback."
 msgstr "Az élő adás helyi tárolását nem sikerült elindítani. Nem nyílt további szolgáltatói kapcsolat. A közvetlen lejátszás ismételt megkísérléséhez kapcsolja ki a helyi tárolást."
 
@@ -5183,7 +5184,7 @@ msgstr "A műsor teljes időtartama még nem érhető el."
 msgid "The next episode starts in {seconds} seconds: {title}"
 msgstr "A következő epizód {seconds} másodperc múlva indul: {title}"
 
-#: client_timeshift.py:406
+#: client_timeshift.py:407
 msgid "The old buffered position expired; playback moved to the retained window."
 msgstr "A korábbi lejátszási pozíció már nem érhető el; a műsor a legrégebbi megőrzött adásrészlettől folytatódik."
 
@@ -5206,7 +5207,7 @@ msgstr "A művelet nem sikerült:\n{error}"
 msgid "The passwords do not match."
 msgstr "A megadott jelszavak nem egyeznek."
 
-#: client_timeshift.py:391
+#: client_timeshift.py:392
 msgid "The paused position expired. Playback resumed at the oldest retained picture."
 msgstr "A szüneteltetéskor megjegyzett pozíció már nem érhető el. A lejátszás a legrégebbi megőrzött adásrészlettől folytatódik."
 
@@ -5242,7 +5243,7 @@ msgstr "A lejátszó nem tudott a megadott időpontra ugrani."
 msgid "The playlists changed while checking this content. Reopen Continue Watching and try again."
 msgstr "A lejátszási listák az ellenőrzés közben megváltoztak. Nyissa meg újra a Folytatásra váró tartalmak ablakot, majd próbálja meg ismét."
 
-#: accessible_tools_ui.py:360
+#: accessible_tools_ui.py:420
 msgid "The playlists changed. Select the channel again."
 msgstr "A lejátszási listák megváltoztak. Jelölje ki ismét a csatornát."
 
@@ -5250,7 +5251,7 @@ msgstr "A lejátszási listák megváltoztak. Jelölje ki ismét a csatornát."
 msgid "The postponed alert falls outside the new time window."
 msgstr "A halasztás csak akkor tartható meg, ha az értesítés új időpontja még nem érkezett el, és megelőzi a műsor befejezését."
 
-#: planning_ui.py:71
+#: planning_ui.py:72
 #: playlist.py:2457
 #: recording_edits.py:77
 #: recording_edits.py:182
@@ -5259,7 +5260,7 @@ msgstr "A halasztás csak akkor tartható meg, ha az értesítés új időpontja
 msgid "The programme guide changed. Refresh the list and try again."
 msgstr "Megváltozott a műsorújság. Frissítse a listát, majd próbálja újra."
 
-#: planning_ui.py:434
+#: planning_ui.py:435
 msgid "The programme has already started or its times are invalid."
 msgstr "Ez a műsor már elkezdődött, vagy az időpontjai érvénytelenek."
 
@@ -5392,9 +5393,9 @@ msgstr "Az értesítés csak a műsor befejezése előtti, későbbi időpontra 
 msgid "The reminder changed or the programme has started. Review the times again."
 msgstr "Az értesítés időközben megváltozott, vagy a műsor már elkezdődött. Ellenőrizze ismét az időpontokat."
 
-#: planning_ui.py:227
-#: planning_ui.py:321
-#: planning_ui.py:482
+#: planning_ui.py:228
+#: planning_ui.py:322
+#: planning_ui.py:483
 msgid "The reminder operation failed:\n{error}"
 msgstr "Az értesítések kezelése közben hiba történt:\n{error}"
 
@@ -5438,7 +5439,7 @@ msgstr "A kiválasztott feliratsáv szövege felolvasható."
 msgid "The server did not report any account details."
 msgstr "A kiszolgáló nem közölt fiókadatokat."
 
-#: accessible_tools_ui.py:316
+#: accessible_tools_ui.py:376
 #: main.py:4359
 #: personal_tools_ui.py:764
 #: personal_tools_ui.py:774
@@ -5465,7 +5466,7 @@ msgstr "A v{version} kiadás telepítése nem fejeződött be, ezért az {app} j
 msgid "The user guide could not be opened: {error}"
 msgstr "Nem sikerült megnyitni a felhasználói útmutatót: {error}"
 
-#: accessible_tools_ui.py:123
+#: accessible_tools_ui.py:183
 msgid "The warning threshold must be at least as high as the stop threshold."
 msgstr "A figyelmeztetési határérték nem lehet kisebb a leállítási határértéknél."
 
@@ -5591,7 +5592,7 @@ msgstr "Csütörtök"
 #: main.py:10042
 #: main.py:10449
 #: media_navigation_ui.py:25
-#: planning_ui.py:93
+#: planning_ui.py:94
 msgid "Time"
 msgstr "Idő"
 
@@ -5603,7 +5604,7 @@ msgstr "Hátralévő idő: {time}"
 #: main.py:10450
 #: personal_tools_ui.py:137
 #: planning_tools.py:103
-#: planning_ui.py:93
+#: planning_ui.py:94
 #: recording_conflicts_ui.py:35
 #: recording_library_ui.py:69
 #: recording_library_ui.py:84
@@ -5731,7 +5732,7 @@ msgid "Unknown command."
 msgstr "Ismeretlen parancs."
 
 #: main.py:3524
-#: planning_ui.py:166
+#: planning_ui.py:167
 #: recording_conflicts_ui.py:21
 #: resume_dialogs.py:88
 msgid "Unknown time"
@@ -5846,7 +5847,7 @@ msgstr "A frissítések csak a Windowsra készült kiadásokban támogatottak."
 msgid "Updating {app}"
 msgstr "{app} frissítése"
 
-#: accessible_tools_ui.py:145
+#: accessible_tools_ui.py:205
 msgid "Use Automatic Matching"
 msgstr "Automatikus párosítás használata"
 
@@ -5951,11 +5952,11 @@ msgstr "Hangerő növelése"
 msgid "Volume:"
 msgstr "Hangerő:"
 
-#: accessible_tools_ui.py:214
+#: accessible_tools_ui.py:274
 msgid "Wake for Scheduled Recordings (Windows)"
 msgstr "Ébresztés az ütemezett felvételekhez (Windows)"
 
-#: accessible_tools_ui.py:109
+#: accessible_tools_ui.py:169
 msgid "Warn below (MiB):"
 msgstr "Figyelmeztetés ennél kevesebb szabad helynél (MiB):"
 
@@ -6187,7 +6188,7 @@ msgstr "{position}. hely, összesen {count} felvétel – {title}"
 msgid "{time} (estimated) – {message}"
 msgstr "{time} (becsült időpont) – {message}"
 
-#: planning_ui.py:345
+#: planning_ui.py:346
 msgid "{title}\n{channel}\nStarts: {time}"
 msgstr "{title}\n{channel}\nKezdés: {time}"
 

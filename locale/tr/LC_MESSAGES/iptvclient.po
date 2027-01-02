@@ -28,8 +28,8 @@ msgstr "(Kanal adı belirtilmemiş)"
 
 #: channel_widgets.py:447
 #: dialogs_misc.py:629
-#: planning_ui.py:168
-#: planning_ui.py:346
+#: planning_ui.py:169
+#: planning_ui.py:347
 #: recording_conflicts_ui.py:146
 #: recording_conflicts_ui.py:185
 msgid "(No title)"
@@ -331,11 +331,11 @@ msgstr "Sonraki kayıtlar için de uygula"
 msgid "Arrow keys adjust the focused slider by one decibel. Changes preview while you listen."
 msgstr "Ok tuşları odaklanan kaydırıcıyı bir desibel ayarlar. Değişiklikler hemen duyulur."
 
-#: accessible_tools_ui.py:130
+#: accessible_tools_ui.py:190
 msgid "Assign Programme Guide"
 msgstr "Program rehberi ata"
 
-#: accessible_tools_ui.py:285
+#: accessible_tools_ui.py:345
 msgid "Assign Programme Guide..."
 msgstr "Program rehberi ata..."
 
@@ -465,7 +465,7 @@ msgstr "Otomatik"
 msgid "Automatic Announcements"
 msgstr "Otomatik Duyurular"
 
-#: accessible_tools_ui.py:251
+#: accessible_tools_ui.py:311
 msgid "Automatically Play the Next Episode"
 msgstr "Sonraki Bölümü Otomatik Oynat"
 
@@ -483,7 +483,7 @@ msgstr "Kullanılabilirlik"
 msgid "Available"
 msgstr "Kullanılabilir"
 
-#: client_timeshift.py:302
+#: client_timeshift.py:303
 msgid "Available history: {seconds} seconds."
 msgstr "Kullanılabilir geçmiş: {seconds} saniye."
 
@@ -593,12 +593,12 @@ msgstr "CSV dosyası (*.csv)"
 
 #: planning_tools_ui.py:57
 #: planning_tools_ui.py:174
-#: planning_ui.py:190
+#: planning_ui.py:191
 msgid "Calendar file (*.ics)"
 msgstr "Takvim dosyası (*.ics)"
 
 #: accessible_tools_ui.py:29
-#: client_timeshift.py:329
+#: client_timeshift.py:330
 #: dialogs_misc.py:304
 #: dialogs_misc.py:745
 #: dialogs_misc.py:812
@@ -609,6 +609,7 @@ msgstr "Takvim dosyası (*.ics)"
 #: main.py:8457
 #: main.py:9750
 #: main.py:10255
+#: media_navigation_ui.py:187
 #: options.py:1069
 #: personal_tools_ui.py:95
 #: playlist.py:3322
@@ -746,7 +747,7 @@ msgstr "{app} uygulamasının her sürümündeki değişiklikler, en yenisi önc
 #: main.py:10044
 #: personal_tools_ui.py:728
 #: planning_tools.py:103
-#: planning_ui.py:94
+#: planning_ui.py:95
 #: recording_library_ui.py:84
 msgid "Channel"
 msgstr "Kanal"
@@ -760,8 +761,8 @@ msgstr "Kanal"
 #: personal_tools_ui.py:517
 #: personal_tools_ui.py:571
 #: personal_tools_ui.py:723
-#: planning_ui.py:392
-#: planning_ui.py:460
+#: planning_ui.py:393
+#: planning_ui.py:461
 msgid "Channel Not Found"
 msgstr "Kanal bulunamadı"
 
@@ -778,7 +779,7 @@ msgstr "Kanal numarası"
 msgid "Channel number {number} was not found."
 msgstr "Kanal numarası {number} bulunamadı."
 
-#: accessible_tools_ui.py:137
+#: accessible_tools_ui.py:197
 msgid "Channel: {name}"
 msgstr "Kanal: {name}"
 
@@ -963,7 +964,7 @@ msgstr "Pazartesiden pazara kadar günleri seçin."
 msgid "Classical"
 msgstr "Klasik"
 
-#: planning_ui.py:103
+#: planning_ui.py:104
 msgid "Clear All Reminders"
 msgstr "Tüm Hatırlatıcıları Temizle"
 
@@ -987,7 +988,7 @@ msgstr "Bu oturumun bildirim geçmişi temizlensin mi?"
 #: main.py:9973
 #: personal_tools_ui.py:95
 #: planning_tools_ui.py:196
-#: planning_ui.py:121
+#: planning_ui.py:122
 #: recording_conflicts_ui.py:105
 #: recording_library_ui.py:104
 #: recording_limits_ui.py:38
@@ -1306,7 +1307,7 @@ msgstr "Bitişten sonra geçen gün"
 
 #: main.py:10257
 #: personal_tools_ui.py:632
-#: planning_ui.py:102
+#: planning_ui.py:103
 #: playlist.py:3260
 #: session_tools_ui.py:64
 msgid "Delete"
@@ -1506,7 +1507,7 @@ msgstr "{name} indiriliyor"
 msgid "Duration"
 msgstr "Süre"
 
-#: client_timeshift.py:303
+#: client_timeshift.py:304
 #: planning_tools.py:103
 msgid "Duration (seconds)"
 msgstr "Süre (saniye)"
@@ -1793,7 +1794,7 @@ msgid "Expected thumbprints: {thumbprints}."
 msgstr "Beklenen parmak izleri: {thumbprints}."
 
 #: account_info.py:373
-#: planning_ui.py:161
+#: planning_ui.py:162
 msgid "Expired"
 msgstr "Süresi doldu"
 
@@ -1839,8 +1840,8 @@ msgstr "Dışa aktarma kaydedildi."
 #: main.py:10545
 #: planning_tools_ui.py:171
 #: planning_tools_ui.py:174
-#: planning_ui.py:104
-#: planning_ui.py:190
+#: planning_ui.py:105
+#: planning_ui.py:191
 msgid "Export to Calendar..."
 msgstr "Takvime Dışa Aktar…"
 
@@ -2032,7 +2033,7 @@ msgstr "60 Saniye İleri"
 msgid "Found {count} devices:"
 msgstr "{count} cihaz bulundu:"
 
-#: accessible_tools_ui.py:339
+#: accessible_tools_ui.py:399
 msgid "Free space could not be checked while recording:\n{path}"
 msgstr "Kayıt sırasında boş alan denetlenemedi:\n{path}"
 
@@ -2230,7 +2231,7 @@ msgstr "EPG verileri içe aktarılıyor…"
 
 #: main.py:7651
 #: media_navigation_ui.py:229
-#: planning_ui.py:237
+#: planning_ui.py:238
 #: viewing_tools_ui.py:408
 msgid "In Progress"
 msgstr "Devam ediyor"
@@ -2316,7 +2317,7 @@ msgstr "Erteleme süresi yeni başlangıç saatine göre korunsun mu? Alışılm
 msgid "Keep this output device?\n{name}"
 msgstr "Bu çıkış aygıtı korunsun mu?\n{name}"
 
-#: client_timeshift.py:49
+#: client_timeshift.py:50
 msgid "Keep up to this many minutes of live TV (1–30); 0 disables the local buffer."
 msgstr "Canlı yayının 1–30 dakikasını saklayın; 0 yerel arabelleği kapatır."
 
@@ -2371,7 +2372,7 @@ msgstr "En son sürüm etiketi eksik veya geçersiz."
 msgid "Launch Error"
 msgstr "Başlatma hatası"
 
-#: planning_ui.py:95
+#: planning_ui.py:96
 msgid "Lead time (minutes)"
 msgstr "Önceden bildirim (dakika)"
 
@@ -2389,7 +2390,7 @@ msgstr "Liste adı:"
 msgid "Live TV && Catch-up"
 msgstr "Canlı TV && Geri izleme"
 
-#: client_timeshift.py:415
+#: client_timeshift.py:416
 msgid "Live input ended; retained history is still available."
 msgstr "Canlı giriş sona erdi; saklanan geçmiş kullanılabilir durumda."
 
@@ -2425,7 +2426,7 @@ msgstr "Ayrıntılar yükleniyor…"
 msgid "Loading episodes…"
 msgstr "Bölümler yükleniyor…"
 
-#: accessible_tools_ui.py:143
+#: accessible_tools_ui.py:203
 #: personal_tools_ui.py:248
 msgid "Loading guide channels..."
 msgstr "Rehber kanalları yükleniyor..."
@@ -2440,12 +2441,12 @@ msgstr "Oynatma listeleri yükleniyor..."
 msgid "Loading recordings..."
 msgstr "Kayıtlar yükleniyor..."
 
-#: client_timeshift.py:50
-#: client_timeshift.py:62
-#: client_timeshift.py:68
-#: client_timeshift.py:110
-#: client_timeshift.py:243
-#: client_timeshift.py:379
+#: client_timeshift.py:51
+#: client_timeshift.py:63
+#: client_timeshift.py:69
+#: client_timeshift.py:111
+#: client_timeshift.py:244
+#: client_timeshift.py:380
 msgid "Local Live Buffer"
 msgstr "Yerel Canlı Yayın Arabelleği"
 
@@ -2507,7 +2508,7 @@ msgstr "Program bilgileri eşleşiyor."
 msgid "Maximum connections"
 msgstr "En fazla bağlantı"
 
-#: client_timeshift.py:67
+#: client_timeshift.py:68
 msgid "Maximum local buffer size per session (MiB). Old data is removed when either limit is reached."
 msgstr "Oturum başına en fazla yerel arabellek boyutu (MiB). Sınırlardan birine ulaşılınca en eski veriler silinir."
 
@@ -2524,8 +2525,8 @@ msgstr "Menü"
 msgid "Message from provider"
 msgstr "Sağlayıcıdan mesaj"
 
-#: client_timeshift.py:68
-#: planning_ui.py:489
+#: client_timeshift.py:69
+#: planning_ui.py:490
 msgid "MiB:"
 msgstr "MiB:"
 
@@ -2538,7 +2539,7 @@ msgstr "Sistem tepsisine küçült"
 msgid "Minimum Free Space..."
 msgstr "En Az Boş Alan…"
 
-#: planning_ui.py:488
+#: planning_ui.py:489
 msgid "Minimum free space to keep before starting a recording (MiB):"
 msgstr "Kayıt başlamadan önce gereken en az boş alan (MiB):"
 
@@ -2556,9 +2557,9 @@ msgstr "İki noktadan sonraki dakika ve saniye değerleri 60'tan küçük olmal�
 msgid "Minutes before programme:"
 msgstr "Programdan önceki dakika:"
 
-#: client_timeshift.py:50
+#: client_timeshift.py:51
 #: internal_player.py:3835
-#: planning_ui.py:24
+#: planning_ui.py:25
 msgid "Minutes:"
 msgstr "Dakika:"
 
@@ -2571,7 +2572,7 @@ msgstr "Kaçırıldı"
 msgid "Monday"
 msgstr "Pazartesi"
 
-#: accessible_tools_ui.py:106
+#: accessible_tools_ui.py:166
 msgid "Monitor free space while recording"
 msgstr "Kayıt sırasında boş alanı izle"
 
@@ -2603,8 +2604,8 @@ msgstr "Seçilen {count} kayıt, kayıt çöp kutusuna taşınsın mı?"
 msgid "Movies"
 msgstr "Filmler"
 
-#: accessible_tools_ui.py:262
-#: accessible_tools_ui.py:293
+#: accessible_tools_ui.py:322
+#: accessible_tools_ui.py:353
 #: internal_player.py:823
 #: shortcuts.py:86
 #: shortcuts.py:113
@@ -2752,7 +2753,7 @@ msgstr "Kullanılabilir ses parçası yok"
 
 #: buffer_clip.py:15
 #: buffer_clip.py:89
-#: client_timeshift.py:299
+#: client_timeshift.py:300
 msgid "No buffered audio or video is available."
 msgstr "Arabellekte kaydedilebilecek ses veya görüntü yok."
 
@@ -2764,7 +2765,7 @@ msgstr "Bu kanal için geri izleme programı yok."
 msgid "No changes were found to upcoming recording times."
 msgstr "Yaklaşan kayıtların saatlerinde değişiklik bulunmadı."
 
-#: planning_ui.py:62
+#: planning_ui.py:63
 msgid "No changes were found to upcoming reminder times."
 msgstr "Yaklaşan hatırlatmaların saatleri değişmedi."
 
@@ -2822,7 +2823,7 @@ msgstr "Hiçbir ffmpeg ayrıntısı bildirilmedi."
 msgid "No later subtitle."
 msgstr "Daha sonraki altyazı yok."
 
-#: client_timeshift.py:379
+#: client_timeshift.py:380
 msgid "No local live history is available."
 msgstr "Yerel canlı yayın geçmişi bulunmuyor."
 
@@ -2896,7 +2897,7 @@ msgstr "Sürüm geçmişi kullanılamıyor."
 msgid "No release notes provided."
 msgstr "Bu güncelleme için sürüm notları mevcut değil."
 
-#: planning_ui.py:181
+#: planning_ui.py:182
 msgid "No reminders."
 msgstr "Hatırlatıcı yok."
 
@@ -2997,7 +2998,7 @@ msgstr "Hiçbir şey kaydedilmedi: akış herhangi bir şey yazmadan sona erdi."
 msgid "Notification History"
 msgstr "Bildirim Geçmişi"
 
-#: accessible_tools_ui.py:282
+#: accessible_tools_ui.py:342
 msgid "Notification History..."
 msgstr "Bildirim Geçmişi..."
 
@@ -3006,11 +3007,11 @@ msgstr "Bildirim Geçmişi..."
 msgid "Notifications from this session:"
 msgstr "Bu oturumun bildirimleri:"
 
-#: planning_ui.py:161
+#: planning_ui.py:162
 msgid "Notified"
 msgstr "Bildirildi"
 
-#: planning_ui.py:23
+#: planning_ui.py:24
 msgid "Notify before the programme starts (minutes):"
 msgstr "Program başlamadan önce bildir (dakika):"
 
@@ -3018,7 +3019,7 @@ msgstr "Program başlamadan önce bildir (dakika):"
 msgid "Notify me of recording time changes after guide updates"
 msgstr "Yayın rehberi güncellendiğinde kayıt saatlerindeki değişiklikleri bildir"
 
-#: planning_ui.py:108
+#: planning_ui.py:109
 msgid "Notify me of reminder time changes after guide updates"
 msgstr "Rehber güncellendiğinde hatırlatma saatlerindeki değişiklikleri bildir"
 
@@ -3232,11 +3233,11 @@ msgid "Paused Recording Rules"
 msgstr "Duraklatılan kayıt kuralları"
 
 #: account_info.py:376
-#: planning_ui.py:160
+#: planning_ui.py:161
 msgid "Pending"
 msgstr "Beklemede"
 
-#: planning_ui.py:426
+#: planning_ui.py:427
 msgid "Pending programme reminders: {count}.\n\nNotifications require the application to remain running. Exit anyway?"
 msgstr "Bekleyen program hatırlatıcıları: {count}.\n\nBildirimleri göstermek için uygulama çalışır durumda kalmalıdır. Yine de çıkılsın mı?"
 
@@ -3494,7 +3495,7 @@ msgstr "Kaydı seçili noktadan oynatmak için Enter tuşuna basın."
 msgid "Press Escape to hide this window; the download continues. View > Show Downloads (Ctrl+Shift+D) brings it back."
 msgstr "Bu pencereyi gizlemek için Escape tuşuna basın; indirme devam eder. Görünüm > İndirmeleri göster (Ctrl+Shift+D) pencereyi geri getirir."
 
-#: accessible_tools_ui.py:213
+#: accessible_tools_ui.py:273
 msgid "Prevent Automatic Sleep While Recording"
 msgstr "Kayıt Sırasında Otomatik Uykuyu Önle"
 
@@ -3555,25 +3556,25 @@ msgid "Programme Guide by Time"
 msgstr "Saate Göre Yayın Akışı"
 
 #: planning_tools_ui.py:180
-#: planning_ui.py:392
+#: planning_ui.py:393
 msgid "Programme Reminder"
 msgstr "Program Hatırlatıcısı"
 
-#: planning_ui.py:24
-#: planning_ui.py:59
-#: planning_ui.py:63
-#: planning_ui.py:82
-#: planning_ui.py:92
-#: planning_ui.py:116
-#: planning_ui.py:203
-#: planning_ui.py:228
-#: planning_ui.py:322
-#: planning_ui.py:334
-#: planning_ui.py:428
-#: planning_ui.py:435
-#: planning_ui.py:452
-#: planning_ui.py:460
-#: planning_ui.py:483
+#: planning_ui.py:25
+#: planning_ui.py:60
+#: planning_ui.py:64
+#: planning_ui.py:83
+#: planning_ui.py:93
+#: planning_ui.py:117
+#: planning_ui.py:204
+#: planning_ui.py:229
+#: planning_ui.py:323
+#: planning_ui.py:335
+#: planning_ui.py:429
+#: planning_ui.py:436
+#: planning_ui.py:453
+#: planning_ui.py:461
+#: planning_ui.py:484
 msgid "Programme Reminders"
 msgstr "Program Hatırlatıcıları"
 
@@ -3581,7 +3582,7 @@ msgstr "Program Hatırlatıcıları"
 msgid "Programme Reminders..."
 msgstr "Program Hatırlatıcıları…"
 
-#: accessible_tools_ui.py:141
+#: accessible_tools_ui.py:201
 msgid "Programme guide channels"
 msgstr "Program rehberi kanalları"
 
@@ -3720,7 +3721,7 @@ msgstr "Her hafta kaydet"
 msgid "Record this airing instead?"
 msgstr "Bunun yerine bu yayın kaydedilsin mi?"
 
-#: accessible_tools_ui.py:248
+#: accessible_tools_ui.py:308
 #: main.py:4153
 #: main.py:4154
 #: main.py:4156
@@ -3808,7 +3809,7 @@ msgstr "Kayıt oynatma hızı…"
 msgid "Recording Problem Times"
 msgstr "Kayıt Sorunlarının Zamanları"
 
-#: accessible_tools_ui.py:103
+#: accessible_tools_ui.py:163
 msgid "Recording Space Monitor"
 msgstr "Kayıt alanı izleme"
 
@@ -3816,9 +3817,9 @@ msgstr "Kayıt alanı izleme"
 msgid "Recording Space Monitor..."
 msgstr "Kayıt alanı izleme..."
 
-#: accessible_tools_ui.py:345
-#: planning_ui.py:489
-#: planning_ui.py:526
+#: accessible_tools_ui.py:405
+#: planning_ui.py:490
+#: planning_ui.py:527
 msgid "Recording Storage"
 msgstr "Kayıt Alanı"
 
@@ -3837,7 +3838,7 @@ msgstr "Kayıt bağlantısı sınırı kaydedildi."
 msgid "Recording folder:"
 msgstr "Kayıt klasörü:"
 
-#: planning_ui.py:509
+#: planning_ui.py:510
 msgid "Recording folder: {path}\nFree space: {free} MiB\nRequired reserve: {reserve} MiB.\n\nThis check does not guarantee sufficient space for the entire recording."
 msgstr "Kayıt klasörü: {path}\nBoş alan: {free} MiB\nGereken yedek alan: {reserve} MiB.\n\nBu kontrol, kaydın tamamı için yeterli alanı garanti etmez."
 
@@ -3857,7 +3858,7 @@ msgstr "Kayıt üst verileri boyut sınırını aşıyor. Önceki dizin korundu.
 msgid "Recording of {name} ended unexpectedly (code {code}).\n\n{detail}"
 msgstr "{name} kaydı beklenmedik şekilde sona erdi (kod {code}).\n\n{detail}"
 
-#: accessible_tools_ui.py:247
+#: accessible_tools_ui.py:307
 msgid "Recording power management failed:\n{error}"
 msgstr "Kayıtlar için güç yönetimi başarısız oldu:\n{error}"
 
@@ -3877,11 +3878,11 @@ msgstr "Kayıt planı kaydedildi."
 msgid "Recording scheduled.\n\nThe programme guide has not been imported yet, so the Scheduled Recordings window may not list anything, and this may be the only episode you can schedule. Import the guide from File > Import EPG to DB to see and schedule upcoming programmes."
 msgstr "Kayıt zamanlandı.\n\nProgram rehberi henüz içe aktarılmadı, bu yüzden Zamanlanmış Kayıtlar penceresi hiçbir şey listelemeyebilir ve bu, zamanlayabileceğiniz tek bölüm olabilir. Yaklaşan programları görmek ve zamanlamak için rehberi Dosya > EPG'yi Veritabanına İçe Aktar menüsünden içe aktarın."
 
-#: accessible_tools_ui.py:341
+#: accessible_tools_ui.py:401
 msgid "Recording space is critically low ({free} MiB). The {count} recording(s) on this drive are being stopped safely.\n{path}"
 msgstr "Boş alan kritik düzeyde az ({free} MiB). Bu sürücüdeki {count} kayıt kontrollü olarak durduruluyor.\n{path}"
 
-#: accessible_tools_ui.py:344
+#: accessible_tools_ui.py:404
 msgid "Recording space is running low: {free} MiB remains.\n{path}"
 msgstr "Kayıt alanı azalıyor: {free} MiB kaldı.\n{path}"
 
@@ -3930,7 +3931,7 @@ msgstr "Kurtarma kopyası kaydedildi ve doğrulandı. Şimdi içe aktarılacak y
 #: main.py:10049
 #: main.py:10251
 #: personal_tools_ui.py:632
-#: planning_ui.py:120
+#: planning_ui.py:121
 #: playlist.py:3252
 #: recording_library_ui.py:101
 #: session_tools_ui.py:161
@@ -3973,7 +3974,7 @@ msgstr "Yayın tarihi"
 msgid "Relink Missing Channel..."
 msgstr "Kullanılamayan Kanalı Yeniden Eşleştir..."
 
-#: accessible_tools_ui.py:264
+#: accessible_tools_ui.py:324
 msgid "Remember Volume for Each Channel"
 msgstr "Her kanalın ses düzeyini hatırla"
 
@@ -3985,11 +3986,11 @@ msgstr "5 Dakika Sonra Yeniden Hatırlat"
 msgid "Remind at Programme Start"
 msgstr "Program Başladığında Hatırlat"
 
-#: planning_ui.py:452
+#: planning_ui.py:453
 msgid "Reminder set."
 msgstr "Hatırlatıcı ayarlandı."
 
-#: planning_ui.py:58
+#: planning_ui.py:59
 msgid "Reminder times have changed. Open Programme Reminders and choose Review Guide Changes."
 msgstr "Hatırlatma saatleri değişti. Program Hatırlatmaları'nı açıp rehber değişikliklerini inceleyin."
 
@@ -4009,7 +4010,7 @@ msgstr "Klasörü Kitaplıktan Kaldır"
 msgid "Remove Saved Position"
 msgstr "Kayıtlı Konumu Kaldır"
 
-#: planning_ui.py:216
+#: planning_ui.py:217
 msgid "Remove all reminders?"
 msgstr "Tüm hatırlatıcılar kaldırılsın mı?"
 
@@ -4041,7 +4042,7 @@ msgstr "Arayı kaldır"
 msgid "Remove the {count} selected scheduled recordings from the list? Recording files will be kept."
 msgstr "Seçili {count} zamanlanmış kayıt listeden kaldırılsın mı? Kayıt dosyaları korunacak."
 
-#: planning_ui.py:212
+#: planning_ui.py:213
 msgid "Remove this reminder?"
 msgstr "Bu hatırlatıcı kaldırılsın mı?"
 
@@ -4136,7 +4137,7 @@ msgstr "Canlı Yayına Dön"
 
 #: main.py:10077
 #: planning_tools_ui.py:129
-#: planning_ui.py:106
+#: planning_ui.py:107
 #: recording_edits_ui.py:107
 #: recording_edits_ui.py:119
 msgid "Review Guide Changes..."
@@ -4146,7 +4147,7 @@ msgstr "Rehberdeki değişiklikleri incele…"
 msgid "Review recent subtitles..."
 msgstr "Son altyazıları gözden geçir..."
 
-#: client_timeshift.py:273
+#: client_timeshift.py:274
 msgid "Rewind Live TV"
 msgstr "Canlı Yayını Geri Sar"
 
@@ -4179,12 +4180,12 @@ msgstr "Kaydet"
 msgid "Save Queue..."
 msgstr "Sırayı kaydet…"
 
-#: client_timeshift.py:299
-#: client_timeshift.py:303
-#: client_timeshift.py:313
-#: client_timeshift.py:323
-#: client_timeshift.py:326
-#: client_timeshift.py:358
+#: client_timeshift.py:300
+#: client_timeshift.py:304
+#: client_timeshift.py:314
+#: client_timeshift.py:324
+#: client_timeshift.py:327
+#: client_timeshift.py:359
 #: internal_player.py:833
 msgid "Save Recent Broadcast..."
 msgstr "Son dakikaları kaydet…"
@@ -4236,7 +4237,7 @@ msgstr "Kayıtlı oynatma konumları"
 msgid "Saved positions can only be restored in the built-in player. Select it and disconnect casting before continuing."
 msgstr "Kayıtlı konumlar yalnızca yerleşik oynatıcıda geri yüklenebilir. Bu oynatıcıyı seçin ve başka cihaza aktarımı kesin."
 
-#: client_timeshift.py:357
+#: client_timeshift.py:358
 #: personal_tools_ui.py:403
 msgid "Saved to {path}."
 msgstr "Dosya {path} konumuna kaydedildi."
@@ -4245,7 +4246,7 @@ msgstr "Dosya {path} konumuna kaydedildi."
 msgid "Saving recording excerpt..."
 msgstr "Kayıt kesiti kaydediliyor…"
 
-#: client_timeshift.py:328
+#: client_timeshift.py:329
 msgid "Saving the broadcast excerpt..."
 msgstr "Yayından alınan bölüm kaydediliyor…"
 
@@ -4301,7 +4302,7 @@ msgid "Schedule view"
 msgstr "Zamanlama görünümü"
 
 #: main.py:10292
-#: planning_ui.py:160
+#: planning_ui.py:161
 msgid "Scheduled"
 msgstr "Zamanlandı"
 
@@ -4368,7 +4369,7 @@ msgstr "Açıklamalarda da ara"
 msgid "Search for the replacement channel:"
 msgstr "Yerine kullanılacak kanalı ara:"
 
-#: accessible_tools_ui.py:138
+#: accessible_tools_ui.py:198
 msgid "Search guide channels:"
 msgstr "Rehber kanallarında ara:"
 
@@ -4384,11 +4385,11 @@ msgstr "Cihazlar aranıyor..."
 msgid "Searching programmes..."
 msgstr "Programlar aranıyor..."
 
-#: client_timeshift.py:272
+#: client_timeshift.py:273
 msgid "Seconds behind the latest buffered picture; 0 returns to live."
 msgstr "En son saklanan görüntüye göre gecikme (saniye); 0 canlı yayına döner."
 
-#: client_timeshift.py:272
+#: client_timeshift.py:273
 #: internal_player.py:3847
 msgid "Seconds:"
 msgstr "Saniye:"
@@ -4416,7 +4417,7 @@ msgstr "Önce bir kanal seçin."
 msgid "Select a channel to record first."
 msgstr "Önce kaydedilecek bir kanal seçin."
 
-#: accessible_tools_ui.py:351
+#: accessible_tools_ui.py:411
 msgid "Select a live channel first."
 msgstr "Önce bir canlı kanal seçin."
 
@@ -4428,7 +4429,7 @@ msgstr "Kaçırılmış, başarısız veya kısmi bir kayıt seçin."
 msgid "Select a programme first."
 msgstr "Önce bir program seçin."
 
-#: accessible_tools_ui.py:196
+#: accessible_tools_ui.py:256
 msgid "Select a programme guide channel, or choose automatic matching."
 msgstr "Bir program rehberi kanalı seçin veya otomatik eşleştirmeyi kullanın."
 
@@ -4521,7 +4522,7 @@ msgstr "İndirme klasörünü ayarla..."
 #: main.py:10542
 #: personal_tools_ui.py:210
 #: personal_tools_ui.py:633
-#: planning_ui.py:101
+#: planning_ui.py:102
 msgid "Set Reminder..."
 msgstr "Hatırlatıcı Ayarla…"
 
@@ -4606,7 +4607,7 @@ msgstr "İletişim kutusu göster"
 msgid "Show older releases (English)"
 msgstr "Eski sürümleri göster (İngilizce)"
 
-#: accessible_tools_ui.py:190
+#: accessible_tools_ui.py:250
 msgid "Showing {count} of {total} matching channels. Refine the search if needed."
 msgstr "Eşleşen {total} kanaldan {count} tanesi gösteriliyor. Gerekirse aramayı daraltın."
 
@@ -4744,7 +4745,7 @@ msgstr "Kaydı başlat"
 msgid "Start of recording"
 msgstr "Kaydın başlangıcı"
 
-#: accessible_tools_ui.py:293
+#: accessible_tools_ui.py:353
 msgid "Start playback in the built-in player first."
 msgstr "Önce yerleşik oynatıcıda oynatmayı başlatın."
 
@@ -4766,7 +4767,7 @@ msgstr "{start} tarihinde başlıyor: {title}"
 #: account_info.py:604
 #: main.py:10045
 #: planning_tools.py:103
-#: planning_ui.py:94
+#: planning_ui.py:95
 #: recording_library_ui.py:64
 #: recording_library_ui.py:85
 #: viewing_tools.py:164
@@ -4807,7 +4808,7 @@ msgstr "Kaydı/kayıtları durdur"
 msgid "Stop after Current Recording"
 msgstr "Geçerli kayıt bitince durdur"
 
-#: accessible_tools_ui.py:114
+#: accessible_tools_ui.py:174
 msgid "Stop below (MiB):"
 msgstr "Şu değerin altında durdur (MiB):"
 
@@ -4815,11 +4816,11 @@ msgstr "Şu değerin altında durdur (MiB):"
 msgid "Stop built-in playback after 1–1440 minutes; enter 0 to cancel the timer."
 msgstr "Yerleşik oynatmayı 1–1440 dakika sonra durdur; zamanlayıcıyı iptal etmek için 0 girin."
 
-#: client_timeshift.py:109
+#: client_timeshift.py:110
 msgid "Stop local buffered playback before switching to a cast device."
 msgstr "Bir yayın cihazına geçmeden önce yerel arabellekten oynatmayı durdurun."
 
-#: accessible_tools_ui.py:111
+#: accessible_tools_ui.py:171
 msgid "Stop recordings safely when space is critically low"
 msgstr "Alan kritik düzeye indiğinde kayıtları kontrollü olarak durdur"
 
@@ -5158,15 +5159,15 @@ msgstr "Kitaplık en fazla 20 klasör içerebilir."
 msgid "The live buffer is switching sources. The scheduled recording could not start."
 msgstr "Canlı yayın arabelleği kaynak değiştiriyor. Zamanlanmış kayıt başlatılamadı."
 
-#: client_timeshift.py:61
+#: client_timeshift.py:62
 msgid "The local buffer is still feeding a recording. Stop the recording before disabling it."
 msgstr "Yerel arabellek hâlâ bir kayda veri sağlıyor. Kapatmadan önce kaydı durdurun."
 
-#: client_timeshift.py:402
+#: client_timeshift.py:403
 msgid "The local buffer stopped because its storage or input failed."
 msgstr "Depolama veya giriş hatası nedeniyle yerel arabellek durdu."
 
-#: client_timeshift.py:242
+#: client_timeshift.py:243
 msgid "The local live buffer could not start. No extra provider connection was opened. Disable the buffer to retry direct playback."
 msgstr "Yerel canlı yayın arabelleği başlatılamadı. Sağlayıcıya ek bağlantı açılmadı. Doğrudan oynatmayı yeniden denemek için arabelleği kapatın."
 
@@ -5183,7 +5184,7 @@ msgstr "Medya süresi henüz kullanılamıyor."
 msgid "The next episode starts in {seconds} seconds: {title}"
 msgstr "Sonraki bölüm {seconds} saniye sonra başlayacak: {title}"
 
-#: client_timeshift.py:406
+#: client_timeshift.py:407
 msgid "The old buffered position expired; playback moved to the retained window."
 msgstr "Eski konumun süresi doldu; oynatma saklanan aralığa taşındı."
 
@@ -5206,7 +5207,7 @@ msgstr "İşlem başarısız oldu:\n{error}"
 msgid "The passwords do not match."
 msgstr "Şifreler eşleşmiyor."
 
-#: client_timeshift.py:391
+#: client_timeshift.py:392
 msgid "The paused position expired. Playback resumed at the oldest retained picture."
 msgstr "Duraklatılan konumun süresi doldu. Oynatma saklanan en eski görüntüden sürdürüldü."
 
@@ -5242,7 +5243,7 @@ msgstr "Oynatıcı istenen konuma gidemedi."
 msgid "The playlists changed while checking this content. Reopen Continue Watching and try again."
 msgstr "Kontrol sırasında oynatma listeleri değişti. İzlemeye Devam Et penceresini yeniden açıp tekrar deneyin."
 
-#: accessible_tools_ui.py:360
+#: accessible_tools_ui.py:420
 msgid "The playlists changed. Select the channel again."
 msgstr "Oynatma listeleri değişti. Kanalı yeniden seçin."
 
@@ -5250,7 +5251,7 @@ msgstr "Oynatma listeleri değişti. Kanalı yeniden seçin."
 msgid "The postponed alert falls outside the new time window."
 msgstr "Ertelenen uyarının saati yeni zaman aralığının dışında kalıyor."
 
-#: planning_ui.py:71
+#: planning_ui.py:72
 #: playlist.py:2457
 #: recording_edits.py:77
 #: recording_edits.py:182
@@ -5259,7 +5260,7 @@ msgstr "Ertelenen uyarının saati yeni zaman aralığının dışında kalıyor
 msgid "The programme guide changed. Refresh the list and try again."
 msgstr "Yayın rehberi değişti. Listeyi yenileyip tekrar deneyin."
 
-#: planning_ui.py:434
+#: planning_ui.py:435
 msgid "The programme has already started or its times are invalid."
 msgstr "Program zaten başladı veya saatleri geçersiz."
 
@@ -5392,9 +5393,9 @@ msgstr "Hatırlatma yalnızca program bitmeden önceki daha ileri bir zamana ert
 msgid "The reminder changed or the programme has started. Review the times again."
 msgstr "Hatırlatma değişti veya program başladı. Saatleri yeniden kontrol edin."
 
-#: planning_ui.py:227
-#: planning_ui.py:321
-#: planning_ui.py:482
+#: planning_ui.py:228
+#: planning_ui.py:322
+#: planning_ui.py:483
 msgid "The reminder operation failed:\n{error}"
 msgstr "Hatırlatıcı işlemi başarısız oldu:\n{error}"
 
@@ -5438,7 +5439,7 @@ msgstr "Seçilen altyazı parçası seslendirilmeye hazır."
 msgid "The server did not report any account details."
 msgstr "Sunucu hiçbir hesap ayrıntısı bildirmedi."
 
-#: accessible_tools_ui.py:316
+#: accessible_tools_ui.py:376
 #: main.py:4359
 #: personal_tools_ui.py:764
 #: personal_tools_ui.py:774
@@ -5465,7 +5466,7 @@ msgstr "v{version} sürümüne güncelleme tamamlanmadı, bu yüzden {app} hâl�
 msgid "The user guide could not be opened: {error}"
 msgstr "Kullanım kılavuzu açılamadı: {error}"
 
-#: accessible_tools_ui.py:123
+#: accessible_tools_ui.py:183
 msgid "The warning threshold must be at least as high as the stop threshold."
 msgstr "Uyarı eşiği, durdurma eşiğinden düşük olamaz."
 
@@ -5591,7 +5592,7 @@ msgstr "Perşembe"
 #: main.py:10042
 #: main.py:10449
 #: media_navigation_ui.py:25
-#: planning_ui.py:93
+#: planning_ui.py:94
 msgid "Time"
 msgstr "Saat"
 
@@ -5603,7 +5604,7 @@ msgstr "Kalan süre: {time}"
 #: main.py:10450
 #: personal_tools_ui.py:137
 #: planning_tools.py:103
-#: planning_ui.py:93
+#: planning_ui.py:94
 #: recording_conflicts_ui.py:35
 #: recording_library_ui.py:69
 #: recording_library_ui.py:84
@@ -5731,7 +5732,7 @@ msgid "Unknown command."
 msgstr "Bilinmeyen komut."
 
 #: main.py:3524
-#: planning_ui.py:166
+#: planning_ui.py:167
 #: recording_conflicts_ui.py:21
 #: resume_dialogs.py:88
 msgid "Unknown time"
@@ -5846,7 +5847,7 @@ msgstr "Güncellemeler yalnızca Windows derlemelerinde desteklenir."
 msgid "Updating {app}"
 msgstr "{app} güncelleniyor"
 
-#: accessible_tools_ui.py:145
+#: accessible_tools_ui.py:205
 msgid "Use Automatic Matching"
 msgstr "Otomatik eşleştirme kullan"
 
@@ -5951,11 +5952,11 @@ msgstr "Sesi Artırma"
 msgid "Volume:"
 msgstr "Ses düzeyi:"
 
-#: accessible_tools_ui.py:214
+#: accessible_tools_ui.py:274
 msgid "Wake for Scheduled Recordings (Windows)"
 msgstr "Zamanlanmış Kayıtlar İçin Uyandır (Windows)"
 
-#: accessible_tools_ui.py:109
+#: accessible_tools_ui.py:169
 msgid "Warn below (MiB):"
 msgstr "Şu değerin altında uyar (MiB):"
 
@@ -6187,7 +6188,7 @@ msgstr "{count} kayıt içinde {position}. sırada: {title}"
 msgid "{time} (estimated) – {message}"
 msgstr "{time} (tahmini) – {message}"
 
-#: planning_ui.py:345
+#: planning_ui.py:346
 msgid "{title}\n{channel}\nStarts: {time}"
 msgstr "{title}\n{channel}\nBaşlangıç: {time}"
 

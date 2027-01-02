@@ -28,8 +28,8 @@ msgstr "(Nome del canale non disponibile)"
 
 #: channel_widgets.py:447
 #: dialogs_misc.py:629
-#: planning_ui.py:168
-#: planning_ui.py:346
+#: planning_ui.py:169
+#: planning_ui.py:347
 #: recording_conflicts_ui.py:146
 #: recording_conflicts_ui.py:185
 msgid "(No title)"
@@ -331,11 +331,11 @@ msgstr "Applica anche alle occorrenze successive"
 msgid "Arrow keys adjust the focused slider by one decibel. Changes preview while you listen."
 msgstr "I tasti freccia regolano il cursore attivo di un decibel. Le modifiche si sentono subito."
 
-#: accessible_tools_ui.py:130
+#: accessible_tools_ui.py:190
 msgid "Assign Programme Guide"
 msgstr "Assegna guida programmi"
 
-#: accessible_tools_ui.py:285
+#: accessible_tools_ui.py:345
 msgid "Assign Programme Guide..."
 msgstr "Assegna guida programmi..."
 
@@ -465,7 +465,7 @@ msgstr "Automatico"
 msgid "Automatic Announcements"
 msgstr "Annunci automatici"
 
-#: accessible_tools_ui.py:251
+#: accessible_tools_ui.py:311
 msgid "Automatically Play the Next Episode"
 msgstr "Riproduci automaticamente l’episodio successivo"
 
@@ -483,7 +483,7 @@ msgstr "Disponibilità"
 msgid "Available"
 msgstr "Disponibile"
 
-#: client_timeshift.py:302
+#: client_timeshift.py:303
 msgid "Available history: {seconds} seconds."
 msgstr "Cronologia disponibile: {seconds} secondi."
 
@@ -593,12 +593,12 @@ msgstr "File CSV (*.csv)"
 
 #: planning_tools_ui.py:57
 #: planning_tools_ui.py:174
-#: planning_ui.py:190
+#: planning_ui.py:191
 msgid "Calendar file (*.ics)"
 msgstr "File di calendario (*.ics)"
 
 #: accessible_tools_ui.py:29
-#: client_timeshift.py:329
+#: client_timeshift.py:330
 #: dialogs_misc.py:304
 #: dialogs_misc.py:745
 #: dialogs_misc.py:812
@@ -609,6 +609,7 @@ msgstr "File di calendario (*.ics)"
 #: main.py:8457
 #: main.py:9750
 #: main.py:10255
+#: media_navigation_ui.py:187
 #: options.py:1069
 #: personal_tools_ui.py:95
 #: playlist.py:3322
@@ -746,7 +747,7 @@ msgstr "Le modifiche di ogni versione di {app}, dalla più recente. Le note dell
 #: main.py:10044
 #: personal_tools_ui.py:728
 #: planning_tools.py:103
-#: planning_ui.py:94
+#: planning_ui.py:95
 #: recording_library_ui.py:84
 msgid "Channel"
 msgstr "Canale"
@@ -760,8 +761,8 @@ msgstr "Canale"
 #: personal_tools_ui.py:517
 #: personal_tools_ui.py:571
 #: personal_tools_ui.py:723
-#: planning_ui.py:392
-#: planning_ui.py:460
+#: planning_ui.py:393
+#: planning_ui.py:461
 msgid "Channel Not Found"
 msgstr "Canale non trovato"
 
@@ -778,7 +779,7 @@ msgstr "Numero del canale"
 msgid "Channel number {number} was not found."
 msgstr "Il numero di canale {number} non è stato trovato."
 
-#: accessible_tools_ui.py:137
+#: accessible_tools_ui.py:197
 msgid "Channel: {name}"
 msgstr "Canale: {name}"
 
@@ -963,7 +964,7 @@ msgstr "Scegliere i giorni da lunedì a domenica."
 msgid "Classical"
 msgstr "Classica"
 
-#: planning_ui.py:103
+#: planning_ui.py:104
 msgid "Clear All Reminders"
 msgstr "Cancella tutti i promemoria"
 
@@ -987,7 +988,7 @@ msgstr "Cancellare la cronologia delle notifiche di questa sessione?"
 #: main.py:9973
 #: personal_tools_ui.py:95
 #: planning_tools_ui.py:196
-#: planning_ui.py:121
+#: planning_ui.py:122
 #: recording_conflicts_ui.py:105
 #: recording_library_ui.py:104
 #: recording_limits_ui.py:38
@@ -1306,7 +1307,7 @@ msgstr "Giorni dalla scadenza"
 
 #: main.py:10257
 #: personal_tools_ui.py:632
-#: planning_ui.py:102
+#: planning_ui.py:103
 #: playlist.py:3260
 #: session_tools_ui.py:64
 msgid "Delete"
@@ -1506,7 +1507,7 @@ msgstr "Download di {name}"
 msgid "Duration"
 msgstr "Durata"
 
-#: client_timeshift.py:303
+#: client_timeshift.py:304
 #: planning_tools.py:103
 msgid "Duration (seconds)"
 msgstr "Durata (secondi)"
@@ -1793,7 +1794,7 @@ msgid "Expected thumbprints: {thumbprints}."
 msgstr "Identificazioni previste: {thumbprints}."
 
 #: account_info.py:373
-#: planning_ui.py:161
+#: planning_ui.py:162
 msgid "Expired"
 msgstr "Scaduto"
 
@@ -1839,8 +1840,8 @@ msgstr "Esportazione salvata."
 #: main.py:10545
 #: planning_tools_ui.py:171
 #: planning_tools_ui.py:174
-#: planning_ui.py:104
-#: planning_ui.py:190
+#: planning_ui.py:105
+#: planning_ui.py:191
 msgid "Export to Calendar..."
 msgstr "Esporta nel calendario…"
 
@@ -2032,7 +2033,7 @@ msgstr "Avanti di 60 secondi"
 msgid "Found {count} devices:"
 msgstr "Trovati {count} dispositivi:"
 
-#: accessible_tools_ui.py:339
+#: accessible_tools_ui.py:399
 msgid "Free space could not be checked while recording:\n{path}"
 msgstr "Impossibile verificare lo spazio libero durante la registrazione:\n{path}"
 
@@ -2230,7 +2231,7 @@ msgstr "Importazione dei dati EPG…"
 
 #: main.py:7651
 #: media_navigation_ui.py:229
-#: planning_ui.py:237
+#: planning_ui.py:238
 #: viewing_tools_ui.py:408
 msgid "In Progress"
 msgstr "In corso"
@@ -2316,7 +2317,7 @@ msgstr "Mantenere il rinvio rispetto al nuovo orario di inizio? Scegliere No per
 msgid "Keep this output device?\n{name}"
 msgstr "Mantenere questo dispositivo di uscita?\n{name}"
 
-#: client_timeshift.py:49
+#: client_timeshift.py:50
 msgid "Keep up to this many minutes of live TV (1–30); 0 disables the local buffer."
 msgstr "Conservare da 1 a 30 minuti della diretta; 0 disattiva il buffer locale."
 
@@ -2371,7 +2372,7 @@ msgstr "Il tag dell'ultima versione è mancante o non valido."
 msgid "Launch Error"
 msgstr "Errore di avvio"
 
-#: planning_ui.py:95
+#: planning_ui.py:96
 msgid "Lead time (minutes)"
 msgstr "Anticipo (minuti)"
 
@@ -2389,7 +2390,7 @@ msgstr "Nome dell’elenco:"
 msgid "Live TV && Catch-up"
 msgstr "TV in diretta && Replay"
 
-#: client_timeshift.py:415
+#: client_timeshift.py:416
 msgid "Live input ended; retained history is still available."
 msgstr "Il flusso in diretta è terminato; la cronologia conservata rimane disponibile."
 
@@ -2425,7 +2426,7 @@ msgstr "Caricamento dei dettagli…"
 msgid "Loading episodes…"
 msgstr "Caricamento degli episodi…"
 
-#: accessible_tools_ui.py:143
+#: accessible_tools_ui.py:203
 #: personal_tools_ui.py:248
 msgid "Loading guide channels..."
 msgstr "Caricamento dei canali della guida..."
@@ -2440,12 +2441,12 @@ msgstr "Caricamento delle playlist..."
 msgid "Loading recordings..."
 msgstr "Caricamento delle registrazioni..."
 
-#: client_timeshift.py:50
-#: client_timeshift.py:62
-#: client_timeshift.py:68
-#: client_timeshift.py:110
-#: client_timeshift.py:243
-#: client_timeshift.py:379
+#: client_timeshift.py:51
+#: client_timeshift.py:63
+#: client_timeshift.py:69
+#: client_timeshift.py:111
+#: client_timeshift.py:244
+#: client_timeshift.py:380
 msgid "Local Live Buffer"
 msgstr "Buffer locale della diretta"
 
@@ -2507,7 +2508,7 @@ msgstr "I dati del programma corrispondono."
 msgid "Maximum connections"
 msgstr "Connessioni massime"
 
-#: client_timeshift.py:67
+#: client_timeshift.py:68
 msgid "Maximum local buffer size per session (MiB). Old data is removed when either limit is reached."
 msgstr "Dimensione massima del buffer locale per sessione (MiB). I dati più vecchi vengono eliminati al raggiungimento di uno dei limiti."
 
@@ -2524,8 +2525,8 @@ msgstr "Menu"
 msgid "Message from provider"
 msgstr "Messaggio dal provider"
 
-#: client_timeshift.py:68
-#: planning_ui.py:489
+#: client_timeshift.py:69
+#: planning_ui.py:490
 msgid "MiB:"
 msgstr "MiB:"
 
@@ -2538,7 +2539,7 @@ msgstr "Riduci a icona nella barra delle applicazioni"
 msgid "Minimum Free Space..."
 msgstr "Spazio libero minimo…"
 
-#: planning_ui.py:488
+#: planning_ui.py:489
 msgid "Minimum free space to keep before starting a recording (MiB):"
 msgstr "Spazio libero minimo richiesto prima di avviare una registrazione (MiB):"
 
@@ -2556,9 +2557,9 @@ msgstr "Minuti e secondi dopo i due punti devono essere inferiori a 60."
 msgid "Minutes before programme:"
 msgstr "Minuti prima del programma:"
 
-#: client_timeshift.py:50
+#: client_timeshift.py:51
 #: internal_player.py:3835
-#: planning_ui.py:24
+#: planning_ui.py:25
 msgid "Minutes:"
 msgstr "Minuti:"
 
@@ -2571,7 +2572,7 @@ msgstr "Perso"
 msgid "Monday"
 msgstr "Lunedì"
 
-#: accessible_tools_ui.py:106
+#: accessible_tools_ui.py:166
 msgid "Monitor free space while recording"
 msgstr "Controlla lo spazio libero durante la registrazione"
 
@@ -2603,8 +2604,8 @@ msgstr "Spostare le {count} registrazioni selezionate nel cestino delle registra
 msgid "Movies"
 msgstr "Film"
 
-#: accessible_tools_ui.py:262
-#: accessible_tools_ui.py:293
+#: accessible_tools_ui.py:322
+#: accessible_tools_ui.py:353
 #: internal_player.py:823
 #: shortcuts.py:86
 #: shortcuts.py:113
@@ -2752,7 +2753,7 @@ msgstr "Nessuna traccia audio disponibile"
 
 #: buffer_clip.py:15
 #: buffer_clip.py:89
-#: client_timeshift.py:299
+#: client_timeshift.py:300
 msgid "No buffered audio or video is available."
 msgstr "Il buffer non contiene audio o video da salvare."
 
@@ -2764,7 +2765,7 @@ msgstr "Non sono disponibili programmi in replay per questo canale."
 msgid "No changes were found to upcoming recording times."
 msgstr "Non sono state rilevate variazioni di orario per le prossime registrazioni."
 
-#: planning_ui.py:62
+#: planning_ui.py:63
 msgid "No changes were found to upcoming reminder times."
 msgstr "Gli orari dei prossimi promemoria non sono cambiati."
 
@@ -2822,7 +2823,7 @@ msgstr "Non sono stati segnalati dettagli di ffmpeg."
 msgid "No later subtitle."
 msgstr "Nessun sottotitolo successivo."
 
-#: client_timeshift.py:379
+#: client_timeshift.py:380
 msgid "No local live history is available."
 msgstr "Non è disponibile alcuna cronologia locale della diretta."
 
@@ -2896,7 +2897,7 @@ msgstr "La cronologia delle versioni non è disponibile."
 msgid "No release notes provided."
 msgstr "Non sono disponibili note di rilascio per questo aggiornamento."
 
-#: planning_ui.py:181
+#: planning_ui.py:182
 msgid "No reminders."
 msgstr "Nessun promemoria."
 
@@ -2997,7 +2998,7 @@ msgstr "Non è stato registrato nulla: il flusso è terminato prima di scrivere 
 msgid "Notification History"
 msgstr "Cronologia delle notifiche"
 
-#: accessible_tools_ui.py:282
+#: accessible_tools_ui.py:342
 msgid "Notification History..."
 msgstr "Cronologia delle notifiche..."
 
@@ -3006,11 +3007,11 @@ msgstr "Cronologia delle notifiche..."
 msgid "Notifications from this session:"
 msgstr "Notifiche di questa sessione:"
 
-#: planning_ui.py:161
+#: planning_ui.py:162
 msgid "Notified"
 msgstr "Notifica effettuata"
 
-#: planning_ui.py:23
+#: planning_ui.py:24
 msgid "Notify before the programme starts (minutes):"
 msgstr "Avvisa prima dell’inizio del programma (minuti):"
 
@@ -3018,7 +3019,7 @@ msgstr "Avvisa prima dell’inizio del programma (minuti):"
 msgid "Notify me of recording time changes after guide updates"
 msgstr "Segnala le variazioni di orario delle registrazioni dopo gli aggiornamenti della guida"
 
-#: planning_ui.py:108
+#: planning_ui.py:109
 msgid "Notify me of reminder time changes after guide updates"
 msgstr "Segnala i cambiamenti di orario dei promemoria dopo l’aggiornamento della guida"
 
@@ -3232,11 +3233,11 @@ msgid "Paused Recording Rules"
 msgstr "Regole di registrazione sospese"
 
 #: account_info.py:376
-#: planning_ui.py:160
+#: planning_ui.py:161
 msgid "Pending"
 msgstr "In attesa"
 
-#: planning_ui.py:426
+#: planning_ui.py:427
 msgid "Pending programme reminders: {count}.\n\nNotifications require the application to remain running. Exit anyway?"
 msgstr "Promemoria dei programmi in attesa: {count}.\n\nL’applicazione deve rimanere aperta per mostrare gli avvisi. Uscire comunque?"
 
@@ -3494,7 +3495,7 @@ msgstr "Premere Invio per riprodurre la registrazione dal punto selezionato."
 msgid "Press Escape to hide this window; the download continues. View > Show Downloads (Ctrl+Shift+D) brings it back."
 msgstr "Premi Esc per nascondere questa finestra; il download continua. Visualizza > Mostra download (Ctrl+Shift+D) la riporta in primo piano."
 
-#: accessible_tools_ui.py:213
+#: accessible_tools_ui.py:273
 msgid "Prevent Automatic Sleep While Recording"
 msgstr "Impedisci la sospensione automatica durante la registrazione"
 
@@ -3555,25 +3556,25 @@ msgid "Programme Guide by Time"
 msgstr "Guida ai programmi per orario"
 
 #: planning_tools_ui.py:180
-#: planning_ui.py:392
+#: planning_ui.py:393
 msgid "Programme Reminder"
 msgstr "Promemoria del programma"
 
-#: planning_ui.py:24
-#: planning_ui.py:59
-#: planning_ui.py:63
-#: planning_ui.py:82
-#: planning_ui.py:92
-#: planning_ui.py:116
-#: planning_ui.py:203
-#: planning_ui.py:228
-#: planning_ui.py:322
-#: planning_ui.py:334
-#: planning_ui.py:428
-#: planning_ui.py:435
-#: planning_ui.py:452
-#: planning_ui.py:460
-#: planning_ui.py:483
+#: planning_ui.py:25
+#: planning_ui.py:60
+#: planning_ui.py:64
+#: planning_ui.py:83
+#: planning_ui.py:93
+#: planning_ui.py:117
+#: planning_ui.py:204
+#: planning_ui.py:229
+#: planning_ui.py:323
+#: planning_ui.py:335
+#: planning_ui.py:429
+#: planning_ui.py:436
+#: planning_ui.py:453
+#: planning_ui.py:461
+#: planning_ui.py:484
 msgid "Programme Reminders"
 msgstr "Promemoria dei programmi"
 
@@ -3581,7 +3582,7 @@ msgstr "Promemoria dei programmi"
 msgid "Programme Reminders..."
 msgstr "Promemoria dei programmi…"
 
-#: accessible_tools_ui.py:141
+#: accessible_tools_ui.py:201
 msgid "Programme guide channels"
 msgstr "Canali della guida programmi"
 
@@ -3720,7 +3721,7 @@ msgstr "Registra ogni settimana"
 msgid "Record this airing instead?"
 msgstr "Registrare questa messa in onda al posto di quella originale?"
 
-#: accessible_tools_ui.py:248
+#: accessible_tools_ui.py:308
 #: main.py:4153
 #: main.py:4154
 #: main.py:4156
@@ -3808,7 +3809,7 @@ msgstr "Velocità di riproduzione della registrazione…"
 msgid "Recording Problem Times"
 msgstr "Tempi dei problemi di registrazione"
 
-#: accessible_tools_ui.py:103
+#: accessible_tools_ui.py:163
 msgid "Recording Space Monitor"
 msgstr "Controllo spazio per le registrazioni"
 
@@ -3816,9 +3817,9 @@ msgstr "Controllo spazio per le registrazioni"
 msgid "Recording Space Monitor..."
 msgstr "Controllo spazio per le registrazioni..."
 
-#: accessible_tools_ui.py:345
-#: planning_ui.py:489
-#: planning_ui.py:526
+#: accessible_tools_ui.py:405
+#: planning_ui.py:490
+#: planning_ui.py:527
 msgid "Recording Storage"
 msgstr "Spazio per le registrazioni"
 
@@ -3837,7 +3838,7 @@ msgstr "Limite di connessione per le registrazioni salvato."
 msgid "Recording folder:"
 msgstr "Cartella delle registrazioni:"
 
-#: planning_ui.py:509
+#: planning_ui.py:510
 msgid "Recording folder: {path}\nFree space: {free} MiB\nRequired reserve: {reserve} MiB.\n\nThis check does not guarantee sufficient space for the entire recording."
 msgstr "Cartella delle registrazioni: {path}\nSpazio libero: {free} MiB\nRiserva richiesta: {reserve} MiB.\n\nQuesto controllo non garantisce spazio sufficiente per l’intera registrazione."
 
@@ -3857,7 +3858,7 @@ msgstr "I metadati delle registrazioni superano il limite di dimensione. L’ind
 msgid "Recording of {name} ended unexpectedly (code {code}).\n\n{detail}"
 msgstr "La registrazione di {name} è terminata in modo imprevisto (codice {code}).\n\n{detail}"
 
-#: accessible_tools_ui.py:247
+#: accessible_tools_ui.py:307
 msgid "Recording power management failed:\n{error}"
 msgstr "Gestione dell’alimentazione per le registrazioni non riuscita:\n{error}"
 
@@ -3877,11 +3878,11 @@ msgstr "Programmazione della registrazione salvata."
 msgid "Recording scheduled.\n\nThe programme guide has not been imported yet, so the Scheduled Recordings window may not list anything, and this may be the only episode you can schedule. Import the guide from File > Import EPG to DB to see and schedule upcoming programmes."
 msgstr "Registrazione programmata.\n\nLa guida ai programmi non è ancora stata importata, quindi la finestra delle registrazioni programmate potrebbe non elencare nulla, e questa potrebbe essere l'unica episodio che puoi programmare. Importa la guida da File > Importa EPG nel database per vedere e programmare i programmi in arrivo."
 
-#: accessible_tools_ui.py:341
+#: accessible_tools_ui.py:401
 msgid "Recording space is critically low ({free} MiB). The {count} recording(s) on this drive are being stopped safely.\n{path}"
 msgstr "Lo spazio libero è insufficiente ({free} MiB). È in corso l’arresto controllato delle {count} registrazioni su questa unità.\n{path}"
 
-#: accessible_tools_ui.py:344
+#: accessible_tools_ui.py:404
 msgid "Recording space is running low: {free} MiB remains.\n{path}"
 msgstr "Lo spazio per le registrazioni sta per esaurirsi: restano {free} MiB.\n{path}"
 
@@ -3930,7 +3931,7 @@ msgstr "Copia di ripristino salvata e verificata. Ora scegli il backup da import
 #: main.py:10049
 #: main.py:10251
 #: personal_tools_ui.py:632
-#: planning_ui.py:120
+#: planning_ui.py:121
 #: playlist.py:3252
 #: recording_library_ui.py:101
 #: session_tools_ui.py:161
@@ -3973,7 +3974,7 @@ msgstr "Uscita"
 msgid "Relink Missing Channel..."
 msgstr "Riassocia il canale non disponibile..."
 
-#: accessible_tools_ui.py:264
+#: accessible_tools_ui.py:324
 msgid "Remember Volume for Each Channel"
 msgstr "Memorizza il volume di ogni canale"
 
@@ -3985,11 +3986,11 @@ msgstr "Ricorda di nuovo tra 5 minuti"
 msgid "Remind at Programme Start"
 msgstr "Ricorda all’inizio del programma"
 
-#: planning_ui.py:452
+#: planning_ui.py:453
 msgid "Reminder set."
 msgstr "Promemoria impostato."
 
-#: planning_ui.py:58
+#: planning_ui.py:59
 msgid "Reminder times have changed. Open Programme Reminders and choose Review Guide Changes."
 msgstr "Gli orari dei promemoria sono cambiati. Aprire i promemoria dei programmi e consultare le modifiche alla guida."
 
@@ -4009,7 +4010,7 @@ msgstr "Rimuovi cartella dalla libreria"
 msgid "Remove Saved Position"
 msgstr "Rimuovi posizione salvata"
 
-#: planning_ui.py:216
+#: planning_ui.py:217
 msgid "Remove all reminders?"
 msgstr "Rimuovere tutti i promemoria?"
 
@@ -4041,7 +4042,7 @@ msgstr "Rimuovi la sospensione"
 msgid "Remove the {count} selected scheduled recordings from the list? Recording files will be kept."
 msgstr "Rimuovere dall’elenco le {count} registrazioni programmate selezionate? I file saranno conservati."
 
-#: planning_ui.py:212
+#: planning_ui.py:213
 msgid "Remove this reminder?"
 msgstr "Rimuovere questo promemoria?"
 
@@ -4136,7 +4137,7 @@ msgstr "Torna alla diretta"
 
 #: main.py:10077
 #: planning_tools_ui.py:129
-#: planning_ui.py:106
+#: planning_ui.py:107
 #: recording_edits_ui.py:107
 #: recording_edits_ui.py:119
 msgid "Review Guide Changes..."
@@ -4146,7 +4147,7 @@ msgstr "Verifica le variazioni nella guida…"
 msgid "Review recent subtitles..."
 msgstr "Rivedi sottotitoli recenti..."
 
-#: client_timeshift.py:273
+#: client_timeshift.py:274
 msgid "Rewind Live TV"
 msgstr "Riavvolgi la TV in diretta"
 
@@ -4179,12 +4180,12 @@ msgstr "Salva"
 msgid "Save Queue..."
 msgstr "Salva coda…"
 
-#: client_timeshift.py:299
-#: client_timeshift.py:303
-#: client_timeshift.py:313
-#: client_timeshift.py:323
-#: client_timeshift.py:326
-#: client_timeshift.py:358
+#: client_timeshift.py:300
+#: client_timeshift.py:304
+#: client_timeshift.py:314
+#: client_timeshift.py:324
+#: client_timeshift.py:327
+#: client_timeshift.py:359
 #: internal_player.py:833
 msgid "Save Recent Broadcast..."
 msgstr "Salva gli ultimi minuti…"
@@ -4236,7 +4237,7 @@ msgstr "Posizioni di riproduzione salvate"
 msgid "Saved positions can only be restored in the built-in player. Select it and disconnect casting before continuing."
 msgstr "Le posizioni salvate possono essere ripristinate solo nel lettore integrato. Selezionalo e interrompi la trasmissione a un altro dispositivo."
 
-#: client_timeshift.py:357
+#: client_timeshift.py:358
 #: personal_tools_ui.py:403
 msgid "Saved to {path}."
 msgstr "File salvato in {path}."
@@ -4245,7 +4246,7 @@ msgstr "File salvato in {path}."
 msgid "Saving recording excerpt..."
 msgstr "Salvataggio dell’estratto in corso…"
 
-#: client_timeshift.py:328
+#: client_timeshift.py:329
 msgid "Saving the broadcast excerpt..."
 msgstr "Salvataggio dell’estratto della trasmissione…"
 
@@ -4301,7 +4302,7 @@ msgid "Schedule view"
 msgstr "Vista della programmazione"
 
 #: main.py:10292
-#: planning_ui.py:160
+#: planning_ui.py:161
 msgid "Scheduled"
 msgstr "Programmato"
 
@@ -4368,7 +4369,7 @@ msgstr "Cerca anche nelle descrizioni"
 msgid "Search for the replacement channel:"
 msgstr "Cerca il canale sostitutivo:"
 
-#: accessible_tools_ui.py:138
+#: accessible_tools_ui.py:198
 msgid "Search guide channels:"
 msgstr "Cerca canali della guida:"
 
@@ -4384,11 +4385,11 @@ msgstr "Ricerca dispositivi..."
 msgid "Searching programmes..."
 msgstr "Ricerca dei programmi..."
 
-#: client_timeshift.py:272
+#: client_timeshift.py:273
 msgid "Seconds behind the latest buffered picture; 0 returns to live."
 msgstr "Secondi di ritardo rispetto all’ultima immagine conservata; 0 torna alla diretta."
 
-#: client_timeshift.py:272
+#: client_timeshift.py:273
 #: internal_player.py:3847
 msgid "Seconds:"
 msgstr "Secondi:"
@@ -4416,7 +4417,7 @@ msgstr "Seleziona prima un canale."
 msgid "Select a channel to record first."
 msgstr "Seleziona prima un canale da registrare."
 
-#: accessible_tools_ui.py:351
+#: accessible_tools_ui.py:411
 msgid "Select a live channel first."
 msgstr "Selezionare prima un canale in diretta."
 
@@ -4428,7 +4429,7 @@ msgstr "Selezionare una registrazione mancata, non riuscita o parziale."
 msgid "Select a programme first."
 msgstr "Seleziona prima un programma."
 
-#: accessible_tools_ui.py:196
+#: accessible_tools_ui.py:256
 msgid "Select a programme guide channel, or choose automatic matching."
 msgstr "Selezionare un canale della guida o scegliere l’associazione automatica."
 
@@ -4521,7 +4522,7 @@ msgstr "Imposta cartella download..."
 #: main.py:10542
 #: personal_tools_ui.py:210
 #: personal_tools_ui.py:633
-#: planning_ui.py:101
+#: planning_ui.py:102
 msgid "Set Reminder..."
 msgstr "Imposta promemoria…"
 
@@ -4606,7 +4607,7 @@ msgstr "Mostra una finestra di dialogo"
 msgid "Show older releases (English)"
 msgstr "Mostra le versioni precedenti (in inglese)"
 
-#: accessible_tools_ui.py:190
+#: accessible_tools_ui.py:250
 msgid "Showing {count} of {total} matching channels. Refine the search if needed."
 msgstr "Visualizzati {count} canali su {total} corrispondenze. Affinare la ricerca se necessario."
 
@@ -4744,7 +4745,7 @@ msgstr "Avvia registrazione"
 msgid "Start of recording"
 msgstr "Inizio della registrazione"
 
-#: accessible_tools_ui.py:293
+#: accessible_tools_ui.py:353
 msgid "Start playback in the built-in player first."
 msgstr "Avviare prima la riproduzione nel lettore integrato."
 
@@ -4766,7 +4767,7 @@ msgstr "Inizia alle {start}: {title}"
 #: account_info.py:604
 #: main.py:10045
 #: planning_tools.py:103
-#: planning_ui.py:94
+#: planning_ui.py:95
 #: recording_library_ui.py:64
 #: recording_library_ui.py:85
 #: viewing_tools.py:164
@@ -4807,7 +4808,7 @@ msgstr "Ferma registrazione/i"
 msgid "Stop after Current Recording"
 msgstr "Ferma al termine della registrazione corrente"
 
-#: accessible_tools_ui.py:114
+#: accessible_tools_ui.py:174
 msgid "Stop below (MiB):"
 msgstr "Arresta al di sotto di (MiB):"
 
@@ -4815,11 +4816,11 @@ msgstr "Arresta al di sotto di (MiB):"
 msgid "Stop built-in playback after 1–1440 minutes; enter 0 to cancel the timer."
 msgstr "Interrompere la riproduzione integrata dopo 1–1440 minuti; inserire 0 per annullare il timer."
 
-#: client_timeshift.py:109
+#: client_timeshift.py:110
 msgid "Stop local buffered playback before switching to a cast device."
 msgstr "Arrestare la riproduzione locale memorizzata prima di passare a un dispositivo di trasmissione."
 
-#: accessible_tools_ui.py:111
+#: accessible_tools_ui.py:171
 msgid "Stop recordings safely when space is critically low"
 msgstr "Arresta correttamente le registrazioni quando lo spazio è critico"
 
@@ -5158,15 +5159,15 @@ msgstr "La libreria può contenere fino a 20 cartelle."
 msgid "The live buffer is switching sources. The scheduled recording could not start."
 msgstr "Il buffer della diretta sta cambiando sorgente. Impossibile avviare la registrazione programmata."
 
-#: client_timeshift.py:61
+#: client_timeshift.py:62
 msgid "The local buffer is still feeding a recording. Stop the recording before disabling it."
 msgstr "Il buffer locale alimenta ancora una registrazione. Arrestarla prima di disattivarlo."
 
-#: client_timeshift.py:402
+#: client_timeshift.py:403
 msgid "The local buffer stopped because its storage or input failed."
 msgstr "Il buffer locale si è arrestato a causa di un errore di archiviazione o della sorgente."
 
-#: client_timeshift.py:242
+#: client_timeshift.py:243
 msgid "The local live buffer could not start. No extra provider connection was opened. Disable the buffer to retry direct playback."
 msgstr "Impossibile avviare il buffer locale. Non è stata aperta alcuna connessione aggiuntiva al fornitore. Disattivare il buffer per riprovare la riproduzione diretta."
 
@@ -5183,7 +5184,7 @@ msgstr "La durata del contenuto non è ancora disponibile."
 msgid "The next episode starts in {seconds} seconds: {title}"
 msgstr "L’episodio successivo inizierà tra {seconds} secondi: {title}"
 
-#: client_timeshift.py:406
+#: client_timeshift.py:407
 msgid "The old buffered position expired; playback moved to the retained window."
 msgstr "La vecchia posizione è scaduta; la riproduzione è stata spostata nell’intervallo conservato."
 
@@ -5206,7 +5207,7 @@ msgstr "Operazione non riuscita:\n{error}"
 msgid "The passwords do not match."
 msgstr "Le password non corrispondono."
 
-#: client_timeshift.py:391
+#: client_timeshift.py:392
 msgid "The paused position expired. Playback resumed at the oldest retained picture."
 msgstr "La posizione in pausa è scaduta. La riproduzione riprende dall’immagine più vecchia conservata."
 
@@ -5242,7 +5243,7 @@ msgstr "Il lettore non ha raggiunto la posizione richiesta."
 msgid "The playlists changed while checking this content. Reopen Continue Watching and try again."
 msgstr "Le playlist sono cambiate durante la verifica. Riapri Continua a guardare e riprova."
 
-#: accessible_tools_ui.py:360
+#: accessible_tools_ui.py:420
 msgid "The playlists changed. Select the channel again."
 msgstr "Le playlist sono cambiate. Selezionare nuovamente il canale."
 
@@ -5250,7 +5251,7 @@ msgstr "Le playlist sono cambiate. Selezionare nuovamente il canale."
 msgid "The postponed alert falls outside the new time window."
 msgstr "L’avviso rinviato non rientra nel nuovo intervallo."
 
-#: planning_ui.py:71
+#: planning_ui.py:72
 #: playlist.py:2457
 #: recording_edits.py:77
 #: recording_edits.py:182
@@ -5259,7 +5260,7 @@ msgstr "L’avviso rinviato non rientra nel nuovo intervallo."
 msgid "The programme guide changed. Refresh the list and try again."
 msgstr "La guida è cambiata. Aggiorna l’elenco e riprova."
 
-#: planning_ui.py:434
+#: planning_ui.py:435
 msgid "The programme has already started or its times are invalid."
 msgstr "Il programma è già iniziato oppure i suoi orari non sono validi."
 
@@ -5392,9 +5393,9 @@ msgstr "Il promemoria può essere rinviato solo a un momento successivo prima de
 msgid "The reminder changed or the programme has started. Review the times again."
 msgstr "Il promemoria è cambiato oppure il programma è già iniziato. Ricontrollare gli orari."
 
-#: planning_ui.py:227
-#: planning_ui.py:321
-#: planning_ui.py:482
+#: planning_ui.py:228
+#: planning_ui.py:322
+#: planning_ui.py:483
 msgid "The reminder operation failed:\n{error}"
 msgstr "L’operazione sui promemoria non è riuscita:\n{error}"
 
@@ -5438,7 +5439,7 @@ msgstr "La traccia di sottotitoli selezionata è pronta per la lettura ad alta v
 msgid "The server did not report any account details."
 msgstr "Il server non ha comunicato alcun dettaglio sull'account."
 
-#: accessible_tools_ui.py:316
+#: accessible_tools_ui.py:376
 #: main.py:4359
 #: personal_tools_ui.py:764
 #: personal_tools_ui.py:774
@@ -5465,7 +5466,7 @@ msgstr "L'aggiornamento alla v{version} non è stato completato, quindi {app} è
 msgid "The user guide could not be opened: {error}"
 msgstr "Impossibile aprire la guida utente: {error}"
 
-#: accessible_tools_ui.py:123
+#: accessible_tools_ui.py:183
 msgid "The warning threshold must be at least as high as the stop threshold."
 msgstr "La soglia di avviso non può essere inferiore a quella di arresto."
 
@@ -5591,7 +5592,7 @@ msgstr "Giovedì"
 #: main.py:10042
 #: main.py:10449
 #: media_navigation_ui.py:25
-#: planning_ui.py:93
+#: planning_ui.py:94
 msgid "Time"
 msgstr "Ora"
 
@@ -5603,7 +5604,7 @@ msgstr "Tempo rimanente: {time}"
 #: main.py:10450
 #: personal_tools_ui.py:137
 #: planning_tools.py:103
-#: planning_ui.py:93
+#: planning_ui.py:94
 #: recording_conflicts_ui.py:35
 #: recording_library_ui.py:69
 #: recording_library_ui.py:84
@@ -5731,7 +5732,7 @@ msgid "Unknown command."
 msgstr "Comando sconosciuto."
 
 #: main.py:3524
-#: planning_ui.py:166
+#: planning_ui.py:167
 #: recording_conflicts_ui.py:21
 #: resume_dialogs.py:88
 msgid "Unknown time"
@@ -5846,7 +5847,7 @@ msgstr "Gli aggiornamenti sono supportati solo nelle build di Windows."
 msgid "Updating {app}"
 msgstr "Aggiornamento di {app}"
 
-#: accessible_tools_ui.py:145
+#: accessible_tools_ui.py:205
 msgid "Use Automatic Matching"
 msgstr "Usa associazione automatica"
 
@@ -5951,11 +5952,11 @@ msgstr "Alza il volume"
 msgid "Volume:"
 msgstr "Livello del volume:"
 
-#: accessible_tools_ui.py:214
+#: accessible_tools_ui.py:274
 msgid "Wake for Scheduled Recordings (Windows)"
 msgstr "Riattiva per le registrazioni pianificate (Windows)"
 
-#: accessible_tools_ui.py:109
+#: accessible_tools_ui.py:169
 msgid "Warn below (MiB):"
 msgstr "Avvisa al di sotto di (MiB):"
 
@@ -6187,7 +6188,7 @@ msgstr "{position} di {count}: {title}"
 msgid "{time} (estimated) – {message}"
 msgstr "{time} (stima) – {message}"
 
-#: planning_ui.py:345
+#: planning_ui.py:346
 msgid "{title}\n{channel}\nStarts: {time}"
 msgstr "{title}\n{channel}\nInizio: {time}"
 

@@ -28,8 +28,8 @@ msgstr "(चैनल का नाम उपलब्ध नहीं है)"
 
 #: channel_widgets.py:447
 #: dialogs_misc.py:629
-#: planning_ui.py:168
-#: planning_ui.py:346
+#: planning_ui.py:169
+#: planning_ui.py:347
 #: recording_conflicts_ui.py:146
 #: recording_conflicts_ui.py:185
 msgid "(No title)"
@@ -331,11 +331,11 @@ msgstr "आगे की रिकॉर्डिंग पर भी लाग�
 msgid "Arrow keys adjust the focused slider by one decibel. Changes preview while you listen."
 msgstr "तीर कुंजियाँ केंद्रित स्लाइडर को एक डेसिबल बदलती हैं। बदलाव तुरंत सुनाई देते हैं।"
 
-#: accessible_tools_ui.py:130
+#: accessible_tools_ui.py:190
 msgid "Assign Programme Guide"
 msgstr "कार्यक्रम गाइड जोड़ें"
 
-#: accessible_tools_ui.py:285
+#: accessible_tools_ui.py:345
 msgid "Assign Programme Guide..."
 msgstr "कार्यक्रम गाइड जोड़ें..."
 
@@ -465,7 +465,7 @@ msgstr "स्वचालित"
 msgid "Automatic Announcements"
 msgstr "स्वचालित घोषणाएँ"
 
-#: accessible_tools_ui.py:251
+#: accessible_tools_ui.py:311
 msgid "Automatically Play the Next Episode"
 msgstr "अगला एपिसोड अपने आप चलाएँ"
 
@@ -483,7 +483,7 @@ msgstr "उपलब्धता"
 msgid "Available"
 msgstr "उपलब्ध"
 
-#: client_timeshift.py:302
+#: client_timeshift.py:303
 msgid "Available history: {seconds} seconds."
 msgstr "पिछले {seconds} सेकंड उपलब्ध हैं।"
 
@@ -593,12 +593,12 @@ msgstr "CSV फ़ाइल (*.csv)"
 
 #: planning_tools_ui.py:57
 #: planning_tools_ui.py:174
-#: planning_ui.py:190
+#: planning_ui.py:191
 msgid "Calendar file (*.ics)"
 msgstr "कैलेंडर फ़ाइल (*.ics)"
 
 #: accessible_tools_ui.py:29
-#: client_timeshift.py:329
+#: client_timeshift.py:330
 #: dialogs_misc.py:304
 #: dialogs_misc.py:745
 #: dialogs_misc.py:812
@@ -609,6 +609,7 @@ msgstr "कैलेंडर फ़ाइल (*.ics)"
 #: main.py:8457
 #: main.py:9750
 #: main.py:10255
+#: media_navigation_ui.py:187
 #: options.py:1069
 #: personal_tools_ui.py:95
 #: playlist.py:3322
@@ -746,7 +747,7 @@ msgstr "{app} के हर संस्करण में हुए बदल�
 #: main.py:10044
 #: personal_tools_ui.py:728
 #: planning_tools.py:103
-#: planning_ui.py:94
+#: planning_ui.py:95
 #: recording_library_ui.py:84
 msgid "Channel"
 msgstr "चैनल"
@@ -760,8 +761,8 @@ msgstr "चैनल"
 #: personal_tools_ui.py:517
 #: personal_tools_ui.py:571
 #: personal_tools_ui.py:723
-#: planning_ui.py:392
-#: planning_ui.py:460
+#: planning_ui.py:393
+#: planning_ui.py:461
 msgid "Channel Not Found"
 msgstr "चैनल नहीं मिला"
 
@@ -778,7 +779,7 @@ msgstr "चैनल नंबर"
 msgid "Channel number {number} was not found."
 msgstr "चैनल नंबर {number} नहीं मिला।"
 
-#: accessible_tools_ui.py:137
+#: accessible_tools_ui.py:197
 msgid "Channel: {name}"
 msgstr "चैनल: {name}"
 
@@ -963,7 +964,7 @@ msgstr "सोमवार से रविवार तक सप्ताह �
 msgid "Classical"
 msgstr "शास्त्रीय"
 
-#: planning_ui.py:103
+#: planning_ui.py:104
 msgid "Clear All Reminders"
 msgstr "सभी अनुस्मारक मिटाएँ"
 
@@ -987,7 +988,7 @@ msgstr "क्या इस सत्र की सूचनाओं का इ
 #: main.py:9973
 #: personal_tools_ui.py:95
 #: planning_tools_ui.py:196
-#: planning_ui.py:121
+#: planning_ui.py:122
 #: recording_conflicts_ui.py:105
 #: recording_library_ui.py:104
 #: recording_limits_ui.py:38
@@ -1306,7 +1307,7 @@ msgstr "समाप्ति के बाद के दिन"
 
 #: main.py:10257
 #: personal_tools_ui.py:632
-#: planning_ui.py:102
+#: planning_ui.py:103
 #: playlist.py:3260
 #: session_tools_ui.py:64
 msgid "Delete"
@@ -1506,7 +1507,7 @@ msgstr "{name} डाउनलोड हो रहा है"
 msgid "Duration"
 msgstr "अवधि"
 
-#: client_timeshift.py:303
+#: client_timeshift.py:304
 #: planning_tools.py:103
 msgid "Duration (seconds)"
 msgstr "अवधि (सेकंड)"
@@ -1793,7 +1794,7 @@ msgid "Expected thumbprints: {thumbprints}."
 msgstr "अपेक्षित थंबप्रिंट: {thumbprints}।"
 
 #: account_info.py:373
-#: planning_ui.py:161
+#: planning_ui.py:162
 msgid "Expired"
 msgstr "समाप्त"
 
@@ -1839,8 +1840,8 @@ msgstr "निर्यात सहेजा गया।"
 #: main.py:10545
 #: planning_tools_ui.py:171
 #: planning_tools_ui.py:174
-#: planning_ui.py:104
-#: planning_ui.py:190
+#: planning_ui.py:105
+#: planning_ui.py:191
 msgid "Export to Calendar..."
 msgstr "कैलेंडर में निर्यात करें…"
 
@@ -2032,7 +2033,7 @@ msgstr "60 सेकंड आगे"
 msgid "Found {count} devices:"
 msgstr "{count} डिवाइस मिले:"
 
-#: accessible_tools_ui.py:339
+#: accessible_tools_ui.py:399
 msgid "Free space could not be checked while recording:\n{path}"
 msgstr "रिकॉर्डिंग के दौरान खाली स्थान की जाँच नहीं हो सकी:\n{path}"
 
@@ -2230,7 +2231,7 @@ msgstr "EPG डेटा आयात हो रहा है…"
 
 #: main.py:7651
 #: media_navigation_ui.py:229
-#: planning_ui.py:237
+#: planning_ui.py:238
 #: viewing_tools_ui.py:408
 msgid "In Progress"
 msgstr "प्रगति पर"
@@ -2316,7 +2317,7 @@ msgstr "क्या अनुस्मारक को नए प्रार�
 msgid "Keep this output device?\n{name}"
 msgstr "क्या यह आउटपुट डिवाइस रखें?\n{name}"
 
-#: client_timeshift.py:49
+#: client_timeshift.py:50
 msgid "Keep up to this many minutes of live TV (1–30); 0 disables the local buffer."
 msgstr "लाइव टीवी के 1–30 मिनट सुरक्षित रखें; 0 से स्थानीय बफ़र बंद होता है।"
 
@@ -2371,7 +2372,7 @@ msgstr "नवीनतम रिलीज़ टैग गायब या अ�
 msgid "Launch Error"
 msgstr "लॉन्च त्रुटि"
 
-#: planning_ui.py:95
+#: planning_ui.py:96
 msgid "Lead time (minutes)"
 msgstr "पहले सूचना (मिनट)"
 
@@ -2389,7 +2390,7 @@ msgstr "सूची का नाम:"
 msgid "Live TV && Catch-up"
 msgstr "लाइव टीवी && कैच-अप"
 
-#: client_timeshift.py:415
+#: client_timeshift.py:416
 msgid "Live input ended; retained history is still available."
 msgstr "लाइव इनपुट समाप्त हो गया; सुरक्षित इतिहास अब भी उपलब्ध है।"
 
@@ -2425,7 +2426,7 @@ msgstr "विवरण लोड हो रहे हैं…"
 msgid "Loading episodes…"
 msgstr "एपिसोड लोड हो रहे हैं…"
 
-#: accessible_tools_ui.py:143
+#: accessible_tools_ui.py:203
 #: personal_tools_ui.py:248
 msgid "Loading guide channels..."
 msgstr "गाइड के चैनल लोड हो रहे हैं..."
@@ -2440,12 +2441,12 @@ msgstr "प्लेलिस्ट लोड हो रही हैं..."
 msgid "Loading recordings..."
 msgstr "रिकॉर्डिंग लोड हो रही हैं..."
 
-#: client_timeshift.py:50
-#: client_timeshift.py:62
-#: client_timeshift.py:68
-#: client_timeshift.py:110
-#: client_timeshift.py:243
-#: client_timeshift.py:379
+#: client_timeshift.py:51
+#: client_timeshift.py:63
+#: client_timeshift.py:69
+#: client_timeshift.py:111
+#: client_timeshift.py:244
+#: client_timeshift.py:380
 msgid "Local Live Buffer"
 msgstr "स्थानीय लाइव बफ़र"
 
@@ -2507,7 +2508,7 @@ msgstr "कार्यक्रम का विवरण मेल खात�
 msgid "Maximum connections"
 msgstr "अधिकतम कनेक्शन"
 
-#: client_timeshift.py:67
+#: client_timeshift.py:68
 msgid "Maximum local buffer size per session (MiB). Old data is removed when either limit is reached."
 msgstr "प्रति सत्र स्थानीय बफ़र का अधिकतम आकार (MiB)। किसी भी सीमा तक पहुँचने पर सबसे पुराना डेटा हटाया जाता है।"
 
@@ -2524,8 +2525,8 @@ msgstr "मेनू"
 msgid "Message from provider"
 msgstr "प्रदाता का संदेश"
 
-#: client_timeshift.py:68
-#: planning_ui.py:489
+#: client_timeshift.py:69
+#: planning_ui.py:490
 msgid "MiB:"
 msgstr "MiB:"
 
@@ -2538,7 +2539,7 @@ msgstr "सिस्टम ट्रे में छोटा करें"
 msgid "Minimum Free Space..."
 msgstr "न्यूनतम खाली जगह…"
 
-#: planning_ui.py:488
+#: planning_ui.py:489
 msgid "Minimum free space to keep before starting a recording (MiB):"
 msgstr "रिकॉर्डिंग शुरू करने से पहले आवश्यक न्यूनतम खाली जगह (MiB):"
 
@@ -2556,9 +2557,9 @@ msgstr "कोलन के बाद मिनट और सेकंड का
 msgid "Minutes before programme:"
 msgstr "कार्यक्रम से पहले के मिनट:"
 
-#: client_timeshift.py:50
+#: client_timeshift.py:51
 #: internal_player.py:3835
-#: planning_ui.py:24
+#: planning_ui.py:25
 msgid "Minutes:"
 msgstr "मिनट:"
 
@@ -2571,7 +2572,7 @@ msgstr "छूट गया"
 msgid "Monday"
 msgstr "सोमवार"
 
-#: accessible_tools_ui.py:106
+#: accessible_tools_ui.py:166
 msgid "Monitor free space while recording"
 msgstr "रिकॉर्डिंग के दौरान खाली स्थान पर नज़र रखें"
 
@@ -2603,8 +2604,8 @@ msgstr "क्या चुनी गई {count} रिकॉर्डिंग 
 msgid "Movies"
 msgstr "फ़िल्में"
 
-#: accessible_tools_ui.py:262
-#: accessible_tools_ui.py:293
+#: accessible_tools_ui.py:322
+#: accessible_tools_ui.py:353
 #: internal_player.py:823
 #: shortcuts.py:86
 #: shortcuts.py:113
@@ -2752,7 +2753,7 @@ msgstr "कोई ऑडियो ट्रैक उपलब्ध नही�
 
 #: buffer_clip.py:15
 #: buffer_clip.py:89
-#: client_timeshift.py:299
+#: client_timeshift.py:300
 msgid "No buffered audio or video is available."
 msgstr "बफ़र में सहेजने के लिए ऑडियो या वीडियो नहीं है।"
 
@@ -2764,7 +2765,7 @@ msgstr "इस चैनल के लिए कोई कैच-अप का�
 msgid "No changes were found to upcoming recording times."
 msgstr "आगामी रिकॉर्डिंग के समय में कोई बदलाव नहीं मिला।"
 
-#: planning_ui.py:62
+#: planning_ui.py:63
 msgid "No changes were found to upcoming reminder times."
 msgstr "आगामी अनुस्मारकों के समय में कोई बदलाव नहीं मिला।"
 
@@ -2822,7 +2823,7 @@ msgstr "कोई ffmpeg विवरण रिपोर्ट नहीं क�
 msgid "No later subtitle."
 msgstr "इसके बाद कोई उपशीर्षक नहीं है।"
 
-#: client_timeshift.py:379
+#: client_timeshift.py:380
 msgid "No local live history is available."
 msgstr "स्थानीय लाइव इतिहास उपलब्ध नहीं है।"
 
@@ -2896,7 +2897,7 @@ msgstr "कोई रिलीज़ इतिहास उपलब्ध न�
 msgid "No release notes provided."
 msgstr "इस अपडेट के लिए रिलीज़ नोट उपलब्ध नहीं हैं।"
 
-#: planning_ui.py:181
+#: planning_ui.py:182
 msgid "No reminders."
 msgstr "कोई अनुस्मारक नहीं है।"
 
@@ -2997,7 +2998,7 @@ msgstr "कुछ भी रिकॉर्ड नहीं हुआ: स्ट
 msgid "Notification History"
 msgstr "सूचनाओं का इतिहास"
 
-#: accessible_tools_ui.py:282
+#: accessible_tools_ui.py:342
 msgid "Notification History..."
 msgstr "सूचनाओं का इतिहास..."
 
@@ -3006,11 +3007,11 @@ msgstr "सूचनाओं का इतिहास..."
 msgid "Notifications from this session:"
 msgstr "इस सत्र की सूचनाएँ:"
 
-#: planning_ui.py:161
+#: planning_ui.py:162
 msgid "Notified"
 msgstr "सूचना दी गई"
 
-#: planning_ui.py:23
+#: planning_ui.py:24
 msgid "Notify before the programme starts (minutes):"
 msgstr "कार्यक्रम शुरू होने से पहले सूचना दें (मिनट):"
 
@@ -3018,7 +3019,7 @@ msgstr "कार्यक्रम शुरू होने से पहल�
 msgid "Notify me of recording time changes after guide updates"
 msgstr "कार्यक्रम गाइड अपडेट होने पर रिकॉर्डिंग के समय में बदलाव की सूचना दें"
 
-#: planning_ui.py:108
+#: planning_ui.py:109
 msgid "Notify me of reminder time changes after guide updates"
 msgstr "कार्यक्रम गाइड अपडेट होने पर अनुस्मारक के समय में बदलाव की सूचना दें"
 
@@ -3232,11 +3233,11 @@ msgid "Paused Recording Rules"
 msgstr "रोके गए रिकॉर्डिंग नियम"
 
 #: account_info.py:376
-#: planning_ui.py:160
+#: planning_ui.py:161
 msgid "Pending"
 msgstr "लंबित"
 
-#: planning_ui.py:426
+#: planning_ui.py:427
 msgid "Pending programme reminders: {count}.\n\nNotifications require the application to remain running. Exit anyway?"
 msgstr "लंबित कार्यक्रम अनुस्मारक: {count}।\n\nसूचनाएँ दिखाने के लिए अनुप्रयोग चालू रहना चाहिए। फिर भी बाहर निकलें?"
 
@@ -3494,7 +3495,7 @@ msgstr "चुने गए समय से रिकॉर्डिंग च�
 msgid "Press Escape to hide this window; the download continues. View > Show Downloads (Ctrl+Shift+D) brings it back."
 msgstr "इस विंडो को छिपाने के लिए Escape दबाएँ; डाउनलोड जारी रहता है। दृश्य > डाउनलोड दिखाएँ (Ctrl+Shift+D) इसे वापस लाता है।"
 
-#: accessible_tools_ui.py:213
+#: accessible_tools_ui.py:273
 msgid "Prevent Automatic Sleep While Recording"
 msgstr "रिकॉर्डिंग के दौरान अपने आप स्लीप मोड में जाने से रोकें"
 
@@ -3555,25 +3556,25 @@ msgid "Programme Guide by Time"
 msgstr "समय के अनुसार कार्यक्रम गाइड"
 
 #: planning_tools_ui.py:180
-#: planning_ui.py:392
+#: planning_ui.py:393
 msgid "Programme Reminder"
 msgstr "कार्यक्रम अनुस्मारक"
 
-#: planning_ui.py:24
-#: planning_ui.py:59
-#: planning_ui.py:63
-#: planning_ui.py:82
-#: planning_ui.py:92
-#: planning_ui.py:116
-#: planning_ui.py:203
-#: planning_ui.py:228
-#: planning_ui.py:322
-#: planning_ui.py:334
-#: planning_ui.py:428
-#: planning_ui.py:435
-#: planning_ui.py:452
-#: planning_ui.py:460
-#: planning_ui.py:483
+#: planning_ui.py:25
+#: planning_ui.py:60
+#: planning_ui.py:64
+#: planning_ui.py:83
+#: planning_ui.py:93
+#: planning_ui.py:117
+#: planning_ui.py:204
+#: planning_ui.py:229
+#: planning_ui.py:323
+#: planning_ui.py:335
+#: planning_ui.py:429
+#: planning_ui.py:436
+#: planning_ui.py:453
+#: planning_ui.py:461
+#: planning_ui.py:484
 msgid "Programme Reminders"
 msgstr "कार्यक्रम अनुस्मारक"
 
@@ -3581,7 +3582,7 @@ msgstr "कार्यक्रम अनुस्मारक"
 msgid "Programme Reminders..."
 msgstr "कार्यक्रम अनुस्मारक…"
 
-#: accessible_tools_ui.py:141
+#: accessible_tools_ui.py:201
 msgid "Programme guide channels"
 msgstr "कार्यक्रम गाइड के चैनल"
 
@@ -3720,7 +3721,7 @@ msgstr "हर हफ़्ते रिकॉर्ड करें"
 msgid "Record this airing instead?"
 msgstr "क्या इसकी जगह यह प्रसारण रिकॉर्ड करें?"
 
-#: accessible_tools_ui.py:248
+#: accessible_tools_ui.py:308
 #: main.py:4153
 #: main.py:4154
 #: main.py:4156
@@ -3808,7 +3809,7 @@ msgstr "रिकॉर्डिंग की प्लेबैक गति…
 msgid "Recording Problem Times"
 msgstr "रिकॉर्डिंग की समस्याओं का समय"
 
-#: accessible_tools_ui.py:103
+#: accessible_tools_ui.py:163
 msgid "Recording Space Monitor"
 msgstr "रिकॉर्डिंग स्थान की निगरानी"
 
@@ -3816,9 +3817,9 @@ msgstr "रिकॉर्डिंग स्थान की निगरान
 msgid "Recording Space Monitor..."
 msgstr "रिकॉर्डिंग स्थान की निगरानी..."
 
-#: accessible_tools_ui.py:345
-#: planning_ui.py:489
-#: planning_ui.py:526
+#: accessible_tools_ui.py:405
+#: planning_ui.py:490
+#: planning_ui.py:527
 msgid "Recording Storage"
 msgstr "रिकॉर्डिंग संग्रहण"
 
@@ -3837,7 +3838,7 @@ msgstr "रिकॉर्डिंग कनेक्शन की सीमा
 msgid "Recording folder:"
 msgstr "रिकॉर्डिंग फ़ोल्डर:"
 
-#: planning_ui.py:509
+#: planning_ui.py:510
 msgid "Recording folder: {path}\nFree space: {free} MiB\nRequired reserve: {reserve} MiB.\n\nThis check does not guarantee sufficient space for the entire recording."
 msgstr "रिकॉर्डिंग फ़ोल्डर: {path}\nखाली जगह: {free} MiB\nआवश्यक आरक्षित जगह: {reserve} MiB।\n\nयह जाँच पूरी रिकॉर्डिंग के लिए पर्याप्त जगह की गारंटी नहीं देती।"
 
@@ -3857,7 +3858,7 @@ msgstr "रिकॉर्डिंग मेटाडेटा आकार स
 msgid "Recording of {name} ended unexpectedly (code {code}).\n\n{detail}"
 msgstr "{name} की रिकॉर्डिंग अप्रत्याशित रूप से समाप्त हुई (कोड {code})।\n\n{detail}"
 
-#: accessible_tools_ui.py:247
+#: accessible_tools_ui.py:307
 msgid "Recording power management failed:\n{error}"
 msgstr "रिकॉर्डिंग के लिए पावर प्रबंधन विफल रहा:\n{error}"
 
@@ -3877,11 +3878,11 @@ msgstr "रिकॉर्डिंग समय-सारणी सहेजी
 msgid "Recording scheduled.\n\nThe programme guide has not been imported yet, so the Scheduled Recordings window may not list anything, and this may be the only episode you can schedule. Import the guide from File > Import EPG to DB to see and schedule upcoming programmes."
 msgstr "रिकॉर्डिंग निर्धारित हुई।\n\nप्रोग्राम गाइड अभी आयात नहीं हुई है, इसलिए निर्धारित रिकॉर्डिंग विंडो में कुछ भी नहीं दिख सकता, और यह एकमात्र एपिसोड हो सकता है जिसे आप निर्धारित कर सकें। आने वाले प्रोग्राम देखने और निर्धारित करने के लिए फ़ाइल > EPG को डेटाबेस में आयात करें से गाइड आयात करें।"
 
-#: accessible_tools_ui.py:341
+#: accessible_tools_ui.py:401
 msgid "Recording space is critically low ({free} MiB). The {count} recording(s) on this drive are being stopped safely.\n{path}"
 msgstr "खाली स्थान बहुत कम है ({free} MiB)। इस ड्राइव की {count} रिकॉर्डिंग सही प्रक्रिया से रोकी जा रही हैं।\n{path}"
 
-#: accessible_tools_ui.py:344
+#: accessible_tools_ui.py:404
 msgid "Recording space is running low: {free} MiB remains.\n{path}"
 msgstr "रिकॉर्डिंग के लिए स्थान कम हो रहा है: {free} MiB बाकी है।\n{path}"
 
@@ -3930,7 +3931,7 @@ msgstr "रिकवरी प्रति सहेजी और सत्य�
 #: main.py:10049
 #: main.py:10251
 #: personal_tools_ui.py:632
-#: planning_ui.py:120
+#: planning_ui.py:121
 #: playlist.py:3252
 #: recording_library_ui.py:101
 #: session_tools_ui.py:161
@@ -3973,7 +3974,7 @@ msgstr "रिलीज़"
 msgid "Relink Missing Channel..."
 msgstr "अनुपलब्ध चैनल को फिर से जोड़ें..."
 
-#: accessible_tools_ui.py:264
+#: accessible_tools_ui.py:324
 msgid "Remember Volume for Each Channel"
 msgstr "हर चैनल की आवाज़ का स्तर याद रखें"
 
@@ -3985,11 +3986,11 @@ msgstr "5 मिनट बाद फिर याद दिलाएँ"
 msgid "Remind at Programme Start"
 msgstr "कार्यक्रम शुरू होने पर याद दिलाएँ"
 
-#: planning_ui.py:452
+#: planning_ui.py:453
 msgid "Reminder set."
 msgstr "अनुस्मारक सेट हो गया।"
 
-#: planning_ui.py:58
+#: planning_ui.py:59
 msgid "Reminder times have changed. Open Programme Reminders and choose Review Guide Changes."
 msgstr "अनुस्मारकों के समय बदल गए हैं। कार्यक्रम अनुस्मारक खोलें और गाइड में हुए बदलावों की समीक्षा करें।"
 
@@ -4009,7 +4010,7 @@ msgstr "लाइब्रेरी से फ़ोल्डर हटाएँ
 msgid "Remove Saved Position"
 msgstr "सहेजी गई स्थिति हटाएँ"
 
-#: planning_ui.py:216
+#: planning_ui.py:217
 msgid "Remove all reminders?"
 msgstr "सभी अनुस्मारक हटाएँ?"
 
@@ -4041,7 +4042,7 @@ msgstr "विराम हटाएँ"
 msgid "Remove the {count} selected scheduled recordings from the list? Recording files will be kept."
 msgstr "क्या चुनी गई {count} निर्धारित रिकॉर्डिंग सूची से हटाना चाहते हैं? रिकॉर्डिंग फ़ाइलें सुरक्षित रहेंगी।"
 
-#: planning_ui.py:212
+#: planning_ui.py:213
 msgid "Remove this reminder?"
 msgstr "यह अनुस्मारक हटाएँ?"
 
@@ -4136,7 +4137,7 @@ msgstr "लाइव पर लौटें"
 
 #: main.py:10077
 #: planning_tools_ui.py:129
-#: planning_ui.py:106
+#: planning_ui.py:107
 #: recording_edits_ui.py:107
 #: recording_edits_ui.py:119
 msgid "Review Guide Changes..."
@@ -4146,7 +4147,7 @@ msgstr "गाइड में बदलाव जाँचें…"
 msgid "Review recent subtitles..."
 msgstr "हालिया उपशीर्षक समीक्षा..."
 
-#: client_timeshift.py:273
+#: client_timeshift.py:274
 msgid "Rewind Live TV"
 msgstr "लाइव टीवी पीछे करें"
 
@@ -4179,12 +4180,12 @@ msgstr "सहेजें"
 msgid "Save Queue..."
 msgstr "कतार सहेजें…"
 
-#: client_timeshift.py:299
-#: client_timeshift.py:303
-#: client_timeshift.py:313
-#: client_timeshift.py:323
-#: client_timeshift.py:326
-#: client_timeshift.py:358
+#: client_timeshift.py:300
+#: client_timeshift.py:304
+#: client_timeshift.py:314
+#: client_timeshift.py:324
+#: client_timeshift.py:327
+#: client_timeshift.py:359
 #: internal_player.py:833
 msgid "Save Recent Broadcast..."
 msgstr "पिछले कुछ मिनट सहेजें…"
@@ -4236,7 +4237,7 @@ msgstr "सहेजी गई प्लेबैक स्थितियाँ
 msgid "Saved positions can only be restored in the built-in player. Select it and disconnect casting before continuing."
 msgstr "सहेजी गई स्थितियाँ केवल अंतर्निहित प्लेयर में बहाल की जा सकती हैं। उसे चुनें और दूसरे उपकरण पर कास्टिंग बंद करें।"
 
-#: client_timeshift.py:357
+#: client_timeshift.py:358
 #: personal_tools_ui.py:403
 msgid "Saved to {path}."
 msgstr "फ़ाइल {path} में सहेजी गई।"
@@ -4245,7 +4246,7 @@ msgstr "फ़ाइल {path} में सहेजी गई।"
 msgid "Saving recording excerpt..."
 msgstr "रिकॉर्डिंग का अंश सहेजा जा रहा है…"
 
-#: client_timeshift.py:328
+#: client_timeshift.py:329
 msgid "Saving the broadcast excerpt..."
 msgstr "प्रसारण का अंश सहेजा जा रहा है…"
 
@@ -4301,7 +4302,7 @@ msgid "Schedule view"
 msgstr "अनुसूची का दृश्य"
 
 #: main.py:10292
-#: planning_ui.py:160
+#: planning_ui.py:161
 msgid "Scheduled"
 msgstr "शेड्यूल किया गया"
 
@@ -4368,7 +4369,7 @@ msgstr "विवरण में भी खोजें"
 msgid "Search for the replacement channel:"
 msgstr "वैकल्पिक चैनल खोजें:"
 
-#: accessible_tools_ui.py:138
+#: accessible_tools_ui.py:198
 msgid "Search guide channels:"
 msgstr "गाइड के चैनल खोजें:"
 
@@ -4384,11 +4385,11 @@ msgstr "डिवाइस खोजे जा रहे हैं..."
 msgid "Searching programmes..."
 msgstr "कार्यक्रम खोजे जा रहे हैं..."
 
-#: client_timeshift.py:272
+#: client_timeshift.py:273
 msgid "Seconds behind the latest buffered picture; 0 returns to live."
 msgstr "सबसे नई सुरक्षित तस्वीर से देरी (सेकंड); 0 से लाइव पर लौटते हैं।"
 
-#: client_timeshift.py:272
+#: client_timeshift.py:273
 #: internal_player.py:3847
 msgid "Seconds:"
 msgstr "सेकंड:"
@@ -4416,7 +4417,7 @@ msgstr "पहले एक चैनल चुनें।"
 msgid "Select a channel to record first."
 msgstr "पहले रिकॉर्ड करने के लिए एक चैनल चुनें।"
 
-#: accessible_tools_ui.py:351
+#: accessible_tools_ui.py:411
 msgid "Select a live channel first."
 msgstr "पहले कोई लाइव चैनल चुनें।"
 
@@ -4428,7 +4429,7 @@ msgstr "कोई छूटी हुई, विफल या अधूरी �
 msgid "Select a programme first."
 msgstr "पहले एक कार्यक्रम चुनें।"
 
-#: accessible_tools_ui.py:196
+#: accessible_tools_ui.py:256
 msgid "Select a programme guide channel, or choose automatic matching."
 msgstr "कार्यक्रम गाइड का कोई चैनल चुनें या स्वचालित मिलान चुनें।"
 
@@ -4521,7 +4522,7 @@ msgstr "डाउनलोड फ़ोल्डर सेट करें..."
 #: main.py:10542
 #: personal_tools_ui.py:210
 #: personal_tools_ui.py:633
-#: planning_ui.py:101
+#: planning_ui.py:102
 msgid "Set Reminder..."
 msgstr "अनुस्मारक सेट करें…"
 
@@ -4606,7 +4607,7 @@ msgstr "संवाद बॉक्स दिखाएँ"
 msgid "Show older releases (English)"
 msgstr "पुराने रिलीज़ दिखाएँ (अंग्रेज़ी में)"
 
-#: accessible_tools_ui.py:190
+#: accessible_tools_ui.py:250
 msgid "Showing {count} of {total} matching channels. Refine the search if needed."
 msgstr "कुल {total} मेल खाते चैनलों में से {count} दिखाए जा रहे हैं। ज़रूरत हो तो खोज को और विशिष्ट बनाएँ।"
 
@@ -4744,7 +4745,7 @@ msgstr "रिकॉर्डिंग प्रारंभ करें"
 msgid "Start of recording"
 msgstr "रिकॉर्डिंग की शुरुआत"
 
-#: accessible_tools_ui.py:293
+#: accessible_tools_ui.py:353
 msgid "Start playback in the built-in player first."
 msgstr "पहले अंतर्निहित प्लेयर में प्लेबैक शुरू करें।"
 
@@ -4766,7 +4767,7 @@ msgstr "{start} पर शुरू: {title}"
 #: account_info.py:604
 #: main.py:10045
 #: planning_tools.py:103
-#: planning_ui.py:94
+#: planning_ui.py:95
 #: recording_library_ui.py:64
 #: recording_library_ui.py:85
 #: viewing_tools.py:164
@@ -4807,7 +4808,7 @@ msgstr "रिकॉर्डिंग रोकें"
 msgid "Stop after Current Recording"
 msgstr "वर्तमान रिकॉर्डिंग के बाद रोकें"
 
-#: accessible_tools_ui.py:114
+#: accessible_tools_ui.py:174
 msgid "Stop below (MiB):"
 msgstr "इससे कम होने पर रोकें (MiB):"
 
@@ -4815,11 +4816,11 @@ msgstr "इससे कम होने पर रोकें (MiB):"
 msgid "Stop built-in playback after 1–1440 minutes; enter 0 to cancel the timer."
 msgstr "अंतर्निहित प्लेयर का प्लेबैक 1–1440 मिनट बाद रोकें; टाइमर रद्द करने के लिए 0 दर्ज करें।"
 
-#: client_timeshift.py:109
+#: client_timeshift.py:110
 msgid "Stop local buffered playback before switching to a cast device."
 msgstr "कास्ट डिवाइस पर जाने से पहले स्थानीय बफ़र से प्लेबैक रोकें।"
 
-#: accessible_tools_ui.py:111
+#: accessible_tools_ui.py:171
 msgid "Stop recordings safely when space is critically low"
 msgstr "स्थान बहुत कम होने पर रिकॉर्डिंग सही प्रक्रिया से रोकें"
 
@@ -5158,15 +5159,15 @@ msgstr "लाइब्रेरी में अधिकतम 20 फ़ोल
 msgid "The live buffer is switching sources. The scheduled recording could not start."
 msgstr "लाइव बफ़र का स्रोत बदला जा रहा है। निर्धारित रिकॉर्डिंग शुरू नहीं हो सकी।"
 
-#: client_timeshift.py:61
+#: client_timeshift.py:62
 msgid "The local buffer is still feeding a recording. Stop the recording before disabling it."
 msgstr "स्थानीय बफ़र अभी रिकॉर्डिंग को डेटा दे रहा है। इसे बंद करने से पहले रिकॉर्डिंग रोकें।"
 
-#: client_timeshift.py:402
+#: client_timeshift.py:403
 msgid "The local buffer stopped because its storage or input failed."
 msgstr "स्टोरेज या इनपुट की समस्या के कारण स्थानीय बफ़र रुक गया।"
 
-#: client_timeshift.py:242
+#: client_timeshift.py:243
 msgid "The local live buffer could not start. No extra provider connection was opened. Disable the buffer to retry direct playback."
 msgstr "स्थानीय लाइव बफ़र शुरू नहीं हो सका। प्रदाता से कोई अतिरिक्त कनेक्शन नहीं खोला गया। सीधे प्लेबैक का फिर प्रयास करने के लिए बफ़र बंद करें।"
 
@@ -5183,7 +5184,7 @@ msgstr "मीडिया की अवधि अभी उपलब्ध न�
 msgid "The next episode starts in {seconds} seconds: {title}"
 msgstr "अगला एपिसोड {seconds} सेकंड में शुरू होगा: {title}"
 
-#: client_timeshift.py:406
+#: client_timeshift.py:407
 msgid "The old buffered position expired; playback moved to the retained window."
 msgstr "पुरानी स्थिति अब उपलब्ध नहीं है; प्लेबैक सुरक्षित दायरे में चला गया है।"
 
@@ -5206,7 +5207,7 @@ msgstr "कार्रवाई विफल हुई:\n{error}"
 msgid "The passwords do not match."
 msgstr "पासवर्ड मेल नहीं खाते।"
 
-#: client_timeshift.py:391
+#: client_timeshift.py:392
 msgid "The paused position expired. Playback resumed at the oldest retained picture."
 msgstr "विराम की स्थिति अब उपलब्ध नहीं है। सबसे पुरानी सुरक्षित तस्वीर से प्लेबैक फिर शुरू हुआ।"
 
@@ -5242,7 +5243,7 @@ msgstr "प्लेयर अनुरोधित स्थान पर न�
 msgid "The playlists changed while checking this content. Reopen Continue Watching and try again."
 msgstr "जाँच के दौरान प्लेलिस्ट बदल गईं। देखना जारी रखें विंडो फिर से खोलें और दोबारा प्रयास करें।"
 
-#: accessible_tools_ui.py:360
+#: accessible_tools_ui.py:420
 msgid "The playlists changed. Select the channel again."
 msgstr "प्लेलिस्ट बदल गई हैं। चैनल फिर से चुनें।"
 
@@ -5250,7 +5251,7 @@ msgstr "प्लेलिस्ट बदल गई हैं। चैनल �
 msgid "The postponed alert falls outside the new time window."
 msgstr "टाली गई सूचना का समय नई समयावधि से बाहर है।"
 
-#: planning_ui.py:71
+#: planning_ui.py:72
 #: playlist.py:2457
 #: recording_edits.py:77
 #: recording_edits.py:182
@@ -5259,7 +5260,7 @@ msgstr "टाली गई सूचना का समय नई समया
 msgid "The programme guide changed. Refresh the list and try again."
 msgstr "कार्यक्रम गाइड बदल गया है। सूची रीफ़्रेश करके फिर प्रयास करें।"
 
-#: planning_ui.py:434
+#: planning_ui.py:435
 msgid "The programme has already started or its times are invalid."
 msgstr "कार्यक्रम शुरू हो चुका है या उसके समय अमान्य हैं।"
 
@@ -5392,9 +5393,9 @@ msgstr "रिमाइंडर केवल कार्यक्रम सम
 msgid "The reminder changed or the programme has started. Review the times again."
 msgstr "अनुस्मारक बदल गया है या कार्यक्रम शुरू हो चुका है। समय फिर से जाँचें।"
 
-#: planning_ui.py:227
-#: planning_ui.py:321
-#: planning_ui.py:482
+#: planning_ui.py:228
+#: planning_ui.py:322
+#: planning_ui.py:483
 msgid "The reminder operation failed:\n{error}"
 msgstr "अनुस्मारक संबंधी कार्रवाई विफल रही:\n{error}"
 
@@ -5438,7 +5439,7 @@ msgstr "चुना गया उपशीर्षक ट्रैक पढ�
 msgid "The server did not report any account details."
 msgstr "सर्वर ने खाते का कोई विवरण नहीं बताया।"
 
-#: accessible_tools_ui.py:316
+#: accessible_tools_ui.py:376
 #: main.py:4359
 #: personal_tools_ui.py:764
 #: personal_tools_ui.py:774
@@ -5465,7 +5466,7 @@ msgstr "v{version} में अपडेट पूरा नहीं हुआ
 msgid "The user guide could not be opened: {error}"
 msgstr "उपयोगकर्ता गाइड नहीं खुल सकी: {error}"
 
-#: accessible_tools_ui.py:123
+#: accessible_tools_ui.py:183
 msgid "The warning threshold must be at least as high as the stop threshold."
 msgstr "चेतावनी की सीमा, रिकॉर्डिंग रोकने की सीमा से कम नहीं हो सकती।"
 
@@ -5591,7 +5592,7 @@ msgstr "गुरुवार"
 #: main.py:10042
 #: main.py:10449
 #: media_navigation_ui.py:25
-#: planning_ui.py:93
+#: planning_ui.py:94
 msgid "Time"
 msgstr "समय"
 
@@ -5603,7 +5604,7 @@ msgstr "शेष समय: {time}"
 #: main.py:10450
 #: personal_tools_ui.py:137
 #: planning_tools.py:103
-#: planning_ui.py:93
+#: planning_ui.py:94
 #: recording_conflicts_ui.py:35
 #: recording_library_ui.py:69
 #: recording_library_ui.py:84
@@ -5731,7 +5732,7 @@ msgid "Unknown command."
 msgstr "अज्ञात कमांड।"
 
 #: main.py:3524
-#: planning_ui.py:166
+#: planning_ui.py:167
 #: recording_conflicts_ui.py:21
 #: resume_dialogs.py:88
 msgid "Unknown time"
@@ -5846,7 +5847,7 @@ msgstr "अपडेट केवल Windows बिल्ड पर समर्
 msgid "Updating {app}"
 msgstr "{app} अपडेट हो रहा है"
 
-#: accessible_tools_ui.py:145
+#: accessible_tools_ui.py:205
 msgid "Use Automatic Matching"
 msgstr "स्वचालित मिलान का उपयोग करें"
 
@@ -5951,11 +5952,11 @@ msgstr "आवाज़ बढ़ाएँ"
 msgid "Volume:"
 msgstr "वॉल्यूम:"
 
-#: accessible_tools_ui.py:214
+#: accessible_tools_ui.py:274
 msgid "Wake for Scheduled Recordings (Windows)"
 msgstr "निर्धारित रिकॉर्डिंग के लिए कंप्यूटर को जगाएँ (Windows)"
 
-#: accessible_tools_ui.py:109
+#: accessible_tools_ui.py:169
 msgid "Warn below (MiB):"
 msgstr "इससे कम होने पर चेतावनी दें (MiB):"
 
@@ -6187,7 +6188,7 @@ msgstr "{count} में से {position}: {title}"
 msgid "{time} (estimated) – {message}"
 msgstr "{time} (अनुमानित) – {message}"
 
-#: planning_ui.py:345
+#: planning_ui.py:346
 msgid "{title}\n{channel}\nStarts: {time}"
 msgstr "{title}\n{channel}\nशुरुआत: {time}"
 
