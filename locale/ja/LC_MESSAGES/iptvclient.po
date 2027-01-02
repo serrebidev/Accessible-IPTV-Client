@@ -12,11 +12,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: tools/i18n_tools.py\n"
 
-#: internal_player.py
-msgid "VLC is not installed or could not be loaded. The built-in player needs VLC: install VLC 3.0 or later, then try again."
-msgstr "VLC がインストールされていないか、読み込めませんでした。内蔵プレーヤーには VLC が必要です。VLC 3.0 以降をインストールして、もう一度お試しください。"
-
-#: internal_player.py:891
+#: internal_player.py:922
 msgid "&Playback"
 msgstr "再生(&P)"
 
@@ -173,7 +169,7 @@ msgstr "フォルダーを追加..."
 msgid "Add Named Bookmark"
 msgstr "名前付きブックマークを追加"
 
-#: internal_player.py:827
+#: internal_player.py:858
 msgid "Add Named Bookmark..."
 msgstr "名前付きブックマークを追加..."
 
@@ -330,8 +326,8 @@ msgstr "この時刻変更を適用しますか？"
 msgid "Apply to future occurrences too"
 msgstr "今後の録画にも適用"
 
-#: internal_player.py:232
-#: internal_player.py:370
+#: internal_player.py:258
+#: internal_player.py:396
 msgid "Arrow keys adjust the focused slider by one decibel. Changes preview while you listen."
 msgstr "矢印キーでフォーカスのあるスライダーを1デシベルずつ調整します。変更はすぐに聞こえます。"
 
@@ -362,21 +358,21 @@ msgstr "音声"
 msgid "Audio Delay..."
 msgstr "音声の遅延..."
 
-#: internal_player.py:122
-#: internal_player.py:973
+#: internal_player.py:148
+#: internal_player.py:1004
 msgid "Audio Output Device"
 msgstr "オーディオ出力デバイス"
 
-#: internal_player.py:859
+#: internal_player.py:890
 msgid "Audio Output Device..."
 msgstr "オーディオ出力デバイス..."
 
-#: internal_player.py:843
+#: internal_player.py:874
 #: shortcuts.py:126
 msgid "Audio Track"
 msgstr "音声トラック"
 
-#: internal_player.py:3001
+#: internal_player.py:3032
 msgid "Audio Track: {name}"
 msgstr "音声トラック: {name}"
 
@@ -408,12 +404,12 @@ msgstr "音声のみ（Opus）"
 msgid "Audio only (WAV)"
 msgstr "音声のみ（WAV）"
 
-#: internal_player.py:137
-#: internal_player.py:157
+#: internal_player.py:163
+#: internal_player.py:183
 msgid "Audio output devices"
 msgstr "オーディオ出力デバイス"
 
-#: internal_player.py:3037
+#: internal_player.py:3068
 msgid "Audio track unavailable"
 msgstr "音声トラックを利用できません"
 
@@ -421,9 +417,9 @@ msgstr "音声トラックを利用できません"
 msgid "Audio-only stream detected. Recording started ({fmt}):\n{path}"
 msgstr "音声のみのストリームを検出しました。録画を開始しました（{fmt}）：\n{path}"
 
-#: internal_player.py:2468
-#: internal_player.py:3056
-#: internal_player.py:3065
+#: internal_player.py:2499
+#: internal_player.py:3087
+#: internal_player.py:3096
 msgid "Audio: {name}"
 msgstr "音声: {name}"
 
@@ -558,11 +554,11 @@ msgstr "参照..."
 msgid "Buffer"
 msgstr "バッファ"
 
-#: internal_player.py:1273
-#: internal_player.py:2329
-#: internal_player.py:2342
-#: internal_player.py:2422
-#: internal_player.py:2693
+#: internal_player.py:1304
+#: internal_player.py:2360
+#: internal_player.py:2373
+#: internal_player.py:2453
+#: internal_player.py:2724
 msgid "Buffering..."
 msgstr "バッファリング中..."
 
@@ -570,7 +566,7 @@ msgstr "バッファリング中..."
 msgid "Bug fixes"
 msgstr "バグ修正"
 
-#: internal_player.py:461
+#: internal_player.py:487
 msgid "Built-in IPTV Player"
 msgstr "内蔵 IPTV プレーヤー"
 
@@ -607,8 +603,8 @@ msgstr "カレンダーファイル (*.ics)"
 #: dialogs_misc.py:745
 #: dialogs_misc.py:812
 #: episode_continuation_ui.py:86
-#: internal_player.py:152
-#: internal_player.py:242
+#: internal_player.py:178
+#: internal_player.py:268
 #: main.py:8424
 #: main.py:8457
 #: main.py:9750
@@ -642,7 +638,7 @@ msgstr "キャンセルされました"
 msgid "Cannot find \"{text}\"."
 msgstr "「{text}」が見つかりません。"
 
-#: internal_player.py:721
+#: internal_player.py:752
 msgid "Cast"
 msgstr "キャスト"
 
@@ -659,18 +655,18 @@ msgstr "キャスト / 接続..."
 msgid "Cast To..."
 msgstr "キャスト先..."
 
-#: internal_player.py:722
+#: internal_player.py:753
 msgid "Cast to Device"
 msgstr "デバイスにキャスト"
 
-#: internal_player.py:862
+#: internal_player.py:893
 #: shortcuts.py:123
 msgid "Cast..."
 msgstr "キャスト..."
 
-#: internal_player.py:2390
-#: internal_player.py:2394
-#: internal_player.py:2413
+#: internal_player.py:2421
+#: internal_player.py:2425
+#: internal_player.py:2444
 #: main.py:8687
 #: main.py:8871
 #: main.py:8895
@@ -678,7 +674,7 @@ msgstr "キャスト..."
 msgid "Casting"
 msgstr "キャスト中"
 
-#: internal_player.py:2413
+#: internal_player.py:2444
 #: main.py:8682
 #: main.py:8690
 #: main.py:8883
@@ -689,7 +685,7 @@ msgstr "キャストエラー"
 msgid "Casting failed: {error}"
 msgstr "キャストに失敗しました：{error}"
 
-#: internal_player.py:2390
+#: internal_player.py:2421
 msgid "Casting is unavailable because the caster is not initialised."
 msgstr "キャスターが初期化されていないため、キャストは利用できません。"
 
@@ -851,7 +847,7 @@ msgstr "ストリームの種類を確認中…"
 msgid "Checking {account}..."
 msgstr "{account} を確認しています..."
 
-#: internal_player.py:749
+#: internal_player.py:780
 msgid "Choose Audio Track"
 msgstr "音声トラックの選択"
 
@@ -927,7 +923,7 @@ msgstr "代わりのチャンネルを選択してください："
 msgid "Choose a saved queue:"
 msgstr "保存済みキューを選択："
 
-#: internal_player.py:3175
+#: internal_player.py:3206
 msgid "Choose a subtitle track for speech:"
 msgstr "読み上げる字幕トラックを選択してください："
 
@@ -1057,7 +1053,7 @@ msgstr "使用中の接続数"
 msgid "Connections needed: {count}. Account limit: {limit}."
 msgstr "必要な接続数：{count}。アカウントの上限：{limit}。"
 
-#: internal_player.py:3798
+#: internal_player.py:3829
 #: main.py:6935
 #: main.py:6945
 #: main.py:8726
@@ -1110,7 +1106,7 @@ msgstr "診断情報をコピーできませんでした:\n{error}"
 msgid "Could not copy the text. Your report is still available."
 msgstr "テキストをコピーできませんでした。報告内容は保持されています。"
 
-#: internal_player.py:677
+#: internal_player.py:708
 msgid "Could not create libVLC media player object."
 msgstr "libVLC メディアプレーヤーオブジェクトを作成できませんでした。"
 
@@ -1147,7 +1143,7 @@ msgstr "このシリーズのエピソードを読み込めませんでした。
 msgid "Could not load episodes:\n{error}"
 msgstr "エピソードを読み込めませんでした：\n{error}"
 
-#: internal_player.py:3251
+#: internal_player.py:3282
 msgid "Could not load subtitle file."
 msgstr "字幕ファイルを読み込めませんでした。"
 
@@ -1217,8 +1213,8 @@ msgstr "ストリーム URL を解決できませんでした：\n{error}"
 msgid "Could not run Authenticode verification: {detail}"
 msgstr "Authenticode 検証を実行できませんでした: {detail}"
 
-#: internal_player.py:3736
-#: internal_player.py:3790
+#: internal_player.py:3767
+#: internal_player.py:3821
 #: main.py:6900
 #: resume_dialogs.py:193
 #: resume_dialogs.py:219
@@ -1250,7 +1246,7 @@ msgstr "コンピューターをシャットダウンできませんでした:\n
 msgid "Could not start catch-up download:\n{error}"
 msgstr "見逃し配信のダウンロードを開始できませんでした:\n{error}"
 
-#: internal_player.py:1266
+#: internal_player.py:1297
 msgid "Could not start playback: {error}"
 msgstr "再生を開始できませんでした: {error}"
 
@@ -1597,8 +1593,8 @@ msgstr "経過：{elapsed}。全体：{total}。残り：{remaining}。"
 msgid "Elapsed: {time}"
 msgstr "経過時間: {time}"
 
-#: internal_player.py:188
-#: internal_player.py:189
+#: internal_player.py:214
+#: internal_player.py:215
 msgid "Enable equalizer"
 msgstr "イコライザーを有効にする"
 
@@ -1619,9 +1615,9 @@ msgstr "終了（現地時刻、YYYY-MM-DD HH:MM）"
 msgid "End of recording"
 msgstr "録画の終わり"
 
-#: internal_player.py:2426
-#: internal_player.py:2675
-#: internal_player.py:2688
+#: internal_player.py:2457
+#: internal_player.py:2706
+#: internal_player.py:2719
 msgid "Ended"
 msgstr "終了"
 
@@ -1714,28 +1710,28 @@ msgstr "第 {num} 話"
 msgid "Episode: {episode}"
 msgstr "エピソード：{episode}"
 
-#: internal_player.py:182
+#: internal_player.py:208
 msgid "Equalizer"
 msgstr "イコライザー"
 
-#: internal_player.py:1033
+#: internal_player.py:1064
 msgid "Equalizer off."
 msgstr "イコライザー オフ。"
 
-#: internal_player.py:1028
+#: internal_player.py:1059
 msgid "Equalizer on. Preset: {preset}. Preamp {preamp} decibels."
 msgstr "イコライザー オン。プリセット: {preset}。プリアンプ {preamp} デシベル。"
 
-#: internal_player.py:235
+#: internal_player.py:261
 msgid "Equalizer status"
 msgstr "イコライザーの状態"
 
-#: internal_player.py:860
+#: internal_player.py:891
 msgid "Equalizer..."
 msgstr "イコライザー..."
 
 #: accessible_tools_ui.py:15
-#: internal_player.py:2427
+#: internal_player.py:2458
 #: main.py:2989
 #: main.py:3043
 #: main.py:5169
@@ -1780,11 +1776,11 @@ msgstr "実行ファイルが見つかりません：{path}"
 msgid "Exit"
 msgstr "終了"
 
-#: internal_player.py:3675
+#: internal_player.py:3706
 msgid "Exit Full Screen"
 msgstr "全画面表示を終了"
 
-#: internal_player.py:867
+#: internal_player.py:898
 #: shortcuts.py:134
 msgid "Exit Player"
 msgstr "プレーヤーを終了"
@@ -1849,7 +1845,7 @@ msgstr "エクスポートを保存しました。"
 msgid "Export to Calendar..."
 msgstr "カレンダーにエクスポート…"
 
-#: internal_player.py:3229
+#: internal_player.py:3260
 msgid "External subtitle files are not synchronized with the local live buffer. Use the stream's embedded subtitles."
 msgstr "外部字幕ファイルはローカルのライブバッファーと同期されません。ストリームに埋め込まれた字幕を使用してください。"
 
@@ -1861,7 +1857,7 @@ msgstr "更新を展開中..."
 msgid "F1 is reserved for Help."
 msgstr "F1 はヘルプ用に予約されています。"
 
-#: internal_player.py:3846
+#: internal_player.py:3877
 msgid "Fade-out duration before stopping (seconds); 0 disables fading."
 msgstr "停止前に音量を徐々に下げる時間（秒）。0 で無効になります。"
 
@@ -1902,11 +1898,11 @@ msgstr "EPG データの取得に失敗しました：{error}"
 msgid "Failed to fetch release info ({code})."
 msgstr "リリース情報の取得に失敗しました（{code}）。"
 
-#: internal_player.py:669
+#: internal_player.py:700
 msgid "Failed to initialise libVLC instance."
 msgstr "libVLC インスタンスの初期化に失敗しました。"
 
-#: internal_player.py:674
+#: internal_player.py:705
 msgid "Failed to initialise media player: {error}"
 msgstr "メディアプレーヤーの初期化に失敗しました：{error}"
 
@@ -2049,8 +2045,8 @@ msgstr "空き容量を確認できませんでした:\n{error}"
 msgid "Friday"
 msgstr "金曜日"
 
-#: internal_player.py:727
-#: internal_player.py:3675
+#: internal_player.py:758
+#: internal_player.py:3706
 msgid "Full Screen"
 msgstr "全画面表示"
 
@@ -2132,7 +2128,7 @@ msgstr "ヘルプ"
 msgid "Hide All"
 msgstr "すべて非表示"
 
-#: internal_player.py:866
+#: internal_player.py:897
 #: shortcuts.py:133
 msgid "Hide Window"
 msgstr "ウィンドウを非表示"
@@ -2158,9 +2154,9 @@ msgstr "選択する最高ストリーム品質（Mbps、0 は制限なし）:"
 msgid "IPTV Stream"
 msgstr "IPTV ストリーム"
 
-#: internal_player.py:772
-#: internal_player.py:805
-#: internal_player.py:2420
+#: internal_player.py:803
+#: internal_player.py:836
+#: internal_player.py:2451
 msgid "Idle"
 msgstr "アイドル"
 
@@ -2357,11 +2353,11 @@ msgstr "最終視聴日時"
 msgid "Last day of the pause"
 msgstr "休止終了日"
 
-#: internal_player.py:1949
+#: internal_player.py:1980
 msgid "Last error: {reason}"
 msgstr "最後のエラー：{reason}"
 
-#: internal_player.py:3425
+#: internal_player.py:3456
 msgid "Last subtitle: {text}"
 msgstr "最後の字幕: {text}"
 
@@ -2402,11 +2398,11 @@ msgstr "ライブ入力が終了しました。保持された履歴は引き続
 msgid "Load Saved Queue..."
 msgstr "保存済みキューを読み込む…"
 
-#: internal_player.py:3232
+#: internal_player.py:3263
 msgid "Load Subtitle File"
 msgstr "字幕ファイルをロードする"
 
-#: internal_player.py:847
+#: internal_player.py:878
 msgid "Load Subtitle File..."
 msgstr "字幕ファイルをロード..."
 
@@ -2454,7 +2450,7 @@ msgstr "録画を読み込み中..."
 msgid "Local Live Buffer"
 msgstr "ローカルライブバッファー"
 
-#: internal_player.py:831
+#: internal_player.py:862
 msgid "Local Live Buffer..."
 msgstr "ローカルライブバッファー…"
 
@@ -2562,7 +2558,7 @@ msgid "Minutes before programme:"
 msgstr "番組開始前の分数:"
 
 #: client_timeshift.py:51
-#: internal_player.py:3835
+#: internal_player.py:3866
 #: planning_ui.py:25
 msgid "Minutes:"
 msgstr "分："
@@ -2610,14 +2606,14 @@ msgstr "映画"
 
 #: accessible_tools_ui.py:322
 #: accessible_tools_ui.py:353
-#: internal_player.py:823
+#: internal_player.py:854
 #: shortcuts.py:86
 #: shortcuts.py:113
 msgid "Mute / Unmute"
 msgstr "ミュート / ミュート解除"
 
-#: internal_player.py:2460
-#: internal_player.py:2904
+#: internal_player.py:2491
+#: internal_player.py:2935
 msgid "Muted"
 msgstr "ミュート中"
 
@@ -2635,7 +2631,7 @@ msgstr "キューの名前："
 msgid "Named Bookmarks"
 msgstr "名前付きブックマーク"
 
-#: internal_player.py:828
+#: internal_player.py:859
 msgid "Named Bookmarks..."
 msgstr "名前付きブックマーク..."
 
@@ -2675,7 +2671,7 @@ msgstr "一覧の次のチャンネル"
 msgid "Next Episode"
 msgstr "次のエピソード"
 
-#: internal_player.py:858
+#: internal_player.py:889
 #: shortcuts.py:131
 msgid "Next Subtitle"
 msgstr "次の字幕"
@@ -2728,7 +2724,7 @@ msgstr "ソースなし"
 msgid "No Video on Demand content found."
 msgstr "ビデオオンデマンドのコンテンツが見つかりませんでした。"
 
-#: internal_player.py:2394
+#: internal_player.py:2425
 #: main.py:8871
 msgid "No active stream to cast."
 msgstr "キャストするアクティブなストリームがありません。"
@@ -2745,13 +2741,13 @@ msgstr "前後のエピソードは利用できません。"
 msgid "No alternative airings were found in the next 14 days."
 msgstr "今後14日間に別の放送は見つかりませんでした。"
 
-#: internal_player.py:972
+#: internal_player.py:1003
 msgid "No audio output devices were found."
 msgstr "オーディオ出力デバイスが見つかりません。"
 
-#: internal_player.py:2996
-#: internal_player.py:3062
-#: internal_player.py:3475
+#: internal_player.py:3027
+#: internal_player.py:3093
+#: internal_player.py:3506
 msgid "No audio tracks available"
 msgstr "利用できる音声トラックがありません"
 
@@ -2797,11 +2793,11 @@ msgstr "この番組の説明はありません。"
 msgid "No devices found."
 msgstr "デバイスが見つかりませんでした。"
 
-#: internal_player.py:3429
+#: internal_player.py:3460
 msgid "No earlier subtitle."
 msgstr "これより前の字幕はありません。"
 
-#: internal_player.py:3170
+#: internal_player.py:3201
 msgid "No embedded subtitle tracks were found."
 msgstr "埋め込み字幕トラックは見つかりませんでした。"
 
@@ -2823,7 +2819,7 @@ msgstr "エラーの詳細は報告されていません。"
 msgid "No ffmpeg details were reported."
 msgstr "ffmpeg の詳細は報告されませんでした。"
 
-#: internal_player.py:3431
+#: internal_player.py:3462
 msgid "No later subtitle."
 msgstr "これより後の字幕はありません。"
 
@@ -2910,11 +2906,11 @@ msgstr "リマインダーはありません。"
 msgid "No saved playback positions."
 msgstr "保存した再生位置はありません。"
 
-#: internal_player.py:1102
+#: internal_player.py:1133
 msgid "No stream URL provided."
 msgstr "ストリーム URL が指定されていません。"
 
-#: internal_player.py:3419
+#: internal_player.py:3450
 msgid "No subtitle has been shown yet."
 msgstr "まだ字幕は表示されていません。"
 
@@ -2922,12 +2918,12 @@ msgstr "まだ字幕は表示されていません。"
 msgid "No subtitle text available yet."
 msgstr "字幕テキストはまだ利用できません。"
 
-#: internal_player.py:3208
-#: internal_player.py:3291
+#: internal_player.py:3239
+#: internal_player.py:3322
 msgid "No subtitle text found in this file."
 msgstr "このファイルに字幕テキストが見つかりません。"
 
-#: internal_player.py:3417
+#: internal_player.py:3448
 msgid "No subtitle text to read. Load a supported subtitle file."
 msgstr "読み上げる字幕テキストがありません。対応形式の字幕ファイルを読み込んでください。"
 
@@ -3035,8 +3031,8 @@ msgstr "現在: {title} ({start} – {end})"
 #: dialogs_misc.py:170
 #: dialogs_misc.py:745
 #: dialogs_misc.py:811
-#: internal_player.py:151
-#: internal_player.py:241
+#: internal_player.py:177
+#: internal_player.py:267
 #: main.py:8423
 #: main.py:8456
 #: options.py:1069
@@ -3046,9 +3042,9 @@ msgstr "現在: {title} ({start} – {end})"
 msgid "OK"
 msgstr "OK"
 
-#: internal_player.py:3108
-#: internal_player.py:3114
-#: internal_player.py:3131
+#: internal_player.py:3139
+#: internal_player.py:3145
+#: internal_player.py:3162
 msgid "Off"
 msgstr "オフ"
 
@@ -3097,7 +3093,7 @@ msgstr "ログフォルダーを開く"
 msgid "Open Recordings Folder"
 msgstr "録画フォルダーを開く"
 
-#: internal_player.py:3150
+#: internal_player.py:3181
 #: recording_media.py:93
 msgid "Open a local Matroska recording to read its embedded subtitles."
 msgstr "埋め込み字幕を読み上げるには、ローカルの Matroska 録画を開いてください。"
@@ -3129,7 +3125,7 @@ msgstr "GitHub で Accessible IPTV Client プロジェクトを開く"
 msgid "Open the recorded file in VLC, press Ctrl+T, and enter a listed time. Times use the file's media clock when FFmpeg reported it; otherwise they are elapsed recording time and may be slightly later after an interruption."
 msgstr "録画ファイルを VLC で開き、Ctrl+T を押して、一覧の時刻を入力します。FFmpeg がファイルのメディア時刻を報告した場合はその時刻を使用します。それ以外は録画開始からの経過時間であり、中断後は実際の再生位置より少し後になることがあります。"
 
-#: internal_player.py:2421
+#: internal_player.py:2452
 msgid "Opening"
 msgstr "開いています"
 
@@ -3208,12 +3204,12 @@ msgstr "番組表の一部を取り込みました"
 msgid "Password"
 msgstr "パスワード"
 
-#: internal_player.py:701
-#: internal_player.py:1270
-#: internal_player.py:2295
-#: internal_player.py:2327
-#: internal_player.py:2339
-#: internal_player.py:2352
+#: internal_player.py:732
+#: internal_player.py:1301
+#: internal_player.py:2326
+#: internal_player.py:2358
+#: internal_player.py:2370
+#: internal_player.py:2383
 msgid "Pause"
 msgstr "一時停止"
 
@@ -3226,8 +3222,8 @@ msgstr "録画ルールを一時休止…"
 msgid "Pause from {first} through {last}, inclusive?"
 msgstr "{first} から {last} まで、両日を含めて休止しますか？"
 
-#: internal_player.py:2424
-#: internal_player.py:2646
+#: internal_player.py:2455
+#: internal_player.py:2677
 #: main.py:10333
 msgid "Paused"
 msgstr "一時停止中"
@@ -3272,8 +3268,8 @@ msgstr "プラットフォーム: {platform}"
 
 #: dialogs_misc.py:968
 #: dialogs_misc.py:1176
-#: internal_player.py:1314
-#: internal_player.py:2440
+#: internal_player.py:1345
+#: internal_player.py:2471
 #: main.py:2929
 #: personal_tools_ui.py:371
 msgid "Play"
@@ -3299,7 +3295,7 @@ msgstr "最初から再生"
 msgid "Play from This Time"
 msgstr "この位置から再生"
 
-#: internal_player.py:702
+#: internal_player.py:733
 msgid "Play or Pause"
 msgstr "再生または一時停止"
 
@@ -3309,7 +3305,7 @@ msgstr "アプリの起動時に最後に視聴したチャンネルを再生す
 
 #: client_ui.py:135
 #: client_ui.py:306
-#: internal_player.py:820
+#: internal_player.py:851
 #: main.py:887
 #: main.py:941
 #: shortcuts.py:91
@@ -3322,8 +3318,8 @@ msgstr "再生/一時停止"
 msgid "Playback"
 msgstr "再生"
 
-#: internal_player.py:1258
-#: internal_player.py:2652
+#: internal_player.py:1289
+#: internal_player.py:2683
 #: main.py:3136
 msgid "Playback Error"
 msgstr "再生エラー"
@@ -3342,12 +3338,12 @@ msgstr "再生と更新の設定..."
 msgid "Playback changed. Reopen the bookmark list."
 msgstr "再生内容が変わりました。ブックマーク一覧を開き直してください。"
 
-#: internal_player.py:2558
+#: internal_player.py:2589
 #: recording_queue.py:173
 msgid "Playback queue stopped at {title}. {reason}"
 msgstr "「{title}」でキューの再生が停止しました。{reason}"
 
-#: internal_player.py:3889
+#: internal_player.py:3920
 msgid "Playback volume is fading before the sleep timer stops it."
 msgstr "スリープタイマーによる停止前に再生音量を徐々に下げています。"
 
@@ -3361,11 +3357,11 @@ msgstr "プレーヤー"
 msgid "Player Controls"
 msgstr "プレーヤーコントロール"
 
-#: internal_player.py:1100
+#: internal_player.py:1131
 msgid "Player window has been destroyed."
 msgstr "プレーヤーウィンドウは破棄されました。"
 
-#: internal_player.py:2423
+#: internal_player.py:2454
 msgid "Playing"
 msgstr "再生中"
 
@@ -3404,8 +3400,8 @@ msgstr "プレイリストの種類"
 msgid "Playlist view"
 msgstr "プレイリスト表示"
 
-#: internal_player.py:1610
-#: internal_player.py:1956
+#: internal_player.py:1641
+#: internal_player.py:1987
 msgid "Please try another channel or try again later."
 msgstr "別のチャンネルを試すか、後でもう一度お試しください。"
 
@@ -3451,7 +3447,7 @@ msgstr "再放送の可能性あり"
 msgid "Possible time change. Check the programme."
 msgstr "放送時刻が変わった可能性があります。番組を確認してください。"
 
-#: internal_player.py:217
+#: internal_player.py:243
 msgid "Preamp"
 msgstr "プリアンプ"
 
@@ -3486,8 +3482,8 @@ msgstr "ダウンロードを準備中..."
 msgid "Preparing to restart..."
 msgstr "再起動の準備中..."
 
-#: internal_player.py:193
-#: internal_player.py:199
+#: internal_player.py:219
+#: internal_player.py:225
 msgid "Preset"
 msgstr "プリセット"
 
@@ -3522,7 +3518,7 @@ msgstr "一覧の前のチャンネル"
 msgid "Previous Episode"
 msgstr "前のエピソード"
 
-#: internal_player.py:856
+#: internal_player.py:887
 #: shortcuts.py:130
 msgid "Previous Subtitle"
 msgstr "前の字幕"
@@ -3640,13 +3636,13 @@ msgstr "MAC をランダム化"
 msgid "Rating"
 msgstr "評価"
 
-#: internal_player.py:854
+#: internal_player.py:885
 #: shortcuts.py:129
 msgid "Read Current Subtitle"
 msgstr "現在の字幕を読み上げる"
 
-#: internal_player.py:848
-#: internal_player.py:3175
+#: internal_player.py:879
+#: internal_player.py:3206
 msgid "Read Embedded Subtitle Track..."
 msgstr "埋め込み字幕トラックを読み上げる…"
 
@@ -3685,19 +3681,19 @@ msgstr "最近見たもの"
 msgid "Recently Watched..."
 msgstr "最近見たもの..."
 
-#: internal_player.py:1973
-#: internal_player.py:2656
-#: internal_player.py:2663
-#: internal_player.py:2681
-#: internal_player.py:2696
+#: internal_player.py:2004
+#: internal_player.py:2687
+#: internal_player.py:2694
+#: internal_player.py:2712
+#: internal_player.py:2727
 msgid "Reconnecting..."
 msgstr "再接続中..."
 
-#: internal_player.py:715
-#: internal_player.py:716
-#: internal_player.py:837
-#: internal_player.py:2361
-#: internal_player.py:2377
+#: internal_player.py:746
+#: internal_player.py:747
+#: internal_player.py:868
+#: internal_player.py:2392
+#: internal_player.py:2408
 #: main.py:2940
 #: main.py:3904
 #: main.py:8841
@@ -3776,7 +3772,7 @@ msgstr "録画エラー"
 msgid "Recording Format"
 msgstr "録画形式"
 
-#: internal_player.py:3798
+#: internal_player.py:3829
 #: recording_library_ui.py:34
 msgid "Recording Library"
 msgstr "録画ライブラリ"
@@ -3846,7 +3842,7 @@ msgstr "録画フォルダー："
 msgid "Recording folder: {path}\nFree space: {free} MiB\nRequired reserve: {reserve} MiB.\n\nThis check does not guarantee sufficient space for the entire recording."
 msgstr "録画フォルダー: {path}\n空き容量: {free} MiB\n必要な予備容量: {reserve} MiB。\n\nこの確認は録画全体に十分な空き容量があることを保証しません。"
 
-#: internal_player.py:2360
+#: internal_player.py:2391
 msgid "Recording is not available from this window."
 msgstr "このウィンドウからは録画を利用できません。"
 
@@ -3958,11 +3954,11 @@ msgstr "すべてのプレイリストを更新しています..."
 msgid "Refreshing playlist: {name}"
 msgstr "プレイリストを更新しています: {name}"
 
-#: internal_player.py:1622
-#: internal_player.py:2658
-#: internal_player.py:2665
-#: internal_player.py:2678
+#: internal_player.py:1653
+#: internal_player.py:2689
 #: internal_player.py:2696
+#: internal_player.py:2709
+#: internal_player.py:2727
 msgid "Refreshing stream..."
 msgstr "ストリームを更新中..."
 
@@ -4105,8 +4101,8 @@ msgstr "GitHub で問題を報告(&I)..."
 msgid "Report an issue"
 msgstr "問題を報告"
 
-#: internal_player.py:239
-#: internal_player.py:240
+#: internal_player.py:265
+#: internal_player.py:266
 msgid "Reset"
 msgstr "リセット"
 
@@ -4123,8 +4119,8 @@ msgstr "元に戻す"
 msgid "Restore Recording"
 msgstr "録画を復元"
 
-#: internal_player.py:2295
-#: internal_player.py:2352
+#: internal_player.py:2326
+#: internal_player.py:2383
 #: resume_dialogs.py:17
 #: resume_dialogs.py:18
 #: resume_dialogs.py:51
@@ -4135,7 +4131,7 @@ msgstr "再開"
 msgid "Resume playback from {time}?"
 msgstr "{time} から再生を再開しますか？"
 
-#: internal_player.py:834
+#: internal_player.py:865
 msgid "Return to Live"
 msgstr "ライブに戻る"
 
@@ -4155,7 +4151,7 @@ msgstr "最近の字幕を確認..."
 msgid "Rewind Live TV"
 msgstr "ライブ映像を巻き戻す"
 
-#: internal_player.py:832
+#: internal_player.py:863
 msgid "Rewind Live TV..."
 msgstr "ライブ映像を巻き戻す…"
 
@@ -4190,7 +4186,7 @@ msgstr "キューを保存…"
 #: client_timeshift.py:324
 #: client_timeshift.py:327
 #: client_timeshift.py:359
-#: internal_player.py:833
+#: internal_player.py:864
 msgid "Save Recent Broadcast..."
 msgstr "直近の数分間を保存…"
 
@@ -4394,7 +4390,7 @@ msgid "Seconds behind the latest buffered picture; 0 returns to live."
 msgstr "最新の保持映像からの遅延（秒）。0 でライブに戻ります。"
 
 #: client_timeshift.py:273
-#: internal_player.py:3847
+#: internal_player.py:3878
 msgid "Seconds:"
 msgstr "秒："
 
@@ -4469,7 +4465,7 @@ msgstr "開始前の繰り返し録画を選んでください。"
 msgid "Select one subtitle to jump to its position."
 msgstr "移動先の字幕を1件選択してください。"
 
-#: internal_player.py:134
+#: internal_player.py:160
 msgid "Select the audio output device for the built-in player."
 msgstr "内蔵プレーヤーのオーディオ出力デバイスを選択してください。"
 
@@ -4652,12 +4648,12 @@ msgstr "「{title}」の今回の録画をスキップしますか？"
 msgid "Skipped"
 msgstr "スキップ済み"
 
-#: internal_player.py:3835
-#: internal_player.py:3847
+#: internal_player.py:3866
+#: internal_player.py:3878
 msgid "Sleep Timer"
 msgstr "スリープタイマー"
 
-#: internal_player.py:822
+#: internal_player.py:853
 msgid "Sleep Timer..."
 msgstr "スリープタイマー…"
 
@@ -4679,7 +4675,7 @@ msgstr "並べ替えの基準"
 msgid "Sort channels by:"
 msgstr "チャンネルの並べ替え:"
 
-#: internal_player.py:2904
+#: internal_player.py:2935
 msgid "Sound restored"
 msgstr "音声を復元しました"
 
@@ -4692,7 +4688,7 @@ msgstr "音声を復元しました"
 msgid "Source {number}"
 msgstr "ソース {number}"
 
-#: internal_player.py:851
+#: internal_player.py:882
 #: shortcuts.py:128
 msgid "Speak Subtitles"
 msgstr "字幕を読み上げる"
@@ -4780,8 +4776,8 @@ msgstr "ステータス"
 
 #: client_ui.py:136
 #: client_ui.py:307
-#: internal_player.py:707
-#: internal_player.py:821
+#: internal_player.py:738
+#: internal_player.py:852
 #: main.py:888
 #: main.py:942
 #: shortcuts.py:92
@@ -4793,11 +4789,11 @@ msgstr "停止"
 msgid "Stop All Recordings"
 msgstr "すべての録画を停止"
 
-#: internal_player.py:708
+#: internal_player.py:739
 msgid "Stop Playback"
 msgstr "再生を停止"
 
-#: internal_player.py:2377
+#: internal_player.py:2408
 #: main.py:2937
 #: main.py:5043
 msgid "Stop Recording"
@@ -4816,7 +4812,7 @@ msgstr "現在の録画の終了時に停止"
 msgid "Stop below (MiB):"
 msgstr "この空き容量未満で停止（MiB）："
 
-#: internal_player.py:3834
+#: internal_player.py:3865
 msgid "Stop built-in playback after 1–1440 minutes; enter 0 to cancel the timer."
 msgstr "内蔵プレーヤーの再生を1～1440分後に停止します。タイマーを解除するには0を入力してください。"
 
@@ -4828,8 +4824,8 @@ msgstr "キャスト先の機器に切り替える前にローカルバッファ
 msgid "Stop recordings safely when space is critically low"
 msgstr "空き容量が極端に不足したら録画を正常な手順で停止する"
 
-#: internal_player.py:1315
-#: internal_player.py:2425
+#: internal_player.py:1346
+#: internal_player.py:2456
 msgid "Stopped"
 msgstr "停止しました"
 
@@ -4866,8 +4862,8 @@ msgstr "{count} 件の録画を停止中..."
 msgid "Stream Information..."
 msgstr "ストリーム情報..."
 
-#: internal_player.py:1611
-#: internal_player.py:1957
+#: internal_player.py:1642
+#: internal_player.py:1988
 msgid "Stream Lost"
 msgstr "ストリームが失われました"
 
@@ -4876,17 +4872,17 @@ msgstr "ストリームが失われました"
 msgid "Stream URL"
 msgstr "ストリーム URL"
 
-#: internal_player.py:1952
+#: internal_player.py:1983
 msgid "Stream disconnected after {count} retries. The stream may be offline or experiencing issues."
 msgstr "{count} 回の再試行後にストリームが切断されました。ストリームがオフラインであるか、問題が発生している可能性があります。"
 
-#: internal_player.py:1609
+#: internal_player.py:1640
 msgid "Stream disconnected. The stream may be offline or experiencing issues."
 msgstr "ストリームが切断されました。オフラインか問題が発生している可能性があります。"
 
-#: internal_player.py:1614
-#: internal_player.py:1960
-#: internal_player.py:2698
+#: internal_player.py:1645
+#: internal_player.py:1991
+#: internal_player.py:2729
 msgid "Stream lost"
 msgstr "ストリームが失われました"
 
@@ -4930,11 +4926,11 @@ msgstr "字幕の遅延をミリ秒で指定します（-600000～600000）。�
 msgid "Subtitle delay: {milliseconds} ms."
 msgstr "字幕の遅延：{milliseconds} ミリ秒。"
 
-#: internal_player.py:3255
+#: internal_player.py:3286
 msgid "Subtitle file loaded: {name}"
 msgstr "ロードされた字幕ファイル: {name}"
 
-#: internal_player.py:3233
+#: internal_player.py:3264
 msgid "Subtitle files (*.srt;*.ass;*.ssa;*.vtt)"
 msgstr "字幕ファイル (*.srt;*.ass;*.ssa;*.vtt)"
 
@@ -4952,19 +4948,19 @@ msgstr "字幕音声 %s。"
 msgid "Subtitle speech failed."
 msgstr "字幕の読み上げに失敗しました。"
 
-#: internal_player.py:3261
+#: internal_player.py:3292
 msgid "Subtitle speech needs a supported text subtitle file."
 msgstr "読み上げには対応するテキスト字幕ファイルが必要です。"
 
-#: internal_player.py:3461
+#: internal_player.py:3492
 msgid "Subtitle speech off"
 msgstr "字幕の読み上げ: オフ"
 
-#: internal_player.py:3463
+#: internal_player.py:3494
 msgid "Subtitle speech on"
 msgstr "字幕の読み上げ: オン"
 
-#: internal_player.py:3465
+#: internal_player.py:3496
 msgid "Subtitle speech on. Load a subtitle file to hear subtitles."
 msgstr "字幕読み上げを有効にしました。字幕ファイルを読み込むとテキストを聞くことができます。"
 
@@ -4984,21 +4980,21 @@ msgstr "字幕読み上げはスクリーンリーダーを使用します。"
 msgid "Subtitle timing could not be changed."
 msgstr "字幕のタイミングを変更できませんでした。"
 
-#: internal_player.py:3099
+#: internal_player.py:3130
 msgid "Subtitle track unavailable"
 msgstr "字幕トラックは利用できません"
 
 #: client_ui.py:234
 #: client_ui.py:388
-#: internal_player.py:846
-#: internal_player.py:3230
+#: internal_player.py:877
+#: internal_player.py:3261
 #: media_navigation_ui.py:26
 #: shortcuts.py:127
 #: viewing_tools.py:180
 msgid "Subtitles"
 msgstr "字幕"
 
-#: internal_player.py:3111
+#: internal_player.py:3142
 msgid "Subtitles: {name}"
 msgstr "字幕: {name}"
 
@@ -5006,7 +5002,7 @@ msgstr "字幕: {name}"
 msgid "Sunday"
 msgstr "日曜日"
 
-#: internal_player.py:123
+#: internal_player.py:149
 #: main.py:8479
 msgid "System default"
 msgstr "システムの既定"
@@ -5099,7 +5095,7 @@ msgstr "チャンネルを一意に特定できません。"
 msgid "The channel list changed. Try again."
 msgstr "チャンネル一覧が変更されました。もう一度お試しください。"
 
-#: internal_player.py:2886
+#: internal_player.py:2917
 msgid "The channel volume could not be saved:\n{error}"
 msgstr "チャンネルの音量を保存できませんでした：\n{error}"
 
@@ -5119,11 +5115,11 @@ msgstr "プロバイダーへの接続がタイムアウトしました。"
 msgid "The end must be in the future and after the start, within seven days."
 msgstr "終了は未来の時刻で、開始後7日以内にしてください。"
 
-#: internal_player.py:1068
+#: internal_player.py:1099
 msgid "The equalizer settings could not be restored."
 msgstr "イコライザー設定を復元できませんでした。"
 
-#: internal_player.py:1038
+#: internal_player.py:1069
 msgid "The equalizer settings could not be saved."
 msgstr "イコライザー設定を保存できませんでした。"
 
@@ -5197,7 +5193,7 @@ msgid "The operation could not be completed. Refresh and try again."
 msgstr "操作を完了できませんでした。更新して再試行してください。"
 
 #: accessible_tools_ui.py:15
-#: internal_player.py:3797
+#: internal_player.py:3828
 #: main.py:10389
 #: main.py:10418
 #: personal_tools_ui.py:29
@@ -5224,25 +5220,25 @@ msgstr "再生位置はまだ取得できません。"
 msgid "The playback speed could not be changed."
 msgstr "再生速度を変更できませんでした。"
 
-#: internal_player.py:1035
+#: internal_player.py:1066
 msgid "The player could not apply the equalizer settings."
 msgstr "プレーヤーはイコライザー設定を適用できませんでした。"
 
-#: internal_player.py:363
+#: internal_player.py:389
 msgid "The player could not apply the equalizer settings; they will be saved but not applied."
 msgstr "プレーヤーはイコライザー設定を適用できませんでした。保存されますが適用されません。"
 
-#: internal_player.py:2900
+#: internal_player.py:2931
 msgid "The player could not change its mute state."
 msgstr "プレーヤーでミュート状態を変更できませんでした。"
 
-#: internal_player.py:2551
+#: internal_player.py:2582
 #: media_navigation_ui.py:437
 #: media_navigation_ui.py:473
 msgid "The player could not seek to the requested position."
 msgstr "プレーヤーは指定した位置に移動できませんでした。"
 
-#: internal_player.py:3722
+#: internal_player.py:3753
 #: main.py:6933
 msgid "The playlists changed while checking this content. Reopen Continue Watching and try again."
 msgstr "確認中にプレイリストが変更されました。「視聴を再開」を開き直して、もう一度お試しください。"
@@ -5407,7 +5403,7 @@ msgstr "リマインダーの操作に失敗しました:\n{error}"
 msgid "The requested position is too large."
 msgstr "指定された位置が大きすぎます。"
 
-#: internal_player.py:3776
+#: internal_player.py:3807
 msgid "The saved playback position could not be restored."
 msgstr "保存された再生位置を復元できませんでした。"
 
@@ -5435,7 +5431,7 @@ msgstr "選択した区間はすでにバッファーにありません。"
 msgid "The selected list no longer exists."
 msgstr "選択したリストは存在しません。"
 
-#: internal_player.py:3213
+#: internal_player.py:3244
 msgid "The selected subtitle track is ready for speech."
 msgstr "選択した字幕トラックを読み上げる準備ができました。"
 
@@ -5584,7 +5580,7 @@ msgstr "このスケジュールでは同じアカウントで同時に{count}�
 msgid "This stream does not support seeking."
 msgstr "このストリームはシークに対応していません。"
 
-#: internal_player.py:3186
+#: internal_player.py:3217
 #: recording_media.py:150
 msgid "This subtitle track cannot be read aloud."
 msgstr "この字幕トラックは読み上げられません。"
@@ -5616,8 +5612,8 @@ msgstr "残り時間: {time}"
 msgid "Title"
 msgstr "タイトル"
 
-#: internal_player.py:728
-#: internal_player.py:863
+#: internal_player.py:759
+#: internal_player.py:894
 #: shortcuts.py:132
 msgid "Toggle Full Screen"
 msgstr "全画面表示を切り替え"
@@ -5631,11 +5627,11 @@ msgstr "検索結果が多すぎます。チャンネル名を詳しく入力し
 msgid "Topics"
 msgstr "トピック"
 
-#: internal_player.py:2952
-#: internal_player.py:3040
-#: internal_player.py:3093
-#: internal_player.py:3110
-#: internal_player.py:3173
+#: internal_player.py:2983
+#: internal_player.py:3071
+#: internal_player.py:3124
+#: internal_player.py:3141
+#: internal_player.py:3204
 msgid "Track {id}"
 msgstr "トラック {id}"
 
@@ -5698,7 +5694,7 @@ msgstr "見逃し配信ストリームを準備できませんでした：\n{err
 msgid "Unable to reach Forgejo. Please check your connection."
 msgstr "Forgejo にアクセスできません。接続を確認してください。"
 
-#: internal_player.py:3174
+#: internal_player.py:3205
 msgid "Unavailable for speech"
 msgstr "読み上げ非対応"
 
@@ -5876,6 +5872,10 @@ msgstr "ユーザー名"
 msgid "Username, password, and URL are required."
 msgstr "ユーザー名、パスワード、URL が必要です。"
 
+#: internal_player.py:93
+msgid "VLC is not installed or could not be loaded. The built-in player needs VLC: install VLC 3.0 or later, then try again."
+msgstr "VLC がインストールされていないか、読み込めませんでした。内蔵プレーヤーには VLC が必要です。VLC 3.0 以降をインストールして、もう一度お試しください。"
+
 #: playlist.py:3663
 #: playlist.py:3801
 #: playlist.py:3805
@@ -5929,16 +5929,16 @@ msgstr "プロジェクト サイト projects.serrebiradio.com を開く"
 msgid "Vocal clarity"
 msgstr "ボーカル明瞭"
 
-#: internal_player.py:2458
+#: internal_player.py:2489
 msgid "Vol {value}%"
 msgstr "音量 {value}%"
 
-#: internal_player.py:733
-#: internal_player.py:2887
+#: internal_player.py:764
+#: internal_player.py:2918
 msgid "Volume"
 msgstr "音量"
 
-#: internal_player.py:743
+#: internal_player.py:774
 msgid "Volume Control"
 msgstr "音量コントロール"
 
@@ -5970,7 +5970,7 @@ msgstr "水曜日"
 
 #: client_ui.py:129
 #: client_ui.py:295
-#: internal_player.py:864
+#: internal_player.py:895
 #: shortcuts.py:105
 #: shortcuts.py:135
 msgid "What Is Playing"
@@ -6078,7 +6078,7 @@ msgstr "オン"
 msgid "playlist URL"
 msgstr "プレイリストの URL"
 
-#: internal_player.py:460
+#: internal_player.py:486
 msgid "python-vlc (libVLC) is not available."
 msgstr "python-vlc (libVLC) は利用できません。"
 
@@ -6110,7 +6110,7 @@ msgstr "{app} は最新です（v{version}）。"
 msgid "{app} was successfully updated to v{version}."
 msgstr "{app} は v{version} に正常に更新されました。"
 
-#: internal_player.py:221
+#: internal_player.py:247
 msgid "{band} band"
 msgstr "{band} バンド"
 
@@ -6168,7 +6168,7 @@ msgstr "{name} を削除しました。お気に入りは空になりました�
 msgid "{name} {version}"
 msgstr "{name} {version}"
 
-#: internal_player.py:336
+#: internal_player.py:362
 msgid "{name}, {gain} decibels"
 msgstr "{name}、{gain} デシベル"
 
@@ -6196,7 +6196,7 @@ msgstr "{time}（推定）– {message}"
 msgid "{title}\n{channel}\nStarts: {time}"
 msgstr "{title}\n{channel}\n開始: {time}"
 
-#: internal_player.py:1182
+#: internal_player.py:1213
 msgid "{title} - Built-in Player"
 msgstr "{title} - 内蔵プレーヤー"
 
@@ -6216,7 +6216,7 @@ msgstr "{title}、{channel}。変更前：{old}。変更後：{new}。"
 msgid "{title}, {start} to {end}"
 msgstr "{title}、{start} ～ {end}"
 
-#: internal_player.py:2455
+#: internal_player.py:2486
 msgid "{value}s buffer"
 msgstr "{value} 秒バッファ"
 
@@ -6224,7 +6224,7 @@ msgstr "{value} 秒バッファ"
 msgid "{warnings} warnings, {errors} errors and {fatals} fatal errors were logged in total."
 msgstr "合計で警告 {warnings} 件、エラー {errors} 件、致命的エラー {fatals} 件が記録されました。"
 
-#: internal_player.py:2454
+#: internal_player.py:2485
 msgid "~{value} Mbps"
 msgstr "~{value} Mbps"
 

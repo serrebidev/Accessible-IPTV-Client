@@ -12,11 +12,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: tools/i18n_tools.py\n"
 
-#: internal_player.py
-msgid "VLC is not installed or could not be loaded. The built-in player needs VLC: install VLC 3.0 or later, then try again."
-msgstr "A VLC nincs telepítve, vagy nem tölthető be. A beépített lejátszóhoz VLC szükséges: telepítse a VLC 3.0-s vagy újabb verzióját, majd próbálja újra."
-
-#: internal_player.py:891
+#: internal_player.py:922
 msgid "&Playback"
 msgstr "&Lejátszás"
 
@@ -173,7 +169,7 @@ msgstr "Mappa hozzáadása…"
 msgid "Add Named Bookmark"
 msgstr "Könyvjelző hozzáadása"
 
-#: internal_player.py:827
+#: internal_player.py:858
 msgid "Add Named Bookmark..."
 msgstr "Könyvjelző hozzáadása…"
 
@@ -330,8 +326,8 @@ msgstr "Átütemezi a felvételt?"
 msgid "Apply to future occurrences too"
 msgstr "A ráhagyás a későbbi alkalmakra is vonatkozzon"
 
-#: internal_player.py:232
-#: internal_player.py:370
+#: internal_player.py:258
+#: internal_player.py:396
 msgid "Arrow keys adjust the focused slider by one decibel. Changes preview while you listen."
 msgstr "A nyílbillentyűk egy decibellel állítják a fókuszban lévő csúszkát. A módosítások azonnal hallhatók."
 
@@ -362,21 +358,21 @@ msgstr ""
 msgid "Audio Delay..."
 msgstr ""
 
-#: internal_player.py:122
-#: internal_player.py:973
+#: internal_player.py:148
+#: internal_player.py:1004
 msgid "Audio Output Device"
 msgstr "Hangkimeneti eszköz"
 
-#: internal_player.py:859
+#: internal_player.py:890
 msgid "Audio Output Device..."
 msgstr "Hangkimeneti eszköz…"
 
-#: internal_player.py:843
+#: internal_player.py:874
 #: shortcuts.py:126
 msgid "Audio Track"
 msgstr "Hangsáv"
 
-#: internal_player.py:3001
+#: internal_player.py:3032
 msgid "Audio Track: {name}"
 msgstr "Hangsáv: {name}"
 
@@ -408,12 +404,12 @@ msgstr "Csak hang (Opus)"
 msgid "Audio only (WAV)"
 msgstr "Csak hang (WAV)"
 
-#: internal_player.py:137
-#: internal_player.py:157
+#: internal_player.py:163
+#: internal_player.py:183
 msgid "Audio output devices"
 msgstr "Hangkimeneti eszközök"
 
-#: internal_player.py:3037
+#: internal_player.py:3068
 msgid "Audio track unavailable"
 msgstr "A hangsáv nem érhető el"
 
@@ -421,9 +417,9 @@ msgstr "A hangsáv nem érhető el"
 msgid "Audio-only stream detected. Recording started ({fmt}):\n{path}"
 msgstr "A program kizárólag hangot tartalmazó adást észlelt. A rögzítés megkezdődött ({fmt}):\n{path}"
 
-#: internal_player.py:2468
-#: internal_player.py:3056
-#: internal_player.py:3065
+#: internal_player.py:2499
+#: internal_player.py:3087
+#: internal_player.py:3096
 msgid "Audio: {name}"
 msgstr "Hang: {name}"
 
@@ -558,11 +554,11 @@ msgstr "Tallózás…"
 msgid "Buffer"
 msgstr ""
 
-#: internal_player.py:1273
-#: internal_player.py:2329
-#: internal_player.py:2342
-#: internal_player.py:2422
-#: internal_player.py:2693
+#: internal_player.py:1304
+#: internal_player.py:2360
+#: internal_player.py:2373
+#: internal_player.py:2453
+#: internal_player.py:2724
 msgid "Buffering..."
 msgstr "Pufferelés…"
 
@@ -570,7 +566,7 @@ msgstr "Pufferelés…"
 msgid "Bug fixes"
 msgstr "Hibajavítások"
 
-#: internal_player.py:461
+#: internal_player.py:487
 msgid "Built-in IPTV Player"
 msgstr "Beépített IPTV-lejátszó"
 
@@ -607,8 +603,8 @@ msgstr "Naptárfájl (*.ics)"
 #: dialogs_misc.py:745
 #: dialogs_misc.py:812
 #: episode_continuation_ui.py:86
-#: internal_player.py:152
-#: internal_player.py:242
+#: internal_player.py:178
+#: internal_player.py:268
 #: main.py:8424
 #: main.py:8457
 #: main.py:9750
@@ -642,7 +638,7 @@ msgstr "Megszakítva"
 msgid "Cannot find \"{text}\"."
 msgstr "Nem található: „{text}”."
 
-#: internal_player.py:721
+#: internal_player.py:752
 msgid "Cast"
 msgstr "Átküldés"
 
@@ -659,18 +655,18 @@ msgstr "Átküldés / kapcsolódás…"
 msgid "Cast To..."
 msgstr "Átküldés ide…"
 
-#: internal_player.py:722
+#: internal_player.py:753
 msgid "Cast to Device"
 msgstr "Átküldés eszközre"
 
-#: internal_player.py:862
+#: internal_player.py:893
 #: shortcuts.py:123
 msgid "Cast..."
 msgstr "Átküldés…"
 
-#: internal_player.py:2390
-#: internal_player.py:2394
-#: internal_player.py:2413
+#: internal_player.py:2421
+#: internal_player.py:2425
+#: internal_player.py:2444
 #: main.py:8687
 #: main.py:8871
 #: main.py:8895
@@ -678,7 +674,7 @@ msgstr "Átküldés…"
 msgid "Casting"
 msgstr "Átküldés folyamatban"
 
-#: internal_player.py:2413
+#: internal_player.py:2444
 #: main.py:8682
 #: main.py:8690
 #: main.py:8883
@@ -689,7 +685,7 @@ msgstr "Átküldési hiba"
 msgid "Casting failed: {error}"
 msgstr "Nem sikerült az átküldés: {error}"
 
-#: internal_player.py:2390
+#: internal_player.py:2421
 msgid "Casting is unavailable because the caster is not initialised."
 msgstr "A műsor nem küldhető át, mert a szükséges összetevő nincs előkészítve."
 
@@ -851,7 +847,7 @@ msgstr "Az adás típusának ellenőrzése…"
 msgid "Checking {account}..."
 msgstr "{account} ellenőrzése…"
 
-#: internal_player.py:749
+#: internal_player.py:780
 msgid "Choose Audio Track"
 msgstr "Hangsáv kiválasztása"
 
@@ -927,7 +923,7 @@ msgstr "Melyik csatornát szeretné a kedvenchez rendelni?"
 msgid "Choose a saved queue:"
 msgstr "Válasszon mentett lejátszási sort:"
 
-#: internal_player.py:3175
+#: internal_player.py:3206
 msgid "Choose a subtitle track for speech:"
 msgstr "Melyik feliratsávot olvassa fel a program?"
 
@@ -1057,7 +1053,7 @@ msgstr "Használatban lévő kapcsolatok"
 msgid "Connections needed: {count}. Account limit: {limit}."
 msgstr "Egyszerre {count} kapcsolatra van szükség. A fiókhoz beállított felső határ {limit} kapcsolat."
 
-#: internal_player.py:3798
+#: internal_player.py:3829
 #: main.py:6935
 #: main.py:6945
 #: main.py:8726
@@ -1110,7 +1106,7 @@ msgstr "Nem sikerült a diagnosztikai adatokat a vágólapra másolni:\n{error}"
 msgid "Could not copy the text. Your report is still available."
 msgstr "A vágólapra másolás nem sikerült. A bejelentés szövege megmaradt."
 
-#: internal_player.py:677
+#: internal_player.py:708
 msgid "Could not create libVLC media player object."
 msgstr "Nem sikerült létrehozni a libVLC lejátszóobjektumát."
 
@@ -1147,7 +1143,7 @@ msgstr "Nem sikerült betölteni a sorozat epizódjait."
 msgid "Could not load episodes:\n{error}"
 msgstr "Nem sikerült betölteni az epizódokat:\n{error}"
 
-#: internal_player.py:3251
+#: internal_player.py:3282
 msgid "Could not load subtitle file."
 msgstr "Nem sikerült betölteni a feliratfájlt."
 
@@ -1217,8 +1213,8 @@ msgstr "Nem sikerült meghatározni az adás URL-címét:\n{error}"
 msgid "Could not run Authenticode verification: {detail}"
 msgstr "Nem sikerült futtatni az Authenticode-ellenőrzést: {detail}"
 
-#: internal_player.py:3736
-#: internal_player.py:3790
+#: internal_player.py:3767
+#: internal_player.py:3821
 #: main.py:6900
 #: resume_dialogs.py:193
 #: resume_dialogs.py:219
@@ -1250,7 +1246,7 @@ msgstr "Nem sikerült leállítani a számítógépet:\n{error}"
 msgid "Could not start catch-up download:\n{error}"
 msgstr "Nem sikerült elindítani az archív műsor letöltését:\n{error}"
 
-#: internal_player.py:1266
+#: internal_player.py:1297
 msgid "Could not start playback: {error}"
 msgstr "Nem sikerült elindítani a lejátszást: {error}"
 
@@ -1597,8 +1593,8 @@ msgstr "Eltelt idő: {elapsed}. Teljes időtartam: {total}. Hátralévő idő: {
 msgid "Elapsed: {time}"
 msgstr "Eltelt idő: {time}"
 
-#: internal_player.py:188
-#: internal_player.py:189
+#: internal_player.py:214
+#: internal_player.py:215
 msgid "Enable equalizer"
 msgstr "Hangszínszabályzó engedélyezése"
 
@@ -1619,9 +1615,9 @@ msgstr "Befejezés (helyi idő, ÉÉÉÉ-HH-NN ÓÓ:PP)"
 msgid "End of recording"
 msgstr "A felvétel vége"
 
-#: internal_player.py:2426
-#: internal_player.py:2675
-#: internal_player.py:2688
+#: internal_player.py:2457
+#: internal_player.py:2706
+#: internal_player.py:2719
 msgid "Ended"
 msgstr "Véget ért"
 
@@ -1714,28 +1710,28 @@ msgstr "{num}. epizód"
 msgid "Episode: {episode}"
 msgstr "Epizódszám: {episode}"
 
-#: internal_player.py:182
+#: internal_player.py:208
 msgid "Equalizer"
 msgstr "Hangszínszabályzó"
 
-#: internal_player.py:1033
+#: internal_player.py:1064
 msgid "Equalizer off."
 msgstr "Hangszínszabályzó kikapcsolva."
 
-#: internal_player.py:1028
+#: internal_player.py:1059
 msgid "Equalizer on. Preset: {preset}. Preamp {preamp} decibels."
 msgstr "Hangszínszabályzó bekapcsolva. Előbeállítás: {preset}. Előerősítés: {preamp} decibel."
 
-#: internal_player.py:235
+#: internal_player.py:261
 msgid "Equalizer status"
 msgstr "Hangszínszabályzó állapota"
 
-#: internal_player.py:860
+#: internal_player.py:891
 msgid "Equalizer..."
 msgstr "Hangszínszabályzó..."
 
 #: accessible_tools_ui.py:15
-#: internal_player.py:2427
+#: internal_player.py:2458
 #: main.py:2989
 #: main.py:3043
 #: main.py:5169
@@ -1780,11 +1776,11 @@ msgstr "Nem található a futtatható fájl: {path}"
 msgid "Exit"
 msgstr "Kilépés"
 
-#: internal_player.py:3675
+#: internal_player.py:3706
 msgid "Exit Full Screen"
 msgstr "Kilépés a teljes képernyős nézetből"
 
-#: internal_player.py:867
+#: internal_player.py:898
 #: shortcuts.py:134
 msgid "Exit Player"
 msgstr "Kilépés a lejátszóból"
@@ -1849,7 +1845,7 @@ msgstr "Az exportálás befejeződött."
 msgid "Export to Calendar..."
 msgstr "Exportálás naptárba…"
 
-#: internal_player.py:3229
+#: internal_player.py:3260
 msgid "External subtitle files are not synchronized with the local live buffer. Use the stream's embedded subtitles."
 msgstr "A külső feliratfájlok nincsenek összehangolva a helyben tárolt élő adással. Ebben az üzemmódban az adásba ágyazott feliratokat használja."
 
@@ -1861,7 +1857,7 @@ msgstr "Frissítés kicsomagolása…"
 msgid "F1 is reserved for Help."
 msgstr "Az F1 billentyű a súgó megnyitására szolgál, ezért más parancshoz nem rendelhető."
 
-#: internal_player.py:3846
+#: internal_player.py:3877
 msgid "Fade-out duration before stopping (seconds); 0 disables fading."
 msgstr "A leállítás előtti fokozatos halkítás időtartama másodpercben; 0-val kikapcsolható."
 
@@ -1902,11 +1898,11 @@ msgstr "Nem sikerült lekérni a műsorújság adatait: {error}"
 msgid "Failed to fetch release info ({code})."
 msgstr "Nem sikerült lekérni a kiadás adatait ({code})."
 
-#: internal_player.py:669
+#: internal_player.py:700
 msgid "Failed to initialise libVLC instance."
 msgstr "Nem sikerült inicializálni a libVLC-példányt."
 
-#: internal_player.py:674
+#: internal_player.py:705
 msgid "Failed to initialise media player: {error}"
 msgstr "Nem sikerült inicializálni a lejátszót: {error}"
 
@@ -2049,8 +2045,8 @@ msgstr "A szabad tárhely méretét nem sikerült megállapítani:\n{error}"
 msgid "Friday"
 msgstr "Péntek"
 
-#: internal_player.py:727
-#: internal_player.py:3675
+#: internal_player.py:758
+#: internal_player.py:3706
 msgid "Full Screen"
 msgstr "Teljes képernyő"
 
@@ -2132,7 +2128,7 @@ msgstr "Súgó"
 msgid "Hide All"
 msgstr ""
 
-#: internal_player.py:866
+#: internal_player.py:897
 #: shortcuts.py:133
 msgid "Hide Window"
 msgstr "Ablak elrejtése"
@@ -2158,9 +2154,9 @@ msgstr ""
 msgid "IPTV Stream"
 msgstr "IPTV-adás"
 
-#: internal_player.py:772
-#: internal_player.py:805
-#: internal_player.py:2420
+#: internal_player.py:803
+#: internal_player.py:836
+#: internal_player.py:2451
 msgid "Idle"
 msgstr "Tétlen"
 
@@ -2357,11 +2353,11 @@ msgstr "Legutóbbi lejátszás időpontja"
 msgid "Last day of the pause"
 msgstr "A szünet utolsó napja"
 
-#: internal_player.py:1949
+#: internal_player.py:1980
 msgid "Last error: {reason}"
 msgstr "Legutóbbi hiba: {reason}"
 
-#: internal_player.py:3425
+#: internal_player.py:3456
 msgid "Last subtitle: {text}"
 msgstr "Utolsó felirat: {text}"
 
@@ -2402,11 +2398,11 @@ msgstr "Az élő adatfolyam véget ért; a megőrzött adásrészletek továbbra
 msgid "Load Saved Queue..."
 msgstr "Mentett lejátszási sor betöltése…"
 
-#: internal_player.py:3232
+#: internal_player.py:3263
 msgid "Load Subtitle File"
 msgstr "Feliratfájl betöltése"
 
-#: internal_player.py:847
+#: internal_player.py:878
 msgid "Load Subtitle File..."
 msgstr "Feliratfájl betöltése…"
 
@@ -2454,7 +2450,7 @@ msgstr "Felvételek betöltése…"
 msgid "Local Live Buffer"
 msgstr "Élő adás helyi tárolása"
 
-#: internal_player.py:831
+#: internal_player.py:862
 msgid "Local Live Buffer..."
 msgstr "Élő adás helyi tárolása…"
 
@@ -2562,7 +2558,7 @@ msgid "Minutes before programme:"
 msgstr "Ráhagyás a műsor előtt (perc):"
 
 #: client_timeshift.py:51
-#: internal_player.py:3835
+#: internal_player.py:3866
 #: planning_ui.py:25
 msgid "Minutes:"
 msgstr "Perc:"
@@ -2610,14 +2606,14 @@ msgstr "Filmek"
 
 #: accessible_tools_ui.py:322
 #: accessible_tools_ui.py:353
-#: internal_player.py:823
+#: internal_player.py:854
 #: shortcuts.py:86
 #: shortcuts.py:113
 msgid "Mute / Unmute"
 msgstr "Némítás be- és kikapcsolása"
 
-#: internal_player.py:2460
-#: internal_player.py:2904
+#: internal_player.py:2491
+#: internal_player.py:2935
 msgid "Muted"
 msgstr "Elnémítva"
 
@@ -2635,7 +2631,7 @@ msgstr "A lejátszási sor neve:"
 msgid "Named Bookmarks"
 msgstr "Könyvjelzők"
 
-#: internal_player.py:828
+#: internal_player.py:859
 msgid "Named Bookmarks..."
 msgstr "Könyvjelzők…"
 
@@ -2675,7 +2671,7 @@ msgstr ""
 msgid "Next Episode"
 msgstr "Következő epizód"
 
-#: internal_player.py:858
+#: internal_player.py:889
 #: shortcuts.py:131
 msgid "Next Subtitle"
 msgstr "Következő felirat"
@@ -2728,7 +2724,7 @@ msgstr "Nincsenek források"
 msgid "No Video on Demand content found."
 msgstr "Nem található igény szerinti videótartalom."
 
-#: internal_player.py:2394
+#: internal_player.py:2425
 #: main.py:8871
 msgid "No active stream to cast."
 msgstr "Nincs átküldhető adás."
@@ -2745,13 +2741,13 @@ msgstr "A kért irányban nem érhető el epizód."
 msgid "No alternative airings were found in the next 14 days."
 msgstr "Ehhez a műsorhoz a következő 14 napra nem található másik adásidőpont vagy forrás."
 
-#: internal_player.py:972
+#: internal_player.py:1003
 msgid "No audio output devices were found."
 msgstr "Nem található hangkimeneti eszköz."
 
-#: internal_player.py:2996
-#: internal_player.py:3062
-#: internal_player.py:3475
+#: internal_player.py:3027
+#: internal_player.py:3093
+#: internal_player.py:3506
 msgid "No audio tracks available"
 msgstr "Nincs elérhető hangsáv"
 
@@ -2797,11 +2793,11 @@ msgstr "Ehhez a műsorhoz nincs elérhető leírás."
 msgid "No devices found."
 msgstr "Nem található egyetlen eszköz sem."
 
-#: internal_player.py:3429
+#: internal_player.py:3460
 msgid "No earlier subtitle."
 msgstr "Nincs korábbi felirat."
 
-#: internal_player.py:3170
+#: internal_player.py:3201
 msgid "No embedded subtitle tracks were found."
 msgstr "A fájlban nincs beágyazott feliratsáv."
 
@@ -2823,7 +2819,7 @@ msgstr "Nem állnak rendelkezésre további hibarészletek."
 msgid "No ffmpeg details were reported."
 msgstr "Az FFmpeg nem közölt további részleteket."
 
-#: internal_player.py:3431
+#: internal_player.py:3462
 msgid "No later subtitle."
 msgstr "Nincs későbbi felirat."
 
@@ -2910,11 +2906,11 @@ msgstr "Nincs beállított értesítés."
 msgid "No saved playback positions."
 msgstr "Nincsenek mentett lejátszási pozíciók."
 
-#: internal_player.py:1102
+#: internal_player.py:1133
 msgid "No stream URL provided."
 msgstr "Nincs megadva lejátszási URL-cím."
 
-#: internal_player.py:3419
+#: internal_player.py:3450
 msgid "No subtitle has been shown yet."
 msgstr "Még nem jelent meg felirat."
 
@@ -2922,12 +2918,12 @@ msgstr "Még nem jelent meg felirat."
 msgid "No subtitle text available yet."
 msgstr "Még nincs elérhető feliratszöveg."
 
-#: internal_player.py:3208
-#: internal_player.py:3291
+#: internal_player.py:3239
+#: internal_player.py:3322
 msgid "No subtitle text found in this file."
 msgstr "A kiválasztott feliratban nincs felolvasható szöveg."
 
-#: internal_player.py:3417
+#: internal_player.py:3448
 msgid "No subtitle text to read. Load a supported subtitle file."
 msgstr "Nincs felolvasható feliratszöveg. Töltsön be támogatott formátumú feliratfájlt."
 
@@ -3035,8 +3031,8 @@ msgstr "Most: {title} ({start} – {end})"
 #: dialogs_misc.py:170
 #: dialogs_misc.py:745
 #: dialogs_misc.py:811
-#: internal_player.py:151
-#: internal_player.py:241
+#: internal_player.py:177
+#: internal_player.py:267
 #: main.py:8423
 #: main.py:8456
 #: options.py:1069
@@ -3046,9 +3042,9 @@ msgstr "Most: {title} ({start} – {end})"
 msgid "OK"
 msgstr "OK"
 
-#: internal_player.py:3108
-#: internal_player.py:3114
-#: internal_player.py:3131
+#: internal_player.py:3139
+#: internal_player.py:3145
+#: internal_player.py:3162
 msgid "Off"
 msgstr "Kikapcsolva"
 
@@ -3097,7 +3093,7 @@ msgstr "Naplómappa megnyitása"
 msgid "Open Recordings Folder"
 msgstr "Felvételek mappájának megnyitása"
 
-#: internal_player.py:3150
+#: internal_player.py:3181
 #: recording_media.py:93
 msgid "Open a local Matroska recording to read its embedded subtitles."
 msgstr "A beágyazott feliratok felolvasásához nyisson meg egy helyi Matroska-felvételt."
@@ -3129,7 +3125,7 @@ msgstr "Az Accessible IPTV Client projekt megnyitása a GitHubon"
 msgid "Open the recorded file in VLC, press Ctrl+T, and enter a listed time. Times use the file's media clock when FFmpeg reported it; otherwise they are elapsed recording time and may be slightly later after an interruption."
 msgstr "Nyissa meg a felvételt VLC-ben, nyomja meg a Ctrl+T billentyűkombinációt, majd írja be a felsorolt időpontok egyikét. Az időpontok a fájl lejátszási idejét követik, ha azt az FFmpeg közölte; ennek hiányában a rögzítés kezdete óta eltelt időt jelzik. Ez utóbbi egy megszakítás után kissé későbbi lehet a fájl megfelelő lejátszási pozíciójánál."
 
-#: internal_player.py:2421
+#: internal_player.py:2452
 msgid "Opening"
 msgstr "Megnyitás"
 
@@ -3208,12 +3204,12 @@ msgstr "A műsorújság importálása csak részben sikerült"
 msgid "Password"
 msgstr "Jelszó"
 
-#: internal_player.py:701
-#: internal_player.py:1270
-#: internal_player.py:2295
-#: internal_player.py:2327
-#: internal_player.py:2339
-#: internal_player.py:2352
+#: internal_player.py:732
+#: internal_player.py:1301
+#: internal_player.py:2326
+#: internal_player.py:2358
+#: internal_player.py:2370
+#: internal_player.py:2383
 msgid "Pause"
 msgstr "Szünet"
 
@@ -3226,8 +3222,8 @@ msgstr "Felvételi szabály szüneteltetése…"
 msgid "Pause from {first} through {last}, inclusive?"
 msgstr "Szünetelteti a kijelölt felvételi szabályt {first} és {last} között, mindkét napot beleértve?"
 
-#: internal_player.py:2424
-#: internal_player.py:2646
+#: internal_player.py:2455
+#: internal_player.py:2677
 #: main.py:10333
 msgid "Paused"
 msgstr "Szüneteltetve"
@@ -3272,8 +3268,8 @@ msgstr "Operációs rendszer: {platform}"
 
 #: dialogs_misc.py:968
 #: dialogs_misc.py:1176
-#: internal_player.py:1314
-#: internal_player.py:2440
+#: internal_player.py:1345
+#: internal_player.py:2471
 #: main.py:2929
 #: personal_tools_ui.py:371
 msgid "Play"
@@ -3299,7 +3295,7 @@ msgstr "Lejátszás az elejétől"
 msgid "Play from This Time"
 msgstr "Lejátszás a kijelölt időponttól"
 
-#: internal_player.py:702
+#: internal_player.py:733
 msgid "Play or Pause"
 msgstr "Lejátszás vagy szünet"
 
@@ -3309,7 +3305,7 @@ msgstr ""
 
 #: client_ui.py:135
 #: client_ui.py:306
-#: internal_player.py:820
+#: internal_player.py:851
 #: main.py:887
 #: main.py:941
 #: shortcuts.py:91
@@ -3322,8 +3318,8 @@ msgstr "Lejátszás/szünet"
 msgid "Playback"
 msgstr "Lejátszás"
 
-#: internal_player.py:1258
-#: internal_player.py:2652
+#: internal_player.py:1289
+#: internal_player.py:2683
 #: main.py:3136
 msgid "Playback Error"
 msgstr "Lejátszási hiba"
@@ -3342,12 +3338,12 @@ msgstr ""
 msgid "Playback changed. Reopen the bookmark list."
 msgstr "Időközben megváltozott a lejátszott tartalom. Nyissa meg újra a könyvjelzők listáját."
 
-#: internal_player.py:2558
+#: internal_player.py:2589
 #: recording_queue.py:173
 msgid "Playback queue stopped at {title}. {reason}"
 msgstr "A sor lejátszása megszakadt.\nFelvétel: {title}\n{reason}"
 
-#: internal_player.py:3889
+#: internal_player.py:3920
 msgid "Playback volume is fading before the sleep timer stops it."
 msgstr "Az elalvásidőzítő a leállítás előtt fokozatosan csökkenti a műsor hangerejét."
 
@@ -3361,11 +3357,11 @@ msgstr "Lejátszó"
 msgid "Player Controls"
 msgstr "Lejátszásvezérlők"
 
-#: internal_player.py:1100
+#: internal_player.py:1131
 msgid "Player window has been destroyed."
 msgstr "A lejátszóablak már nem érhető el."
 
-#: internal_player.py:2423
+#: internal_player.py:2454
 msgid "Playing"
 msgstr "Lejátszás folyamatban"
 
@@ -3404,8 +3400,8 @@ msgstr "Lejátszási lista típusa"
 msgid "Playlist view"
 msgstr "Lejátszási lista nézete"
 
-#: internal_player.py:1610
-#: internal_player.py:1956
+#: internal_player.py:1641
+#: internal_player.py:1987
 msgid "Please try another channel or try again later."
 msgstr "Válasszon másik csatornát, vagy próbálja újra később."
 
@@ -3451,7 +3447,7 @@ msgstr "Lehetséges ismétlés"
 msgid "Possible time change. Check the programme."
 msgstr "Lehetséges időpontváltozás. Ellenőrizze, hogy valóban ugyanarról a műsorról van-e szó."
 
-#: internal_player.py:217
+#: internal_player.py:243
 msgid "Preamp"
 msgstr "Előerősítés"
 
@@ -3486,8 +3482,8 @@ msgstr "Letöltés előkészítése…"
 msgid "Preparing to restart..."
 msgstr "Újraindítás előkészítése…"
 
-#: internal_player.py:193
-#: internal_player.py:199
+#: internal_player.py:219
+#: internal_player.py:225
 msgid "Preset"
 msgstr "Előbeállítás"
 
@@ -3522,7 +3518,7 @@ msgstr ""
 msgid "Previous Episode"
 msgstr "Előző epizód"
 
-#: internal_player.py:856
+#: internal_player.py:887
 #: shortcuts.py:130
 msgid "Previous Subtitle"
 msgstr "Előző felirat"
@@ -3640,13 +3636,13 @@ msgstr "Véletlenszerű MAC-cím generálása"
 msgid "Rating"
 msgstr ""
 
-#: internal_player.py:854
+#: internal_player.py:885
 #: shortcuts.py:129
 msgid "Read Current Subtitle"
 msgstr "Aktuális felirat felolvasása"
 
-#: internal_player.py:848
-#: internal_player.py:3175
+#: internal_player.py:879
+#: internal_player.py:3206
 msgid "Read Embedded Subtitle Track..."
 msgstr "Beágyazott feliratsáv felolvasása…"
 
@@ -3685,19 +3681,19 @@ msgstr "Legutóbb lejátszott csatornák"
 msgid "Recently Watched..."
 msgstr "Legutóbb lejátszott csatornák…"
 
-#: internal_player.py:1973
-#: internal_player.py:2656
-#: internal_player.py:2663
-#: internal_player.py:2681
-#: internal_player.py:2696
+#: internal_player.py:2004
+#: internal_player.py:2687
+#: internal_player.py:2694
+#: internal_player.py:2712
+#: internal_player.py:2727
 msgid "Reconnecting..."
 msgstr "Újracsatlakozás…"
 
-#: internal_player.py:715
-#: internal_player.py:716
-#: internal_player.py:837
-#: internal_player.py:2361
-#: internal_player.py:2377
+#: internal_player.py:746
+#: internal_player.py:747
+#: internal_player.py:868
+#: internal_player.py:2392
+#: internal_player.py:2408
 #: main.py:2940
 #: main.py:3904
 #: main.py:8841
@@ -3776,7 +3772,7 @@ msgstr "Rögzítési hiba"
 msgid "Recording Format"
 msgstr "Rögzítési formátum"
 
-#: internal_player.py:3798
+#: internal_player.py:3829
 #: recording_library_ui.py:34
 msgid "Recording Library"
 msgstr "Felvételtár"
@@ -3846,7 +3842,7 @@ msgstr "Felvételi mappa:"
 msgid "Recording folder: {path}\nFree space: {free} MiB\nRequired reserve: {reserve} MiB.\n\nThis check does not guarantee sufficient space for the entire recording."
 msgstr "Felvételi mappa: {path}\nSzabad hely: {free} MiB\nElőírt szabad hely: {reserve} MiB.\n\nAz ellenőrzés nem garantálja, hogy a teljes felvételhez elegendő tárhely áll rendelkezésre."
 
-#: internal_player.py:2360
+#: internal_player.py:2391
 msgid "Recording is not available from this window."
 msgstr "Ebből az ablakból nem indítható rögzítés."
 
@@ -3958,11 +3954,11 @@ msgstr "Az összes lejátszási lista frissítése…"
 msgid "Refreshing playlist: {name}"
 msgstr "Lejátszási lista frissítése: {name}"
 
-#: internal_player.py:1622
-#: internal_player.py:2658
-#: internal_player.py:2665
-#: internal_player.py:2678
+#: internal_player.py:1653
+#: internal_player.py:2689
 #: internal_player.py:2696
+#: internal_player.py:2709
+#: internal_player.py:2727
 msgid "Refreshing stream..."
 msgstr "Adás frissítése…"
 
@@ -4105,8 +4101,8 @@ msgstr "&Probléma bejelentése a GitHubon…"
 msgid "Report an issue"
 msgstr "Probléma bejelentése"
 
-#: internal_player.py:239
-#: internal_player.py:240
+#: internal_player.py:265
+#: internal_player.py:266
 msgid "Reset"
 msgstr "Visszaállítás"
 
@@ -4123,8 +4119,8 @@ msgstr "Ablak visszaállítása"
 msgid "Restore Recording"
 msgstr "Felvétel visszaállítása"
 
-#: internal_player.py:2295
-#: internal_player.py:2352
+#: internal_player.py:2326
+#: internal_player.py:2383
 #: resume_dialogs.py:17
 #: resume_dialogs.py:18
 #: resume_dialogs.py:51
@@ -4135,7 +4131,7 @@ msgstr "Folytatás"
 msgid "Resume playback from {time}?"
 msgstr "Folytatja a lejátszást a következő időponttól: {time}?"
 
-#: internal_player.py:834
+#: internal_player.py:865
 msgid "Return to Live"
 msgstr "Visszatérés az élő adáshoz"
 
@@ -4155,7 +4151,7 @@ msgstr "Legutóbb megjelent feliratok áttekintése…"
 msgid "Rewind Live TV"
 msgstr "Élő adás visszatekerése"
 
-#: internal_player.py:832
+#: internal_player.py:863
 msgid "Rewind Live TV..."
 msgstr "Élő adás visszatekerése…"
 
@@ -4190,7 +4186,7 @@ msgstr "Lejátszási sor mentése…"
 #: client_timeshift.py:324
 #: client_timeshift.py:327
 #: client_timeshift.py:359
-#: internal_player.py:833
+#: internal_player.py:864
 msgid "Save Recent Broadcast..."
 msgstr "Az elmúlt percek mentése…"
 
@@ -4394,7 +4390,7 @@ msgid "Seconds behind the latest buffered picture; 0 returns to live."
 msgstr "Adja meg, hány másodperccel szeretne visszaugrani a legutóbb tárolt adásrészlethez képest. A 0 megadásával visszatérhet az élő adáshoz."
 
 #: client_timeshift.py:273
-#: internal_player.py:3847
+#: internal_player.py:3878
 msgid "Seconds:"
 msgstr "Másodperc:"
 
@@ -4469,7 +4465,7 @@ msgstr "Válasszon egy indításra váró, ismétlődő felvételt."
 msgid "Select one subtitle to jump to its position."
 msgstr "Az ugráshoz egyetlen találatot jelöljön ki."
 
-#: internal_player.py:134
+#: internal_player.py:160
 msgid "Select the audio output device for the built-in player."
 msgstr "Válassza ki a beépített lejátszó hangkimeneti eszközét."
 
@@ -4652,12 +4648,12 @@ msgstr "Kihagyja a kijelölt alkalmat?\n{title}"
 msgid "Skipped"
 msgstr "Kihagyva"
 
-#: internal_player.py:3835
-#: internal_player.py:3847
+#: internal_player.py:3866
+#: internal_player.py:3878
 msgid "Sleep Timer"
 msgstr "Elalvásidőzítő"
 
-#: internal_player.py:822
+#: internal_player.py:853
 msgid "Sleep Timer..."
 msgstr "Elalvásidőzítő…"
 
@@ -4679,7 +4675,7 @@ msgstr "Rendezés alapja"
 msgid "Sort channels by:"
 msgstr ""
 
-#: internal_player.py:2904
+#: internal_player.py:2935
 msgid "Sound restored"
 msgstr "Hang visszakapcsolva"
 
@@ -4692,7 +4688,7 @@ msgstr "Hang visszakapcsolva"
 msgid "Source {number}"
 msgstr "{number}. forrás"
 
-#: internal_player.py:851
+#: internal_player.py:882
 #: shortcuts.py:128
 msgid "Speak Subtitles"
 msgstr "Feliratok felolvasása"
@@ -4780,8 +4776,8 @@ msgstr "Állapot"
 
 #: client_ui.py:136
 #: client_ui.py:307
-#: internal_player.py:707
-#: internal_player.py:821
+#: internal_player.py:738
+#: internal_player.py:852
 #: main.py:888
 #: main.py:942
 #: shortcuts.py:92
@@ -4793,11 +4789,11 @@ msgstr "Leállítás"
 msgid "Stop All Recordings"
 msgstr "Összes rögzítés leállítása"
 
-#: internal_player.py:708
+#: internal_player.py:739
 msgid "Stop Playback"
 msgstr "Lejátszás leállítása"
 
-#: internal_player.py:2377
+#: internal_player.py:2408
 #: main.py:2937
 #: main.py:5043
 msgid "Stop Recording"
@@ -4816,7 +4812,7 @@ msgstr "Leállítás az aktuális felvétel végén"
 msgid "Stop below (MiB):"
 msgstr "Leállítás ennél kevesebb szabad helynél (MiB):"
 
-#: internal_player.py:3834
+#: internal_player.py:3865
 msgid "Stop built-in playback after 1–1440 minutes; enter 0 to cancel the timer."
 msgstr "A beépített lejátszás leállítása 1–1440 perc múlva; az időzítő kikapcsolásához adjon meg 0-t."
 
@@ -4828,8 +4824,8 @@ msgstr "Távoli lejátszóeszközre váltás előtt állítsa le a helyben táro
 msgid "Stop recordings safely when space is critically low"
 msgstr "Felvételek szabályos leállítása, ha kritikusan kevés a szabad hely"
 
-#: internal_player.py:1315
-#: internal_player.py:2425
+#: internal_player.py:1346
+#: internal_player.py:2456
 msgid "Stopped"
 msgstr "Leállítva"
 
@@ -4866,8 +4862,8 @@ msgstr "{count} rögzítés leállítása…"
 msgid "Stream Information..."
 msgstr ""
 
-#: internal_player.py:1611
-#: internal_player.py:1957
+#: internal_player.py:1642
+#: internal_player.py:1988
 msgid "Stream Lost"
 msgstr "Az adás megszakadt"
 
@@ -4876,17 +4872,17 @@ msgstr "Az adás megszakadt"
 msgid "Stream URL"
 msgstr "Az adás URL-címe"
 
-#: internal_player.py:1952
+#: internal_player.py:1983
 msgid "Stream disconnected after {count} retries. The stream may be offline or experiencing issues."
 msgstr "Az adás {count} újracsatlakozási kísérlet után sem állt helyre. Lehet, hogy jelenleg nem érhető el, vagy más hiba akadályozza a lejátszást."
 
-#: internal_player.py:1609
+#: internal_player.py:1640
 msgid "Stream disconnected. The stream may be offline or experiencing issues."
 msgstr "Az adás megszakadt. Lehet, hogy jelenleg nem érhető el, vagy működési hiba lépett fel."
 
-#: internal_player.py:1614
-#: internal_player.py:1960
-#: internal_player.py:2698
+#: internal_player.py:1645
+#: internal_player.py:1991
+#: internal_player.py:2729
 msgid "Stream lost"
 msgstr "Az adás megszakadt"
 
@@ -4930,11 +4926,11 @@ msgstr "Feliratkésleltetés ezredmásodpercben (-600000 és 600000 között). P
 msgid "Subtitle delay: {milliseconds} ms."
 msgstr "Feliratkésleltetés: {milliseconds} ms."
 
-#: internal_player.py:3255
+#: internal_player.py:3286
 msgid "Subtitle file loaded: {name}"
 msgstr "Feliratfájl betöltve: {name}"
 
-#: internal_player.py:3233
+#: internal_player.py:3264
 msgid "Subtitle files (*.srt;*.ass;*.ssa;*.vtt)"
 msgstr "Feliratfájlok (*.srt;*.ass;*.ssa;*.vtt)"
 
@@ -4952,19 +4948,19 @@ msgstr "Feliratfelolvasás: %s."
 msgid "Subtitle speech failed."
 msgstr "A felirat felolvasása nem sikerült."
 
-#: internal_player.py:3261
+#: internal_player.py:3292
 msgid "Subtitle speech needs a supported text subtitle file."
 msgstr "A felolvasáshoz támogatott formátumú szöveges feliratfájl szükséges."
 
-#: internal_player.py:3461
+#: internal_player.py:3492
 msgid "Subtitle speech off"
 msgstr "Feliratfelolvasás kikapcsolva"
 
-#: internal_player.py:3463
+#: internal_player.py:3494
 msgid "Subtitle speech on"
 msgstr "Feliratfelolvasás bekapcsolva"
 
-#: internal_player.py:3465
+#: internal_player.py:3496
 msgid "Subtitle speech on. Load a subtitle file to hear subtitles."
 msgstr "Feliratfelolvasás bekapcsolva. A szöveg meghallgatásához töltsön be feliratfájlt."
 
@@ -4984,21 +4980,21 @@ msgstr "A feliratokat a képernyőolvasó olvassa fel."
 msgid "Subtitle timing could not be changed."
 msgstr "A felirat időzítését nem sikerült módosítani."
 
-#: internal_player.py:3099
+#: internal_player.py:3130
 msgid "Subtitle track unavailable"
 msgstr "Nem érhető el feliratsáv"
 
 #: client_ui.py:234
 #: client_ui.py:388
-#: internal_player.py:846
-#: internal_player.py:3230
+#: internal_player.py:877
+#: internal_player.py:3261
 #: media_navigation_ui.py:26
 #: shortcuts.py:127
 #: viewing_tools.py:180
 msgid "Subtitles"
 msgstr "Feliratok"
 
-#: internal_player.py:3111
+#: internal_player.py:3142
 msgid "Subtitles: {name}"
 msgstr "Feliratok: {name}"
 
@@ -5006,7 +5002,7 @@ msgstr "Feliratok: {name}"
 msgid "Sunday"
 msgstr "Vasárnap"
 
-#: internal_player.py:123
+#: internal_player.py:149
 #: main.py:8479
 msgid "System default"
 msgstr "A rendszer alapértelmezett eszköze"
@@ -5099,7 +5095,7 @@ msgstr "A csatorna nem azonosítható egyértelműen."
 msgid "The channel list changed. Try again."
 msgstr "A csatornalista megváltozott. Próbálja újra."
 
-#: internal_player.py:2886
+#: internal_player.py:2917
 msgid "The channel volume could not be saved:\n{error}"
 msgstr "Nem sikerült menteni a csatorna hangerejét:\n{error}"
 
@@ -5119,11 +5115,11 @@ msgstr "Időtúllépés történt a szolgáltatóhoz való kapcsolódás közben
 msgid "The end must be in the future and after the start, within seven days."
 msgstr "A felvétel befejezéséhez olyan jövőbeli időpontot adjon meg, amely a kezdést követi. A rögzítés időtartama legfeljebb hét nap lehet."
 
-#: internal_player.py:1068
+#: internal_player.py:1099
 msgid "The equalizer settings could not be restored."
 msgstr "A hangszínszabályzó beállításait nem sikerült visszaállítani."
 
-#: internal_player.py:1038
+#: internal_player.py:1069
 msgid "The equalizer settings could not be saved."
 msgstr "A hangszínszabályzó beállításait nem sikerült menteni."
 
@@ -5197,7 +5193,7 @@ msgid "The operation could not be completed. Refresh and try again."
 msgstr "A művelet nem hajtható végre. Frissítsen, majd próbálja újra."
 
 #: accessible_tools_ui.py:15
-#: internal_player.py:3797
+#: internal_player.py:3828
 #: main.py:10389
 #: main.py:10418
 #: personal_tools_ui.py:29
@@ -5224,25 +5220,25 @@ msgstr "A lejátszási pozíció még nem érhető el."
 msgid "The playback speed could not be changed."
 msgstr "Nem sikerült módosítani a lejátszási sebességet."
 
-#: internal_player.py:1035
+#: internal_player.py:1066
 msgid "The player could not apply the equalizer settings."
 msgstr "A lejátszó nem tudta alkalmazni a hangszínszabályzó beállításait."
 
-#: internal_player.py:363
+#: internal_player.py:389
 msgid "The player could not apply the equalizer settings; they will be saved but not applied."
 msgstr "A lejátszó nem tudta alkalmazni a hangszínszabályzó beállításait; mentődnek, de nem érvényesülnek."
 
-#: internal_player.py:2900
+#: internal_player.py:2931
 msgid "The player could not change its mute state."
 msgstr "A lejátszó némítását nem sikerült be- vagy kikapcsolni."
 
-#: internal_player.py:2551
+#: internal_player.py:2582
 #: media_navigation_ui.py:437
 #: media_navigation_ui.py:473
 msgid "The player could not seek to the requested position."
 msgstr "A lejátszó nem tudott a megadott időpontra ugrani."
 
-#: internal_player.py:3722
+#: internal_player.py:3753
 #: main.py:6933
 msgid "The playlists changed while checking this content. Reopen Continue Watching and try again."
 msgstr "A lejátszási listák az ellenőrzés közben megváltoztak. Nyissa meg újra a Folytatásra váró tartalmak ablakot, majd próbálja meg ismét."
@@ -5407,7 +5403,7 @@ msgstr "Az értesítések kezelése közben hiba történt:\n{error}"
 msgid "The requested position is too large."
 msgstr "A megadott időpont meghaladja a megengedett értéket."
 
-#: internal_player.py:3776
+#: internal_player.py:3807
 msgid "The saved playback position could not be restored."
 msgstr "A lejátszást nem sikerült a mentett időponttól folytatni."
 
@@ -5435,7 +5431,7 @@ msgstr "A mentéshez szükséges adásszakasz már nem érhető el."
 msgid "The selected list no longer exists."
 msgstr "A kijelölt lista már nem létezik."
 
-#: internal_player.py:3213
+#: internal_player.py:3244
 msgid "The selected subtitle track is ready for speech."
 msgstr "A kiválasztott feliratsáv szövege felolvasható."
 
@@ -5584,7 +5580,7 @@ msgstr "Az ütemezéshez egyidejűleg {count} felvételi kapcsolat szükséges u
 msgid "This stream does not support seeking."
 msgstr "Ennél a műsornál nem lehet másik időpontra ugrani."
 
-#: internal_player.py:3186
+#: internal_player.py:3217
 #: recording_media.py:150
 msgid "This subtitle track cannot be read aloud."
 msgstr "Ez a feliratsáv nem olvasható fel."
@@ -5616,8 +5612,8 @@ msgstr "Hátralévő idő: {time}"
 msgid "Title"
 msgstr "Cím"
 
-#: internal_player.py:728
-#: internal_player.py:863
+#: internal_player.py:759
+#: internal_player.py:894
 #: shortcuts.py:132
 msgid "Toggle Full Screen"
 msgstr "Teljes képernyős nézet be- és kikapcsolása"
@@ -5631,11 +5627,11 @@ msgstr "Túl sok a találat. Adja meg pontosabban a csatorna nevét."
 msgid "Topics"
 msgstr "Témakörök"
 
-#: internal_player.py:2952
-#: internal_player.py:3040
-#: internal_player.py:3093
-#: internal_player.py:3110
-#: internal_player.py:3173
+#: internal_player.py:2983
+#: internal_player.py:3071
+#: internal_player.py:3124
+#: internal_player.py:3141
+#: internal_player.py:3204
 msgid "Track {id}"
 msgstr "{id}. sáv"
 
@@ -5698,7 +5694,7 @@ msgstr "Nem sikerült előkészíteni az archív adást:\n{error}"
 msgid "Unable to reach Forgejo. Please check your connection."
 msgstr "Nem sikerült elérni a Forgejót. Ellenőrizze az internetkapcsolatot."
 
-#: internal_player.py:3174
+#: internal_player.py:3205
 msgid "Unavailable for speech"
 msgstr "Nem olvasható fel"
 
@@ -5876,6 +5872,10 @@ msgstr "Felhasználónév"
 msgid "Username, password, and URL are required."
 msgstr "Adja meg a felhasználónevet, a jelszót és az URL-címet."
 
+#: internal_player.py:93
+msgid "VLC is not installed or could not be loaded. The built-in player needs VLC: install VLC 3.0 or later, then try again."
+msgstr "A VLC nincs telepítve, vagy nem tölthető be. A beépített lejátszóhoz VLC szükséges: telepítse a VLC 3.0-s vagy újabb verzióját, majd próbálja újra."
+
 #: playlist.py:3663
 #: playlist.py:3801
 #: playlist.py:3805
@@ -5929,16 +5929,16 @@ msgstr "A projektek oldalának megnyitása: projects.serrebiradio.com"
 msgid "Vocal clarity"
 msgstr ""
 
-#: internal_player.py:2458
+#: internal_player.py:2489
 msgid "Vol {value}%"
 msgstr "Hangerő: {value}%"
 
-#: internal_player.py:733
-#: internal_player.py:2887
+#: internal_player.py:764
+#: internal_player.py:2918
 msgid "Volume"
 msgstr "Hangerő"
 
-#: internal_player.py:743
+#: internal_player.py:774
 msgid "Volume Control"
 msgstr "Hangerőszabályzó"
 
@@ -5970,7 +5970,7 @@ msgstr "Szerda"
 
 #: client_ui.py:129
 #: client_ui.py:295
-#: internal_player.py:864
+#: internal_player.py:895
 #: shortcuts.py:105
 #: shortcuts.py:135
 msgid "What Is Playing"
@@ -6078,7 +6078,7 @@ msgstr "bekapcsolva"
 msgid "playlist URL"
 msgstr "lejátszási lista URL-címe"
 
-#: internal_player.py:460
+#: internal_player.py:486
 msgid "python-vlc (libVLC) is not available."
 msgstr "A python-vlc (libVLC) nem érhető el."
 
@@ -6110,7 +6110,7 @@ msgstr "{app} naprakész (v{version})."
 msgid "{app} was successfully updated to v{version}."
 msgstr "Az {app} sikeresen frissült a v{version} verzióra."
 
-#: internal_player.py:221
+#: internal_player.py:247
 msgid "{band} band"
 msgstr "{band} sáv"
 
@@ -6168,7 +6168,7 @@ msgstr "{name} eltávolítva. A Kedvencek listája most üres."
 msgid "{name} {version}"
 msgstr "{name} {version}"
 
-#: internal_player.py:336
+#: internal_player.py:362
 msgid "{name}, {gain} decibels"
 msgstr "{name}, {gain} decibel"
 
@@ -6196,7 +6196,7 @@ msgstr "{time} (becsült időpont) – {message}"
 msgid "{title}\n{channel}\nStarts: {time}"
 msgstr "{title}\n{channel}\nKezdés: {time}"
 
-#: internal_player.py:1182
+#: internal_player.py:1213
 msgid "{title} - Built-in Player"
 msgstr "{title} – Beépített lejátszó"
 
@@ -6216,7 +6216,7 @@ msgstr "{title} ({channel}). Korábbi adásidő: {old}. Új adásidő: {new}."
 msgid "{title}, {start} to {end}"
 msgstr "{title}. Kezdés: {start}; befejezés: {end}"
 
-#: internal_player.py:2455
+#: internal_player.py:2486
 msgid "{value}s buffer"
 msgstr "{value} másodperces puffer"
 
@@ -6224,7 +6224,7 @@ msgstr "{value} másodperces puffer"
 msgid "{warnings} warnings, {errors} errors and {fatals} fatal errors were logged in total."
 msgstr "Összesen {warnings} figyelmeztetés, {errors} hiba és {fatals} végzetes hiba került a naplóba."
 
-#: internal_player.py:2454
+#: internal_player.py:2485
 msgid "~{value} Mbps"
 msgstr "Körülbelül {value} Mbps"
 

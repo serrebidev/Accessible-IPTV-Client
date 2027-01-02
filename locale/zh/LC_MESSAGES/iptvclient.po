@@ -12,11 +12,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: tools/i18n_tools.py\n"
 
-#: internal_player.py
-msgid "VLC is not installed or could not be loaded. The built-in player needs VLC: install VLC 3.0 or later, then try again."
-msgstr "VLC 未安装或无法加载。内置播放器需要 VLC：请安装 VLC 3.0 或更高版本，然后重试。"
-
-#: internal_player.py:891
+#: internal_player.py:922
 msgid "&Playback"
 msgstr "播放(&P)"
 
@@ -173,7 +169,7 @@ msgstr "添加文件夹..."
 msgid "Add Named Bookmark"
 msgstr "添加命名书签"
 
-#: internal_player.py:827
+#: internal_player.py:858
 msgid "Add Named Bookmark..."
 msgstr "添加命名书签..."
 
@@ -330,8 +326,8 @@ msgstr "应用本次时间变更吗？"
 msgid "Apply to future occurrences too"
 msgstr "也应用于以后的录制"
 
-#: internal_player.py:232
-#: internal_player.py:370
+#: internal_player.py:258
+#: internal_player.py:396
 msgid "Arrow keys adjust the focused slider by one decibel. Changes preview while you listen."
 msgstr "方向键以一分贝为步长调整当前滑块。更改会立即听到。"
 
@@ -362,21 +358,21 @@ msgstr "音频"
 msgid "Audio Delay..."
 msgstr "音频延迟..."
 
-#: internal_player.py:122
-#: internal_player.py:973
+#: internal_player.py:148
+#: internal_player.py:1004
 msgid "Audio Output Device"
 msgstr "音频输出设备"
 
-#: internal_player.py:859
+#: internal_player.py:890
 msgid "Audio Output Device..."
 msgstr "音频输出设备..."
 
-#: internal_player.py:843
+#: internal_player.py:874
 #: shortcuts.py:126
 msgid "Audio Track"
 msgstr "音轨"
 
-#: internal_player.py:3001
+#: internal_player.py:3032
 msgid "Audio Track: {name}"
 msgstr "音轨：{name}"
 
@@ -408,12 +404,12 @@ msgstr "仅音频（Opus）"
 msgid "Audio only (WAV)"
 msgstr "仅音频（WAV）"
 
-#: internal_player.py:137
-#: internal_player.py:157
+#: internal_player.py:163
+#: internal_player.py:183
 msgid "Audio output devices"
 msgstr "音频输出设备"
 
-#: internal_player.py:3037
+#: internal_player.py:3068
 msgid "Audio track unavailable"
 msgstr "音轨不可用"
 
@@ -421,9 +417,9 @@ msgstr "音轨不可用"
 msgid "Audio-only stream detected. Recording started ({fmt}):\n{path}"
 msgstr "检测到纯音频流。录制已开始（{fmt}）：\n{path}"
 
-#: internal_player.py:2468
-#: internal_player.py:3056
-#: internal_player.py:3065
+#: internal_player.py:2499
+#: internal_player.py:3087
+#: internal_player.py:3096
 msgid "Audio: {name}"
 msgstr "音频：{name}"
 
@@ -558,11 +554,11 @@ msgstr "浏览..."
 msgid "Buffer"
 msgstr "缓冲"
 
-#: internal_player.py:1273
-#: internal_player.py:2329
-#: internal_player.py:2342
-#: internal_player.py:2422
-#: internal_player.py:2693
+#: internal_player.py:1304
+#: internal_player.py:2360
+#: internal_player.py:2373
+#: internal_player.py:2453
+#: internal_player.py:2724
 msgid "Buffering..."
 msgstr "正在缓冲..."
 
@@ -570,7 +566,7 @@ msgstr "正在缓冲..."
 msgid "Bug fixes"
 msgstr "错误修复"
 
-#: internal_player.py:461
+#: internal_player.py:487
 msgid "Built-in IPTV Player"
 msgstr "内置 IPTV 播放器"
 
@@ -607,8 +603,8 @@ msgstr "日历文件 (*.ics)"
 #: dialogs_misc.py:745
 #: dialogs_misc.py:812
 #: episode_continuation_ui.py:86
-#: internal_player.py:152
-#: internal_player.py:242
+#: internal_player.py:178
+#: internal_player.py:268
 #: main.py:8424
 #: main.py:8457
 #: main.py:9750
@@ -642,7 +638,7 @@ msgstr "已取消"
 msgid "Cannot find \"{text}\"."
 msgstr "找不到“{text}”。"
 
-#: internal_player.py:721
+#: internal_player.py:752
 msgid "Cast"
 msgstr "投屏"
 
@@ -659,18 +655,18 @@ msgstr "投屏 / 连接..."
 msgid "Cast To..."
 msgstr "投屏到..."
 
-#: internal_player.py:722
+#: internal_player.py:753
 msgid "Cast to Device"
 msgstr "投屏到设备"
 
-#: internal_player.py:862
+#: internal_player.py:893
 #: shortcuts.py:123
 msgid "Cast..."
 msgstr "投屏..."
 
-#: internal_player.py:2390
-#: internal_player.py:2394
-#: internal_player.py:2413
+#: internal_player.py:2421
+#: internal_player.py:2425
+#: internal_player.py:2444
 #: main.py:8687
 #: main.py:8871
 #: main.py:8895
@@ -678,7 +674,7 @@ msgstr "投屏..."
 msgid "Casting"
 msgstr "正在投屏"
 
-#: internal_player.py:2413
+#: internal_player.py:2444
 #: main.py:8682
 #: main.py:8690
 #: main.py:8883
@@ -689,7 +685,7 @@ msgstr "投屏错误"
 msgid "Casting failed: {error}"
 msgstr "投屏失败：{error}"
 
-#: internal_player.py:2390
+#: internal_player.py:2421
 msgid "Casting is unavailable because the caster is not initialised."
 msgstr "投屏不可用，因为投屏器未初始化。"
 
@@ -851,7 +847,7 @@ msgstr "正在检查流类型…"
 msgid "Checking {account}..."
 msgstr "正在检查 {account}..."
 
-#: internal_player.py:749
+#: internal_player.py:780
 msgid "Choose Audio Track"
 msgstr "选择音轨"
 
@@ -927,7 +923,7 @@ msgstr "选择替代频道："
 msgid "Choose a saved queue:"
 msgstr "选择已保存的队列："
 
-#: internal_player.py:3175
+#: internal_player.py:3206
 msgid "Choose a subtitle track for speech:"
 msgstr "请选择要朗读的字幕轨道："
 
@@ -1057,7 +1053,7 @@ msgstr "已用连接数"
 msgid "Connections needed: {count}. Account limit: {limit}."
 msgstr "需要的连接数：{count}。账户上限：{limit}。"
 
-#: internal_player.py:3798
+#: internal_player.py:3829
 #: main.py:6935
 #: main.py:6945
 #: main.py:8726
@@ -1110,7 +1106,7 @@ msgstr "无法复制诊断信息：\n{error}"
 msgid "Could not copy the text. Your report is still available."
 msgstr "无法复制文本。报告内容仍然保留。"
 
-#: internal_player.py:677
+#: internal_player.py:708
 msgid "Could not create libVLC media player object."
 msgstr "无法创建 libVLC 媒体播放器对象。"
 
@@ -1147,7 +1143,7 @@ msgstr "无法加载此剧集的分集。"
 msgid "Could not load episodes:\n{error}"
 msgstr "无法加载分集：\n{error}"
 
-#: internal_player.py:3251
+#: internal_player.py:3282
 msgid "Could not load subtitle file."
 msgstr "无法加载字幕文件。"
 
@@ -1217,8 +1213,8 @@ msgstr "无法解析流 URL：\n{error}"
 msgid "Could not run Authenticode verification: {detail}"
 msgstr "无法运行 Authenticode 验证：{detail}"
 
-#: internal_player.py:3736
-#: internal_player.py:3790
+#: internal_player.py:3767
+#: internal_player.py:3821
 #: main.py:6900
 #: resume_dialogs.py:193
 #: resume_dialogs.py:219
@@ -1250,7 +1246,7 @@ msgstr "无法关闭计算机：\n{error}"
 msgid "Could not start catch-up download:\n{error}"
 msgstr "无法开始回看下载：\n{error}"
 
-#: internal_player.py:1266
+#: internal_player.py:1297
 msgid "Could not start playback: {error}"
 msgstr "无法开始播放：{error}"
 
@@ -1597,8 +1593,8 @@ msgstr "已播放：{elapsed}。总时长：{total}。剩余：{remaining}。"
 msgid "Elapsed: {time}"
 msgstr "已用时间：{time}"
 
-#: internal_player.py:188
-#: internal_player.py:189
+#: internal_player.py:214
+#: internal_player.py:215
 msgid "Enable equalizer"
 msgstr "启用均衡器"
 
@@ -1619,9 +1615,9 @@ msgstr "结束（本地时间，YYYY-MM-DD HH:MM）"
 msgid "End of recording"
 msgstr "录制结尾"
 
-#: internal_player.py:2426
-#: internal_player.py:2675
-#: internal_player.py:2688
+#: internal_player.py:2457
+#: internal_player.py:2706
+#: internal_player.py:2719
 msgid "Ended"
 msgstr "已结束"
 
@@ -1714,28 +1710,28 @@ msgstr "第 {num} 集"
 msgid "Episode: {episode}"
 msgstr "集数：{episode}"
 
-#: internal_player.py:182
+#: internal_player.py:208
 msgid "Equalizer"
 msgstr "均衡器"
 
-#: internal_player.py:1033
+#: internal_player.py:1064
 msgid "Equalizer off."
 msgstr "均衡器已关闭。"
 
-#: internal_player.py:1028
+#: internal_player.py:1059
 msgid "Equalizer on. Preset: {preset}. Preamp {preamp} decibels."
 msgstr "均衡器已开启。预设：{preset}。前置放大 {preamp} 分贝。"
 
-#: internal_player.py:235
+#: internal_player.py:261
 msgid "Equalizer status"
 msgstr "均衡器状态"
 
-#: internal_player.py:860
+#: internal_player.py:891
 msgid "Equalizer..."
 msgstr "均衡器..."
 
 #: accessible_tools_ui.py:15
-#: internal_player.py:2427
+#: internal_player.py:2458
 #: main.py:2989
 #: main.py:3043
 #: main.py:5169
@@ -1780,11 +1776,11 @@ msgstr "未找到可执行文件：{path}"
 msgid "Exit"
 msgstr "退出"
 
-#: internal_player.py:3675
+#: internal_player.py:3706
 msgid "Exit Full Screen"
 msgstr "退出全屏"
 
-#: internal_player.py:867
+#: internal_player.py:898
 #: shortcuts.py:134
 msgid "Exit Player"
 msgstr "退出播放器"
@@ -1849,7 +1845,7 @@ msgstr "导出已保存。"
 msgid "Export to Calendar..."
 msgstr "导出到日历…"
 
-#: internal_player.py:3229
+#: internal_player.py:3260
 msgid "External subtitle files are not synchronized with the local live buffer. Use the stream's embedded subtitles."
 msgstr "外部字幕文件未与本地直播缓冲区同步。请使用流中的内嵌字幕。"
 
@@ -1861,7 +1857,7 @@ msgstr "正在提取更新..."
 msgid "F1 is reserved for Help."
 msgstr "F1 保留用于帮助。"
 
-#: internal_player.py:3846
+#: internal_player.py:3877
 msgid "Fade-out duration before stopping (seconds); 0 disables fading."
 msgstr "停止前逐渐降低音量的时长（秒）；设为 0 可禁用。"
 
@@ -1902,11 +1898,11 @@ msgstr "获取 EPG 数据失败：{error}"
 msgid "Failed to fetch release info ({code})."
 msgstr "获取发布信息失败（{code}）。"
 
-#: internal_player.py:669
+#: internal_player.py:700
 msgid "Failed to initialise libVLC instance."
 msgstr "初始化 libVLC 实例失败。"
 
-#: internal_player.py:674
+#: internal_player.py:705
 msgid "Failed to initialise media player: {error}"
 msgstr "初始化媒体播放器失败：{error}"
 
@@ -2049,8 +2045,8 @@ msgstr "无法确定可用空间：\n{error}"
 msgid "Friday"
 msgstr "星期五"
 
-#: internal_player.py:727
-#: internal_player.py:3675
+#: internal_player.py:758
+#: internal_player.py:3706
 msgid "Full Screen"
 msgstr "全屏"
 
@@ -2132,7 +2128,7 @@ msgstr "帮助"
 msgid "Hide All"
 msgstr "全部隐藏"
 
-#: internal_player.py:866
+#: internal_player.py:897
 #: shortcuts.py:133
 msgid "Hide Window"
 msgstr "隐藏窗口"
@@ -2158,9 +2154,9 @@ msgstr "可选择的最高流质量（Mbps，0 表示无限制）："
 msgid "IPTV Stream"
 msgstr "IPTV 流"
 
-#: internal_player.py:772
-#: internal_player.py:805
-#: internal_player.py:2420
+#: internal_player.py:803
+#: internal_player.py:836
+#: internal_player.py:2451
 msgid "Idle"
 msgstr "空闲"
 
@@ -2357,11 +2353,11 @@ msgstr "上次观看"
 msgid "Last day of the pause"
 msgstr "暂停结束日期"
 
-#: internal_player.py:1949
+#: internal_player.py:1980
 msgid "Last error: {reason}"
 msgstr "上一个错误：{reason}"
 
-#: internal_player.py:3425
+#: internal_player.py:3456
 msgid "Last subtitle: {text}"
 msgstr "最后一条字幕：{text}"
 
@@ -2402,11 +2398,11 @@ msgstr "直播输入已结束；保留的历史内容仍然可用。"
 msgid "Load Saved Queue..."
 msgstr "加载已保存的队列…"
 
-#: internal_player.py:3232
+#: internal_player.py:3263
 msgid "Load Subtitle File"
 msgstr "加载字幕文件"
 
-#: internal_player.py:847
+#: internal_player.py:878
 msgid "Load Subtitle File..."
 msgstr "加载字幕文件..."
 
@@ -2454,7 +2450,7 @@ msgstr "正在加载录像..."
 msgid "Local Live Buffer"
 msgstr "本地直播缓冲区"
 
-#: internal_player.py:831
+#: internal_player.py:862
 msgid "Local Live Buffer..."
 msgstr "本地直播缓冲区…"
 
@@ -2562,7 +2558,7 @@ msgid "Minutes before programme:"
 msgstr "节目开始前的分钟数："
 
 #: client_timeshift.py:51
-#: internal_player.py:3835
+#: internal_player.py:3866
 #: planning_ui.py:25
 msgid "Minutes:"
 msgstr "分钟："
@@ -2610,14 +2606,14 @@ msgstr "电影"
 
 #: accessible_tools_ui.py:322
 #: accessible_tools_ui.py:353
-#: internal_player.py:823
+#: internal_player.py:854
 #: shortcuts.py:86
 #: shortcuts.py:113
 msgid "Mute / Unmute"
 msgstr "静音 / 取消静音"
 
-#: internal_player.py:2460
-#: internal_player.py:2904
+#: internal_player.py:2491
+#: internal_player.py:2935
 msgid "Muted"
 msgstr "已静音"
 
@@ -2635,7 +2631,7 @@ msgstr "队列名称："
 msgid "Named Bookmarks"
 msgstr "命名书签"
 
-#: internal_player.py:828
+#: internal_player.py:859
 msgid "Named Bookmarks..."
 msgstr "命名书签..."
 
@@ -2675,7 +2671,7 @@ msgstr "列表中的下一个频道"
 msgid "Next Episode"
 msgstr "下一集"
 
-#: internal_player.py:858
+#: internal_player.py:889
 #: shortcuts.py:131
 msgid "Next Subtitle"
 msgstr "下一条字幕"
@@ -2728,7 +2724,7 @@ msgstr "无源"
 msgid "No Video on Demand content found."
 msgstr "未找到视频点播内容。"
 
-#: internal_player.py:2394
+#: internal_player.py:2425
 #: main.py:8871
 msgid "No active stream to cast."
 msgstr "没有可投屏的活动流。"
@@ -2745,13 +2741,13 @@ msgstr "没有可用的上一集或下一集。"
 msgid "No alternative airings were found in the next 14 days."
 msgstr "未来 14 天内未找到其他播出时段。"
 
-#: internal_player.py:972
+#: internal_player.py:1003
 msgid "No audio output devices were found."
 msgstr "未找到音频输出设备。"
 
-#: internal_player.py:2996
-#: internal_player.py:3062
-#: internal_player.py:3475
+#: internal_player.py:3027
+#: internal_player.py:3093
+#: internal_player.py:3506
 msgid "No audio tracks available"
 msgstr "没有可用的音轨"
 
@@ -2797,11 +2793,11 @@ msgstr "该节目暂无简介。"
 msgid "No devices found."
 msgstr "未找到设备。"
 
-#: internal_player.py:3429
+#: internal_player.py:3460
 msgid "No earlier subtitle."
 msgstr "没有更早的字幕。"
 
-#: internal_player.py:3170
+#: internal_player.py:3201
 msgid "No embedded subtitle tracks were found."
 msgstr "未找到内嵌字幕轨道。"
 
@@ -2823,7 +2819,7 @@ msgstr "没有报告任何错误详情。"
 msgid "No ffmpeg details were reported."
 msgstr "未报告任何 ffmpeg 详情。"
 
-#: internal_player.py:3431
+#: internal_player.py:3462
 msgid "No later subtitle."
 msgstr "没有更晚的字幕。"
 
@@ -2910,11 +2906,11 @@ msgstr "没有提醒。"
 msgid "No saved playback positions."
 msgstr "没有保存的播放位置。"
 
-#: internal_player.py:1102
+#: internal_player.py:1133
 msgid "No stream URL provided."
 msgstr "未提供流 URL。"
 
-#: internal_player.py:3419
+#: internal_player.py:3450
 msgid "No subtitle has been shown yet."
 msgstr "尚未显示任何字幕。"
 
@@ -2922,12 +2918,12 @@ msgstr "尚未显示任何字幕。"
 msgid "No subtitle text available yet."
 msgstr "还没有可用的字幕文本。"
 
-#: internal_player.py:3208
-#: internal_player.py:3291
+#: internal_player.py:3239
+#: internal_player.py:3322
 msgid "No subtitle text found in this file."
 msgstr "此文件中未找到字幕文本。"
 
-#: internal_player.py:3417
+#: internal_player.py:3448
 msgid "No subtitle text to read. Load a supported subtitle file."
 msgstr "没有可朗读的字幕文本。请加载受支持格式的字幕文件。"
 
@@ -3035,8 +3031,8 @@ msgstr "现在：{title}（{start} – {end}）"
 #: dialogs_misc.py:170
 #: dialogs_misc.py:745
 #: dialogs_misc.py:811
-#: internal_player.py:151
-#: internal_player.py:241
+#: internal_player.py:177
+#: internal_player.py:267
 #: main.py:8423
 #: main.py:8456
 #: options.py:1069
@@ -3046,9 +3042,9 @@ msgstr "现在：{title}（{start} – {end}）"
 msgid "OK"
 msgstr "确定"
 
-#: internal_player.py:3108
-#: internal_player.py:3114
-#: internal_player.py:3131
+#: internal_player.py:3139
+#: internal_player.py:3145
+#: internal_player.py:3162
 msgid "Off"
 msgstr "关闭"
 
@@ -3097,7 +3093,7 @@ msgstr "打开日志文件夹"
 msgid "Open Recordings Folder"
 msgstr "打开录制文件夹"
 
-#: internal_player.py:3150
+#: internal_player.py:3181
 #: recording_media.py:93
 msgid "Open a local Matroska recording to read its embedded subtitles."
 msgstr "请打开本地 Matroska 录像以朗读其中的内嵌字幕。"
@@ -3129,7 +3125,7 @@ msgstr "在 GitHub 上打开 Accessible IPTV Client 项目"
 msgid "Open the recorded file in VLC, press Ctrl+T, and enter a listed time. Times use the file's media clock when FFmpeg reported it; otherwise they are elapsed recording time and may be slightly later after an interruption."
 msgstr "在 VLC 中打开录制文件，按 Ctrl+T，然后输入列出的时间。如果 FFmpeg 报告了文件的媒体时间，则使用该时间；否则使用从录制开始算起的经过时间，发生中断后该时间可能会稍晚一些。"
 
-#: internal_player.py:2421
+#: internal_player.py:2452
 msgid "Opening"
 msgstr "正在打开"
 
@@ -3208,12 +3204,12 @@ msgstr "部分导入节目指南"
 msgid "Password"
 msgstr "密码"
 
-#: internal_player.py:701
-#: internal_player.py:1270
-#: internal_player.py:2295
-#: internal_player.py:2327
-#: internal_player.py:2339
-#: internal_player.py:2352
+#: internal_player.py:732
+#: internal_player.py:1301
+#: internal_player.py:2326
+#: internal_player.py:2358
+#: internal_player.py:2370
+#: internal_player.py:2383
 msgid "Pause"
 msgstr "暂停"
 
@@ -3226,8 +3222,8 @@ msgstr "暂停录制规则…"
 msgid "Pause from {first} through {last}, inclusive?"
 msgstr "要从 {first} 暂停到 {last} 吗？开始和结束当天均包含在内。"
 
-#: internal_player.py:2424
-#: internal_player.py:2646
+#: internal_player.py:2455
+#: internal_player.py:2677
 #: main.py:10333
 msgid "Paused"
 msgstr "已暂停"
@@ -3272,8 +3268,8 @@ msgstr "平台：{platform}"
 
 #: dialogs_misc.py:968
 #: dialogs_misc.py:1176
-#: internal_player.py:1314
-#: internal_player.py:2440
+#: internal_player.py:1345
+#: internal_player.py:2471
 #: main.py:2929
 #: personal_tools_ui.py:371
 msgid "Play"
@@ -3299,7 +3295,7 @@ msgstr "从头播放"
 msgid "Play from This Time"
 msgstr "从此处播放"
 
-#: internal_player.py:702
+#: internal_player.py:733
 msgid "Play or Pause"
 msgstr "播放或暂停"
 
@@ -3309,7 +3305,7 @@ msgstr "应用启动时播放上次观看的频道"
 
 #: client_ui.py:135
 #: client_ui.py:306
-#: internal_player.py:820
+#: internal_player.py:851
 #: main.py:887
 #: main.py:941
 #: shortcuts.py:91
@@ -3322,8 +3318,8 @@ msgstr "播放/暂停"
 msgid "Playback"
 msgstr "播放"
 
-#: internal_player.py:1258
-#: internal_player.py:2652
+#: internal_player.py:1289
+#: internal_player.py:2683
 #: main.py:3136
 msgid "Playback Error"
 msgstr "播放错误"
@@ -3342,12 +3338,12 @@ msgstr "播放和刷新设置..."
 msgid "Playback changed. Reopen the bookmark list."
 msgstr "播放内容已更改。请重新打开书签列表。"
 
-#: internal_player.py:2558
+#: internal_player.py:2589
 #: recording_queue.py:173
 msgid "Playback queue stopped at {title}. {reason}"
 msgstr "队列播放到《{title}》时已停止。{reason}"
 
-#: internal_player.py:3889
+#: internal_player.py:3920
 msgid "Playback volume is fading before the sleep timer stops it."
 msgstr "睡眠定时器停止播放前正在逐渐降低音量。"
 
@@ -3361,11 +3357,11 @@ msgstr "播放器"
 msgid "Player Controls"
 msgstr "播放器控件"
 
-#: internal_player.py:1100
+#: internal_player.py:1131
 msgid "Player window has been destroyed."
 msgstr "播放器窗口已销毁。"
 
-#: internal_player.py:2423
+#: internal_player.py:2454
 msgid "Playing"
 msgstr "正在播放"
 
@@ -3404,8 +3400,8 @@ msgstr "播放列表类型"
 msgid "Playlist view"
 msgstr "播放列表视图"
 
-#: internal_player.py:1610
-#: internal_player.py:1956
+#: internal_player.py:1641
+#: internal_player.py:1987
 msgid "Please try another channel or try again later."
 msgstr "请尝试其他频道或稍后重试。"
 
@@ -3451,7 +3447,7 @@ msgstr "可能是重播"
 msgid "Possible time change. Check the programme."
 msgstr "播出时间可能有变，请核对节目。"
 
-#: internal_player.py:217
+#: internal_player.py:243
 msgid "Preamp"
 msgstr "前置放大"
 
@@ -3486,8 +3482,8 @@ msgstr "正在准备下载..."
 msgid "Preparing to restart..."
 msgstr "正在准备重新启动..."
 
-#: internal_player.py:193
-#: internal_player.py:199
+#: internal_player.py:219
+#: internal_player.py:225
 msgid "Preset"
 msgstr "预设"
 
@@ -3522,7 +3518,7 @@ msgstr "列表中的上一个频道"
 msgid "Previous Episode"
 msgstr "上一集"
 
-#: internal_player.py:856
+#: internal_player.py:887
 #: shortcuts.py:130
 msgid "Previous Subtitle"
 msgstr "上一条字幕"
@@ -3640,13 +3636,13 @@ msgstr "随机生成 MAC"
 msgid "Rating"
 msgstr "评分"
 
-#: internal_player.py:854
+#: internal_player.py:885
 #: shortcuts.py:129
 msgid "Read Current Subtitle"
 msgstr "朗读当前字幕"
 
-#: internal_player.py:848
-#: internal_player.py:3175
+#: internal_player.py:879
+#: internal_player.py:3206
 msgid "Read Embedded Subtitle Track..."
 msgstr "朗读内嵌字幕轨道…"
 
@@ -3685,19 +3681,19 @@ msgstr "最近观看"
 msgid "Recently Watched..."
 msgstr "最近观看..."
 
-#: internal_player.py:1973
-#: internal_player.py:2656
-#: internal_player.py:2663
-#: internal_player.py:2681
-#: internal_player.py:2696
+#: internal_player.py:2004
+#: internal_player.py:2687
+#: internal_player.py:2694
+#: internal_player.py:2712
+#: internal_player.py:2727
 msgid "Reconnecting..."
 msgstr "正在重新连接..."
 
-#: internal_player.py:715
-#: internal_player.py:716
-#: internal_player.py:837
-#: internal_player.py:2361
-#: internal_player.py:2377
+#: internal_player.py:746
+#: internal_player.py:747
+#: internal_player.py:868
+#: internal_player.py:2392
+#: internal_player.py:2408
 #: main.py:2940
 #: main.py:3904
 #: main.py:8841
@@ -3776,7 +3772,7 @@ msgstr "录制错误"
 msgid "Recording Format"
 msgstr "录制格式"
 
-#: internal_player.py:3798
+#: internal_player.py:3829
 #: recording_library_ui.py:34
 msgid "Recording Library"
 msgstr "录像库"
@@ -3846,7 +3842,7 @@ msgstr "录制文件夹："
 msgid "Recording folder: {path}\nFree space: {free} MiB\nRequired reserve: {reserve} MiB.\n\nThis check does not guarantee sufficient space for the entire recording."
 msgstr "录制文件夹：{path}\n可用空间：{free} MiB\n所需预留空间：{reserve} MiB。\n\n此检查不能保证有足够空间完成整个录制。"
 
-#: internal_player.py:2360
+#: internal_player.py:2391
 msgid "Recording is not available from this window."
 msgstr "此窗口无法进行录制。"
 
@@ -3958,11 +3954,11 @@ msgstr "正在刷新所有播放列表..."
 msgid "Refreshing playlist: {name}"
 msgstr "正在刷新播放列表：{name}"
 
-#: internal_player.py:1622
-#: internal_player.py:2658
-#: internal_player.py:2665
-#: internal_player.py:2678
+#: internal_player.py:1653
+#: internal_player.py:2689
 #: internal_player.py:2696
+#: internal_player.py:2709
+#: internal_player.py:2727
 msgid "Refreshing stream..."
 msgstr "正在刷新流..."
 
@@ -4105,8 +4101,8 @@ msgstr "在 GitHub 上报告问题(&I)..."
 msgid "Report an issue"
 msgstr "报告问题"
 
-#: internal_player.py:239
-#: internal_player.py:240
+#: internal_player.py:265
+#: internal_player.py:266
 msgid "Reset"
 msgstr "重置"
 
@@ -4123,8 +4119,8 @@ msgstr "还原"
 msgid "Restore Recording"
 msgstr "恢复录制"
 
-#: internal_player.py:2295
-#: internal_player.py:2352
+#: internal_player.py:2326
+#: internal_player.py:2383
 #: resume_dialogs.py:17
 #: resume_dialogs.py:18
 #: resume_dialogs.py:51
@@ -4135,7 +4131,7 @@ msgstr "继续"
 msgid "Resume playback from {time}?"
 msgstr "从 {time} 继续播放吗？"
 
-#: internal_player.py:834
+#: internal_player.py:865
 msgid "Return to Live"
 msgstr "返回直播"
 
@@ -4155,7 +4151,7 @@ msgstr "查看最近的字幕..."
 msgid "Rewind Live TV"
 msgstr "回退直播"
 
-#: internal_player.py:832
+#: internal_player.py:863
 msgid "Rewind Live TV..."
 msgstr "回退直播…"
 
@@ -4190,7 +4186,7 @@ msgstr "保存队列…"
 #: client_timeshift.py:324
 #: client_timeshift.py:327
 #: client_timeshift.py:359
-#: internal_player.py:833
+#: internal_player.py:864
 msgid "Save Recent Broadcast..."
 msgstr "保存最近几分钟的内容…"
 
@@ -4394,7 +4390,7 @@ msgid "Seconds behind the latest buffered picture; 0 returns to live."
 msgstr "相对于最新缓冲画面的延迟秒数；设为 0 可返回直播。"
 
 #: client_timeshift.py:273
-#: internal_player.py:3847
+#: internal_player.py:3878
 msgid "Seconds:"
 msgstr "秒："
 
@@ -4469,7 +4465,7 @@ msgstr "请选择一项尚未开始的定期录制。"
 msgid "Select one subtitle to jump to its position."
 msgstr "请选择一条字幕以跳转到对应位置。"
 
-#: internal_player.py:134
+#: internal_player.py:160
 msgid "Select the audio output device for the built-in player."
 msgstr "请选择内置播放器的音频输出设备。"
 
@@ -4652,12 +4648,12 @@ msgstr "是否跳过本次“{title}”的录制？"
 msgid "Skipped"
 msgstr "已跳过"
 
-#: internal_player.py:3835
-#: internal_player.py:3847
+#: internal_player.py:3866
+#: internal_player.py:3878
 msgid "Sleep Timer"
 msgstr "睡眠定时器"
 
-#: internal_player.py:822
+#: internal_player.py:853
 msgid "Sleep Timer..."
 msgstr "睡眠定时器…"
 
@@ -4679,7 +4675,7 @@ msgstr "排序依据"
 msgid "Sort channels by:"
 msgstr "频道排序方式："
 
-#: internal_player.py:2904
+#: internal_player.py:2935
 msgid "Sound restored"
 msgstr "已恢复声音"
 
@@ -4692,7 +4688,7 @@ msgstr "已恢复声音"
 msgid "Source {number}"
 msgstr "来源 {number}"
 
-#: internal_player.py:851
+#: internal_player.py:882
 #: shortcuts.py:128
 msgid "Speak Subtitles"
 msgstr "朗读字幕"
@@ -4780,8 +4776,8 @@ msgstr "状态"
 
 #: client_ui.py:136
 #: client_ui.py:307
-#: internal_player.py:707
-#: internal_player.py:821
+#: internal_player.py:738
+#: internal_player.py:852
 #: main.py:888
 #: main.py:942
 #: shortcuts.py:92
@@ -4793,11 +4789,11 @@ msgstr "停止"
 msgid "Stop All Recordings"
 msgstr "停止所有录制"
 
-#: internal_player.py:708
+#: internal_player.py:739
 msgid "Stop Playback"
 msgstr "停止播放"
 
-#: internal_player.py:2377
+#: internal_player.py:2408
 #: main.py:2937
 #: main.py:5043
 msgid "Stop Recording"
@@ -4816,7 +4812,7 @@ msgstr "播完当前录像后停止"
 msgid "Stop below (MiB):"
 msgstr "低于此值时停止（MiB）："
 
-#: internal_player.py:3834
+#: internal_player.py:3865
 msgid "Stop built-in playback after 1–1440 minutes; enter 0 to cancel the timer."
 msgstr "在 1–1440 分钟后停止内置播放器的播放；输入 0 可取消定时器。"
 
@@ -4828,8 +4824,8 @@ msgstr "切换到投放设备前，请停止本地缓冲播放。"
 msgid "Stop recordings safely when space is critically low"
 msgstr "空间严重不足时正常停止录制"
 
-#: internal_player.py:1315
-#: internal_player.py:2425
+#: internal_player.py:1346
+#: internal_player.py:2456
 msgid "Stopped"
 msgstr "已停止"
 
@@ -4866,8 +4862,8 @@ msgstr "正在停止 {count} 个录制..."
 msgid "Stream Information..."
 msgstr "流信息..."
 
-#: internal_player.py:1611
-#: internal_player.py:1957
+#: internal_player.py:1642
+#: internal_player.py:1988
 msgid "Stream Lost"
 msgstr "流已丢失"
 
@@ -4876,17 +4872,17 @@ msgstr "流已丢失"
 msgid "Stream URL"
 msgstr "流地址"
 
-#: internal_player.py:1952
+#: internal_player.py:1983
 msgid "Stream disconnected after {count} retries. The stream may be offline or experiencing issues."
 msgstr "在 {count} 次重试后流已断开。流可能已离线或遇到问题。"
 
-#: internal_player.py:1609
+#: internal_player.py:1640
 msgid "Stream disconnected. The stream may be offline or experiencing issues."
 msgstr "流已断开。该流可能处于离线状态或出现问题。"
 
-#: internal_player.py:1614
-#: internal_player.py:1960
-#: internal_player.py:2698
+#: internal_player.py:1645
+#: internal_player.py:1991
+#: internal_player.py:2729
 msgid "Stream lost"
 msgstr "流已丢失"
 
@@ -4930,11 +4926,11 @@ msgstr "字幕延迟，以毫秒为单位（-600000 至 600000）。正值会推
 msgid "Subtitle delay: {milliseconds} ms."
 msgstr "字幕延迟：{milliseconds} 毫秒。"
 
-#: internal_player.py:3255
+#: internal_player.py:3286
 msgid "Subtitle file loaded: {name}"
 msgstr "已加载字幕文件：{name}"
 
-#: internal_player.py:3233
+#: internal_player.py:3264
 msgid "Subtitle files (*.srt;*.ass;*.ssa;*.vtt)"
 msgstr "字幕文件 (*.srt;*.ass;*.ssa;*.vtt)"
 
@@ -4952,19 +4948,19 @@ msgstr "字幕语音 %s。"
 msgid "Subtitle speech failed."
 msgstr "字幕朗读失败。"
 
-#: internal_player.py:3261
+#: internal_player.py:3292
 msgid "Subtitle speech needs a supported text subtitle file."
 msgstr "朗读需要受支持的文本字幕文件。"
 
-#: internal_player.py:3461
+#: internal_player.py:3492
 msgid "Subtitle speech off"
 msgstr "字幕朗读已关闭"
 
-#: internal_player.py:3463
+#: internal_player.py:3494
 msgid "Subtitle speech on"
 msgstr "字幕朗读已开启"
 
-#: internal_player.py:3465
+#: internal_player.py:3496
 msgid "Subtitle speech on. Load a subtitle file to hear subtitles."
 msgstr "字幕朗读已开启。请加载字幕文件以收听文本。"
 
@@ -4984,21 +4980,21 @@ msgstr "字幕朗读将使用您的屏幕阅读器。"
 msgid "Subtitle timing could not be changed."
 msgstr "无法更改字幕时间偏移。"
 
-#: internal_player.py:3099
+#: internal_player.py:3130
 msgid "Subtitle track unavailable"
 msgstr "字幕轨道不可用"
 
 #: client_ui.py:234
 #: client_ui.py:388
-#: internal_player.py:846
-#: internal_player.py:3230
+#: internal_player.py:877
+#: internal_player.py:3261
 #: media_navigation_ui.py:26
 #: shortcuts.py:127
 #: viewing_tools.py:180
 msgid "Subtitles"
 msgstr "字幕"
 
-#: internal_player.py:3111
+#: internal_player.py:3142
 msgid "Subtitles: {name}"
 msgstr "字幕：{name}"
 
@@ -5006,7 +5002,7 @@ msgstr "字幕：{name}"
 msgid "Sunday"
 msgstr "星期日"
 
-#: internal_player.py:123
+#: internal_player.py:149
 #: main.py:8479
 msgid "System default"
 msgstr "系统默认"
@@ -5099,7 +5095,7 @@ msgstr "无法唯一确定该频道。"
 msgid "The channel list changed. Try again."
 msgstr "频道列表已更改。请重试。"
 
-#: internal_player.py:2886
+#: internal_player.py:2917
 msgid "The channel volume could not be saved:\n{error}"
 msgstr "无法保存频道音量：\n{error}"
 
@@ -5119,11 +5115,11 @@ msgstr "连接提供商超时。"
 msgid "The end must be in the future and after the start, within seven days."
 msgstr "结束时间必须在未来、晚于开始时间，且距开始不超过七天。"
 
-#: internal_player.py:1068
+#: internal_player.py:1099
 msgid "The equalizer settings could not be restored."
 msgstr "无法恢复均衡器设置。"
 
-#: internal_player.py:1038
+#: internal_player.py:1069
 msgid "The equalizer settings could not be saved."
 msgstr "无法保存均衡器设置。"
 
@@ -5197,7 +5193,7 @@ msgid "The operation could not be completed. Refresh and try again."
 msgstr "无法完成操作。请刷新后重试。"
 
 #: accessible_tools_ui.py:15
-#: internal_player.py:3797
+#: internal_player.py:3828
 #: main.py:10389
 #: main.py:10418
 #: personal_tools_ui.py:29
@@ -5224,25 +5220,25 @@ msgstr "播放位置暂不可用。"
 msgid "The playback speed could not be changed."
 msgstr "无法更改播放速度。"
 
-#: internal_player.py:1035
+#: internal_player.py:1066
 msgid "The player could not apply the equalizer settings."
 msgstr "播放器无法应用均衡器设置。"
 
-#: internal_player.py:363
+#: internal_player.py:389
 msgid "The player could not apply the equalizer settings; they will be saved but not applied."
 msgstr "播放器无法应用均衡器设置；设置将保存但不会应用。"
 
-#: internal_player.py:2900
+#: internal_player.py:2931
 msgid "The player could not change its mute state."
 msgstr "播放器无法更改静音状态。"
 
-#: internal_player.py:2551
+#: internal_player.py:2582
 #: media_navigation_ui.py:437
 #: media_navigation_ui.py:473
 msgid "The player could not seek to the requested position."
 msgstr "播放器无法跳转到所请求的位置。"
 
-#: internal_player.py:3722
+#: internal_player.py:3753
 #: main.py:6933
 msgid "The playlists changed while checking this content. Reopen Continue Watching and try again."
 msgstr "检查期间播放列表已更改。请重新打开“继续观看”后重试。"
@@ -5407,7 +5403,7 @@ msgstr "提醒操作失败：\n{error}"
 msgid "The requested position is too large."
 msgstr "请求的位置过大。"
 
-#: internal_player.py:3776
+#: internal_player.py:3807
 msgid "The saved playback position could not be restored."
 msgstr "无法恢复保存的播放位置。"
 
@@ -5435,7 +5431,7 @@ msgstr "选定的片段已不在缓冲区中。"
 msgid "The selected list no longer exists."
 msgstr "所选列表已不存在。"
 
-#: internal_player.py:3213
+#: internal_player.py:3244
 msgid "The selected subtitle track is ready for speech."
 msgstr "所选字幕轨道已可供朗读。"
 
@@ -5584,7 +5580,7 @@ msgstr "此计划需要同一账户同时使用 {count} 个录制连接，但其
 msgid "This stream does not support seeking."
 msgstr "此流不支持时间跳转。"
 
-#: internal_player.py:3186
+#: internal_player.py:3217
 #: recording_media.py:150
 msgid "This subtitle track cannot be read aloud."
 msgstr "此字幕轨道无法朗读。"
@@ -5616,8 +5612,8 @@ msgstr "剩余时间：{time}"
 msgid "Title"
 msgstr "标题"
 
-#: internal_player.py:728
-#: internal_player.py:863
+#: internal_player.py:759
+#: internal_player.py:894
 #: shortcuts.py:132
 msgid "Toggle Full Screen"
 msgstr "切换全屏"
@@ -5631,11 +5627,11 @@ msgstr "匹配结果过多。请输入更准确的频道名称。"
 msgid "Topics"
 msgstr "主题"
 
-#: internal_player.py:2952
-#: internal_player.py:3040
-#: internal_player.py:3093
-#: internal_player.py:3110
-#: internal_player.py:3173
+#: internal_player.py:2983
+#: internal_player.py:3071
+#: internal_player.py:3124
+#: internal_player.py:3141
+#: internal_player.py:3204
 msgid "Track {id}"
 msgstr "音轨 {id}"
 
@@ -5698,7 +5694,7 @@ msgstr "无法准备回看流：\n{error}"
 msgid "Unable to reach Forgejo. Please check your connection."
 msgstr "无法访问 Forgejo。请检查您的连接。"
 
-#: internal_player.py:3174
+#: internal_player.py:3205
 msgid "Unavailable for speech"
 msgstr "不支持朗读"
 
@@ -5876,6 +5872,10 @@ msgstr "用户名"
 msgid "Username, password, and URL are required."
 msgstr "需要用户名、密码和 URL。"
 
+#: internal_player.py:93
+msgid "VLC is not installed or could not be loaded. The built-in player needs VLC: install VLC 3.0 or later, then try again."
+msgstr "VLC 未安装或无法加载。内置播放器需要 VLC：请安装 VLC 3.0 或更高版本，然后重试。"
+
 #: playlist.py:3663
 #: playlist.py:3801
 #: playlist.py:3805
@@ -5929,16 +5929,16 @@ msgstr "访问项目网站 projects.serrebiradio.com"
 msgid "Vocal clarity"
 msgstr "人声清晰"
 
-#: internal_player.py:2458
+#: internal_player.py:2489
 msgid "Vol {value}%"
 msgstr "音量 {value}%"
 
-#: internal_player.py:733
-#: internal_player.py:2887
+#: internal_player.py:764
+#: internal_player.py:2918
 msgid "Volume"
 msgstr "音量"
 
-#: internal_player.py:743
+#: internal_player.py:774
 msgid "Volume Control"
 msgstr "音量控制"
 
@@ -5970,7 +5970,7 @@ msgstr "星期三"
 
 #: client_ui.py:129
 #: client_ui.py:295
-#: internal_player.py:864
+#: internal_player.py:895
 #: shortcuts.py:105
 #: shortcuts.py:135
 msgid "What Is Playing"
@@ -6078,7 +6078,7 @@ msgstr "开"
 msgid "playlist URL"
 msgstr "播放列表 URL"
 
-#: internal_player.py:460
+#: internal_player.py:486
 msgid "python-vlc (libVLC) is not available."
 msgstr "python-vlc (libVLC) 不可用。"
 
@@ -6110,7 +6110,7 @@ msgstr "{app} 已是最新版本（v{version}）。"
 msgid "{app} was successfully updated to v{version}."
 msgstr "{app} 已成功更新到 v{version} 版本。"
 
-#: internal_player.py:221
+#: internal_player.py:247
 msgid "{band} band"
 msgstr "{band} 频段"
 
@@ -6168,7 +6168,7 @@ msgstr "已移除 {name}。收藏现在为空。"
 msgid "{name} {version}"
 msgstr "{name} {version}"
 
-#: internal_player.py:336
+#: internal_player.py:362
 msgid "{name}, {gain} decibels"
 msgstr "{name}，{gain} 分贝"
 
@@ -6196,7 +6196,7 @@ msgstr "{time}（估计时间）– {message}"
 msgid "{title}\n{channel}\nStarts: {time}"
 msgstr "{title}\n{channel}\n开始：{time}"
 
-#: internal_player.py:1182
+#: internal_player.py:1213
 msgid "{title} - Built-in Player"
 msgstr "{title} - 内置播放器"
 
@@ -6216,7 +6216,7 @@ msgstr "{title}，{channel}。原时间：{old}。新时间：{new}。"
 msgid "{title}, {start} to {end}"
 msgstr "{title}、{start} 至 {end}"
 
-#: internal_player.py:2455
+#: internal_player.py:2486
 msgid "{value}s buffer"
 msgstr "{value} 秒缓冲"
 
@@ -6224,7 +6224,7 @@ msgstr "{value} 秒缓冲"
 msgid "{warnings} warnings, {errors} errors and {fatals} fatal errors were logged in total."
 msgstr "总共记录了 {warnings} 条警告、{errors} 个错误和 {fatals} 个严重错误。"
 
-#: internal_player.py:2454
+#: internal_player.py:2485
 msgid "~{value} Mbps"
 msgstr "~{value} Mbps"
 
