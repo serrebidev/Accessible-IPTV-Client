@@ -967,7 +967,7 @@ class PersonalToolsMixin:
         }
         prompt, confirm_prompt = prompts[purpose]
         while True:
-            dlg = wx.PasswordEntryDialog(self, prompt, _("Settings Backup"))
+            dlg = TextEntryDialog(self, prompt, _("Settings Backup"), style=wx.TE_PASSWORD)
             try:
                 if show_modal(dlg) != wx.ID_OK:
                     return None
@@ -981,7 +981,7 @@ class PersonalToolsMixin:
                     _("Settings Backup"), wx.OK | wx.ICON_WARNING, parent=self)
                 continue
             if confirm and confirm_prompt is not None:
-                verify = wx.PasswordEntryDialog(self, confirm_prompt, _("Settings Backup"))
+                verify = TextEntryDialog(self, confirm_prompt, _("Settings Backup"), style=wx.TE_PASSWORD)
                 try:
                     if show_modal(verify) != wx.ID_OK:
                         return None

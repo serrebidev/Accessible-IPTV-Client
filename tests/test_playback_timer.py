@@ -70,10 +70,9 @@ def test_actual_timer_dialog_honours_cancellation_and_replaces_old_delivery(acce
         def ShowModal(self): return int(accepted)
         def GetValue(self): return minutes
         def Destroy(self): destroyed.append(True)
-    wx = SimpleNamespace(NumberEntryDialog=Dialog, ID_OK=1,
-                         CallLater=lambda *args: delayed.append(args))
+    wx = SimpleNamespace(ID_OK=1, CallLater=lambda *args: delayed.append(args))
     cls, _ = extract_class('internal_player.py', 'InternalPlayerFrame', ['_configure_sleep_timer'], {
-        'wx': wx, 'user_guide': SimpleNamespace(set_help_topic=lambda *args: topics.append(args[1])),
+        'wx': wx, 'NumberEntryDialog': Dialog, 'user_guide': SimpleNamespace(set_help_topic=lambda *args: topics.append(args[1])),
     })
     frame = cls()
     frame._sleep_countdown = PlaybackTimer(lambda: 0)
@@ -140,7 +139,7 @@ def test_cancelling_second_dialog_leaves_running_timer_and_volume_untouched():
         def GetValue(self): return 5
         def Destroy(self): return
     cls, _ = extract_class('internal_player.py', 'InternalPlayerFrame', ['_configure_sleep_timer'], {
-        'wx': SimpleNamespace(NumberEntryDialog=Dialog, ID_OK=1),
+        'wx': SimpleNamespace(ID_OK=1), 'NumberEntryDialog': Dialog,
         'user_guide': SimpleNamespace(set_help_topic=lambda *a: None)})
     frame = cls()
     frame._sleep_countdown = PlaybackTimer(lambda: 0)

@@ -28,7 +28,7 @@ from resume_dialogs import choose_resume
 import subtitle_cues
 import equalizer
 import live_announce
-from accessible_tools_ui import ChoiceDialog
+from accessible_tools_ui import ChoiceDialog, NumberEntryDialog
 
 
 def _prime_vlc_search_path() -> None:
@@ -3830,7 +3830,7 @@ class InternalPlayerFrame(MediaNavigationMixin, wx.Frame):
             self._set_sleep_gain(1.0)
 
     def _configure_sleep_timer(self, _event=None):
-        dlg = wx.NumberEntryDialog(
+        dlg = NumberEntryDialog(
             self, _("Stop built-in playback after 1–1440 minutes; enter 0 to cancel the timer."),
             _("Minutes:"), _("Sleep Timer"), self._sleep_countdown.remaining_minutes(), 0, 1440)
         user_guide.set_help_topic(dlg, "built-in-player")
@@ -3842,7 +3842,7 @@ class InternalPlayerFrame(MediaNavigationMixin, wx.Frame):
             dlg.Destroy()
         seconds = getattr(self, '_sleep_fade_seconds', 5)
         if minutes:
-            dlg = wx.NumberEntryDialog(self,
+            dlg = NumberEntryDialog(self,
                 _("Fade-out duration before stopping (seconds); 0 disables fading."),
                 _("Seconds:"), _("Sleep Timer"), min(seconds, minutes * 60), 0, min(300, minutes * 60))
             user_guide.set_help_topic(dlg, "built-in-player")

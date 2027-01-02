@@ -7,7 +7,7 @@ import user_guide
 from i18n import gettext as _, N_
 from modal_guard import show_modal, message_box
 from media_navigation import PendingSeek, clock_text, parse_position, target_position
-from accessible_tools_ui import ChoiceDialog, TextEntryDialog
+from accessible_tools_ui import ChoiceDialog, TextEntryDialog, standard_buttons
 
 SEEK_ACTIONS = {
     "seek_back_10": (-10000, N_("Back 10 Seconds")),
@@ -184,7 +184,7 @@ class MediaNavigationMixin:
                 button.Bind(wx.EVT_BUTTON, handler)
                 controls.Add(button, 0, wx.RIGHT, 8)
             layout.Add(controls, 0, wx.ALL, 8)
-            layout.Add(results.CreateButtonSizer(wx.CANCEL), 0, wx.ALL | wx.EXPAND, 8)
+            layout.Add(wx.Button(results, wx.ID_CANCEL, label=_("Cancel")), 0, wx.ALL | wx.ALIGN_RIGHT, 8)
             results.SetSizer(layout)
             user_guide.set_help_topic(results, "subtitle-speech")
             listing.SetFocus()
@@ -378,7 +378,7 @@ class MediaNavigationMixin:
             reset = wx.Button(dialog, label=_("Reset Timing"))
             reset.Bind(wx.EVT_BUTTON, lambda event: value.SetValue(0))
             layout.Add(reset, 0, wx.ALL, 10)
-            layout.Add(dialog.CreateButtonSizer(wx.OK | wx.CANCEL), 0, wx.EXPAND | wx.ALL, 10)
+            layout.Add(standard_buttons(dialog), 0, wx.EXPAND | wx.ALL, 10)
             dialog.SetSizerAndFit(layout)
             user_guide.set_help_topic(dialog, topic)
             value.SetFocus()

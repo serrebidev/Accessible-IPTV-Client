@@ -88,6 +88,10 @@ class TextEntryDialog(wx.Dialog):
         layout.Add(self.text, 0, wx.EXPAND | wx.ALL, 8)
         layout.Add(standard_buttons(self), 0, wx.EXPAND | wx.ALL, 8)
         self.SetSizer(layout)
+        # Grow to show a long message in full; short prompts keep their size.
+        size = self.GetSize()
+        size.IncTo(layout.ComputeFittingWindowSize(self))
+        self.SetSize(size)
         self.text.SetFocus()
         self.text.SelectAll()
 
@@ -96,6 +100,62 @@ class TextEntryDialog(wx.Dialog):
 
     def SetValue(self, value):
         self.text.SetValue(value)
+
+
+class NumberEntryDialog(wx.Dialog):
+    """Enter a whole number, with this app's own OK and Cancel buttons.
+
+    Replaces wx.NumberEntryDialog for the same reason as ChoiceDialog
+    (issue #144), with the same arguments in the same order.
+    """
+
+    def __init__(self, parent, message, prompt, caption, value, minimum, maximum):
+        super().__init__(parent, title=caption)
+        layout = wx.BoxSizer(wx.VERTICAL)
+        layout.Add(wx.StaticText(self, label=message), 0, wx.ALL, 8)
+        # The prompt is created right before the field: Windows screen readers
+        # take the field's name from the text that precedes it.
+        layout.Add(wx.StaticText(self, label=prompt), 0, wx.LEFT | wx.TOP, 8)
+        self.number = wx.SpinCtrl(self, min=minimum, max=maximum, initial=value)
+        self.number.SetName(prompt)
+        layout.Add(self.number, 0, wx.EXPAND | wx.ALL, 8)
+        layout.Add(standard_buttons(self), 0, wx.EXPAND | wx.ALL, 8)
+        self.SetSizerAndFit(layout)
+        self.CentreOnParent()
+        self.number.SetFocus()
+        self.number.SetSelection(-1, -1)
+
+    def GetValue(self):
+        return self.number.GetValue()
+
+
+class MultiChoiceDialog(wx.Dialog):
+    """Check any number of items, with this app's own OK and Cancel buttons.
+
+    Replaces wx.MultiChoiceDialog for the same reason as ChoiceDialog
+    (issue #144) and keeps the same checkable list.
+    """
+
+    def __init__(self, parent, message, caption, choices):
+        super().__init__(parent, title=caption,
+                         style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
+        layout = wx.BoxSizer(wx.VERTICAL)
+        layout.Add(wx.StaticText(self, label=message), 0, wx.LEFT | wx.TOP, 8)
+        self.list = wx.CheckListBox(self, choices=list(choices))
+        self.list.SetName(message)
+        layout.Add(self.list, 1, wx.EXPAND | wx.ALL, 8)
+        layout.Add(standard_buttons(self), 0, wx.EXPAND | wx.ALL, 8)
+        self.SetSizerAndFit(layout)
+        self.CentreOnParent()
+        if choices:
+            self.list.SetSelection(0)
+        self.list.SetFocus()
+
+    def SetSelections(self, indexes):
+        self.list.SetCheckedItems(list(indexes))
+
+    def GetSelections(self):
+        return list(self.list.GetCheckedItems())
 
 
 class SpaceSettingsDialog(wx.Dialog):
