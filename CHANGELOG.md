@@ -1,6 +1,12 @@
 # Changelog
 
 Readable release history for Accessible IPTV Client. New entries are prepended automatically by `build.bat release`. Older entries were reconstructed from the [Forgejo mirror](https://git.serrebiradio.com/serrebi/Accessible-IPTV-Client).
+## v1.155.1 - 2027-01-02
+
+### Other changes
+
+- No notable changes.
+
 ## v1.155.0 - 2027-01-01
 
 ### Features
