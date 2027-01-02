@@ -234,6 +234,8 @@ Se uma transferência falha, a janela diz por quê e tenta de novo sozinha algum
 
 O reprodutor integrado reproduz canais dentro do programa. Ele abre quando você reproduz um canal, a menos que Opções > Mostrar o reprodutor ao pressionar Enter esteja desligado; nesse caso a reprodução começa sem mostrar a janela.
 
+O reprodutor integrado reproduz por meio do VLC, portanto o VLC deve estar instalado no seu computador; o programa não inclui o VLC. Se o VLC estiver faltando, reproduzir um canal avisará você em vez de falhar silenciosamente: instale o VLC 3.0 ou posterior e tente novamente.
+
 Os controles dele, na ordem de tabulação: Reproduzir/Pausar, Parar, Gravar, Transmitir, Tela cheia, o controle deslizante de Volume e Escolher faixa de áudio.
 
 Teclas no reprodutor:

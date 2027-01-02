@@ -243,6 +243,8 @@ If a download fails, the window says why, and tries again automatically a few ti
 
 The built-in player plays channels inside the program. It opens when you play a channel, unless Options > Show Player on Enter is off, in which case playback starts without showing the window.
 
+The built-in player plays through VLC, so VLC must be installed on your computer; the program does not include VLC itself. If VLC is missing, playing a channel tells you so instead of failing silently: install VLC 3.0 or later and try again.
+
 Its controls, in Tab order: Pause or Play, Stop, Record, Cast, Full Screen, the Volume slider and Choose Audio Track.
 
 Keys in the player:

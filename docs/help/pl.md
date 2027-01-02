@@ -234,6 +234,8 @@ Gdy pobieranie się nie powiedzie, okno mówi dlaczego i kilka razy próbuje zno
 
 Wbudowany odtwarzacz odtwarza kanały wewnątrz programu. Otwiera się, gdy odtwarzasz kanał, chyba że Opcje > Pokaż odtwarzacz po naciśnięciu Enter jest wyłączone; wtedy odtwarzanie zaczyna się bez pokazywania okna.
 
+Wbudowany odtwarzacz odtwarza przez VLC, więc VLC musi być zainstalowany na twoim komputerze; program sam nie zawiera VLC. Jeśli brakuje VLC, odtworzenie kanału poinformuje cię o tym zamiast po cichu zawieść: zainstaluj VLC 3.0 lub nowszy i spróbuj ponownie.
+
 Jego kontrolki w kolejności tabulacji: Odtwórz/Wstrzymaj, Zatrzymaj, Nagraj, Przesyłaj, Pełny ekran, suwak Głośność i Wybierz ścieżkę dźwiękową.
 
 Klawisze w odtwarzaczu:

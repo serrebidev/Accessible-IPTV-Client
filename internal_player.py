@@ -89,14 +89,40 @@ from audio_tracks import (  # noqa: E402,F401
 _VLC_RUNTIME_PREPARED = False
 
 
+def _vlc_unavailable_message() -> str:
+    return _(
+        "VLC is not installed or could not be loaded. "
+        "The built-in player needs VLC: install VLC 3.0 or later, then try again."
+    )
+
+
 def _prepare_vlc_runtime() -> None:
-    """Ensure python-vlc is ready. Minimal guard that surfaces import issues."""
+    """Ensure python-vlc is ready and libVLC itself actually loads.
+
+    Importing python-vlc succeeds even when libvlc.dll is missing: the
+    library is only loaded when an instance is created. Probe that here,
+    once, so a missing VLC surfaces as InternalPlayerUnavailableError
+    (which the caller turns into a message) instead of a raw OSError
+    escaping the player constructor and being swallowed upstream (#143).
+    """
     global _VLC_RUNTIME_PREPARED
     if _VLC_RUNTIME_PREPARED:
         return
     if vlc is None:
         detail = _VLC_IMPORT_ERROR or "python-vlc (libVLC) is not installed."
         raise InternalPlayerUnavailableError(str(detail))
+    try:
+        probe = vlc.Instance("--quiet")
+    except Exception as err:
+        LOG.warning("libVLC could not be loaded: %s", err)
+        raise InternalPlayerUnavailableError(_vlc_unavailable_message()) from err
+    if not probe:
+        LOG.warning("libVLC instance creation returned no instance.")
+        raise InternalPlayerUnavailableError(_vlc_unavailable_message())
+    try:
+        probe.release()
+    except Exception:
+        LOG.debug("InternalPlayer: probe instance release failed", exc_info=True)
     _VLC_RUNTIME_PREPARED = True
 
 
@@ -664,7 +690,12 @@ class InternalPlayerFrame(MediaNavigationMixin, wx.Frame):
             self.instance = vlc.Instance(instance_opts)
         except Exception as err:
             LOG.warning("libVLC rejected tuning flags (%s); retrying with defaults.", err)
-            self.instance = vlc.Instance()
+            try:
+                self.instance = vlc.Instance()
+            except Exception as fallback_err:
+                LOG.warning("libVLC could not be loaded: %s", fallback_err)
+                raise InternalPlayerUnavailableError(
+                    _vlc_unavailable_message()) from fallback_err
         if not self.instance:
             raise InternalPlayerUnavailableError(_("Failed to initialise libVLC instance."))
         try:

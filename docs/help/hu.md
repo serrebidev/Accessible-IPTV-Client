@@ -262,6 +262,8 @@ Ha a letöltés nem sikerül, az ablak jelzi a hiba okát. Átmeneti probléma e
 
 A beépített lejátszó a programon belül játssza le a csatornákat. A lejátszó ablaka egy csatorna elindításakor nyílik meg, kivéve, ha a Beállítások > Lejátszó megjelenítése az Enter lenyomására lehetőség ki van kapcsolva. Utóbbi esetben a lejátszás elindul, de az ablak nem jelenik meg.
 
+A beépített lejátszó a VLC-n keresztül játszik le, ezért a VLC-nek telepítve kell lennie a számítógépén; a program maga nem tartalmazza a VLC-t. Ha a VLC hiányzik, egy csatorna lejátszása ezt jelzi ahelyett, hogy csendben meghiúsulna: telepítse a VLC 3.0-s vagy újabb verzióját, majd próbálja újra.
+
 A lejátszó kezelőelemei Tab-sorrendben: Szünet vagy Lejátszás, Leállítás, Rögzítés, Átküldés, Teljes képernyő, Hangerőszabályzó és Hangsáv kiválasztása.
 
 A lejátszó fontosabb billentyűparancsai:

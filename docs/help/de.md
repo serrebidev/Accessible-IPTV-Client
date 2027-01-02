@@ -234,6 +234,8 @@ Schlägt ein Download fehl, sagt das Fenster warum und versucht es automatisch n
 
 Der integrierte Player spielt Sender innerhalb des Programms ab. Er öffnet sich, wenn Sie einen Sender abspielen, es sei denn, Optionen > Player bei Eingabetaste anzeigen ist ausgeschaltet; dann startet die Wiedergabe ohne Fenster.
 
+Der integrierte Player spielt über VLC, daher muss VLC auf Ihrem Computer installiert sein; das Programm enthält VLC selbst nicht. Fehlt VLC, sagt Ihnen das Abspielen eines Senders Bescheid, statt still zu scheitern: Installieren Sie VLC 3.0 oder neuer und versuchen Sie es erneut.
+
 Seine Steuerelemente in Tab-Reihenfolge: Wiedergabe/Pause, Stopp, Aufnehmen, Übertragen, Vollbild, der Lautstärkeregler und Tonspur wählen.
 
 Tasten im Player:

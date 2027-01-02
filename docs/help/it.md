@@ -234,6 +234,8 @@ Se un download fallisce, la finestra dice perché e riprova da sola qualche volt
 
 Il lettore integrato riproduce i canali dentro il programma. Si apre quando si riproduce un canale, salvo che Opzioni > Mostra il lettore con Invio sia spenta; allora la riproduzione parte senza mostrare la finestra.
 
+Il lettore integrato riproduce tramite VLC, quindi VLC deve essere installato sul computer; il programma non include VLC. Se VLC manca, la riproduzione di un canale te lo segnala invece di fallire in silenzio: installa VLC 3.0 o versioni successive e riprova.
+
 I suoi controlli, in ordine di tabulazione: Riproduci/Pausa, Ferma, Registra, Trasmetti, Schermo intero, il cursore del Volume e Scegli traccia audio.
 
 Tasti nel lettore:

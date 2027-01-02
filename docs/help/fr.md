@@ -234,6 +234,8 @@ Si un téléchargement échoue, la fenêtre dit pourquoi et réessaie automatiqu
 
 Le lecteur intégré lit les chaînes à l'intérieur du programme. Il s'ouvre quand vous lisez une chaîne, sauf si Options > Afficher le lecteur avec Entrée est désactivé ; la lecture démarre alors sans montrer la fenêtre.
 
+Le lecteur intégré lit les chaînes via VLC, donc VLC doit être installé sur votre ordinateur ; le programme n'inclut pas VLC lui-même. Si VLC est absent, la lecture d'une chaîne vous le signale au lieu d'échouer en silence : installez VLC 3.0 ou une version ultérieure et réessayez.
+
 Ses contrôles, dans l'ordre de tabulation : Lecture/Pause, Arrêter, Enregistrer, Diffuser, Plein écran, le curseur de Volume et Choisir la piste audio.
 
 Touches du lecteur :

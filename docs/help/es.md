@@ -234,6 +234,8 @@ Si una descarga falla, la ventana dice por qué y lo reintenta automáticamente 
 
 El reproductor integrado reproduce canales dentro del programa. Se abre al reproducir un canal, salvo que Opciones > Mostrar el reproductor al presionar Entrar esté desactivado; entonces la reproducción empieza sin mostrar la ventana.
 
+El reproductor integrado reproduce a través de VLC, por lo que VLC debe estar instalado en su computadora; el programa no incluye VLC. Si falta VLC, al reproducir un canal se le avisará en lugar de fallar en silencio: instale VLC 3.0 o posterior y vuelva a intentarlo.
+
 Sus controles, en orden de Tabulación: Reproducir/Pausar, Detener, Grabar, Transmitir, Pantalla completa, el deslizador de Volumen y Elegir pista de audio.
 
 Teclas en el reproductor:

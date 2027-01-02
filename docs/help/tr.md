@@ -233,6 +233,8 @@ Bir indirme başarısız olursa pencere neden olduğunu söyler ve sorun geçici
 
 Yerleşik oynatıcı kanalları programın içinde oynatır. Bir kanal oynattığınızda açılır; Seçenekler > Enter'a basıldığında oynatıcıyı göster kapalıysa açılmaz; o zaman oynatma pencereyi göstermeden başlar.
 
+Yerleşik oynatıcı VLC üzerinden oynatır, bu yüzden VLC bilgisayarınızda kurulu olmalıdır; program VLC'yi içermez. VLC eksikse, bir kanalı oynatmak sessizce başarısız olmak yerine size bunu söyler: VLC 3.0 veya daha yenisini kurun ve tekrar deneyin.
+
 Denetimleri, sekme sırasıyla: Oynat/Duraklat, Durdur, Kaydet, Yayınla, Tam ekran, Ses düzeyi kaydırıcısı ve Ses parçası seç.
 
 Oynatıcıdaki tuşlar:
