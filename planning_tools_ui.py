@@ -6,12 +6,12 @@ from i18n import gettext as _
 from modal_guard import message_box, show_modal
 import planning_tools
 import user_guide
-from accessible_tools_ui import ChoiceDialog
+from accessible_tools_ui import ChoiceDialog, MultiChoiceDialog, standard_buttons
 
 
 def weekdays(parent, selected=()):
-    dialog = wx.MultiChoiceDialog(parent, _("Choose repeat days. Clear all days to record only once."),
-                                 _("Repeat on Weekdays..."), weekday_labels())
+    dialog = MultiChoiceDialog(parent, _("Choose repeat days. Clear all days to record only once."),
+                               _("Repeat on Weekdays..."), weekday_labels())
     dialog.SetSelections(list(selected))
     user_guide.set_help_topic(dialog, 'scheduled-recordings')
     try:
@@ -80,7 +80,7 @@ def pause_rule(parent, job):
     clear = wx.CheckBox(dialog, label=_("Remove the pause"))
     clear.Enable(bool(rule.get("pause_dates")))
     layout.Add(clear, 0, wx.ALL, 5)
-    layout.Add(dialog.CreateButtonSizer(wx.OK | wx.CANCEL), 0, wx.EXPAND | wx.ALL, 5)
+    layout.Add(standard_buttons(dialog), 0, wx.EXPAND | wx.ALL, 5)
     dialog.SetSizerAndFit(layout)
     try:
         if show_modal(dialog) != wx.ID_OK:

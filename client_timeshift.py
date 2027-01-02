@@ -4,6 +4,7 @@ import threading
 import time
 
 import wx
+from accessible_tools_ui import NumberEntryDialog
 from http_headers import channel_http_headers
 from i18n import gettext as _
 from modal_guard import message_box
@@ -45,7 +46,7 @@ class LiveBufferMixin:
         if frame is None:
             return
         enabled, seconds, mib = buffer_settings(self.config)
-        dlg = wx.NumberEntryDialog(frame,
+        dlg = NumberEntryDialog(frame,
             _('Keep up to this many minutes of live TV (1–30); 0 disables the local buffer.'),
             _('Minutes:'), _('Local Live Buffer'), seconds // 60 if enabled else 0, 0, 30)
         user_guide.set_help_topic(dlg, 'built-in-player')
@@ -63,7 +64,7 @@ class LiveBufferMixin:
                 return
             self.config['live_buffer_enabled'] = False
         else:
-            dlg = wx.NumberEntryDialog(frame,
+            dlg = NumberEntryDialog(frame,
                 _('Maximum local buffer size per session (MiB). Old data is removed when either limit is reached.'),
                 _('MiB:'), _('Local Live Buffer'), mib, 64, 4096)
             user_guide.set_help_topic(dlg, 'built-in-player')
@@ -265,10 +266,10 @@ class LiveBufferMixin:
         return current, rows, current['position']
 
     def _seek_live_buffer(self):
-        current, rows, _ = self._buffer_position()
+        current, rows, _unused = self._buffer_position()
         if not current or not rows:
             return self._return_live_buffer()
-        dlg = wx.NumberEntryDialog(self._internal_player_frame,
+        dlg = NumberEntryDialog(self._internal_player_frame,
             _('Seconds behind the latest buffered picture; 0 returns to live.'), _('Seconds:'),
             _('Rewind Live TV'), 0, 0, max(0, int(rows[-1].start - rows[0].start)))
         user_guide.set_help_topic(dlg, 'built-in-player')
@@ -299,8 +300,8 @@ class LiveBufferMixin:
             message_box(_("No buffered audio or video is available."), _("Save Recent Broadcast..."), wx.OK, parent=frame)
             return
         seconds = max(1, math.ceil(rows[-1].end - rows[0].start))
-        dlg = wx.NumberEntryDialog(frame, _("Available history: {seconds} seconds.").format(seconds=seconds),
-                                   _("Duration (seconds)"), _("Save Recent Broadcast..."), min(300, seconds), 1, seconds)
+        dlg = NumberEntryDialog(frame, _("Available history: {seconds} seconds.").format(seconds=seconds),
+                                _("Duration (seconds)"), _("Save Recent Broadcast..."), min(300, seconds), 1, seconds)
         user_guide.set_help_topic(dlg, 'built-in-player')
         try:
             if show_modal(dlg) != wx.ID_OK:

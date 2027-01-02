@@ -486,11 +486,12 @@ def test_refused_restore_restarts_a_scheduler_whose_old_poll_is_still_running(ow
 
 
 def _password_dialogs(monkeypatch, answers):
-    """Queue (result, value) answers for wx.PasswordEntryDialog."""
+    """Queue (result, value) answers for the backup password prompt."""
     prompts, queue = [], list(answers)
 
     class FakePasswordDialog:
-        def __init__(self, parent, prompt, caption):
+        def __init__(self, parent, prompt, caption, style=0):
+            assert style & wx.TE_PASSWORD
             prompts.append(prompt)
             self.result, self.value = queue.pop(0)
 
@@ -500,7 +501,7 @@ def _password_dialogs(monkeypatch, answers):
         def Destroy(self):
             pass
 
-    monkeypatch.setattr(wx, "PasswordEntryDialog", FakePasswordDialog)
+    monkeypatch.setattr(ui, "TextEntryDialog", FakePasswordDialog)
     monkeypatch.setattr(ui, "show_modal", lambda dialog: dialog.result)
     boxes = []
     monkeypatch.setattr(ui, "message_box",

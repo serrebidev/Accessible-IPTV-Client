@@ -7,6 +7,7 @@ import time
 
 import wx
 
+from accessible_tools_ui import NumberEntryDialog
 import programme_reminders as reminders
 import recording_storage
 from i18n import gettext as _
@@ -20,8 +21,8 @@ _REMINDER_INIT_LOCK = threading.RLock()
 
 
 def ask_minutes(parent, value):
-    dialog = wx.NumberEntryDialog(parent, _("Notify before the programme starts (minutes):"),
-                                  _("Minutes:"), _("Programme Reminders"), value, 0, 120)
+    dialog = NumberEntryDialog(parent, _("Notify before the programme starts (minutes):"),
+                               _("Minutes:"), _("Programme Reminders"), value, 0, 120)
     try:
         return dialog.GetValue() if show_modal(dialog) == wx.ID_OK else None
     finally:
@@ -484,7 +485,7 @@ class PlanningMixin:
 
     def _set_recording_reserve(self, event=None):
         old = recording_storage.normalize_reserve(self.config.get('recording_min_free_mib'))
-        dialog = wx.NumberEntryDialog(
+        dialog = NumberEntryDialog(
             self, _("Minimum free space to keep before starting a recording (MiB):"),
             _("MiB:"), _("Recording Storage"), old, 0, recording_storage.MAX_RESERVE_MIB)
         try:
